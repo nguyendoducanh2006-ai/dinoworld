@@ -1,7 +1,7 @@
-# Các tạo hình cần tinh chỉnh
+# Tạo hình Giai đoạn 1 chờ duyệt
 
-| Loài | Bản dùng trong Giai đoạn 1 | Chi tiết cần làm cho bản riêng |
+| Loài | Tạo hình trong bản 0.1.1 | Chi tiết để đánh giá trong ảnh |
 |---|---|---|
-| Tyrannosaurus rex | Khung theropod và hàm chuyển động | Hộp sọ sâu hơn và chi trước ngắn hơn |
-| Velociraptor | Khung theropod nhỏ, lông đầu và màu riêng | Thêm lông cánh tay và móng liềm rõ hơn |
-| Triceratops | Khung bốn chân, khiên cổ và ba sừng | Làm tròn khiên cổ và thuôn đầu sừng |
+| Tyrannosaurus rex | Sọ sâu, gờ trên mắt, hàm dưới và các răng riêng | Tỉ lệ đầu so với thân và độ ngắn của chi trước |
+| Velociraptor | Mõm hẹp, lông cánh xếp lớp, ngón mang móng liềm nhấc khỏi mặt đất | Hình cánh tay và độ rõ của móng khi nhìn ngang |
+| Triceratops | Khiên cổ mở rộng với vành hình bậc, sừng trán thuôn dần và sừng mũi ngắn | Hình khiên và độ tách biệt của ba sừng khi nhìn chếch |

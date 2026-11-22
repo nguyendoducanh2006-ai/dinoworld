@@ -31,53 +31,114 @@ def bone(name, parent, pivot, *cubes):
     return data
 
 
-def rig(horned):
-    bones = [bone("root", None, [0, 0, 0])]
-    if horned:
-        bones += [
-            bone("body", "root", [0, 13, 0], box([-8, 9, -9], [16, 12, 22])),
-            bone("tail", "body", [0, 14, 13], box([-3, 12, 12], [6, 5, 14], (0, 32), 8)),
-            bone("head", "body", [0, 16, -8], box([-6, 10, -20], [12, 9, 13], (0, 32)),
-                 box([-9, 13, -12], [18, 13, 3], (0, 66), -12),
-                 box([-2, 15, -23], [4, 5, 3], (96, 84), -25),
-                 box([-6, 17, -22], [3, 3, 11], (95, 85), -22),
-                 box([3, 17, -22], [3, 3, 11], (95, 85), -22),
-                 box([-4, 10, -23], [8, 4, 4], (85, 84))),
-        ]
-        legs = [("back", 8), ("front", -6)]
-        for suffix, z in legs:
-            for side, x in [("left", 4), ("right", -8)]:
-                bones.append(bone(side + "_" + suffix, "body", [x + 2, 12, z],
-                                  box([x, 0, z - 2], [4, 12, 5], (32, 33))))
-        eye = [6, 16, -17]
-    else:
-        bones += [
-            bone("body", "root", [0, 15, 0], box([-5, 12, -7], [10, 10, 18])),
-            bone("tail", "body", [0, 16, 10], box([-3, 14, 9], [6, 5, 16], (0, 32)),
-                 box([-1.5, 15, 24], [3, 3, 10], (20, 35))),
-            bone("head", "body", [0, 20, -5], box([-3, 17, -12], [6, 8, 8], (32, 32)),
-                 box([-4, 20, -21], [8, 7, 11], (0, 48)),
-                 box([-3, 20, -25], [6, 4, 5], (33, 54))),
-            bone("jaw", "head", [0, 20, -14], box([-3, 18, -24], [6, 2, 11], (15, 70))),
-            bone("plumes", "head", [0, 25, -14],
-                 box([-2, 25, -16], [1, 5, 5], (10, 66), -24),
-                 box([1, 25, -15], [1, 4, 6], (10, 66), -24)),
-        ]
-        for side, x in [("left", 2), ("right", -6)]:
-            bones.append(bone(side + "_back", "body", [x + 2, 15, 4],
-                              box([x, 6, 1], [4, 10, 6], (45, 35)),
-                              box([x, 1, 3], [3, 6, 3], (40, 32)),
-                              box([x, 0, -2], [3, 2, 8], (15, 75))))
-            bones.append(bone(side + "_front", "body", [x + 2, 17, -5],
-                              box([x, 12, -7], [2, 5, 3], (20, 36)),
-                              box([x, 11, -10], [2, 2, 5], (20, 36))))
-        eye = [4, 24, -18]
-    head = next(b for b in bones if b["name"] == "head")
-    x, y, z = eye
+def eyes(cubes, x, y, z):
     for side in [-1, 1]:
-        head["cubes"].append(box([side * x - 0.3, y, z], [0.6, 1.4, 1.8], (112, 110)))
+        face = side * x
+        cubes.append(box([face - 0.3, y, z], [0.6, 1.7, 2.3], (112, 105)))
+        cubes.append(box([face + side * 0.27 - 0.18, y + 0.2, z + 0.5],
+                         [0.36, 1.2, 0.9], (112, 116)))
+
+
+def horned_rig():
+    bones = [bone("root", None, [0, 0, 0]),
+             bone("body", "root", [0, 13, 0],
+                  box([-8, 8, -9], [16, 12, 21]),
+                  box([-7, 18, -8], [14, 4, 16], (12, 12)),
+                  box([-6.5, 10, 9], [13, 9, 7], (0, 33)),
+                  box([-6, 7, -7], [12, 3, 15], (12, 68))),
+             bone("tail", "body", [0, 14, 12],
+                  box([-3.7, 12, 12], [7.4, 6, 8], (0, 35), 8),
+                  box([-2.4, 11, 18], [4.8, 4, 8], (0, 37), 8),
+                  box([-1.1, 10.8, 25], [2.2, 2, 5], (0, 40)))]
+    head = [box([-5.5, 11, -20], [11, 9, 12], (0, 32)),
+            box([-4, 10.4, -24], [8, 6, 8], (27, 36)),
+            box([-3.3, 10.5, -25.5], [6.6, 3.6, 3.5], (80, 103)),
+            box([-2.4, 10, -26.5], [4.8, 2.4, 2.1], (83, 103), -9),
+            box([-5, 18, -14], [10, 9, 3.5], (16, 72), -16),
+            box([-5, 26, -12], [10, 2, 3.2], (0, 74), -16)]
+    for side in [-1, 1]:
+        def across(center, width):
+            return side * center - width / 2
+        # Overlapping bands narrow at the crown and the cheeks of the frill.
+        for center, width, y, height in [(5.6, 4.4, 15, 11), (8, 3, 17.5, 7.2), (9.5, 2, 19, 4.5)]:
+            head.append(box([across(center, width), y, -14.2], [width, height, 3.8], (2, 68), -16))
+        for center, y in [(4.9, 26.4), (7.3, 24.3), (9.1, 22.2)]:
+            head.append(box([across(center, 1.6), y, -12.4], [1.6, 1.4, 1.7], (93, 88)))
+        # Pivot all taper sections at the brow so their ends stay connected.
+        x = side * 3.9
+        for offset, width, length in [(0, 3.3, 4.8), (4.4, 2.7, 4.1), (8.1, 1.95, 3.5),
+                                      (11.2, 1.2, 2.8), (13.6, 0.6, 1.5)]:
+            cube = box([x - width / 2, 19.3 - width / 2, -17 - offset - length],
+                       [width, width, length], (91, 85))
+            cube.update(pivot=[x, 19.3, -17], rotation=[-17, 0, 0])
+            head.append(cube)
+    for y, width, height in [(15.2, 3.0, 2.3), (17.2, 2.2, 2.0), (18.9, 1.2, 1.7), (20.3, 0.6, 0.9)]:
+        head.append(box([-width / 2, y, -23.4 - width / 2], [width, height, width], (93, 87)))
+    eyes(head, 5.55, 16.3, -18.7)
+    bones.append(bone("head", "body", [0, 16, -8], *head))
+    for suffix, z in [("back", 8), ("front", -6)]:
+        for side, mid in [("left", 5.8), ("right", -5.8)]:
+            bones.append(bone(side + "_" + suffix, "body", [mid, 12, z],
+                              box([mid - 2.5, 4.4, z - 2.6], [5, 10, 6], (34, 33)),
+                              box([mid - 2, 0.7, z - 2.3], [4, 5, 4.5], (38, 43)),
+                              box([mid - 2.4, 0, z - 3.4], [4.8, 2, 5.5], (12, 69))))
     return bones
 
+
+def theropod_rig(feathered):
+    width = 4.0 if feathered else 6.0
+    bones = [bone("root", None, [0, 0, 0]),
+             bone("body", "root", [0, 15, 0],
+                  box([-width, 12, -8], [width * 2, 10, 19]),
+                  box([-width + 0.6, 11, -7], [width * 2 - 1.2, 3, 12], (2, 68)),
+                  box([-width + 1, 20, -5], [width * 2 - 2, 3, 13], (20, 15))),
+             bone("tail", "body", [0, 16, 9],
+                  box([-3.7, 14, 8], [7.4, 6.5, 10], (0, 33)),
+                  box([-2.7, 15, 17], [5.4, 4.4, 11], (2, 34)),
+                  box([-1.5, 15.8, 27], [3, 2.6, 10], (1, 40)),
+                  box([-0.7, 16.3, 36], [1.4, 1.3, 5], (1, 43)))]
+    head = [box([-3.1, 17.4, -13], [6.2, 7.6, 9], (30, 33), -15)]
+    if feathered:
+        head += [box([-3.4, 21, -19], [6.8, 5.5, 8], (0, 47)),
+                 box([-2.4, 21, -25], [4.8, 3.7, 7], (29, 51)),
+                 box([-2.1, 24.6, -15.3], [4.2, 2.1, 6], (10, 72), -15)]
+        eyes(head, 3.42, 23.4, -17.2)
+        jaw = box([-2.2, 19.5, -24], [4.4, 2.2, 10], (20, 67))
+    else:
+        head += [box([-5.2, 19.8, -22.4], [10.4, 9, 12], (0, 42)),
+                 box([-4.1, 20.9, -28.5], [8.2, 6.3, 8.4], (31, 46)),
+                 box([-3.5, 21.1, -30], [7, 4.6, 2.1], (27, 49))]
+        for side in [-1, 1]:
+            head.append(box([side * 4.7 - 1.25, 25.8, -20.8], [2.5, 2.8, 5], (5, 67), -9))
+            for z in [-27, -24.5, -22]:
+                head.append(box([side * 3.7 - 0.4, 19.9, z], [0.8, 1.5, 1], (95, 86)))
+        eyes(head, 5.23, 24.5, -19.6)
+        jaw = box([-4.05, 17.8, -28.7], [8.1, 3.1, 15.4], (11, 67))
+    bones += [bone("head", "body", [0, 20, -6], *head),
+              bone("jaw", "head", [0, 20, -13.5], jaw)]
+    for side, sign in [("left", 1), ("right", -1)]:
+        mid = sign * (3.3 if feathered else 4.3)
+        foot = [box([mid - 2.1, 6, 1], [4.2, 10.6, 6.8], (42, 33), -12),
+                box([mid - 1.4, 1.6, 3.2], [2.8, 6, 3], (42, 47), 13),
+                box([mid - 1.6, 0, -2.8], [3.2, 2.1, 7.4], (16, 72))]
+        for toe in [-1, 1]:
+            foot.append(box([mid + toe - 0.45, 0, -4.1], [0.9, 1, 3.8], (86, 104)))
+        if feathered:
+            claw_x = mid - sign * 1.5
+            foot += [box([claw_x - 0.7, 1, -4.2], [1.4, 3.3, 1.6], (86, 104), -22),
+                     box([claw_x - 0.45, 3.2, -5.9], [0.9, 1.1, 2.7], (86, 104), 10)]
+        bones.append(bone(side + "_back", "body", [mid, 15, 4], *foot))
+        shoulder = sign * (4.25 if feathered else 5.85)
+        if feathered:
+            arm = [box([shoulder - 1.1, 13, -8], [2.2, 6.5, 3], (26, 38), -15)]
+            for i in range(4):
+                arm.append(box([shoulder - 0.6 + sign * i * 0.85, 11.8 + i * 0.55, -9.4 + i * 2.05],
+                               [1.4, 2.2, 8.2 - i * 0.55], (7 + i * 6, 72), -18))
+        else:
+            arm = [box([shoulder - 1.1, 14.5, -7], [2.2, 3.6, 2.5], (21, 34), -12),
+                   box([shoulder - 0.85, 14, -8.6], [1.7, 1.8, 3.4], (24, 36))]
+        bones.append(bone(side + "_front", "body", [shoulder, 17, -5], *arm))
+    return bones
 
 def clips(horned):
     animations = {}
@@ -101,21 +162,29 @@ def clips(horned):
 
 
 def texture(species, palette):
-    base, accent = (bytes.fromhex(palette[key]) for key in ("egg_base", "egg_spots"))
+    base, accent, marking = map(bytes.fromhex, palette["skin_palette"])
     raw = bytearray()
     for y in range(128):
         raw.append(0)
         for x in range(128):
-            blend = 0.55 if (x + int(3 * math.sin(y / 5))) % 15 < 3 else 0.04
+            stripe = (x + int(4 * math.sin(y / 6)) + y // 3) % 19
+            skin = base
+            pigment = marking
+            blend = (0.65 if stripe < 3 else 0.27) if stripe < 6 else 0.02
             if 64 <= y < 84:
-                blend = 0.84
-            if x >= 85 and 84 <= y < 110:
+                skin, pigment = accent, base
+                blend = 0.48 if (x + y // 3) % 9 < 2 else 0.14
+            if x >= 110 and 103 <= y < 114:
+                pixel = (245, 187, 62)
+            elif x >= 80 and 102 <= y < 110:
+                pixel = (68, 55, 40)
+            elif x >= 85 and 84 <= y < 102:
                 pixel = (221, 204, 165)
             elif x >= 110 and y >= 110:
                 pixel = (28, 23, 15)
             else:
                 shade = ((x * 3 + y * 7) % 9) - 4
-                pixel = [max(0, min(255, round(a * (1 - blend) + b * blend) + shade)) for a, b in zip(base, accent)]
+                pixel = [max(0, min(255, round(a * (1 - blend) + b * blend) + shade)) for a, b in zip(skin, pigment)]
             raw.extend(pixel)
 
     def chunk(tag, data):
@@ -128,11 +197,12 @@ def texture(species, palette):
 
 
 if __name__ == "__main__":
-    for name in ["theropod", "horned"]:
+    for name, bones in [("theropod", theropod_rig(False)), ("feathered", theropod_rig(True)), ("horned", horned_rig())]:
         description = {"identifier": "geometry.dinoworld." + name, "texture_width": 128, "texture_height": 128,
-                       "visible_bounds_width": 6, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1, 0]}
+                       "visible_bounds_width": 8, "visible_bounds_height": 5, "visible_bounds_offset": [0, 1, 0]}
         write_json("geo/" + name + ".geo.json", {"format_version": "1.12.0", "minecraft:geometry": [
-            {"description": description, "bones": rig(name == "horned")}]})
+            {"description": description, "bones": bones}]})
+    for name in ["theropod", "horned"]:
         write_json("animations/" + name + ".animation.json",
                    {"format_version": "1.8.0", "animations": clips(name == "horned")})
     for species_id, appearance in json.loads((ROOT / "catalog/implemented.json").read_text()).items():

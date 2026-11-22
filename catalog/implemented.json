@@ -6,7 +6,13 @@
     "height": 3.7,
     "egg_base": "765638",
     "egg_spots": "d3ad74",
-    "behavior": "heavy_bite"
+    "behavior": "heavy_bite",
+    "geometry": "theropod",
+    "skin_palette": [
+      "ad7750",
+      "dfab7e",
+      "5c3827"
+    ]
   },
   "velociraptor": {
     "rig": "theropod",
@@ -15,7 +21,13 @@
     "height": 1.05,
     "egg_base": "52716b",
     "egg_spots": "d78152",
-    "behavior": "pounce"
+    "behavior": "pounce",
+    "geometry": "feathered",
+    "skin_palette": [
+      "659b9a",
+      "e19b59",
+      "28495b"
+    ]
   },
   "triceratops": {
     "rig": "horned",
@@ -24,6 +36,12 @@
     "height": 2.1,
     "egg_base": "707843",
     "egg_spots": "d2bd8b",
-    "behavior": "guard"
+    "behavior": "guard",
+    "geometry": "horned",
+    "skin_palette": [
+      "a1a666",
+      "d4a75e",
+      "586547"
+    ]
   }
 }

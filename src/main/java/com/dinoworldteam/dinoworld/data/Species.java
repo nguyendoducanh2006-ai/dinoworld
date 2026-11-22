@@ -9,7 +9,7 @@ import java.util.Objects;
 
 public record Species(String id, @SerializedName("english_name") String englishName,
         @SerializedName("vietnamese_name") String vietnameseName, String archetype, Stats stats,
-        String rig, float scale, float width, float height, @SerializedName("egg_base") String eggBase,
+        String rig, String geometry, float scale, float width, float height, @SerializedName("egg_base") String eggBase,
         @SerializedName("egg_spots") String eggSpots, String behavior) {
 
     public record Stats(double health, double speed, double damage) {}

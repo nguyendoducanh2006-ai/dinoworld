@@ -3,7 +3,7 @@ loaderVersion="[4,)"
 license="All Rights Reserved"
 [[mods]]
 modId="dinoworld"
-version="0.1.0"
+version="0.1.1"
 displayName="DinoWorld"
 description="Prehistoric animals with data-driven behaviours."
 [[dependencies.dinoworld]]

@@ -9,7 +9,6 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import software.bernie.geckolib.animation.AnimationState;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 
@@ -30,7 +29,7 @@ public final class DinosaurRenderers {
         private final ResourceLocation geometry, texture, animation;
 
         Model(Species species) {
-            geometry = DinoWorld.id("geo/" + species.rig() + ".geo.json");
+            geometry = DinoWorld.id("geo/" + species.geometry() + ".geo.json");
             texture = DinoWorld.id("textures/entity/" + species.id() + ".png");
             animation = DinoWorld.id("animations/" + species.rig() + ".animation.json");
         }
@@ -39,9 +38,5 @@ public final class DinosaurRenderers {
         @Override public ResourceLocation getTextureResource(Dinosaur dinosaur) { return texture; }
         @Override public ResourceLocation getAnimationResource(Dinosaur dinosaur) { return animation; }
 
-        @Override
-        public void setCustomAnimations(Dinosaur dinosaur, long instanceId, AnimationState<Dinosaur> state) {
-            getBone("plumes").ifPresent(bone -> bone.setHidden(!"pounce".equals(dinosaur.species().behavior())));
-        }
     }
 }
