@@ -1,0 +1,7 @@
+/_reference/
+/*.jar
+/.gradle/
+/build/
+/run/
+/runs/
+/src/generated/resources/.cache/

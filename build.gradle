@@ -1,0 +1,64 @@
+import groovy.json.JsonOutput
+import groovy.json.JsonSlurper
+
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'com.dinoworldteam.dinoworld'
+version = '0.1.0'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = uri('https://api.modrinth.com/maven') } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+dependencies {
+    implementation 'maven.modrinth:geckolib:Grwn5rUB'
+}
+
+neoForge {
+    version = '21.1.267'
+    runs {
+        client { client() }
+        data {
+            data()
+            programArguments.addAll '--mod', 'dinoworld', '--all', '--output',
+                file('src/generated/resources').absolutePath, '--existing', file('src/main/resources').absolutePath
+        }
+    }
+    mods { dinoworld { sourceSet(sourceSets.main) } }
+}
+
+def catalog = file('catalog/species.json')
+def implemented = file('catalog/implemented.json')
+def runtimeResources = layout.buildDirectory.dir('generated/dinoworld')
+def generateSpecies = tasks.register('generateSpecies') {
+    inputs.files(catalog, implemented)
+    outputs.dir(runtimeResources)
+    doLast {
+        def json = new JsonSlurper()
+        def all = json.parse(catalog, 'UTF-8').species
+        def byId = all.collectEntries { [(it.id): it] }
+        if (all.size() != byId.size()) throw new GradleException('Duplicate species ID')
+        def enabled = json.parse(implemented, 'UTF-8')
+        def species = enabled.collect { id, appearance ->
+            def spec = byId[id]
+            if (!spec) throw new GradleException("Unknown species: ${id}")
+            spec.subMap(['id', 'english_name', 'vietnamese_name', 'archetype', 'stats']) + appearance
+        }
+        def output = runtimeResources.get().file('dinoworld/species.json').asFile
+        output.parentFile.mkdirs()
+        output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(species)), 'UTF-8')
+    }
+}
+sourceSets.main.resources {
+    srcDir generateSpecies
+    srcDir 'src/generated/resources'
+    exclude '.cache/**'
+}

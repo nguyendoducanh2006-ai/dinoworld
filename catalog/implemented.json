@@ -1,0 +1,29 @@
+{
+  "tyrannosaurus_rex": {
+    "rig": "theropod",
+    "scale": 2.05,
+    "width": 2.25,
+    "height": 3.7,
+    "egg_base": "765638",
+    "egg_spots": "d3ad74",
+    "behavior": "heavy_bite"
+  },
+  "velociraptor": {
+    "rig": "theropod",
+    "scale": 0.58,
+    "width": 0.65,
+    "height": 1.05,
+    "egg_base": "52716b",
+    "egg_spots": "d78152",
+    "behavior": "pounce"
+  },
+  "triceratops": {
+    "rig": "horned",
+    "scale": 1.4,
+    "width": 2.05,
+    "height": 2.1,
+    "egg_base": "707843",
+    "egg_spots": "d2bd8b",
+    "behavior": "guard"
+  }
+}

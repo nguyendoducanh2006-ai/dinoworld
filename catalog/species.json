@@ -1,0 +1,2609 @@
+{
+  "schema_version": 1,
+  "mod_id": "dinoworld",
+  "status": "draft",
+  "source_catalog": "danh_sach_toan_bo_loai_tien_su.md",
+  "review_notes": {
+    "statistics": "Chỉ số đề xuất cho cá thể trưởng thành. health và damage tính bằng điểm máu (2 điểm = 1 tim). speed là giá trị thuộc tính tốc độ cơ sở. Cần kiểm tra riêng tốc độ bơi và bay trong game.",
+    "ecology": "Chế độ ăn, đặc tính và biome là thiết kế gameplay. spawn_biomes liệt kê nơi được phép sinh tự nhiên khi bật hệ sinh thái. Mảng rỗng dành cho con lai chỉ sinh từ máy.",
+    "taxonomy": "group dùng bộ nhãn giới hạn của dự án. archetype chọn AI, habitat chọn cách di chuyển. Chim bay và dực long dùng chung nền bay. Nhiệt độ sinh cảnh của thú do biome quy định. representative group name đánh dấu tên nhóm rộng hoặc nhận dạng cần duyệt.",
+    "references": "in_reference_mods ghi mức khớp và ID của hai mod ở Bước 0. Với con lai mới, source_reference_mods ghi kết quả cho dòng tham khảo ban đầu. Các trường đối chiếu chỉ dùng khi biên tập.",
+    "hybrids": "12 dòng cuối ánh xạ theo thứ tự nguồn. Tám thiết kế có tên riêng và bốn tổ hợp thử quy tắc chung. Các tên, đặc tính và cặp bố mẹ đều là đề xuất cho DinoWorld."
+  },
+  "species": [
+    {
+      "id": "tyrannosaurus_rex",
+      "source_rows": [1],
+      "english_name": "Tyrannosaurus rex",
+      "vietnamese_name": "Khủng long bạo chúa",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 100, "speed": 0.24, "damage": 15},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Dồn lực vào một cú cắn mạnh rồi cần thời gian hồi đòn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:tyrannosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "velociraptor",
+      "source_rows": [2],
+      "english_name": "Velociraptor",
+      "vietnamese_name": "Khủng long Velociraptor",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 16, "speed": 0.36, "damage": 4},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Lướt ngang mục tiêu sau một cú vồ ngắn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:velociraptor"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "allosaurus",
+      "source_rows": [3],
+      "english_name": "Allosaurus",
+      "vietnamese_name": "Khủng long dị hình Allosaurus",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 64, "speed": 0.26, "damage": 10},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Xoay đầu về phía con mồi trước khi lao tới.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:allosaurus"]},
+        "tanystropheus": {"match": "same_genus", "entity_ids": ["tanystropheus:allosaurus_anax"]}
+      }
+    },
+    {
+      "id": "spinosaurus",
+      "source_rows": [4],
+      "english_name": "Spinosaurus",
+      "vietnamese_name": "Khủng long gai Spinosaurus",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "piscivore",
+      "relative_size": "giant",
+      "habitat": "amphibious",
+      "stats": {"health": 90, "speed": 0.23, "damage": 12},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Chuyển từ đi ven bờ sang bơi đuổi cá dưới nước.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:spinosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "giganotosaurus",
+      "source_rows": [5],
+      "english_name": "Giganotosaurus",
+      "vietnamese_name": "Khủng long khổng lồ phương Nam",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 96, "speed": 0.25, "damage": 14},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Tăng sải bước khi đuổi theo mục tiêu lớn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "carnotaurus",
+      "source_rows": [6],
+      "english_name": "Carnotaurus",
+      "vietnamese_name": "Khủng long bò ăn thịt Carnotaurus",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 46, "speed": 0.32, "damage": 8},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Tăng tốc trên đường thẳng rồi vòng rộng để quay đầu.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "deinonychus",
+      "source_rows": [7],
+      "english_name": "Deinonychus",
+      "vietnamese_name": "Khủng long móng vuốt kinh hoàng",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 24, "speed": 0.33, "damage": 5},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Bật qua một khoảng ngắn để áp sát con mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:deinonychus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "utahraptor",
+      "source_rows": [8],
+      "english_name": "Utahraptor",
+      "vietnamese_name": "Chim ăn thịt khổng lồ bang Utah",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 42, "speed": 0.3, "damage": 8},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Chờ ở rìa đàn trước khi vồ mục tiêu đi lẻ.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "compsognathus",
+      "source_rows": [9],
+      "english_name": "Compsognathus",
+      "vietnamese_name": "Khủng long hàm thanh tú",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "insectivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 8, "speed": 0.34, "damage": 2},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Rời chỗ nấp để đuổi côn trùng gần mặt đất.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:compsognathus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "dilophosaurus",
+      "source_rows": [10],
+      "english_name": "Dilophosaurus",
+      "vietnamese_name": "Khủng long hai mào",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 34, "speed": 0.28, "damage": 6},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Nghiêng đầu khoe đôi mào trước khi áp sát.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:dilophosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "baryonyx",
+      "source_rows": [11],
+      "english_name": "Baryonyx",
+      "vietnamese_name": "Khủng long móng vuốt nặng",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "piscivore",
+      "relative_size": "large",
+      "habitat": "amphibious",
+      "stats": {"health": 52, "speed": 0.25, "damage": 7},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Đứng ở mép nước rồi quặp cá bằng chi trước.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:baryonyx"]}
+      }
+    },
+    {
+      "id": "therizinosaurus",
+      "source_rows": [12],
+      "english_name": "Therizinosaurus",
+      "vietnamese_name": "Khủng long lưỡi hái",
+      "group": "theropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 78, "speed": 0.22, "damage": 9},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Kéo lá bằng móng dài và quét ngang khi tự vệ.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:therizinosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "brachiosaurus",
+      "source_rows": [13],
+      "english_name": "Brachiosaurus",
+      "vietnamese_name": "Khủng long tay vươn",
+      "group": "sauropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 128, "speed": 0.17, "damage": 10},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Vươn đầu lên tầng lá cao và giữ con non ở giữa đàn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:brachiosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "diplodocus",
+      "source_rows": [14],
+      "english_name": "Diplodocus",
+      "vietnamese_name": "Khủng long hai xà",
+      "group": "sauropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 104, "speed": 0.2, "damage": 9},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Quét đuôi tạo khoảng trống sau lưng khi bị tấn công.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:diplodocus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "apatosaurus",
+      "source_rows": [15],
+      "english_name": "Apatosaurus",
+      "vietnamese_name": "Khủng long Apatosaurus (Brontosaurus)",
+      "group": "sauropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 120, "speed": 0.18, "damage": 11},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Dồn trọng lượng vào cú giậm để bảo vệ đàn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "argentinosaurus",
+      "source_rows": [16],
+      "english_name": "Argentinosaurus",
+      "vietnamese_name": "Khủng long khổng lồ Argentina",
+      "group": "sauropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 160, "speed": 0.15, "damage": 14},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Đi chậm và cần vùng trống rộng mới quay đầu.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "patagotitan",
+      "source_rows": [17],
+      "english_name": "Patagotitan",
+      "vietnamese_name": "Khủng long khổng lồ Patagonia",
+      "group": "sauropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 150, "speed": 0.16, "damage": 12},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Giảm tốc theo thành viên nhỏ nhất ở gần.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "mamenchisaurus",
+      "source_rows": [18],
+      "english_name": "Mamenchisaurus",
+      "vietnamese_name": "Khủng long cổ siêu dài Mamenchi",
+      "group": "sauropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 112, "speed": 0.18, "damage": 9},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Vươn cổ tới một tán lá mới trước khi bước tiếp.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "triceratops",
+      "source_rows": [19],
+      "english_name": "Triceratops",
+      "vietnamese_name": "Khủng long ba sừng",
+      "group": "ceratopsian",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 70, "speed": 0.22, "damage": 9},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Hạ thấp đầu, hướng khiên cổ về kẻ vừa tấn công.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:triceratops"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "stegosaurus",
+      "source_rows": [20],
+      "english_name": "Stegosaurus",
+      "vietnamese_name": "Khủng long phiến sừng",
+      "group": "armored",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 66, "speed": 0.19, "damage": 10},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Xoay sườn để đưa gai đuôi vào tầm phản kích.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:stegosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "ankylosaurus",
+      "source_rows": [21],
+      "english_name": "Ankylosaurus",
+      "vietnamese_name": "Khủng long bọc giáp xe tăng",
+      "group": "armored",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 80, "speed": 0.17, "damage": 11},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Giữ nguyên vị trí khi bị ép góc và phản đòn bằng chùy đuôi.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:ankylosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "iguanodon",
+      "source_rows": [22],
+      "english_name": "Iguanodon",
+      "vietnamese_name": "Khủng long Iguanodon",
+      "group": "other",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 56, "speed": 0.24, "damage": 6},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Đứng lên hai chân để hái lá ngoài tầm với.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "parasaurolophus",
+      "source_rows": [23],
+      "english_name": "Parasaurolophus",
+      "vietnamese_name": "Khủng long mào kèn ống",
+      "group": "other",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 52, "speed": 0.25, "damage": 5},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Phát tiếng gọi để tập hợp các cá thể ở gần.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:parasaurolophus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "pachycephalosaurus",
+      "source_rows": [24],
+      "english_name": "Pachycephalosaurus",
+      "vietnamese_name": "Khủng long đầu vòm dày",
+      "group": "other",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 30, "speed": 0.26, "damage": 5},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Cúi thấp vòm sọ khi đối mặt với kẻ tấn công.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:pachycephalosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "protoceratops",
+      "source_rows": [25],
+      "english_name": "Protoceratops",
+      "vietnamese_name": "Khủng long có sừng nguyên thủy",
+      "group": "ceratopsian",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 22, "speed": 0.25, "damage": 4},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Núp sau cá thể cùng đàn khi nghe tiếng động lớn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:protoceratops"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "maiasaura",
+      "source_rows": [26],
+      "english_name": "Maiasaura",
+      "vietnamese_name": "Khủng long Maiasaura",
+      "group": "other",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 54, "speed": 0.23, "damage": 5},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Quay lại gần tổ khi phát hiện nguy hiểm.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "kentrosaurus",
+      "source_rows": [27],
+      "english_name": "Kentrosaurus",
+      "vietnamese_name": "Khủng long gai châu Phi",
+      "group": "armored",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 42, "speed": 0.22, "damage": 7},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Lùi dần về phía bụi cây rồi giương hàng gai đuôi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:kentrosaurus"]}
+      }
+    },
+    {
+      "id": "mosasaurus",
+      "source_rows": [28],
+      "english_name": "Mosasaurus",
+      "vietnamese_name": "Thằn lằn biển khổng lồ Mosasaur",
+      "group": "marine_reptile",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "water",
+      "stats": {"health": 100, "speed": 0.27, "damage": 14},
+      "spawn_biomes": ["minecraft:deep_ocean", "minecraft:deep_cold_ocean"],
+      "special_trait": "Phục kích từ dưới sâu rồi bơi vọt lên.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:mosasaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "ichthyosaurus",
+      "source_rows": [29],
+      "english_name": "Ichthyosaurus",
+      "vietnamese_name": "Ngư long / Thằn lằn cá",
+      "group": "marine_reptile",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 28, "speed": 0.34, "damage": 5},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Bám theo đàn cá bằng các đoạn bơi ngắn tốc độ cao.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:ichthyosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "plesiosaurus",
+      "source_rows": [30],
+      "english_name": "Plesiosaurus",
+      "vietnamese_name": "Xà đầu long / Thằn lằn cổ dài",
+      "group": "marine_reptile",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "large",
+      "habitat": "water",
+      "stats": {"health": 40, "speed": 0.26, "damage": 6},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Đổi hướng bằng bốn chân chèo để bắt cá gần sườn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:plesiosaurus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "liopleurodon",
+      "source_rows": [31],
+      "english_name": "Liopleurodon",
+      "vietnamese_name": "Thằn lằn sườn trơn Liopleurodon",
+      "group": "marine_reptile",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "water",
+      "stats": {"health": 76, "speed": 0.25, "damage": 11},
+      "spawn_biomes": ["minecraft:deep_ocean", "minecraft:deep_cold_ocean"],
+      "special_trait": "Lao khỏi vùng nước sâu trong một lần tăng tốc ngắn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:liopleurodon"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "elasmosaurus",
+      "source_rows": [32],
+      "english_name": "Elasmosaurus",
+      "vietnamese_name": "Thằn lằn tấm mỏng Elasmosaurus",
+      "group": "marine_reptile",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "giant",
+      "habitat": "water",
+      "stats": {"health": 64, "speed": 0.24, "damage": 7},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Vươn đầu vào giữa đàn cá khi thân còn ở ngoài đàn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "pteranodon",
+      "source_rows": [33],
+      "english_name": "Pteranodon",
+      "vietnamese_name": "Dực long không răng Pteranodon",
+      "group": "pterosaur",
+      "archetype": "flying",
+      "diet": "piscivore",
+      "relative_size": "large",
+      "habitat": "air",
+      "stats": {"health": 28, "speed": 0.3, "damage": 5},
+      "spawn_biomes": ["minecraft:beach", "minecraft:stony_shore"],
+      "special_trait": "Bay là là trên mặt biển rồi hạ mỏ bắt cá.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:pteranodon"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "quetzalcoatlus",
+      "source_rows": [34],
+      "english_name": "Quetzalcoatlus",
+      "vietnamese_name": "Dực long khổng lồ Quetzalcoatlus",
+      "group": "pterosaur",
+      "archetype": "flying",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "air",
+      "stats": {"health": 56, "speed": 0.26, "damage": 8},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Hạ cánh xuống đồng trống để tìm mồi trên mặt đất.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:quetzalcoatlus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "pterodactylus",
+      "source_rows": [35],
+      "english_name": "Pterodactylus",
+      "vietnamese_name": "Thằn lằn ngón cánh Pterodactylus",
+      "group": "pterosaur",
+      "archetype": "flying",
+      "diet": "insectivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 10, "speed": 0.32, "damage": 2},
+      "spawn_biomes": ["minecraft:beach", "minecraft:stony_shore"],
+      "special_trait": "Đậu trên mỏm đá thấp giữa hai chuyến bay kiếm mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "dimetrodon",
+      "source_rows": [36],
+      "english_name": "Dimetrodon",
+      "vietnamese_name": "Thằn lằn hai cỡ răng Dimetrodon",
+      "group": "synapsid",
+      "archetype": "terrestrial_predator",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 38, "speed": 0.23, "damage": 7},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Dừng ở bãi nắng và nghiêng buồm lưng khi nghỉ.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:dimetrodon"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "trilobite",
+      "source_rows": [37],
+      "english_name": "Trilobite",
+      "vietnamese_name": "Bọ ba thùy",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "detritivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 6, "speed": 0.14, "damage": 0},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Lần theo đáy biển để nhặt mảnh thức ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "representative", "entity_ids": ["fossil:dicranurus", "fossil:lonchodomas", "fossil:scotoharpes", "fossil:walliserops"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "taxon_status": "representative group name",
+      "taxon_note": "Tên nguồn bao quát cả nhóm bọ ba thùy."
+    },
+    {
+      "id": "anomalocaris",
+      "source_rows": [38],
+      "english_name": "Anomalocaris",
+      "vietnamese_name": "Tôm dị thường kỷ Cambri",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 20, "speed": 0.25, "damage": 4},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Bơi phía trên đáy và khép hai chi trước quanh mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "dunkleosteus",
+      "source_rows": [39],
+      "english_name": "Dunkleosteus",
+      "vietnamese_name": "Cá bọc thép bạo chúa Dunkleosteus",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "water",
+      "stats": {"health": 60, "speed": 0.23, "damage": 10},
+      "spawn_biomes": ["minecraft:deep_ocean", "minecraft:deep_cold_ocean"],
+      "special_trait": "Dồn một đòn cắn mạnh vào mục tiêu trước mặt.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "megalodon",
+      "source_rows": [40],
+      "english_name": "Megalodon",
+      "vietnamese_name": "Siêu cá mập khổng lồ Megalodon",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "water",
+      "stats": {"health": 112, "speed": 0.28, "damage": 16},
+      "spawn_biomes": ["minecraft:deep_ocean", "minecraft:deep_cold_ocean"],
+      "special_trait": "Tuần tra ngoài khơi và tăng tốc gần con mồi lớn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:megalodon"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "tiktaalik",
+      "source_rows": [41],
+      "english_name": "Tiktaalik",
+      "vietnamese_name": "Cá có chi Tiktaalik",
+      "group": "fish",
+      "archetype": "early_tetrapod",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 24, "speed": 0.18, "damage": 4},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Tì vây lên nền bùn khi đổi hướng trong vùng nước cạn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:tiktaalik"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "meganeura",
+      "source_rows": [42, 81],
+      "english_name": "Meganeura",
+      "vietnamese_name": "Chuồn chuồn khổng lồ Meganeura",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "insectivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 8, "speed": 0.36, "damage": 2},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Lượn trên bờ sông rồi đổi hướng theo côn trùng bay.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:meganeura"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "arthropleura",
+      "source_rows": [43, 95],
+      "english_name": "Arthropleura",
+      "vietnamese_name": "Cuốn chiếu khổng lồ Arthropleura",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "detritivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 36, "speed": 0.17, "damage": 2},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Bò theo nền rừng và dừng lại ở lớp lá mục.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:arthropleura"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "eurypterus",
+      "source_rows": [44],
+      "english_name": "Eurypterus",
+      "vietnamese_name": "Bọ cạp biển Eurypterus",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 18, "speed": 0.22, "damage": 4},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Rẽ ngang bằng chân chèo khi tiếp cận mục tiêu dưới đáy.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "hallucigenia",
+      "source_rows": [45],
+      "english_name": "Hallucigenia",
+      "vietnamese_name": "Sinh vật ảo giác Hallucigenia",
+      "group": "other",
+      "archetype": "aquatic",
+      "diet": "detritivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 4, "speed": 0.1, "damage": 0},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Bám sát đáy và giữ các gai lưng hướng lên trên.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "helicoprion",
+      "source_rows": [46],
+      "english_name": "Helicoprion",
+      "vietnamese_name": "Cá mập hàm cưa tròn Helicoprion",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "water",
+      "stats": {"health": 46, "speed": 0.26, "damage": 7},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Nghiêng thân và khép hàm khi áp sát mồi mềm.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "sarcosuchus",
+      "source_rows": [47],
+      "english_name": "Sarcosuchus",
+      "vietnamese_name": "Siêu cá sấu Sarcosuchus (SuperCroc)",
+      "group": "other",
+      "archetype": "shoreline_predator",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "amphibious",
+      "stats": {"health": 74, "speed": 0.22, "damage": 12},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Chờ sát đường mép nước trước khi lao lên bờ.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:sarcosuchus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "deinosuchus",
+      "source_rows": [48],
+      "english_name": "Deinosuchus",
+      "vietnamese_name": "Cá sấu kinh hoàng Deinosuchus",
+      "group": "other",
+      "archetype": "shoreline_predator",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "amphibious",
+      "stats": {"health": 82, "speed": 0.21, "damage": 13},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Nằm chìm với đôi mắt trên mặt nước khi mai phục.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "archaeopteryx",
+      "source_rows": [49],
+      "english_name": "Archaeopteryx",
+      "vietnamese_name": "Thủy tổ loài chim Archaeopteryx",
+      "group": "bird",
+      "archetype": "flying",
+      "diet": "insectivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 10, "speed": 0.3, "damage": 2},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Chuyền qua các cành bằng những quãng lượn ngắn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "titanoboa",
+      "source_rows": [50],
+      "english_name": "Titanoboa",
+      "vietnamese_name": "Trăn khổng lồ Titanoboa",
+      "group": "other",
+      "archetype": "shoreline_predator",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "amphibious",
+      "stats": {"health": 56, "speed": 0.21, "damage": 8},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Luồn qua thảm cây ven nước để tiếp cận mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "woolly_mammoth",
+      "source_rows": [51],
+      "english_name": "Woolly Mammoth",
+      "vietnamese_name": "Ma mút lông xoăn",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 96, "speed": 0.19, "damage": 10},
+      "spawn_biomes": ["minecraft:snowy_plains", "minecraft:snowy_taiga"],
+      "special_trait": "Dùng ngà gạt tuyết và dẫn con non qua đồng lạnh.",
+      "in_reference_mods": {
+        "fossil": {"match": "representative", "entity_ids": ["fossil:mammoth"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "smilodon",
+      "source_rows": [52],
+      "english_name": "Smilodon",
+      "vietnamese_name": "Mèo răng kiếm Smilodon",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 40, "speed": 0.29, "damage": 8},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Nấp gần lối đi của con mồi rồi vồ ở cự ly ngắn.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:smilodon"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "woolly_rhinoceros",
+      "source_rows": [53],
+      "english_name": "Woolly Rhinoceros",
+      "vietnamese_name": "Tê giác lông len",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 72, "speed": 0.22, "damage": 9},
+      "spawn_biomes": ["minecraft:snowy_plains", "minecraft:snowy_taiga"],
+      "special_trait": "Gạt lớp tuyết phía trước để tìm cỏ bên dưới.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "megatherium",
+      "source_rows": [54],
+      "english_name": "Megatherium",
+      "vietnamese_name": "Lười đất khổng lồ Megatherium",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 84, "speed": 0.17, "damage": 9},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Đứng trên hai chân sau để kéo cành xuống.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "glyptodon",
+      "source_rows": [55],
+      "english_name": "Glyptodon",
+      "vietnamese_name": "Tatu bọc thép khổng lồ Glyptodon",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 60, "speed": 0.16, "damage": 5},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Xoay phần mai về phía nguồn sát thương.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "megaloceros",
+      "source_rows": [56],
+      "english_name": "Megaloceros",
+      "vietnamese_name": "Hươu khổng lồ Megaloceros (Irish Elk)",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 44, "speed": 0.29, "damage": 6},
+      "spawn_biomes": ["minecraft:meadow", "minecraft:plains"],
+      "special_trait": "Giương cặp gạc và cảnh giới khi đàn gặm cỏ.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:megaloceros"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "arctodus_simus",
+      "source_rows": [57],
+      "english_name": "Giant Short-faced Bear",
+      "vietnamese_name": "Gấu mặt ngắn khổng lồ",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "omnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 64, "speed": 0.25, "damage": 9},
+      "spawn_biomes": ["minecraft:taiga", "minecraft:old_growth_pine_taiga"],
+      "special_trait": "Đứng thẳng để quan sát trước khi tới gần nguồn thức ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "dire_wolf",
+      "source_rows": [58],
+      "english_name": "Dire Wolf",
+      "vietnamese_name": "Sói khổng lồ",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 28, "speed": 0.32, "damage": 6},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Đuổi theo một mục tiêu trong phạm vi của đàn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "cave_lion",
+      "source_rows": [59],
+      "english_name": "Cave Lion",
+      "vietnamese_name": "Sư tử hang động (Panthera spelaea)",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 46, "speed": 0.3, "damage": 8},
+      "spawn_biomes": ["minecraft:snowy_plains", "minecraft:snowy_taiga"],
+      "special_trait": "Hạ thấp thân trước khi rời chỗ ẩn nấp.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "cave_bear",
+      "source_rows": [60],
+      "english_name": "Cave Bear",
+      "vietnamese_name": "Gấu hang động",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 66, "speed": 0.21, "damage": 8},
+      "spawn_biomes": ["minecraft:taiga", "minecraft:old_growth_pine_taiga"],
+      "special_trait": "Tìm chỗ có mái che để nghỉ sau khi kiếm ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "mastodon",
+      "source_rows": [61],
+      "english_name": "Mastodon",
+      "vietnamese_name": "Voi răng mấu",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 92, "speed": 0.18, "damage": 9},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Dừng dưới tán cây để ăn cành và lá thấp.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "aurochs",
+      "source_rows": [62],
+      "english_name": "Aurochs",
+      "vietnamese_name": "Bò rừng Auroch (Tổ tiên bò nhà)",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 50, "speed": 0.26, "damage": 7},
+      "spawn_biomes": ["minecraft:meadow", "minecraft:plains"],
+      "special_trait": "Tụ thành nhóm và húc trả khi bị tấn công.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "palaeoloxodon",
+      "source_rows": [63],
+      "english_name": "Palaeoloxodon",
+      "vietnamese_name": "Voi ngà thẳng khổng lồ Palaeoloxodon",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 124, "speed": 0.17, "damage": 12},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Dùng đôi ngà dài giữ khoảng cách với kẻ săn mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "elasmotherium",
+      "source_rows": [64],
+      "english_name": "Elasmotherium",
+      "vietnamese_name": "Kỳ lân Siberia Elasmotherium",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 78, "speed": 0.21, "damage": 10},
+      "spawn_biomes": ["minecraft:meadow", "minecraft:plains"],
+      "special_trait": "Giậm chân trước khi lao thẳng để tự vệ.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:elasmotherium"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "macrauchenia",
+      "source_rows": [65],
+      "english_name": "Macrauchenia",
+      "vietnamese_name": "Quái thú cổ dài có vòi Macrauchenia",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 40, "speed": 0.28, "damage": 4},
+      "spawn_biomes": ["minecraft:plains", "minecraft:savanna"],
+      "special_trait": "Ngẩng cổ canh chừng khi các cá thể khác cúi ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "toxodon",
+      "source_rows": [66],
+      "english_name": "Toxodon",
+      "vietnamese_name": "Thú răng cung Toxodon",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 54, "speed": 0.2, "damage": 6},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Theo bờ sông đến bãi cỏ ẩm.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "paraceratherium",
+      "source_rows": [67],
+      "english_name": "Paraceratherium",
+      "vietnamese_name": "Tê giác không sừng Paraceratherium",
+      "group": "other",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 110, "speed": 0.19, "damage": 10},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Vươn môi tới tán cây cao khi gặm lá.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:paraceratherium"]}
+      }
+    },
+    {
+      "id": "andrewsarchus",
+      "source_rows": [68],
+      "english_name": "Andrewsarchus",
+      "vietnamese_name": "Quái thú Andrewsarchus",
+      "group": "other",
+      "archetype": "terrestrial_mammal",
+      "diet": "omnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 48, "speed": 0.26, "damage": 8},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Đi theo mùi thức ăn tới các khoảng đất trống.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:andrewsarchus"]}
+      }
+    },
+    {
+      "id": "basilosaurus",
+      "source_rows": [69],
+      "english_name": "Basilosaurus",
+      "vietnamese_name": "Cá voi cổ đại Basilosaurus",
+      "group": "other",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "giant",
+      "habitat": "water",
+      "stats": {"health": 84, "speed": 0.27, "damage": 11},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Uốn cả thân để vòng lại phía sau đàn cá.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "deinotherium",
+      "source_rows": [70],
+      "english_name": "Deinotherium",
+      "vietnamese_name": "Voi Deinotherium",
+      "group": "other",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 100, "speed": 0.18, "damage": 10},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Cúi đầu kéo cành thấp bằng cặp ngà cong xuống.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "dodo",
+      "source_rows": [71],
+      "english_name": "Dodo",
+      "vietnamese_name": "Chim Dodo",
+      "group": "bird",
+      "archetype": "flightless_bird",
+      "diet": "omnivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 14, "speed": 0.2, "damage": 2},
+      "spawn_biomes": ["minecraft:jungle", "minecraft:sparse_jungle"],
+      "special_trait": "Bới lá rụng quanh gốc cây để tìm hạt.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:dodo"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "dinornis",
+      "source_rows": [72],
+      "english_name": "Giant Moa",
+      "vietnamese_name": "Chim Moa khổng lồ New Zealand",
+      "group": "bird",
+      "archetype": "flightless_bird",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 40, "speed": 0.25, "damage": 5},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Bước dài qua bụi rậm để hái lá.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "aepyornis",
+      "source_rows": [73],
+      "english_name": "Elephant Bird",
+      "vietnamese_name": "Chim voi Aepyornis (Madagascar)",
+      "group": "bird",
+      "archetype": "flightless_bird",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 48, "speed": 0.22, "damage": 6},
+      "spawn_biomes": ["minecraft:meadow", "minecraft:plains"],
+      "special_trait": "Canh vùng đất quanh trứng khi có sinh vật tới gần.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "passenger_pigeon",
+      "source_rows": [74],
+      "english_name": "Passenger Pigeon",
+      "vietnamese_name": "Bồ câu viễn khách",
+      "group": "bird",
+      "archetype": "flying",
+      "diet": "herbivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 6, "speed": 0.33, "damage": 0},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Bay thành nhóm giữa các tán cây có hạt.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:passenger_pigeon"]}
+      }
+    },
+    {
+      "id": "haasts_eagle",
+      "source_rows": [75],
+      "english_name": "Haast's Eagle",
+      "vietnamese_name": "Đại bàng Haast",
+      "group": "bird",
+      "archetype": "flying",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "air",
+      "stats": {"health": 34, "speed": 0.34, "damage": 8},
+      "spawn_biomes": ["minecraft:windswept_hills", "minecraft:meadow"],
+      "special_trait": "Lượn lấy độ cao trước khi bổ xuống con mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "great_auk",
+      "source_rows": [76],
+      "english_name": "Great Auk",
+      "vietnamese_name": "Chim anca lớn",
+      "group": "bird",
+      "archetype": "flightless_bird",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 16, "speed": 0.25, "damage": 3},
+      "spawn_biomes": ["minecraft:snowy_beach", "minecraft:cold_ocean"],
+      "special_trait": "Lặn bắt cá rồi trở về bờ nghỉ bằng hai chân.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "thylacine",
+      "source_rows": [77],
+      "english_name": "Thylacine",
+      "vietnamese_name": "Chó sói túi Tasmania",
+      "group": "other",
+      "archetype": "terrestrial_mammal",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 24, "speed": 0.29, "damage": 5},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Lần theo mục tiêu qua những khoảng trống trong rừng.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:thylacine"]}
+      }
+    },
+    {
+      "id": "hydrodamalis_gigas",
+      "source_rows": [78],
+      "english_name": "Steller's Sea Cow",
+      "vietnamese_name": "Bò biển khổng lồ Steller",
+      "group": "other",
+      "archetype": "aquatic",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "water",
+      "stats": {"health": 72, "speed": 0.18, "damage": 2},
+      "spawn_biomes": ["minecraft:cold_ocean"],
+      "special_trait": "Gặm rong ở tầng nước nông và trồi lên để thở.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:hydrodamalis"]}
+      }
+    },
+    {
+      "id": "quagga",
+      "source_rows": [79],
+      "english_name": "Quagga",
+      "vietnamese_name": "Ngựa vằn Quagga",
+      "group": "other",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 28, "speed": 0.31, "damage": 4},
+      "spawn_biomes": ["minecraft:savanna", "minecraft:badlands"],
+      "special_trait": "Tăng tốc theo đàn khi phát hiện kẻ săn mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:quagga"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "rhinoceros_sondaicus_annamiticus",
+      "source_rows": [80],
+      "english_name": "Vietnamese Javan Rhinoceros",
+      "vietnamese_name": "Tê giác Java Việt Nam",
+      "group": "other",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 56, "speed": 0.23, "damage": 7},
+      "spawn_biomes": ["minecraft:jungle", "minecraft:sparse_jungle"],
+      "special_trait": "Tìm vũng bùn giữa các lần ăn lá thấp.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "meganeuropsis",
+      "source_rows": [82],
+      "english_name": "Meganeuropsis",
+      "vietnamese_name": "Chuồn chuồn vĩ đại Meganeuropsis permiana",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "insectivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 10, "speed": 0.35, "damage": 3},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Lượn rộng trên đầm rồi thu hẹp vòng bay quanh mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "protodonata",
+      "source_rows": [83],
+      "english_name": "Protodonata",
+      "vietnamese_name": "Nhóm chuồn chuồn khổng lồ cổ",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "insectivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 8, "speed": 0.31, "damage": 2},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Canh một khoảng sáng giữa rừng để bắt côn trùng bay.",
+      "in_reference_mods": {
+        "fossil": {"match": "representative", "entity_ids": ["fossil:meganeura"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "taxon_status": "representative group name",
+      "taxon_note": "Danh mục gọi cả bộ côn trùng."
+    },
+    {
+      "id": "rhyniognatha",
+      "source_rows": [84],
+      "english_name": "Rhyniognatha",
+      "vietnamese_name": "Chân khớp Rhyniognatha",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "omnivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 4, "speed": 0.16, "damage": 0},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Di chuyển giữa các mảnh lá ẩm trên nền rừng.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "taxon_status": "representative group name",
+      "taxon_note": "Hình thái của mẫu vật chưa chắc chắn. Dùng tạo hình đại diện cho chân khớp nhỏ."
+    },
+    {
+      "id": "mazothairos",
+      "source_rows": [85],
+      "english_name": "Mazothairos",
+      "vietnamese_name": "Côn trùng cánh đốm Mazothairos",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "herbivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 6, "speed": 0.23, "damage": 0},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Đậu trên thân cây và gập đôi cánh đốm khi nghỉ.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "palaeodictyoptera",
+      "source_rows": [86],
+      "english_name": "Palaeodictyoptera",
+      "vietnamese_name": "Nhóm côn trùng Palaeodictyoptera",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "herbivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 5, "speed": 0.22, "damage": 0},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Đậu lại trên cành để hút dịch thực vật.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "taxon_status": "representative group name",
+      "taxon_note": "Tên ở cấp bộ trong danh mục."
+    },
+    {
+      "id": "coleopsis",
+      "source_rows": [87],
+      "english_name": "Coleopsis",
+      "vietnamese_name": "Bọ cánh cứng Coleopsis",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "detritivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 5, "speed": 0.14, "damage": 0},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Luồn dưới gỗ mục và ép cánh trước sát lưng.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "taxon_status": "representative group name",
+      "taxon_note": "Tiêu đề nguồn ghép Coleopsis và Tshekardocoleus. Dùng Coleopsis làm nhãn tra cứu."
+    },
+    {
+      "id": "archimylacris",
+      "source_rows": [88],
+      "english_name": "Archimylacris",
+      "vietnamese_name": "Gián cổ đại Archimylacris",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "detritivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 6, "speed": 0.24, "damage": 0},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Chạy dưới tầng lá khi có sinh vật đến gần.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "cretatermes",
+      "source_rows": [89],
+      "english_name": "Cretatermes",
+      "vietnamese_name": "Mối nguyên thủy kỷ Phấn Trắng Cretatermes",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "detritivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 4, "speed": 0.16, "damage": 0},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Tập trung quanh gỗ mục để kiếm ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "sphecomyrma",
+      "source_rows": [90],
+      "english_name": "Sphecomyrma",
+      "vietnamese_name": "Kiến nguyên thủy Sphecomyrma freyi",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "omnivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 5, "speed": 0.22, "damage": 1},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Theo cá thể gần nhất về điểm tập trung sau khi kiếm ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "melittosphex_burmensis",
+      "source_rows": [91],
+      "english_name": "Melittosphex burmensis",
+      "vietnamese_name": "Ong hổ phách Myanmar cổ đại",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "herbivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 4, "speed": 0.26, "damage": 0},
+      "spawn_biomes": ["minecraft:meadow", "minecraft:plains"],
+      "special_trait": "Dừng trên cụm hoa trước khi bay sang ô bên cạnh.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "burmaculex",
+      "source_rows": [92],
+      "english_name": "Burmaculex",
+      "vietnamese_name": "Muỗi hổ phách kỷ Phấn Trắng",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "omnivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 4, "speed": 0.28, "damage": 1},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Bay sát mặt nước rồi đậu trong bụi rậm.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "archaeolepis",
+      "source_rows": [93],
+      "english_name": "Archaeolepis",
+      "vietnamese_name": "Thủy tổ bướm đêm Archaeolepis mane",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "herbivore",
+      "relative_size": "small",
+      "habitat": "air",
+      "stats": {"health": 4, "speed": 0.23, "damage": 0},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Đậu yên trên vỏ cây giữa các chuyến bay ngắn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "cicadomorpha",
+      "source_rows": [94],
+      "english_name": "Cicadomorpha",
+      "vietnamese_name": "Nhóm ve và rầy cổ",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "herbivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 5, "speed": 0.2, "damage": 0},
+      "spawn_biomes": ["minecraft:forest", "minecraft:birch_forest"],
+      "special_trait": "Nhảy từ thân cây sang đám lá thấp khi bị động.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "taxon_status": "representative group name",
+      "taxon_note": "Tên nguồn bao quát một nhánh côn trùng và còn nhắc tới Pereboria."
+    },
+    {
+      "id": "pulmonoscorpius",
+      "source_rows": [96],
+      "english_name": "Pulmonoscorpius",
+      "vietnamese_name": "Bọ cạp phổi cạn Pulmonoscorpius",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 14, "speed": 0.22, "damage": 4},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Nâng đuôi và chờ con mồi tiến vào tầm kìm.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:pulmonoscorpius"]}
+      }
+    },
+    {
+      "id": "brontoscorpio",
+      "source_rows": [97],
+      "english_name": "Brontoscorpio",
+      "vietnamese_name": "Bọ cạp khổng lồ Brontoscorpio anglicus",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 16, "speed": 0.19, "damage": 4},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Rà mép nước bằng đôi kìm khi di chuyển.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "megarachne",
+      "source_rows": [98],
+      "english_name": "Megarachne",
+      "vietnamese_name": "Bọ cạp biển hình nhện Megarachne",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "detritivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 16, "speed": 0.17, "damage": 2},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Quét lớp bùn dưới đáy để tìm thức ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "palaeothele",
+      "source_rows": [99],
+      "english_name": "Palaeothele",
+      "vietnamese_name": "Nhện cổ có đốt thân Palaeothele",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "insectivore",
+      "relative_size": "small",
+      "habitat": "land",
+      "stats": {"health": 5, "speed": 0.21, "damage": 2},
+      "spawn_biomes": ["minecraft:dark_forest", "minecraft:swamp"],
+      "special_trait": "Chờ dưới tán lá và lao ra bắt côn trùng ở gần.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "jaekelopterus",
+      "source_rows": [100],
+      "english_name": "Jaekelopterus",
+      "vietnamese_name": "Bọ cạp biển khổng lồ Jaekelopterus rhenaniae",
+      "group": "arthropod",
+      "archetype": "arthropod",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "water",
+      "stats": {"health": 34, "speed": 0.23, "damage": 6},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Kẹp cá nhỏ khi bơi dọc đáy sông.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "pikaia",
+      "source_rows": [101],
+      "english_name": "Pikaia",
+      "vietnamese_name": "Động vật dây sống Pikaia",
+      "group": "other",
+      "archetype": "aquatic",
+      "diet": "detritivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 4, "speed": 0.16, "damage": 0},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Uốn thân qua các khe giữa rong dưới đáy.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "haikouichthys",
+      "source_rows": [102],
+      "english_name": "Haikouichthys",
+      "vietnamese_name": "Cá không hàm sơ khai Hải Khẩu",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "filter_feeder",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 4, "speed": 0.22, "damage": 0},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Tụ gần đáy cát và tản ra khi bóng lớn lướt qua.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "myllokunmingia",
+      "source_rows": [103],
+      "english_name": "Myllokunmingia",
+      "vietnamese_name": "Cá nguyên thủy Côn Minh",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "filter_feeder",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 4, "speed": 0.21, "damage": 0},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Giữ đội hình lỏng khi bơi qua vùng nước nông.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "arandaspis",
+      "source_rows": [104],
+      "english_name": "Arandaspis",
+      "vietnamese_name": "Cá giáp không hàm Arandaspis",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "filter_feeder",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 8, "speed": 0.17, "damage": 0},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Ẩn phần thân sau sau đá khi ngừng bơi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "conodont",
+      "source_rows": [105],
+      "english_name": "Conodont",
+      "vietnamese_name": "Nhóm động vật răng nón",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 6, "speed": 0.22, "damage": 1},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Lượn hình chữ S trước khi ngoạm mồi nhỏ.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "taxon_status": "representative group name",
+      "taxon_note": "Tên chung của một nhóm động vật răng nón."
+    },
+    {
+      "id": "cephalaspis",
+      "source_rows": [106],
+      "english_name": "Cephalaspis",
+      "vietnamese_name": "Cá đầu khiên Cephalaspis",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "detritivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 10, "speed": 0.16, "damage": 0},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Rê tấm giáp đầu sát đáy để tìm thức ăn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "pteraspis",
+      "source_rows": [107],
+      "english_name": "Pteraspis",
+      "vietnamese_name": "Cá giáp cánh nhọn Pteraspis",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "filter_feeder",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 8, "speed": 0.2, "damage": 0},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Đổi hướng bằng cách nghiêng phần giáp trước.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "bothriolepis",
+      "source_rows": [108],
+      "english_name": "Bothriolepis",
+      "vietnamese_name": "Cá da phiến giáp tay Bothriolepis",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "detritivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 16, "speed": 0.17, "damage": 1},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Dùng vây đôi bới nền bùn ở chỗ nước lặng.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "entelognathus",
+      "source_rows": [109],
+      "english_name": "Entelognathus",
+      "vietnamese_name": "Cá giáp hàm hoàn chỉnh Entelognathus",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "omnivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 12, "speed": 0.2, "damage": 2},
+      "spawn_biomes": ["minecraft:lukewarm_ocean", "minecraft:ocean"],
+      "special_trait": "Bơi sát bãi đá và nhặt mẩu thức ăn bằng hàm ngắn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "climatius",
+      "source_rows": [110],
+      "english_name": "Climatius",
+      "vietnamese_name": "Cá gai cổ đại Climatius",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 8, "speed": 0.24, "damage": 2},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Dựng các gai vây khi bị cá lớn đuổi theo.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "eusthenopteron",
+      "source_rows": [111],
+      "english_name": "Eusthenopteron",
+      "vietnamese_name": "Cá vây thùy kinh điển Eusthenopteron",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 22, "speed": 0.24, "damage": 4},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Dùng vây thùy để giữ thăng bằng trước khi bắt cá.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "panderichthys",
+      "source_rows": [112],
+      "english_name": "Panderichthys",
+      "vietnamese_name": "Cá vây chuyển tiếp Panderichthys",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 24, "speed": 0.2, "damage": 4},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Nằm yên trong làn nước nông trước khi đớp mồi.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:panderichthys"]}
+      }
+    },
+    {
+      "id": "osteolepis",
+      "source_rows": [113],
+      "english_name": "Osteolepis",
+      "vietnamese_name": "Cá vảy xương Osteolepis",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 10, "speed": 0.22, "damage": 2},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Dừng trong bụi cây ngập nước để tránh đối thủ.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "rhizodus",
+      "source_rows": [114],
+      "english_name": "Rhizodus",
+      "vietnamese_name": "Quái ngư đầm lầy Rhizodus hibberti",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "water",
+      "stats": {"health": 50, "speed": 0.24, "damage": 8},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Bất ngờ lao khỏi vùng nước tối để cắn cá lớn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "hyneria",
+      "source_rows": [115],
+      "english_name": "Hyneria",
+      "vietnamese_name": "Cá săn mồi Hyneria lindae",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "large",
+      "habitat": "water",
+      "stats": {"health": 40, "speed": 0.25, "damage": 7},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Bơi sát rìa lòng sông để dồn đàn cá về nước cạn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "onychodus",
+      "source_rows": [116],
+      "english_name": "Onychodus",
+      "vietnamese_name": "Cá răng xoắn nanh nhọn Onychodus",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 30, "speed": 0.26, "damage": 5},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Hất đầu khi ngoạm mồi bằng hàm dưới.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "dipterus",
+      "source_rows": [117],
+      "english_name": "Dipterus",
+      "vietnamese_name": "Cá phổi cổ đại Dipterus",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "omnivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 12, "speed": 0.18, "damage": 2},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Nghiền thức ăn cứng gần đáy rồi lên mặt nước.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "latimeria",
+      "source_rows": [118],
+      "english_name": "Living Coelacanth",
+      "vietnamese_name": "Cá vây tay Latimeria",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 24, "speed": 0.19, "damage": 4},
+      "spawn_biomes": ["minecraft:deep_ocean", "minecraft:deep_cold_ocean"],
+      "special_trait": "Trú dưới mỏm đá và di chuyển chậm bằng vây thùy.",
+      "in_reference_mods": {
+        "fossil": {"match": "representative", "entity_ids": ["fossil:coelacanth"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "cheirolepis",
+      "source_rows": [119],
+      "english_name": "Cheirolepis",
+      "vietnamese_name": "Cá vây tia sơ khai Cheirolepis",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "small",
+      "habitat": "water",
+      "stats": {"health": 12, "speed": 0.28, "damage": 3},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Rượt cá nhỏ qua một quãng ngắn giữa dòng nước.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "cladoselache",
+      "source_rows": [120],
+      "english_name": "Cladoselache",
+      "vietnamese_name": "Cá mập nguyên thủy Cladoselache",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 26, "speed": 0.32, "damage": 5},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Rẽ nhanh theo đàn cá khi săn ở nước thoáng.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "stethacanthus",
+      "source_rows": [121],
+      "english_name": "Stethacanthus",
+      "vietnamese_name": "Cá mập đe sắt Stethacanthus",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 20, "speed": 0.24, "damage": 4},
+      "spawn_biomes": ["minecraft:ocean", "minecraft:lukewarm_ocean"],
+      "special_trait": "Nghiêng mình để lộ vây lưng khi gặp đồng loại.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "xenacanthus",
+      "source_rows": [122],
+      "english_name": "Xenacanthus",
+      "vietnamese_name": "Cá mập nước ngọt gai cổ Xenacanthus",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 22, "speed": 0.24, "damage": 4},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Luồn thân qua rễ ngập nước trước khi tăng tốc.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "elginerpeton",
+      "source_rows": [123],
+      "english_name": "Elginerpeton",
+      "vietnamese_name": "Động vật bốn chân Elginerpeton",
+      "group": "amphibian",
+      "archetype": "early_tetrapod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 18, "speed": 0.18, "damage": 3},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Chuyển từ bơi sang chống thân ở mép nước.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "acanthostega",
+      "source_rows": [124],
+      "english_name": "Acanthostega",
+      "vietnamese_name": "Động vật tám ngón Acanthostega",
+      "group": "amphibian",
+      "archetype": "early_tetrapod",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 16, "speed": 0.19, "damage": 3},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Bám vùng có cây ngập nước và dùng chi để đổi hướng.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "ichthyostega",
+      "source_rows": [125],
+      "english_name": "Ichthyostega",
+      "vietnamese_name": "Động vật bốn chân lên cạn Ichthyostega",
+      "group": "amphibian",
+      "archetype": "early_tetrapod",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 24, "speed": 0.18, "damage": 4},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Trườn qua doi đất ngắn giữa hai vùng nước.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "pederpes",
+      "source_rows": [126],
+      "english_name": "Pederpes",
+      "vietnamese_name": "Động vật bốn chân Pederpes",
+      "group": "amphibian",
+      "archetype": "early_tetrapod",
+      "diet": "insectivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 18, "speed": 0.21, "damage": 3},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Bước từng quãng trên nền bùn rồi trở về nước.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "eryops",
+      "source_rows": [127],
+      "english_name": "Eryops",
+      "vietnamese_name": "Lưỡng cư vạm vỡ Eryops megacephalus",
+      "group": "amphibian",
+      "archetype": "early_tetrapod",
+      "diet": "carnivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 30, "speed": 0.2, "damage": 5},
+      "spawn_biomes": ["minecraft:swamp", "minecraft:mangrove_swamp"],
+      "special_trait": "Chờ bên bờ rồi hất đầu khi con mồi đi ngang.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:eryops"]}
+      }
+    },
+    {
+      "id": "diplocaulus",
+      "source_rows": [128],
+      "english_name": "Diplocaulus",
+      "vietnamese_name": "Lưỡng cư đầu boomerang Diplocaulus",
+      "group": "amphibian",
+      "archetype": "early_tetrapod",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 18, "speed": 0.23, "damage": 3},
+      "spawn_biomes": ["minecraft:river", "minecraft:swamp"],
+      "special_trait": "Xoay đầu rộng rồi lướt ngang qua dòng chảy.",
+      "in_reference_mods": {
+        "fossil": {"match": "exact", "entity_ids": ["fossil:diplocaulus"]},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "drumstride",
+      "source_rows": [129],
+      "english_name": "Drumstride",
+      "vietnamese_name": "Bước Trống",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 62, "speed": 0.25, "damage": 8},
+      "spawn_biomes": [],
+      "special_trait": "Gõ chân tạo nhịp báo hiệu trước khi chuyển sang chạy.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["tyrannosaurus_rex", "parasaurolophus"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "exact", "entity_ids": ["tanystropheus:indominus_rex"]}
+      }
+    },
+    {
+      "id": "vaultwing",
+      "source_rows": [130],
+      "english_name": "Vaultwing",
+      "vietnamese_name": "Vũ Nhảy",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "insectivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 26, "speed": 0.32, "damage": 4},
+      "spawn_biomes": [],
+      "special_trait": "Bật qua thân cây đổ để đuổi côn trùng lớn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["velociraptor", "archaeopteryx"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "ringwarden",
+      "source_rows": [131],
+      "english_name": "Ringwarden",
+      "vietnamese_name": "Sừng Giữ Đàn",
+      "group": "ceratopsian",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 38, "speed": 0.24, "damage": 5},
+      "spawn_biomes": [],
+      "special_trait": "Đạp nền đất thành vòng tròn khi tập hợp con non.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["protoceratops", "megaloceros"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "slateback",
+      "source_rows": [132],
+      "english_name": "Slateback",
+      "vietnamese_name": "Lưng Ngói",
+      "group": "armored",
+      "archetype": "defensive_herbivore",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 56, "speed": 0.18, "damage": 7},
+      "spawn_biomes": [],
+      "special_trait": "Nghiêng hàng giáp như mái ngói về phía kẻ tấn công.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["stegosaurus", "glyptodon"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "rippletracker",
+      "source_rows": [133],
+      "english_name": "Rippletracker",
+      "vietnamese_name": "Dò Sóng",
+      "group": "theropod",
+      "archetype": "predatory_theropod",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 32, "speed": 0.26, "damage": 5},
+      "spawn_biomes": [],
+      "special_trait": "Dò cá theo gợn nước rồi lội lùi về bờ.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["baryonyx", "tiktaalik"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "knockbeak",
+      "source_rows": [134],
+      "english_name": "Knockbeak",
+      "vietnamese_name": "Mỏ Gõ",
+      "group": "bird",
+      "archetype": "flightless_bird",
+      "diet": "omnivore",
+      "relative_size": "medium",
+      "habitat": "land",
+      "stats": {"health": 24, "speed": 0.31, "damage": 4},
+      "spawn_biomes": [],
+      "special_trait": "Gõ mỏ lên gỗ để duy trì liên lạc giữa đàn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["dodo", "passenger_pigeon"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "bowerneck",
+      "source_rows": [135],
+      "english_name": "Bowerneck",
+      "vietnamese_name": "Cổ Vòm",
+      "group": "sauropod",
+      "archetype": "large_herbivore",
+      "diet": "herbivore",
+      "relative_size": "giant",
+      "habitat": "land",
+      "stats": {"health": 96, "speed": 0.18, "damage": 8},
+      "spawn_biomes": [],
+      "special_trait": "Hạ thấp cổ thành chỗ che cho con non khi dừng đàn.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["brachiosaurus", "maiasaura"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "pebblepalm",
+      "source_rows": [136],
+      "english_name": "Pebblepalm",
+      "vietnamese_name": "Chân Sỏi",
+      "group": "amphibian",
+      "archetype": "early_tetrapod",
+      "diet": "omnivore",
+      "relative_size": "medium",
+      "habitat": "amphibious",
+      "stats": {"health": 24, "speed": 0.2, "damage": 4},
+      "spawn_biomes": [],
+      "special_trait": "Bới sỏi dưới nước rồi phơi mình trên đá bằng.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "original_named",
+        "parents": ["eryops", "bothriolepis"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "cheirolepis_x_panderichthys",
+      "source_rows": [137],
+      "english_name": "Panderichthys × Cheirolepis",
+      "vietnamese_name": "Cá vây chuyển tiếp Panderichthys × Cá vây tia sơ khai Cheirolepis",
+      "group": "fish",
+      "archetype": "aquatic",
+      "diet": "piscivore",
+      "relative_size": "medium",
+      "habitat": "water",
+      "stats": {"health": 30, "speed": 0.27, "damage": 5},
+      "spawn_biomes": [],
+      "special_trait": "Bơi theo đàn qua các khe đá hẹp để tìm cá nhỏ.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "general_rule",
+        "parents": ["panderichthys", "cheirolepis"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "carnotaurus_x_dimetrodon",
+      "source_rows": [138],
+      "english_name": "Dimetrodon × Carnotaurus",
+      "vietnamese_name": "Thằn lằn hai cỡ răng Dimetrodon × Khủng long bò ăn thịt Carnotaurus",
+      "group": "synapsid",
+      "archetype": "terrestrial_predator",
+      "diet": "carnivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 44, "speed": 0.23, "damage": 6},
+      "spawn_biomes": [],
+      "special_trait": "Đổi hướng theo bóng cây trong lúc tuần tra.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "general_rule",
+        "parents": ["dimetrodon", "carnotaurus"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "meganeura_x_pterodactylus",
+      "source_rows": [139],
+      "english_name": "Pterodactylus × Meganeura",
+      "vietnamese_name": "Thằn lằn ngón cánh Pterodactylus × Chuồn chuồn khổng lồ Meganeura",
+      "group": "pterosaur",
+      "archetype": "flying",
+      "diet": "insectivore",
+      "relative_size": "medium",
+      "habitat": "air",
+      "stats": {"health": 16, "speed": 0.3, "damage": 3},
+      "spawn_biomes": [],
+      "special_trait": "Lượn vòng trên đồng cỏ để bắt côn trùng bay lên.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "general_rule",
+        "parents": ["pterodactylus", "meganeura"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    },
+    {
+      "id": "macrauchenia_x_mastodon",
+      "source_rows": [140],
+      "english_name": "Mastodon × Macrauchenia",
+      "vietnamese_name": "Voi răng mấu × Quái thú cổ dài có vòi Macrauchenia",
+      "group": "ice_age_mammal",
+      "archetype": "terrestrial_mammal",
+      "diet": "herbivore",
+      "relative_size": "large",
+      "habitat": "land",
+      "stats": {"health": 52, "speed": 0.24, "damage": 6},
+      "spawn_biomes": [],
+      "special_trait": "Dùng mõm khều lá rơi thành từng đống nhỏ.",
+      "in_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      },
+      "hybrid": {
+        "design": "general_rule",
+        "parents": ["mastodon", "macrauchenia"]
+      },
+      "source_reference_mods": {
+        "fossil": {"match": "none", "entity_ids": []},
+        "tanystropheus": {"match": "none", "entity_ids": []}
+      }
+    }
+  ]
+}
