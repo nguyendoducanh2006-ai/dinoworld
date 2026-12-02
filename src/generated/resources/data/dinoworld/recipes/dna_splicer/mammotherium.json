@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:woolly_mammoth_dna",
+    "dinoworld:elasmotherium_dna"
+  ],
+  "result": "dinoworld:mammotherium_embryo",
+  "tier": "legendary"
+}

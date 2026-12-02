@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.toxodon.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.toxodon.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

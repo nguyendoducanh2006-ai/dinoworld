@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.pterodactylus.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.pterodactylus.fly": {
+      "blocks_per_second": 4.6
+    }
+  }
+}

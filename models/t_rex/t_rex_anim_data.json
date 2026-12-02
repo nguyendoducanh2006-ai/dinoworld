@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.t_rex.walk": {
+      "blocks_per_second": 0.65
+    },
+    "animation.t_rex.run": {
+      "blocks_per_second": 2.1
+    }
+  }
+}

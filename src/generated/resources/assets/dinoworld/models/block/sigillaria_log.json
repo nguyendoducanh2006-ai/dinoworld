@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "dinoworld:block/sigillaria_log_top",
+    "side": "dinoworld:block/sigillaria_log"
+  }
+}

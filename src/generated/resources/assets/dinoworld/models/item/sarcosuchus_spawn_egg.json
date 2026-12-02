@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dinoworld:item/spawn_egg/sarcosuchus_spawn_egg"
+  }
+}

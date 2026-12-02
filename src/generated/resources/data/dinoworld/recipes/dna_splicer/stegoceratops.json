@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:triceratops_dna",
+    "dinoworld:stegosaurus_dna"
+  ],
+  "result": "dinoworld:stegoceratops_embryo",
+  "tier": "super_rare"
+}

@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.jaekelopterus.swim": {
+      "blocks_per_second": 2.0
+    },
+    "animation.jaekelopterus.swim_fast": {
+      "blocks_per_second": 4.0
+    },
+    "animation.jaekelopterus.walk_seafloor": {
+      "blocks_per_second": 0.6
+    }
+  }
+}

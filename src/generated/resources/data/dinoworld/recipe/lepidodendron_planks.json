@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:lepidodendron_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:lepidodendron_planks",
+    "count": 4
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.dunkleosteus.swim": {
+      "blocks_per_second": 1.8
+    },
+    "animation.dunkleosteus.swim_fast": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

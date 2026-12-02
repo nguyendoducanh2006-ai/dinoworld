@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.andrewsarchus.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.andrewsarchus.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

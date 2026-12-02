@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dinoworld:item/spawn_egg/stellers_sea_cow_spawn_egg"
+  }
+}

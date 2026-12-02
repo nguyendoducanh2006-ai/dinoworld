@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.pachycephalosaurus.walk": {
+      "blocks_per_second": 0.8
+    },
+    "animation.pachycephalosaurus.run": {
+      "blocks_per_second": 3.4
+    },
+    "animation.pachycephalosaurus.ram_charge": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

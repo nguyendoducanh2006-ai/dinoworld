@@ -1,0 +1,26 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.map"
+    },
+    "description": {
+      "translate": "adv.dinoworld.map.desc"
+    },
+    "icon": {
+      "id": "dinoworld:ancient_explorer_map"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:recipe_crafted",
+      "conditions": {
+        "recipe_id": "dinoworld:ancient_explorer_map"
+      }
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/decode"
+}

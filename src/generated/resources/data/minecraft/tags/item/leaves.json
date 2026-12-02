@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:lepidodendron_leaves",
+    "dinoworld:sigillaria_leaves",
+    "dinoworld:araucaria_leaves",
+    "dinoworld:metasequoia_leaves",
+    "dinoworld:ginkgo_leaves",
+    "dinoworld:williamsonia_leaves",
+    "dinoworld:cycadeoidea_leaves",
+    "dinoworld:podocarpus_leaves",
+    "dinoworld:wollemia_leaves",
+    "dinoworld:glossopteris_leaves",
+    "dinoworld:cordaites_leaves",
+    "dinoworld:archaeopteris_leaves"
+  ]
+}

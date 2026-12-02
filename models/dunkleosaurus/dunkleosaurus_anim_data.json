@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.dunkleosaurus.swim": {
+      "blocks_per_second": 2.2
+    },
+    "animation.dunkleosaurus.swim_fast": {
+      "blocks_per_second": 4.8
+    }
+  }
+}

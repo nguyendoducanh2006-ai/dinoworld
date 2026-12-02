@@ -1,0 +1,17 @@
+{
+  "boss_stats": {
+    "max_health": 400,
+    "attack_damage": 24,
+    "armor": 14,
+    "knockback_resistance": 0.95,
+    "recommended_scale": 1.35
+  },
+  "animations": {
+    "animation.boss_tyrant_trex.walk": {
+      "blocks_per_second": 1.2
+    },
+    "animation.boss_tyrant_trex.run": {
+      "blocks_per_second": 3.6
+    }
+  }
+}

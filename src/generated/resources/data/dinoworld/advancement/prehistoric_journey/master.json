@@ -1,0 +1,44 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.master"
+    },
+    "description": {
+      "translate": "adv.dinoworld.master.desc"
+    },
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "boss_tyrant_trex": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "dinoworld:boss_tyrant_trex"
+        }
+      }
+    },
+    "boss_alpha_mammoth": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "dinoworld:boss_alpha_mammoth"
+        }
+      }
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/alpha",
+  "requirements": [
+    [
+      "boss_tyrant_trex"
+    ],
+    [
+      "boss_alpha_mammoth"
+    ]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:lepidodendron_log",
+    "dinoworld:lepidodendron_planks",
+    "dinoworld:sigillaria_log",
+    "dinoworld:sigillaria_planks",
+    "dinoworld:araucaria_log",
+    "dinoworld:araucaria_planks",
+    "dinoworld:metasequoia_log",
+    "dinoworld:metasequoia_planks",
+    "dinoworld:ginkgo_log",
+    "dinoworld:ginkgo_planks",
+    "dinoworld:williamsonia_log",
+    "dinoworld:williamsonia_planks",
+    "dinoworld:cycadeoidea_log",
+    "dinoworld:cycadeoidea_planks",
+    "dinoworld:podocarpus_log",
+    "dinoworld:podocarpus_planks",
+    "dinoworld:wollemia_log",
+    "dinoworld:wollemia_planks",
+    "dinoworld:glossopteris_log",
+    "dinoworld:glossopteris_planks",
+    "dinoworld:cordaites_log",
+    "dinoworld:cordaites_planks",
+    "dinoworld:archaeopteris_log",
+    "dinoworld:archaeopteris_planks"
+  ]
+}

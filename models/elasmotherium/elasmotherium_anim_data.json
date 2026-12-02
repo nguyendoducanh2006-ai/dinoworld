@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.elasmotherium.walk": {
+      "blocks_per_second": 0.8
+    },
+    "animation.elasmotherium.run": {
+      "blocks_per_second": 2.6
+    },
+    "animation.elasmotherium.charge": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

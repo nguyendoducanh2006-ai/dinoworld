@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.pulmonoscorpius.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.pulmonoscorpius.run": {
+      "blocks_per_second": 2.2
+    }
+  }
+}

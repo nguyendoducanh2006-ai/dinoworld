@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:river",
+    "minecraft:swamp",
+    "minecraft:mangrove_swamp"
+  ],
+  "spawners": {
+    "type": "dinoworld:redtail_catfish",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

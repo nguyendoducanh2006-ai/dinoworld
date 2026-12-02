@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "dinoworld:meteor_impact_crater",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 48,
+    "separation": 16,
+    "salt": 64624
+  }
+}

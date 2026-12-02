@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.archelon.swim": {
+      "blocks_per_second": 2.2
+    },
+    "animation.archelon.swim_fast": {
+      "blocks_per_second": 4.8
+    }
+  }
+}

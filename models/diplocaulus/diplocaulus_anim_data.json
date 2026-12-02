@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.diplocaulus.walk": {
+      "blocks_per_second": 0.7
+    },
+    "animation.diplocaulus.swim": {
+      "blocks_per_second": 2.0
+    },
+    "animation.diplocaulus.swim_fast": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

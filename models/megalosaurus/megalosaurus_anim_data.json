@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.megalosaurus.walk": {
+      "blocks_per_second": 1.0
+    },
+    "animation.megalosaurus.run": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

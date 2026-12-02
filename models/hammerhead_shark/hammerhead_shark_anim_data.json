@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.hammerhead_shark.swim": {
+      "blocks_per_second": 2.4
+    },
+    "animation.hammerhead_shark.swim_fast": {
+      "blocks_per_second": 5.2
+    }
+  }
+}

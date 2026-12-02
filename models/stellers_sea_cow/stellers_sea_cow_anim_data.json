@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.stellers_sea_cow.swim": {
+      "blocks_per_second": 1.6
+    },
+    "animation.stellers_sea_cow.swim_fast": {
+      "blocks_per_second": 3.0
+    }
+  }
+}

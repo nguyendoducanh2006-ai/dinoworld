@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:wollemia_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:wollemia_planks",
+    "count": 4
+  }
+}

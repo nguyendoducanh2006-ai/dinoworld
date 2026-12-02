@@ -1,0 +1,15 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:abandoned_research_station",
+    "dinoworld:fossil_excavation_ruins",
+    "dinoworld:prehistoric_volcano",
+    "dinoworld:meteor_impact_crater",
+    "dinoworld:frozen_mammoth_cavern",
+    "dinoworld:sunken_marine_lab",
+    "dinoworld:ancient_amber_ziggurat",
+    "dinoworld:ruined_aviary_biodome",
+    "dinoworld:jurassic_gate_outpost",
+    "dinoworld:era_volcano"
+  ]
+}

@@ -1,0 +1,436 @@
+{
+  "aepyornis": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "alligator_gar": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "allosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "andrewsarchus": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "ankylodocus": [],
+  "ankylosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "anomalocaris": [
+    "ammonite_sea"
+  ],
+  "apatosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "arapaima": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "archaeopteryx": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "archelon": [
+    "ammonite_sea"
+  ],
+  "arctodus_simus": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "argentinosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "arowana": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "arthropleura": [
+    "fern_forest",
+    "paleo_marsh"
+  ],
+  "aurochs": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "baryonyx": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "basilosaurus": [
+    "glacial_sea"
+  ],
+  "brachiosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "carnoraptor": [],
+  "carnotaurus": [
+    "volcanic_highlands",
+    "cycad_lowlands"
+  ],
+  "cave_bear": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "cave_lion": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "coelacanth": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "compsognathus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "deinonychus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "deinosuchus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "deinotherium": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "dilophosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "dimetrodon": [
+    "volcanic_highlands",
+    "cycad_lowlands"
+  ],
+  "dimorphodon": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "dinornis": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "diplocaulus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "diplodocus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "dire_wolf": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "dodo": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "dsungaripterus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "dunkleosaurus": [],
+  "dunkleosteus": [
+    "ammonite_sea"
+  ],
+  "elasmosaurus": [
+    "ammonite_sea"
+  ],
+  "elasmotherium": [
+    "ice_valley",
+    "mammoth_steppe"
+  ],
+  "eurypterus": [
+    "ammonite_sea"
+  ],
+  "giant_stingray": [
+    "ammonite_sea"
+  ],
+  "giganotosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "glyptodon": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "goliath_tigerfish": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "great_auk": [
+    "glacial_sea",
+    "meltwater_river"
+  ],
+  "haasts_eagle": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "hallucigenia": [
+    "ammonite_sea"
+  ],
+  "hammerhead_shark": [
+    "ammonite_sea"
+  ],
+  "helicoprion": [
+    "ammonite_sea"
+  ],
+  "ichthyosaurus": [
+    "ammonite_sea"
+  ],
+  "iguanodon": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "indominus_rex": [],
+  "indoraptor": [],
+  "indricoceros": [],
+  "jaekelopterus": [
+    "ammonite_sea"
+  ],
+  "javan_rhinoceros": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "kentrosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "koolasaurus": [],
+  "koolasuchus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "liopleurodon": [
+    "ammonite_sea"
+  ],
+  "macrauchenia": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "maiasaura": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "mamenchisaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "mammotherium": [],
+  "mastodon": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "megaloceros": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "megalodon": [
+    "ammonite_sea"
+  ],
+  "megalosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "meganeura": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "megarchelon": [],
+  "megatherium": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "metriacanthosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "metriaphodon": [],
+  "microposaurus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "monolophosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "monostegotops": [],
+  "mosasaurus": [
+    "ammonite_sea"
+  ],
+  "ostafrikasaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "ostaposaurus": [],
+  "pachycephalosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "pachygalosaurus": [],
+  "pachyrhinosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "palaeoloxodon": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "paraceratherium": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "parasauralophus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "passenger_pigeon": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "patagotitan": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "plesiosaurus": [
+    "ammonite_sea"
+  ],
+  "prionosuchus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "priotrodon": [],
+  "protoceratops": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "pteranodon": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "pterodactylus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "pulmonoscorpius": [
+    "volcanic_highlands"
+  ],
+  "pyroraptor": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "quagga": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "quetzalcoatlus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "redtail_catfish": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "sarcosuchus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "sawfish": [
+    "ammonite_sea"
+  ],
+  "smilodon": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "spinoraptor": [],
+  "spinosaurus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "stegoceratops": [],
+  "stegosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "stellers_sea_cow": [
+    "glacial_sea"
+  ],
+  "stethacanthus": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "sturgeon": [
+    "fossil_river",
+    "paleo_marsh"
+  ],
+  "suchomimus": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "suchoripterus": [],
+  "t_rex": [
+    "volcanic_highlands",
+    "cycad_lowlands"
+  ],
+  "therizinosaurus": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "thylacine": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "tiktaalik": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "titanoboa": [
+    "paleo_marsh",
+    "fossil_river"
+  ],
+  "toxodon": [
+    "glacial_taiga",
+    "mammoth_steppe"
+  ],
+  "triceratops": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "trilobite": [
+    "ammonite_sea"
+  ],
+  "troodon": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "utahraptor": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "velociraptor": [
+    "fern_forest",
+    "cycad_lowlands"
+  ],
+  "woolly_mammoth": [
+    "ice_valley",
+    "mammoth_steppe"
+  ],
+  "woolly_rhinoceros": [
+    "ice_valley",
+    "mammoth_steppe"
+  ],
+  "yudon": [],
+  "yutyrannus": [
+    "volcanic_highlands",
+    "cycad_lowlands"
+  ]
+}

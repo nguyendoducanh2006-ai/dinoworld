@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BHB",
+    "DRD",
+    "BHB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:beef"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    },
+    "D": {
+      "item": "dinoworld:dinosaur_bone"
+    },
+    "R": {
+      "item": "dinoworld:mesozoic_relic"
+    }
+  },
+  "result": {
+    "id": "dinoworld:amber_taming_treat",
+    "count": 1
+  }
+}

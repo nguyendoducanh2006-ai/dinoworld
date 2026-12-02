@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.cave_lion.walk": {
+      "blocks_per_second": 1.15
+    },
+    "animation.cave_lion.run": {
+      "blocks_per_second": 4.4
+    }
+  }
+}

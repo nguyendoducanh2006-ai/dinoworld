@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:yutyrannus_dna",
+    "dinoworld:troodon_dna"
+  ],
+  "result": "dinoworld:yudon_embryo",
+  "tier": "tournament_hybrid"
+}

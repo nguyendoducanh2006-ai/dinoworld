@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "FHF",
+    "IRI",
+    "FHF"
+  ],
+  "key": {
+    "F": {
+      "item": "dinoworld:frozen_meat"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    },
+    "I": {
+      "item": "dinoworld:ice_age_bone"
+    },
+    "R": {
+      "item": "dinoworld:glacial_relic"
+    }
+  },
+  "result": {
+    "id": "dinoworld:glacial_taming_treat",
+    "count": 1
+  }
+}

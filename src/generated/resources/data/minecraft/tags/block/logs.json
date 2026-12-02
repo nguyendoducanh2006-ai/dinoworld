@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:lepidodendron_log",
+    "dinoworld:sigillaria_log",
+    "dinoworld:araucaria_log",
+    "dinoworld:metasequoia_log",
+    "dinoworld:ginkgo_log",
+    "dinoworld:williamsonia_log",
+    "dinoworld:cycadeoidea_log",
+    "dinoworld:podocarpus_log",
+    "dinoworld:wollemia_log",
+    "dinoworld:glossopteris_log",
+    "dinoworld:cordaites_log",
+    "dinoworld:archaeopteris_log"
+  ]
+}

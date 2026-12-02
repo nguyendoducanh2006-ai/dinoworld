@@ -1,0 +1,432 @@
+{
+  "step_heavy": {
+    "sounds": [
+      "dinoworld:creatures/step_heavy_1",
+      "dinoworld:creatures/step_heavy_2"
+    ],
+    "subtitle": "subtitles.dinoworld.step"
+  },
+  "step_light": {
+    "sounds": [
+      "dinoworld:creatures/step_light_1",
+      "dinoworld:creatures/step_light_2"
+    ],
+    "subtitle": "subtitles.dinoworld.step"
+  },
+  "paw": {
+    "sounds": [
+      "dinoworld:creatures/paw_1",
+      "dinoworld:creatures/paw_2"
+    ],
+    "subtitle": "subtitles.dinoworld.step"
+  },
+  "hoof": {
+    "sounds": [
+      "dinoworld:creatures/hoof_1",
+      "dinoworld:creatures/hoof_2"
+    ],
+    "subtitle": "subtitles.dinoworld.step"
+  },
+  "joint": {
+    "sounds": [
+      "dinoworld:creatures/joint_1",
+      "dinoworld:creatures/joint_2"
+    ]
+  },
+  "silt": {
+    "sounds": [
+      "dinoworld:creatures/silt_1",
+      "dinoworld:creatures/silt_2"
+    ]
+  },
+  "mud": {
+    "sounds": [
+      "dinoworld:creatures/mud_1",
+      "dinoworld:creatures/mud_2"
+    ],
+    "subtitle": "subtitles.dinoworld.step"
+  },
+  "scrape": {
+    "sounds": [
+      "dinoworld:creatures/scrape_1",
+      "dinoworld:creatures/scrape_2"
+    ],
+    "subtitle": "subtitles.dinoworld.dig"
+  },
+  "stomp": {
+    "sounds": [
+      "dinoworld:creatures/stomp_1",
+      "dinoworld:creatures/stomp_2"
+    ],
+    "subtitle": "subtitles.dinoworld.step"
+  },
+  "fall": {
+    "sounds": [
+      "dinoworld:creatures/fall_1",
+      "dinoworld:creatures/fall_2"
+    ],
+    "subtitle": "subtitles.dinoworld.step"
+  },
+  "antler": {
+    "sounds": [
+      "dinoworld:creatures/antler_1",
+      "dinoworld:creatures/antler_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "snap": {
+    "sounds": [
+      "dinoworld:creatures/snap_1",
+      "dinoworld:creatures/snap_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "wet_snap": {
+    "sounds": [
+      "dinoworld:creatures/wet_snap_1",
+      "dinoworld:creatures/wet_snap_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "beak": {
+    "sounds": [
+      "dinoworld:creatures/beak_1",
+      "dinoworld:creatures/beak_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "clack": {
+    "sounds": [
+      "dinoworld:creatures/clack_1",
+      "dinoworld:creatures/clack_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "crush": {
+    "sounds": [
+      "dinoworld:creatures/crush_1",
+      "dinoworld:creatures/crush_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "tongue": {
+    "sounds": [
+      "dinoworld:creatures/tongue_1",
+      "dinoworld:creatures/tongue_2"
+    ]
+  },
+  "nibble": {
+    "sounds": [
+      "dinoworld:creatures/nibble_1",
+      "dinoworld:creatures/nibble_2"
+    ],
+    "subtitle": "subtitles.dinoworld.eat"
+  },
+  "chew": {
+    "sounds": [
+      "dinoworld:creatures/chew_1",
+      "dinoworld:creatures/chew_2"
+    ],
+    "subtitle": "subtitles.dinoworld.eat"
+  },
+  "leaf": {
+    "sounds": [
+      "dinoworld:creatures/leaf_1",
+      "dinoworld:creatures/leaf_2"
+    ]
+  },
+  "dig": {
+    "sounds": [
+      "dinoworld:creatures/dig_1",
+      "dinoworld:creatures/dig_2"
+    ],
+    "subtitle": "subtitles.dinoworld.dig"
+  },
+  "scale": {
+    "sounds": [
+      "dinoworld:creatures/scale_1",
+      "dinoworld:creatures/scale_2"
+    ]
+  },
+  "snow": {
+    "sounds": [
+      "dinoworld:creatures/snow_1",
+      "dinoworld:creatures/snow_2"
+    ]
+  },
+  "ruffle": {
+    "sounds": [
+      "dinoworld:creatures/ruffle_1",
+      "dinoworld:creatures/ruffle_2"
+    ]
+  },
+  "brush": {
+    "sounds": [
+      "dinoworld:creatures/brush_1",
+      "dinoworld:creatures/brush_2"
+    ]
+  },
+  "feather": {
+    "sounds": [
+      "dinoworld:creatures/feather_1",
+      "dinoworld:creatures/feather_2"
+    ],
+    "subtitle": "subtitles.dinoworld.wing"
+  },
+  "air": {
+    "sounds": [
+      "dinoworld:creatures/air_1",
+      "dinoworld:creatures/air_2"
+    ]
+  },
+  "rush": {
+    "sounds": [
+      "dinoworld:creatures/rush_1",
+      "dinoworld:creatures/rush_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "claw": {
+    "sounds": [
+      "dinoworld:creatures/claw_1",
+      "dinoworld:creatures/claw_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "whip": {
+    "sounds": [
+      "dinoworld:creatures/whip_1",
+      "dinoworld:creatures/whip_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "club": {
+    "sounds": [
+      "dinoworld:creatures/club_1",
+      "dinoworld:creatures/club_2"
+    ],
+    "subtitle": "subtitles.dinoworld.strike"
+  },
+  "membrane": {
+    "sounds": [
+      "dinoworld:creatures/membrane_1",
+      "dinoworld:creatures/membrane_2"
+    ],
+    "subtitle": "subtitles.dinoworld.wing"
+  },
+  "water_drift": {
+    "sounds": [
+      "dinoworld:creatures/water_drift_1",
+      "dinoworld:creatures/water_drift_2"
+    ]
+  },
+  "water_push": {
+    "sounds": [
+      "dinoworld:creatures/water_push_1",
+      "dinoworld:creatures/water_push_2"
+    ]
+  },
+  "water_cut": {
+    "sounds": [
+      "dinoworld:creatures/water_cut_1",
+      "dinoworld:creatures/water_cut_2"
+    ]
+  },
+  "paddle": {
+    "sounds": [
+      "dinoworld:creatures/paddle_1",
+      "dinoworld:creatures/paddle_2"
+    ],
+    "subtitle": "subtitles.dinoworld.water"
+  },
+  "water_roll": {
+    "sounds": [
+      "dinoworld:creatures/water_roll_1",
+      "dinoworld:creatures/water_roll_2"
+    ],
+    "subtitle": "subtitles.dinoworld.water"
+  },
+  "surface_out": {
+    "sounds": [
+      "dinoworld:creatures/surface_out_1",
+      "dinoworld:creatures/surface_out_2"
+    ],
+    "subtitle": "subtitles.dinoworld.water"
+  },
+  "splash": {
+    "sounds": [
+      "dinoworld:creatures/splash_1",
+      "dinoworld:creatures/splash_2"
+    ],
+    "subtitle": "subtitles.dinoworld.water"
+  },
+  "submerge": {
+    "sounds": [
+      "dinoworld:creatures/submerge_1",
+      "dinoworld:creatures/submerge_2"
+    ],
+    "subtitle": "subtitles.dinoworld.water"
+  },
+  "gulp": {
+    "sounds": [
+      "dinoworld:creatures/gulp_1",
+      "dinoworld:creatures/gulp_2"
+    ],
+    "subtitle": "subtitles.dinoworld.eat"
+  },
+  "suction": {
+    "sounds": [
+      "dinoworld:creatures/suction_1",
+      "dinoworld:creatures/suction_2"
+    ],
+    "subtitle": "subtitles.dinoworld.eat"
+  },
+  "spit": {
+    "sounds": [
+      "dinoworld:creatures/spit_1",
+      "dinoworld:creatures/spit_2"
+    ]
+  },
+  "breath": {
+    "sounds": [
+      "dinoworld:creatures/breath_1",
+      "dinoworld:creatures/breath_2"
+    ]
+  },
+  "snort": {
+    "sounds": [
+      "dinoworld:creatures/snort_1",
+      "dinoworld:creatures/snort_2"
+    ]
+  },
+  "hiss": {
+    "sounds": [
+      "dinoworld:creatures/hiss_1",
+      "dinoworld:creatures/hiss_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "roar": {
+    "sounds": [
+      "dinoworld:creatures/roar_1",
+      "dinoworld:creatures/roar_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "roar_long": {
+    "sounds": [
+      "dinoworld:creatures/roar_long_1",
+      "dinoworld:creatures/roar_long_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "rasp": {
+    "sounds": [
+      "dinoworld:creatures/rasp_1",
+      "dinoworld:creatures/rasp_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "rumble": {
+    "sounds": [
+      "dinoworld:creatures/rumble_1",
+      "dinoworld:creatures/rumble_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "growl": {
+    "sounds": [
+      "dinoworld:creatures/growl_1",
+      "dinoworld:creatures/growl_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "grunt": {
+    "sounds": [
+      "dinoworld:creatures/grunt_1",
+      "dinoworld:creatures/grunt_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "bellow": {
+    "sounds": [
+      "dinoworld:creatures/bellow_1",
+      "dinoworld:creatures/bellow_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "resonance": {
+    "sounds": [
+      "dinoworld:creatures/resonance_1",
+      "dinoworld:creatures/resonance_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "trumpet": {
+    "sounds": [
+      "dinoworld:creatures/trumpet_1",
+      "dinoworld:creatures/trumpet_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "howl": {
+    "sounds": [
+      "dinoworld:creatures/howl_1",
+      "dinoworld:creatures/howl_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "song": {
+    "sounds": [
+      "dinoworld:creatures/song_1",
+      "dinoworld:creatures/song_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "chirp": {
+    "sounds": [
+      "dinoworld:creatures/chirp_1",
+      "dinoworld:creatures/chirp_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "screech": {
+    "sounds": [
+      "dinoworld:creatures/screech_1",
+      "dinoworld:creatures/screech_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "click": {
+    "sounds": [
+      "dinoworld:creatures/click_1",
+      "dinoworld:creatures/click_2"
+    ],
+    "subtitle": "subtitles.dinoworld.call"
+  },
+  "buzz_hover": {
+    "sounds": [
+      "dinoworld:creatures/buzz_hover_1"
+    ],
+    "subtitle": "subtitles.dinoworld.wing"
+  },
+  "buzz_fly": {
+    "sounds": [
+      "dinoworld:creatures/buzz_fly_1"
+    ],
+    "subtitle": "subtitles.dinoworld.wing"
+  },
+  "buzz_fly_fast": {
+    "sounds": [
+      "dinoworld:creatures/buzz_fly_fast_1"
+    ],
+    "subtitle": "subtitles.dinoworld.wing"
+  },
+  "buzz_pass": {
+    "sounds": [
+      "dinoworld:creatures/buzz_pass_1",
+      "dinoworld:creatures/buzz_pass_2"
+    ],
+    "subtitle": "subtitles.dinoworld.wing"
+  }
+}

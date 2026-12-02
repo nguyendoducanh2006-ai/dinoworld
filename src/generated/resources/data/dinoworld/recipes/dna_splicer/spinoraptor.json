@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:spinosaurus_dna",
+    "dinoworld:utahraptor_dna"
+  ],
+  "result": "dinoworld:spinoraptor_embryo",
+  "tier": "super_rare"
+}

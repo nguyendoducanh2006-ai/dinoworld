@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.passenger_pigeon.walk": {
+      "blocks_per_second": 0.65
+    },
+    "animation.passenger_pigeon.fly": {
+      "blocks_per_second": 4.8
+    },
+    "animation.passenger_pigeon.fly_fast": {
+      "blocks_per_second": 7.6
+    }
+  }
+}

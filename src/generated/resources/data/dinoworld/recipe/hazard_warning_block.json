@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YBY",
+    "BCB",
+    "YBY"
+  ],
+  "key": {
+    "Y": {
+      "item": "minecraft:yellow_dye"
+    },
+    "B": {
+      "item": "minecraft:black_dye"
+    },
+    "C": {
+      "item": "dinoworld:containment_concrete"
+    }
+  },
+  "result": {
+    "id": "dinoworld:hazard_warning_block",
+    "count": 8
+  }
+}

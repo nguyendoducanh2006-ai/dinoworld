@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.ichthyosaurus.swim": {
+      "blocks_per_second": 2.8
+    },
+    "animation.ichthyosaurus.swim_fast": {
+      "blocks_per_second": 5.8
+    }
+  }
+}

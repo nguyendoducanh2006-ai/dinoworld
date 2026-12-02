@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_inscribed_stone",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:prehistoric_plant_fossil",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_fossil",
+          "weight": 26
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone_meal",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:dinosaur_bone",
+          "weight": 20
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_relic",
+          "weight": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.dinornis.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.dinornis.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

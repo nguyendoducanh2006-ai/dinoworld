@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.spinoraptor.walk": {
+      "blocks_per_second": 1.1
+    },
+    "animation.spinoraptor.run": {
+      "blocks_per_second": 4.0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.indricoceros.walk": {
+      "blocks_per_second": 0.85
+    },
+    "animation.indricoceros.run": {
+      "blocks_per_second": 2.8
+    }
+  }
+}

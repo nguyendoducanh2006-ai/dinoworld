@@ -1,0 +1,28 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.tyrant"
+    },
+    "description": {
+      "translate": "adv.dinoworld.tyrant.desc"
+    },
+    "icon": {
+      "id": "dinoworld:dinosaur_bone"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "dinoworld:boss_tyrant_trex"
+        }
+      }
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/ice_age_era"
+}

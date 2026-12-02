@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.palaeoloxodon.walk": {
+      "blocks_per_second": 0.65
+    },
+    "animation.palaeoloxodon.run": {
+      "blocks_per_second": 2.1
+    }
+  }
+}

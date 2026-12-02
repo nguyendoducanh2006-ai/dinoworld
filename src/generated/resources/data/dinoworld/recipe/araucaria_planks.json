@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:araucaria_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:araucaria_planks",
+    "count": 4
+  }
+}

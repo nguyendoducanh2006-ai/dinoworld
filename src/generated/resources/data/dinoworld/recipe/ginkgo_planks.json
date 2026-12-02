@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:ginkgo_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:ginkgo_planks",
+    "count": 4
+  }
+}

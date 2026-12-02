@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.basilosaurus.swim": {
+      "blocks_per_second": 2.4
+    },
+    "animation.basilosaurus.swim_fast": {
+      "blocks_per_second": 5.2
+    }
+  }
+}

@@ -1,0 +1,309 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "dinoworld:block/auto_sliding_door",
+    "tex": "dinoworld:block/auto_sliding_door"
+  },
+  "children": {
+    "frame": {
+      "parent": "minecraft:block/block",
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "tex": "dinoworld:block/auto_sliding_door"
+      },
+      "elements": [
+        {
+          "from": [
+            0.0,
+            13.8,
+            5.5
+          ],
+          "to": [
+            16.0,
+            16.0,
+            10.5
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            }
+          }
+        },
+        {
+          "from": [
+            5.5,
+            14.1,
+            5.2
+          ],
+          "to": [
+            10.5,
+            15.6,
+            10.8
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                8.0,
+                0.0,
+                12.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                8.0,
+                0.0,
+                12.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                8.0,
+                0.0,
+                12.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                8.0,
+                0.0,
+                12.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                8.0,
+                0.0,
+                12.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                8.0,
+                0.0,
+                12.0,
+                4.0
+              ]
+            }
+          },
+          "shade": false,
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        {
+          "from": [
+            0.0,
+            0.0,
+            6.1
+          ],
+          "to": [
+            3.0,
+            13.8,
+            9.9
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "glass": {
+      "parent": "minecraft:block/block",
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "tex": "dinoworld:block/auto_sliding_door"
+      },
+      "elements": [
+        {
+          "from": [
+            0.5,
+            0.0,
+            7.0
+          ],
+          "to": [
+            2.5,
+            13.8,
+            9.0
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                12.0,
+                0.0,
+                16.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                12.0,
+                0.0,
+                16.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                12.0,
+                0.0,
+                16.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                12.0,
+                0.0,
+                16.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                12.0,
+                0.0,
+                16.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                12.0,
+                0.0,
+                16.0,
+                4.0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "item_render_order": [
+    "frame",
+    "glass"
+  ]
+}

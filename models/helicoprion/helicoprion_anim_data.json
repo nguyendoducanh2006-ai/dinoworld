@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.helicoprion.swim": {
+      "blocks_per_second": 2.3
+    },
+    "animation.helicoprion.swim_fast": {
+      "blocks_per_second": 4.9
+    }
+  }
+}

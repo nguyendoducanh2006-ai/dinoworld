@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.quetzalcoatlus.walk": {
+      "blocks_per_second": 1.2
+    },
+    "animation.quetzalcoatlus.fly": {
+      "blocks_per_second": 5.5
+    }
+  }
+}

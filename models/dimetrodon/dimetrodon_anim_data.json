@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.dimetrodon.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.dimetrodon.run": {
+      "blocks_per_second": 2.3
+    },
+    "animation.dimetrodon.swim": {
+      "blocks_per_second": 1.8
+    }
+  }
+}

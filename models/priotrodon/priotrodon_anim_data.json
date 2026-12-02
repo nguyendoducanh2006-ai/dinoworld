@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.priotrodon.walk": {
+      "blocks_per_second": 0.95
+    },
+    "animation.priotrodon.run": {
+      "blocks_per_second": 3.7
+    }
+  }
+}

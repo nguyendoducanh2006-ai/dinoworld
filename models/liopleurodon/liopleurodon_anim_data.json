@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.liopleurodon.swim": {
+      "blocks_per_second": 2.4
+    },
+    "animation.liopleurodon.swim_fast": {
+      "blocks_per_second": 5.0
+    }
+  }
+}

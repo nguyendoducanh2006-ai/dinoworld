@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.stethacanthus.swim": {
+      "blocks_per_second": 2.0
+    },
+    "animation.stethacanthus.swim_fast": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

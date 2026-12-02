@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dinoworld:item/ancient_map_fragment"
+  }
+}

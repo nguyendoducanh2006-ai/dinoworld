@@ -1,5 +1,7 @@
 {
   "tyrannosaurus_rex": {
+    "sound_model": "t_rex",
+    "sound_attack": "attack_bite",
     "rig": "theropod",
     "scale": 2.05,
     "width": 2.25,
@@ -30,6 +32,7 @@
     ]
   },
   "triceratops": {
+    "sound_attack": "attack_gore",
     "rig": "horned",
     "scale": 1.4,
     "width": 2.05,

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.giant_stingray.swim": {
+      "blocks_per_second": 1.6
+    },
+    "animation.giant_stingray.swim_fast": {
+      "blocks_per_second": 3.5
+    }
+  }
+}

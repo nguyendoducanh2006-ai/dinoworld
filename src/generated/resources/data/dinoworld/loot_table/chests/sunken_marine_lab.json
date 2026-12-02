@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mosasaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:megalodon_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:plesiosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:dino_saddle",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:apex_tranq_dart",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:heart_of_the_sea",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

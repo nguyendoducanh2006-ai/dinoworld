@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 4,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_relic",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_inscribed_stone",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:meteorite_rock",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:amber_taming_treat",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:obsidian",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

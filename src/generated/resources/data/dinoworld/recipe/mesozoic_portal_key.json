@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BMB",
+    "FEF",
+    "BRB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blaze_powder"
+    },
+    "M": {
+      "item": "dinoworld:meteorite_rock"
+    },
+    "F": {
+      "item": "dinoworld:mesozoic_fossil"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "R": {
+      "item": "dinoworld:mesozoic_relic"
+    }
+  },
+  "result": {
+    "id": "dinoworld:mesozoic_portal_key",
+    "count": 1
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.indominus_rex.walk": {
+      "blocks_per_second": 0.8
+    },
+    "animation.indominus_rex.run": {
+      "blocks_per_second": 2.8
+    }
+  }
+}

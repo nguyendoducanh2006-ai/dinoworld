@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dinoworld:item/spawn_egg/goliath_tigerfish_spawn_egg"
+  }
+}

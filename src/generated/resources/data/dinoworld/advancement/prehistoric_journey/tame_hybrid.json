@@ -1,0 +1,24 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.tame_hybrid"
+    },
+    "description": {
+      "translate": "adv.dinoworld.tame_hybrid.desc"
+    },
+    "icon": {
+      "id": "dinoworld:apex_taming_treat"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/splice"
+}

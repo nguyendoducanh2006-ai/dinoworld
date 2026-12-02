@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "dinoworld:block/reinforced_observation_glass"
+  },
+  "render_type": "minecraft:translucent"
+}

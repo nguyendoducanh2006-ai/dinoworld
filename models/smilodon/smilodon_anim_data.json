@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.smilodon.walk": {
+      "blocks_per_second": 1.2
+    },
+    "animation.smilodon.run": {
+      "blocks_per_second": 4.8
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.woolly_mammoth.walk": {
+      "blocks_per_second": 0.6
+    },
+    "animation.woolly_mammoth.run": {
+      "blocks_per_second": 1.6
+    }
+  }
+}

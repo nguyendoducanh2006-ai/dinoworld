@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.koolasuchus.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.koolasuchus.run": {
+      "blocks_per_second": 1.8
+    },
+    "animation.koolasuchus.swim": {
+      "blocks_per_second": 2.5
+    }
+  }
+}

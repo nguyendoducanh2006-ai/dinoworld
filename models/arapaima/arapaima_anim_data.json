@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.arapaima.swim": {
+      "blocks_per_second": 1.9
+    },
+    "animation.arapaima.swim_fast": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

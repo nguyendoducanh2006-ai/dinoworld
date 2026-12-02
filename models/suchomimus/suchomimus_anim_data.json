@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.suchomimus.walk": {
+      "blocks_per_second": 1.0
+    },
+    "animation.suchomimus.run": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

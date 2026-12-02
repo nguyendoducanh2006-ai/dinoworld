@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "dinoworld:sunken_marine_lab",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 42,
+    "separation": 14,
+    "salt": 64626
+  }
+}

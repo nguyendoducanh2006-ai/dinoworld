@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.mosasaurus.swim": {
+      "blocks_per_second": 2.2
+    },
+    "animation.mosasaurus.swim_fast": {
+      "blocks_per_second": 4.8
+    }
+  }
+}

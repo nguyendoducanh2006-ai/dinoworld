@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.suchoripterus.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.suchoripterus.fly": {
+      "blocks_per_second": 4.5
+    },
+    "animation.suchoripterus.fly_fast": {
+      "blocks_per_second": 7.2
+    }
+  }
+}

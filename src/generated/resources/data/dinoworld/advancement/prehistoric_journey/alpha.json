@@ -1,0 +1,28 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.alpha"
+    },
+    "description": {
+      "translate": "adv.dinoworld.alpha.desc"
+    },
+    "icon": {
+      "id": "dinoworld:ice_age_bone"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "dinoworld:boss_alpha_mammoth"
+        }
+      }
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/tyrant"
+}

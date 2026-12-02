@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.sturgeon.swim": {
+      "blocks_per_second": 1.5
+    },
+    "animation.sturgeon.swim_fast": {
+      "blocks_per_second": 3.4
+    }
+  }
+}

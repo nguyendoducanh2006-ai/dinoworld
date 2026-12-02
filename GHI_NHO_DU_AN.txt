@@ -1,0 +1,13 @@
+Ghi nhớ dự án Minecraft_modding — kiểm tra ngày 22/11/2026
+
+Bốn tệp nguồn nằm trong dinasour_mod/.
+
+1. fossil-forge-1.20.1-9.3.4.0.jar — Fossils and Archeology: Revival, mod gốc, ID fossil, phiên bản 9.3.4.0. Có 8.476 tệp bên trong, gồm 915 lớp Java.
+2. Fossils-and-Archeology-Refreshed-3.5.0.jar — bản mở rộng, ID tanystropheus, phiên bản 3.5.0, yêu cầu fossil từ 9.3.4.0. Có 2.559 tệp, gồm 529 lớp Java. Ví dụ nội dung: Baryonyx, Dakotaraptor và khối dna_hybridizer.
+Khi dùng chung: Minecraft 1.20.1, Forge 47+, Architectury 9.0.8+, GeckoLib từ 4.8 đến dưới 5, TerraBlender 3+, More Hitboxes 1.9.2+. Đọc phụ thuộc từ META-INF/mods.toml trong từng JAR.
+
+3. danh_sach_toan_bo_loai_tien_su.md — danh mục tiếng Việt, 140 mục đánh số và 411 liên kết ảnh minh họa.
+4. danh_sach_toan_bo_loai_tien_su.html — bản trình bày web của danh mục, có 140 tiêu đề loài.
+Tài liệu chia thành 50 động vật tiền sử, 30 động vật sau thời khủng long, 20 côn trùng và chân khớp cổ đại, 28 mục về thủy tổ và cá cổ đại, 12 sinh vật lai. Theo thống kê của tài liệu, 67 loài có trong Jurassic World: The Game và 73 loài chưa có trong trò chơi đó. Để xác định loài có trong mod Minecraft, tra cứu ID và lớp đăng ký của từng JAR.
+
+Phạm vi kiểm tra: đã đọc hai tài liệu và dữ liệu từng tệp bên trong hai JAR. Chưa dịch ngược toàn bộ bytecode hoặc chạy Minecraft.

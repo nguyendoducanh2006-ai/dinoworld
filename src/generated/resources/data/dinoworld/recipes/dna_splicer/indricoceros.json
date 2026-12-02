@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:paraceratherium_dna",
+    "dinoworld:megaloceros_dna"
+  ],
+  "result": "dinoworld:indricoceros_embryo",
+  "tier": "legendary"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:stegoceratops_dna",
+    "dinoworld:monolophosaurus_dna"
+  ],
+  "result": "dinoworld:monostegotops_embryo",
+  "tier": "superhybrid"
+}

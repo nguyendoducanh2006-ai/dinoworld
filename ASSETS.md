@@ -1,5 +1,11 @@
-# DinoWorld · Giai đoạn 1
+# DinoWorld
 
-Ba mô hình GeckoLib và ba texture 128 × 128 được tạo riêng cho DinoWorld bằng `tools/generate_stage1_art.py`. T. rex và Velociraptor dùng chung bộ hoạt ảnh hai chân. Triceratops dùng bộ hoạt ảnh bốn chân. Mỗi bộ có bốn động tác đứng nghỉ, đi, chạy và tấn công. Chạy `python tools/generate_stage1_art.py` để tái tạo tài nguyên. Mô hình, tỉ lệ, bộ hoạt ảnh và bảng màu của từng loài nằm trong `catalog/implemented.json`.
+Mod `dinoworld` dùng Minecraft 1.21.1, NeoForge 21.1.267 và GeckoLib 4.9.3. [Manifest 127 loài](docs/all_127_species_manifest.json) chứa ID trong game, hành vi, hitbox, chỉ số, biome, tên hai ngôn ngữ, bố mẹ của loài lai và đường dẫn từng tài nguyên.
 
-Mô hình trứng triệu hồi do datagen tạo và kế thừa `minecraft:item/template_spawn_egg` có sẵn trong Minecraft. Hai JAR tham khảo chỉ phục vụ khảo sát ở Bước 0.
+- Chỉnh model, animation, tốc độ và texture trong `models/<id>/`. Gradle đọc từ các đường dẫn nguồn trong manifest để đóng gói. Bốn loài có ảnh hóa thạch tên `_fossil.png` được ánh xạ sang biến thể `_skeleton.png` trong game.
+- Sau khi đổi tên hiển thị, biome hoặc cặp lai trong manifest, chạy `python tools/generate_species_data.py` để cập nhật dữ liệu trong `src/generated/resources`. Chạy `gradlew.bat build runGameTestServer` để đóng gói và kiểm tra trên Windows.
+- Quy trình DNA, lai tạo và ấp nở được mô tả trong [hướng dẫn chơi](README.md#chơi-bản-mở-rộng).
+- Có thể trưng bày bộ xương bằng lệnh `/summon dinoworld:t_rex ~ ~ ~ {Skeleton:1b}`. ID cũ `tyrannosaurus_rex` được ánh xạ sang `t_rex` khi nạp thế giới.
+- Quagga và Dire Wolf dùng hệ thuần hóa phân cấp. Sách kiểm tra hiển thị chủ sở hữu và hành vi sau khi thuần hóa.
+
+`catalog/implemented.json` cùng `tools/generate_stage1_art.py` lưu cấu hình của ba mẫu thử ở giai đoạn đầu.

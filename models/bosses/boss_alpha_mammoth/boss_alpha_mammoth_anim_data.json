@@ -1,0 +1,20 @@
+{
+  "boss_stats": {
+    "max_health": 400,
+    "attack_damage": 22,
+    "armor": 16,
+    "knockback_resistance": 1.0,
+    "recommended_scale": 1.35
+  },
+  "animations": {
+    "animation.boss_alpha_mammoth.walk": {
+      "blocks_per_second": 1.0
+    },
+    "animation.boss_alpha_mammoth.run": {
+      "blocks_per_second": 2.9
+    },
+    "animation.boss_alpha_mammoth.charge_avalanche": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

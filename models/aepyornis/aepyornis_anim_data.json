@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.aepyornis.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.aepyornis.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:cordaites_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:cordaites_planks",
+    "count": 4
+  }
+}

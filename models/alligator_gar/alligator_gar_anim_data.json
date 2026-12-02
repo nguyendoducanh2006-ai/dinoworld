@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.alligator_gar.swim": {
+      "blocks_per_second": 1.8
+    },
+    "animation.alligator_gar.swim_fast": {
+      "blocks_per_second": 4.4
+    }
+  }
+}

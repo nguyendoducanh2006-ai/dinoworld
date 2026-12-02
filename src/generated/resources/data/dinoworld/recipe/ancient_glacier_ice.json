@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BRB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:blue_ice"
+    },
+    "R": {
+      "item": "dinoworld:glacial_relic"
+    }
+  },
+  "result": {
+    "id": "dinoworld:ancient_glacier_ice",
+    "count": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:lepidodendron_planks",
+    "dinoworld:sigillaria_planks",
+    "dinoworld:araucaria_planks",
+    "dinoworld:metasequoia_planks",
+    "dinoworld:ginkgo_planks",
+    "dinoworld:williamsonia_planks",
+    "dinoworld:cycadeoidea_planks",
+    "dinoworld:podocarpus_planks",
+    "dinoworld:wollemia_planks",
+    "dinoworld:glossopteris_planks",
+    "dinoworld:cordaites_planks",
+    "dinoworld:archaeopteris_planks"
+  ]
+}

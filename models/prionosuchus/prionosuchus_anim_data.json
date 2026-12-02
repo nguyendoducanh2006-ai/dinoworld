@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.prionosuchus.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.prionosuchus.run": {
+      "blocks_per_second": 1.8
+    },
+    "animation.prionosuchus.swim": {
+      "blocks_per_second": 2.5
+    }
+  }
+}

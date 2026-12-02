@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:lepidodendron_sapling",
+    "dinoworld:sigillaria_sapling",
+    "dinoworld:araucaria_sapling",
+    "dinoworld:metasequoia_sapling",
+    "dinoworld:ginkgo_sapling",
+    "dinoworld:williamsonia_sapling",
+    "dinoworld:cycadeoidea_sapling",
+    "dinoworld:podocarpus_sapling",
+    "dinoworld:wollemia_sapling",
+    "dinoworld:glossopteris_sapling",
+    "dinoworld:cordaites_sapling",
+    "dinoworld:archaeopteris_sapling"
+  ]
+}

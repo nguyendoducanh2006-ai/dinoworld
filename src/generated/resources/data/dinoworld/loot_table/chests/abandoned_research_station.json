@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:field_scanner_book",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:t_rex_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:velociraptor_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_inscribed_stone",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:growth_serum",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:dino_saddle",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

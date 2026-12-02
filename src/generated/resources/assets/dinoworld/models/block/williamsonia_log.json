@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "dinoworld:block/williamsonia_log_top",
+    "side": "dinoworld:block/williamsonia_log"
+  }
+}

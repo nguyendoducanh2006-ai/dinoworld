@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.compsognathus.walk": {
+      "blocks_per_second": 0.6
+    },
+    "animation.compsognathus.run": {
+      "blocks_per_second": 2.4
+    }
+  }
+}

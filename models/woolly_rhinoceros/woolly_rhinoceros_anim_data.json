@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.woolly_rhinoceros.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.woolly_rhinoceros.run": {
+      "blocks_per_second": 2.4
+    },
+    "animation.woolly_rhinoceros.ram_charge": {
+      "blocks_per_second": 3.6
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:ostafrikasaurus_dna",
+    "dinoworld:microposaurus_dna"
+  ],
+  "result": "dinoworld:ostaposaurus_embryo",
+  "tier": "legendary"
+}

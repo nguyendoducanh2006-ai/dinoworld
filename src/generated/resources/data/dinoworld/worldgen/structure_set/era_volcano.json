@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "dinoworld:era_volcano",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 17,
+    "separation": 5,
+    "salt": 65002
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.koolasaurus.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.koolasaurus.run": {
+      "blocks_per_second": 1.8
+    },
+    "animation.koolasaurus.swim": {
+      "blocks_per_second": 2.6
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 5,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:dinosaur_bone",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_fossil",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_relic",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:prehistoric_plant_fossil",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:basic_taming_treat",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

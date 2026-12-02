@@ -1,0 +1,31 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:alligator_gar",
+    "dinoworld:anomalocaris",
+    "dinoworld:arapaima",
+    "dinoworld:arowana",
+    "dinoworld:coelacanth",
+    "dinoworld:diplocaulus",
+    "dinoworld:dunkleosteus",
+    "dinoworld:eurypterus",
+    "dinoworld:giant_stingray",
+    "dinoworld:goliath_tigerfish",
+    "dinoworld:hallucigenia",
+    "dinoworld:hammerhead_shark",
+    "dinoworld:helicoprion",
+    "dinoworld:jaekelopterus",
+    "dinoworld:koolasaurus",
+    "dinoworld:koolasuchus",
+    "dinoworld:megalodon",
+    "dinoworld:microposaurus",
+    "dinoworld:ostaposaurus",
+    "dinoworld:prionosuchus",
+    "dinoworld:redtail_catfish",
+    "dinoworld:sawfish",
+    "dinoworld:stethacanthus",
+    "dinoworld:sturgeon",
+    "dinoworld:tiktaalik",
+    "dinoworld:trilobite"
+  ]
+}

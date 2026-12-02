@@ -5,3 +5,6 @@
 /run/
 /runs/
 /src/generated/resources/.cache/
+
+**/__pycache__/
+*.pyc

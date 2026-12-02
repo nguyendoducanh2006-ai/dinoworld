@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:metriacanthosaurus_dna",
+    "dinoworld:dimorphodon_dna"
+  ],
+  "result": "dinoworld:metriaphodon_embryo",
+  "tier": "tournament_hybrid"
+}

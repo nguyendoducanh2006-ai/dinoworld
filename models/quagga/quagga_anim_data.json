@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.quagga.walk": {
+      "blocks_per_second": 1.2
+    },
+    "animation.quagga.run": {
+      "blocks_per_second": 4.6
+    },
+    "animation.quagga.gallop": {
+      "blocks_per_second": 6.0
+    }
+  }
+}

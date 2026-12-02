@@ -1,0 +1,16 @@
+{
+  "animations": {
+    "animation.sarcosuchus.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.sarcosuchus.run": {
+      "blocks_per_second": 1.9
+    },
+    "animation.sarcosuchus.swim": {
+      "blocks_per_second": 2.2
+    },
+    "animation.sarcosuchus.swim_fast": {
+      "blocks_per_second": 4.4
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": [
+    "minecraft:river",
+    "minecraft:cold_ocean",
+    "minecraft:frozen_river"
+  ],
+  "spawners": {
+    "type": "dinoworld:sturgeon",
+    "weight": 9,
+    "minCount": 1,
+    "maxCount": 3
+  }
+}

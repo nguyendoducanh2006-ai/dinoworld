@@ -1,0 +1,89 @@
+"""Build two climate-driven dimensions and verify every natural species has a home."""
+from generate_paleoflora import vanilla
+from generate_paleo_sites import structure, SITES
+from generate_expansion import *
+BIOMES={
+ 'dinosaur_era':{'fern_forest':'jungle','cycad_lowlands':'savanna','paleo_marsh':'swamp','fossil_river':'river','ammonite_sea':'warm_ocean','volcanic_highlands':'windswept_hills'},
+ 'ice_age_era':{'mammoth_steppe':'snowy_plains','glacial_taiga':'snowy_taiga','ice_valley':'ice_spikes','meltwater_river':'frozen_river','glacial_sea':'frozen_ocean'}}
+def cold(s):return s['group'] in ('CenozoicMammalAI','FlightlessBirdAI') or s['id'] in ('great_auk','haasts_eagle','passenger_pigeon','basilosaurus','stellers_sea_cow')
+RIVER_AQUATIC={'alligator_gar','arapaima','arowana','coelacanth','goliath_tigerfish','redtail_catfish','stethacanthus','sturgeon'}
+VANILLA_VEG_STRIP=('trees_','bamboo','flower_','patch_pumpkin','patch_melon','patch_sugar_cane','patch_berry','patch_waterlily','vines','warm_ocean_vegetation','seagrass_','patch_tall_grass','patch_large_fern','patch_grass_','patch_dead_bush')
+ERA_FLORA={
+ 'fern_forest':['lepidodendron_tree_era','sigillaria_tree_era','araucaria_tree_era','metasequoia_tree_era','archaeopteris_tree_era','cordaites_tree_era','dicksonia_patch_era','osmunda_patch_era','fern_meadow_patch_era','tempskya_patch_era','neuropteris_patch_era','pecopteris_patch_era','ancient_moss_patch_era'],
+ 'cycad_lowlands':['ginkgo_tree','williamsonia_tree','cycadeoidea_tree','glossopteris_tree','podocarpus_tree','wollemia_tree','sagenopteris_patch_era','pachypteris_patch_era','sanmiguelia_patch_era','cladoxylon_patch_era','psilophyton_patch_era','fern_meadow_patch_era'],
+ 'paleo_marsh':['lepidodendron_tree_era','sigillaria_tree_era','metasequoia_tree_era','cordaites_tree','calamites_patch_era','equisetum_patch_era','cooksonia_patch_era','rhynia_patch_era','ancient_moss_patch_era','archaefructus_patch_era'],
+ 'volcanic_highlands':['araucaria_tree','wollemia_tree','cycadeoidea_tree','cooksonia_patch_era','rhynia_patch_era','psilophyton_patch_era','cladoxylon_patch_era'],
+ 'glacial_taiga':['metasequoia_tree_era','wollemia_tree_era','podocarpus_tree_era','araucaria_tree','equisetum_patch_era','ancient_moss_patch_era','fern_meadow_patch_era'],
+ 'mammoth_steppe':['wollemia_tree','podocarpus_tree','fern_meadow_patch_era','ancient_moss_patch_era','equisetum_patch_era'],
+ 'ice_valley':['wollemia_tree','ancient_moss_patch_era','equisetum_patch_era'],
+ 'ammonite_sea':['ancient_kelp_patch_era','archaefructus_patch_era'],
+ 'fossil_river':['ancient_kelp_patch_era','archaefructus_patch_era'],
+ 'glacial_sea':['ancient_kelp_patch_era','archaefructus_patch_era'],
+ 'meltwater_river':['ancient_kelp_patch_era','archaefructus_patch_era'],
+}
+def homes(s):
+    if s['hybrid']:return []
+    if cold(s):
+        if s['habitat']=='aquatic':return ['glacial_sea']
+        if s['id']=='great_auk':return ['glacial_sea','meltwater_river']
+        if s['habitat']=='flying':return ['glacial_taiga','mammoth_steppe']
+        if s['id'] in ('woolly_mammoth','woolly_rhinoceros','elasmotherium'):return ['ice_valley','mammoth_steppe']
+        return ['glacial_taiga','mammoth_steppe']
+    if s['habitat']=='aquatic':return ['fossil_river','paleo_marsh'] if s['id'] in RIVER_AQUATIC else ['ammonite_sea']
+    if s['habitat']=='semi_aquatic':return ['paleo_marsh','fossil_river']
+    if s['group']=='ArthropodLandAI':return ['fern_forest','paleo_marsh'] if s['id']=='arthropleura' else ['volcanic_highlands']
+    if s['id'] in ('carnotaurus','dimetrodon','yutyrannus','t_rex'):return ['volcanic_highlands','cycad_lowlands']
+    return ['fern_forest','cycad_lowlands']
+def generate():
+    assign={s['id']:homes(s) for s in ROWS}
+    assert sum(bool(v) for v in assign.values())==109
+    write(OUT/'dinoworld/era_spawns.json',assign)
+    for era,biomes in BIOMES.items():
+        coldEra=era=='ice_age_era';params=[]
+        for i,(name,base) in enumerate(biomes.items()):
+            b=vanilla('worldgen/biome/'+base)
+            b['temperature']=-.7 if coldEra else .95
+            b['downfall']=.8 if coldEra or name!='volcanic_highlands' else .16
+            b['effects']['sky_color']=0xB3D9FB if coldEra else 0x88CFC6
+            b['effects']['grass_color']=0x889581 if coldEra else 0x47854A
+            b['creature_spawn_probability']=0.30
+            for group in b['spawners']:b['spawners'][group]=[]
+            for s in ROWS:
+                if name in assign[s['id']]:
+                    group='water_creature' if s['habitat']=='aquatic' else 'creature'
+                    b['spawners'][group].append({'type':rid(s['id']),'weight':max(14,s['spawnWeight']*10),'minCount':s['groupMin'],'maxCount':min(6,s['groupMax']+1)})
+            sea='sea' in name;river='river' in name
+            veg=[f for f in b['features'][9] if not any(tok in f for tok in VANILLA_VEG_STRIP)]
+            veg.extend(rid(feat) for feat in ERA_FLORA[name])
+            b['features'][9]=veg
+            b['features'][6].append(rid('ice_age_fossil_ore' if coldEra else 'mesozoic_fossil_ore'))
+            write(DATA/f'worldgen/biome/{name}.json',b)
+            terrain={'temperature':0,'humidity':0,'continentalness':[-1.2,-.22] if sea else [-.18,1.1],'erosion':0,'weirdness':0,'depth':0,'offset':0}
+            if river:terrain.update(weirdness=[-.075,.075],erosion=[-.9,1],continentalness=[-.22,.6])
+            elif not sea:terrain.update(weirdness=[.12,1] if i%2 else [-1,-.12],humidity=(i%3-1)*.55,erosion=-.7 if 'highlands' in name or 'valley' in name else .33)
+            params.append({'biome':rid(name),'parameters':terrain})
+        settings=vanilla('worldgen/noise_settings/overworld')
+        surf=rid('permafrost_dirt' if coldEra else 'prehistoric_mud')
+        match=[rid('ice_valley' if coldEra else 'paleo_marsh')]
+        top={'type':'minecraft:condition','if_true':{'type':'minecraft:biome','biome_is':match},'then_run':{'type':'minecraft:condition','if_true':{'type':'minecraft:stone_depth','offset':0,'add_surface_depth':False,'secondary_depth_range':0,'surface_type':'floor'},'then_run':{'type':'minecraft:block','result_state':{'Name':surf}}}}
+        settings['surface_rule']={'type':'minecraft:sequence','sequence':[top,settings['surface_rule']]}
+        write(DATA/f'worldgen/noise_settings/{era}.json',settings)
+        write(DATA/f'dimension/{era}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:noise','settings':rid(era),'biome_source':{'type':'minecraft:multi_noise','biomes':params}}})
+    structure('era_volcano','prehistoric_volcano',[rid(k) for k in ('volcanic_highlands','cycad_lowlands')],17,65002)
+    era_biomes = {
+        'abandoned_research_station': ['fern_forest', 'cycad_lowlands'],
+        'fossil_excavation_ruins': ['cycad_lowlands', 'volcanic_highlands', 'fern_forest'],
+        'meteor_impact_crater': ['cycad_lowlands', 'volcanic_highlands'],
+        'frozen_mammoth_cavern': ['ice_valley', 'mammoth_steppe', 'glacial_taiga'],
+        'sunken_marine_lab': ['ammonite_sea', 'glacial_sea'],
+        'ancient_amber_ziggurat': ['fern_forest', 'paleo_marsh', 'cycad_lowlands'],
+        'ruined_aviary_biodome': ['fern_forest', 'cycad_lowlands'],
+        'jurassic_gate_outpost': ['cycad_lowlands', 'fern_forest'],
+    }
+    for n, extra in era_biomes.items():
+        path=DATA/f'worldgen/structure/{n}.json';data=json.loads(path.read_bytes());data['biomes']=list(dict.fromkeys(data['biomes']+[rid(k) for k in extra]));write(path,data)
+    tag=DATA/'tags/worldgen/structure/expedition_ruins.json';d=json.loads(tag.read_bytes())
+    if rid('era_volcano') not in d['values']:d['values'].append(rid('era_volcano'))
+    write(tag,d)
+if __name__=='__main__':generate()
+

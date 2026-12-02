@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dinoworld:block/dna_analyzer"
+    },
+    "facing=east": {
+      "model": "dinoworld:block/dna_analyzer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dinoworld:block/dna_analyzer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dinoworld:block/dna_analyzer",
+      "y": 270
+    }
+  }
+}

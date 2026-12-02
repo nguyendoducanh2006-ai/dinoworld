@@ -1,0 +1,304 @@
+{
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
+  "textures": {
+    "particle": "dinoworld:block/reinforced_glass_pane",
+    "tex": "dinoworld:block/reinforced_glass_pane"
+  },
+  "children": {
+    "frame": {
+      "parent": "minecraft:block/block",
+      "render_type": "minecraft:cutout",
+      "textures": {
+        "tex": "dinoworld:block/reinforced_glass_pane"
+      },
+      "elements": [
+        {
+          "from": [
+            7.0,
+            0.0,
+            0.0
+          ],
+          "to": [
+            9.0,
+            1.4,
+            7.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            }
+          }
+        },
+        {
+          "from": [
+            7.0,
+            14.6,
+            0.0
+          ],
+          "to": [
+            9.0,
+            16.0,
+            7.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            }
+          }
+        },
+        {
+          "from": [
+            7.0,
+            1.4,
+            0.0
+          ],
+          "to": [
+            9.0,
+            14.6,
+            1.1
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                0.0,
+                0.0,
+                4.0,
+                4.0
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "glass": {
+      "parent": "minecraft:block/block",
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "tex": "dinoworld:block/reinforced_glass_pane"
+      },
+      "elements": [
+        {
+          "from": [
+            7.35,
+            1.4,
+            1.1
+          ],
+          "to": [
+            8.65,
+            14.6,
+            7.2
+          ],
+          "faces": {
+            "north": {
+              "texture": "#tex",
+              "uv": [
+                4.0,
+                0.0,
+                8.0,
+                4.0
+              ]
+            },
+            "south": {
+              "texture": "#tex",
+              "uv": [
+                4.0,
+                0.0,
+                8.0,
+                4.0
+              ]
+            },
+            "east": {
+              "texture": "#tex",
+              "uv": [
+                4.0,
+                0.0,
+                8.0,
+                4.0
+              ]
+            },
+            "west": {
+              "texture": "#tex",
+              "uv": [
+                4.0,
+                0.0,
+                8.0,
+                4.0
+              ]
+            },
+            "up": {
+              "texture": "#tex",
+              "uv": [
+                4.0,
+                0.0,
+                8.0,
+                4.0
+              ]
+            },
+            "down": {
+              "texture": "#tex",
+              "uv": [
+                4.0,
+                0.0,
+                8.0,
+                4.0
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  "item_render_order": [
+    "frame",
+    "glass"
+  ]
+}

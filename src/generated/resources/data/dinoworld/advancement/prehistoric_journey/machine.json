@@ -1,0 +1,30 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.machine"
+    },
+    "description": {
+      "translate": "adv.dinoworld.machine.desc"
+    },
+    "icon": {
+      "id": "dinoworld:time_machine"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinoworld:time_machine"
+          }
+        ]
+      }
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey"
+}

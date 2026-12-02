@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.thylacine.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.thylacine.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

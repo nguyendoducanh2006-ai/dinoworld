@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.glyptodon.walk": {
+      "blocks_per_second": 0.55
+    },
+    "animation.glyptodon.run": {
+      "blocks_per_second": 1.2
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "dinoworld:auto_sliding_door",
+    "dinoworld:modern_glass_door",
+    "dinoworld:containment_blast_door",
+    "dinoworld:quarantine_lab_door"
+  ]
+}

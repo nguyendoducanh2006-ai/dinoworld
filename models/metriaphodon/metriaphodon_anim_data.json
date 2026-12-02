@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.metriaphodon.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.metriaphodon.fly": {
+      "blocks_per_second": 4.6
+    },
+    "animation.metriaphodon.fly_fast": {
+      "blocks_per_second": 7.2
+    }
+  }
+}

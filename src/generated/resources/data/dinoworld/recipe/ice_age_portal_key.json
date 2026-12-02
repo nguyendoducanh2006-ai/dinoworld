@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "QGQ",
+    "FEF",
+    "QRQ"
+  ],
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "G": {
+      "item": "dinoworld:ancient_glacier_ice"
+    },
+    "F": {
+      "item": "dinoworld:ice_age_fossil"
+    },
+    "E": {
+      "item": "minecraft:ender_eye"
+    },
+    "R": {
+      "item": "dinoworld:glacial_relic"
+    }
+  },
+  "result": {
+    "id": "dinoworld:ice_age_portal_key",
+    "count": 1
+  }
+}

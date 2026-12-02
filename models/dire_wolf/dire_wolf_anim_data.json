@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.dire_wolf.walk": {
+      "blocks_per_second": 1.15
+    },
+    "animation.dire_wolf.run": {
+      "blocks_per_second": 4.4
+    }
+  }
+}

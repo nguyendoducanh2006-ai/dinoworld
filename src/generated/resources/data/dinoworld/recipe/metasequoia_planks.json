@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:metasequoia_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:metasequoia_planks",
+    "count": 4
+  }
+}

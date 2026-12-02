@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.mammotherium.walk": {
+      "blocks_per_second": 0.8
+    },
+    "animation.mammotherium.run": {
+      "blocks_per_second": 2.6
+    },
+    "animation.mammotherium.charge": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

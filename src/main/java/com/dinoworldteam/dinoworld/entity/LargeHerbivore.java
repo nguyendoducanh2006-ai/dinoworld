@@ -9,11 +9,9 @@ import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.level.Level;
 
-public final class LargeHerbivore extends Dinosaur {
+public final class LargeHerbivore extends PrehistoricLandEntity {
     public LargeHerbivore(EntityType<? extends Dinosaur> type, Level level, Species species) {
         super(type, level, species);
-        goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.1, false));
-        targetSelector.addGoal(1, new HurtByTargetGoal(this));
         goalSelector.addGoal(4, new FollowHerd());
     }
 

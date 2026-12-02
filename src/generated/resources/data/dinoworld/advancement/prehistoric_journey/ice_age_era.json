@@ -1,0 +1,26 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.ice_age_era"
+    },
+    "description": {
+      "translate": "adv.dinoworld.ice_age_era.desc"
+    },
+    "icon": {
+      "id": "dinoworld:ice_age_portal_key"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "dinoworld:ice_age_era"
+      }
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/dinosaur_era"
+}

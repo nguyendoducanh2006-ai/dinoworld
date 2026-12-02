@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "dinoworld:ruined_aviary_biodome",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 13,
+    "salt": 64628
+  }
+}

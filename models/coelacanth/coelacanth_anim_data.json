@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.coelacanth.swim": {
+      "blocks_per_second": 1.4
+    },
+    "animation.coelacanth.swim_fast": {
+      "blocks_per_second": 2.8
+    }
+  }
+}

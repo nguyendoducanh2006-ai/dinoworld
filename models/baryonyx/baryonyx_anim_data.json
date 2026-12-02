@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.baryonyx.walk": {
+      "blocks_per_second": 0.95
+    },
+    "animation.baryonyx.run": {
+      "blocks_per_second": 2.7
+    }
+  }
+}

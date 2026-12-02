@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "dinoworld:block/mesozoic_fossil_ore"
+  }
+}

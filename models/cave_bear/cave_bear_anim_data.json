@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.cave_bear.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.cave_bear.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

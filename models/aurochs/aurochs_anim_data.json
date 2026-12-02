@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.aurochs.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.aurochs.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.dimorphodon.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.dimorphodon.fly": {
+      "blocks_per_second": 4.6
+    },
+    "animation.dimorphodon.fly_fast": {
+      "blocks_per_second": 7.2
+    }
+  }
+}

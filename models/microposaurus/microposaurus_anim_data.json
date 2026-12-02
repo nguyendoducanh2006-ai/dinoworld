@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.microposaurus.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.microposaurus.run": {
+      "blocks_per_second": 1.8
+    },
+    "animation.microposaurus.swim": {
+      "blocks_per_second": 2.5
+    }
+  }
+}

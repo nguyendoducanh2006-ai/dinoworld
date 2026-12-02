@@ -1,0 +1,26 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.dinosaur_era"
+    },
+    "description": {
+      "translate": "adv.dinoworld.dinosaur_era.desc"
+    },
+    "icon": {
+      "id": "dinoworld:mesozoic_portal_key"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "dinoworld:dinosaur_era"
+      }
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/machine"
+}

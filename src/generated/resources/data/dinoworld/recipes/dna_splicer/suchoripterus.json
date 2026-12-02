@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:suchomimus_dna",
+    "dinoworld:dsungaripterus_dna"
+  ],
+  "result": "dinoworld:suchoripterus_embryo",
+  "tier": "legendary"
+}

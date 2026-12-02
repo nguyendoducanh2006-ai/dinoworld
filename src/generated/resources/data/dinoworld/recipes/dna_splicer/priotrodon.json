@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:prionosuchus_dna",
+    "dinoworld:dimetrodon_dna"
+  ],
+  "result": "dinoworld:priotrodon_embryo",
+  "tier": "legendary"
+}

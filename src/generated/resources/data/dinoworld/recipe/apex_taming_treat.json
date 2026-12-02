@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MNG",
+    "ESE",
+    "GDM"
+  ],
+  "key": {
+    "M": {
+      "item": "dinoworld:mesozoic_relic"
+    },
+    "N": {
+      "item": "minecraft:netherite_block"
+    },
+    "G": {
+      "item": "dinoworld:glacial_relic"
+    },
+    "E": {
+      "item": "minecraft:golden_apple"
+    },
+    "S": {
+      "item": "minecraft:nether_star"
+    },
+    "D": {
+      "item": "minecraft:diamond_block"
+    }
+  },
+  "result": {
+    "id": "dinoworld:apex_taming_treat",
+    "count": 1
+  }
+}

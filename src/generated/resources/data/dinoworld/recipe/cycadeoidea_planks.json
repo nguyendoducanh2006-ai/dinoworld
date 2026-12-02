@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:cycadeoidea_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:cycadeoidea_planks",
+    "count": 4
+  }
+}

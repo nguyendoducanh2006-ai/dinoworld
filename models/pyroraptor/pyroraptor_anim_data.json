@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.pyroraptor.walk": {
+      "blocks_per_second": 1.0
+    },
+    "animation.pyroraptor.run": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

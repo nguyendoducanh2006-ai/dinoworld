@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DED",
+    " G ",
+    "DED"
+  ],
+  "key": {
+    "D": {
+      "item": "dinoworld:tranq_dart"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "G": {
+      "item": "minecraft:glowstone_dust"
+    }
+  },
+  "result": {
+    "id": "dinoworld:apex_tranq_dart",
+    "count": 4
+  }
+}

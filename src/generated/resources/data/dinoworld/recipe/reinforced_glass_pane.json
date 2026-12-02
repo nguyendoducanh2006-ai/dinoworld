@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "RGR",
+    "RGR"
+  ],
+  "key": {
+    "R": {
+      "item": "dinoworld:reinforced_observation_glass"
+    },
+    "G": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "result": {
+    "id": "dinoworld:reinforced_glass_pane",
+    "count": 16
+  }
+}

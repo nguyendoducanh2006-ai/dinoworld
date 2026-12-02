@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:pachyrhinosaurus_dna",
+    "dinoworld:megalosaurus_dna"
+  ],
+  "result": "dinoworld:pachygalosaurus_embryo",
+  "tier": "tournament_hybrid"
+}

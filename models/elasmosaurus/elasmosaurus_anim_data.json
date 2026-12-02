@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.elasmosaurus.swim": {
+      "blocks_per_second": 2.0
+    },
+    "animation.elasmosaurus.swim_fast": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

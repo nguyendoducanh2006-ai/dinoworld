@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:podocarpus_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:podocarpus_planks",
+    "count": 4
+  }
+}

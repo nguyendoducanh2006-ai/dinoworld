@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.monostegotops.walk": {
+      "blocks_per_second": 0.75
+    },
+    "animation.monostegotops.run": {
+      "blocks_per_second": 2.4
+    },
+    "animation.monostegotops.charge": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

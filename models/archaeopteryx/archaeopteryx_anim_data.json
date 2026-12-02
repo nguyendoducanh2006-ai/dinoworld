@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.archaeopteryx.walk": {
+      "blocks_per_second": 0.8
+    },
+    "animation.archaeopteryx.fly": {
+      "blocks_per_second": 4.0
+    },
+    "animation.archaeopteryx.fly_fast": {
+      "blocks_per_second": 6.4
+    }
+  }
+}

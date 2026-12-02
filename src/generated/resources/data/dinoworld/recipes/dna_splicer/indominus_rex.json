@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:t_rex_dna",
+    "dinoworld:velociraptor_dna"
+  ],
+  "result": "dinoworld:indominus_rex_embryo",
+  "tier": "legendary"
+}

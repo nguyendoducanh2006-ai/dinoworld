@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.protoceratops.walk": {
+      "blocks_per_second": 0.65
+    },
+    "animation.protoceratops.run": {
+      "blocks_per_second": 1.9
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.redtail_catfish.swim": {
+      "blocks_per_second": 1.6
+    },
+    "animation.redtail_catfish.swim_fast": {
+      "blocks_per_second": 3.6
+    }
+  }
+}

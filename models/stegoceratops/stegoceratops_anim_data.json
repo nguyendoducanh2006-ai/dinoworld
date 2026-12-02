@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.stegoceratops.walk": {
+      "blocks_per_second": 0.65
+    },
+    "animation.stegoceratops.run": {
+      "blocks_per_second": 2.0
+    },
+    "animation.stegoceratops.ram_charge": {
+      "blocks_per_second": 3.5
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_inscribed_stone",
+          "weight": 15
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:prehistoric_plant_fossil",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ice_age_fossil",
+          "weight": 26
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone",
+          "weight": 10
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone_meal",
+          "weight": 8
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ice_age_bone",
+          "weight": 16
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:glacial_relic",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:frozen_meat",
+          "weight": 12
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:beef",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:porkchop",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:mutton",
+          "weight": 3
+        }
+      ]
+    }
+  ]
+}

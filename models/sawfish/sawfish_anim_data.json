@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.sawfish.swim": {
+      "blocks_per_second": 1.8
+    },
+    "animation.sawfish.swim_fast": {
+      "blocks_per_second": 4.0
+    }
+  }
+}

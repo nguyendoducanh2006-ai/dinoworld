@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:ankylosaurus_dna",
+    "dinoworld:diplodocus_dna"
+  ],
+  "result": "dinoworld:ankylodocus_embryo",
+  "tier": "super_rare"
+}

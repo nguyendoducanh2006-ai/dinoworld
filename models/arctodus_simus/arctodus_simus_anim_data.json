@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.arctodus_simus.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.arctodus_simus.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.paraceratherium.walk": {
+      "blocks_per_second": 0.8
+    },
+    "animation.paraceratherium.run": {
+      "blocks_per_second": 2.6
+    },
+    "animation.paraceratherium.charge": {
+      "blocks_per_second": 3.8
+    }
+  }
+}

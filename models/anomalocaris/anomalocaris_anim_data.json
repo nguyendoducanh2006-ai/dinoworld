@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.anomalocaris.swim": {
+      "blocks_per_second": 2.2
+    },
+    "animation.anomalocaris.swim_fast": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

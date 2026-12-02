@@ -1,0 +1,24 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.decode"
+    },
+    "description": {
+      "translate": "adv.dinoworld.decode.desc"
+    },
+    "icon": {
+      "id": "dinoworld:archaeology_analyzer"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey/excavate"
+}

@@ -1,0 +1,597 @@
+package com.dinoworldteam.dinoworld.test;
+
+import com.dinoworldteam.dinoworld.registry.DinoRegistry;
+import net.minecraft.core.registries.Registries;
+import java.util.stream.Collectors;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.*;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.phys.*;
+import net.neoforged.neoforge.gametest.*;
+
+@GameTestHolder("dinoworld")
+@PrefixGameTestTemplate(false)
+public class SpeciesGameTests {
+    @GameTest(template="empty")
+    public static void createSpeciesAndSpliceParents(GameTestHelper test){
+        var byId=DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e->e.species().id(),e->e));
+        test.assertTrue(byId.size()==127,"Expected 127 species");
+        var player=test.makeMockPlayer(GameType.SURVIVAL);
+        var pos=test.absolutePos(new BlockPos(0,1,0));
+        var state=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("hybrid_splicing_chamber")).defaultBlockState();
+        test.getLevel().setBlockAndUpdate(pos,state);
+        var era=com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(SpeciesGameTests.class.getResourceAsStream("/dinoworld/era_spawns.json"))).getAsJsonObject();
+        state.getBlock().setPlacedBy(test.getLevel(),pos,state,player,state.getBlock().asItem().getDefaultInstance());
+        var upper=test.getLevel().getBlockState(pos.above());
+        test.assertTrue(upper.is(state.getBlock()),"Chamber upper half");
+        int hybrids=0;
+        for(var entry:byId.values()){
+            var species=entry.species();
+            var animal=entry.type().get().create(test.getLevel());
+            test.assertTrue(animal!=null && animal.getMaxHealth()==species.maxHealth(),"Attributes for "+species.id());
+            animal.hatch();test.assertTrue(animal.skin().equals("juvenile"),"Juvenile "+species.id());
+            CompoundTag nbt=new CompoundTag();
+            animal.saveWithoutId(nbt);nbt.putBoolean("Skeleton",true);animal.load(nbt);
+            test.assertTrue(animal.skin().equals("skeleton") && animal.isNoAi(),"Museum "+species.id());
+            var biomes=test.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+            var actual=new java.util.HashSet<String>();
+            biomes.entrySet().forEach(b->{
+                if(b.getValue().getMobSettings().getMobs(entry.type().get().getCategory()).unwrap().stream()
+                        .anyMatch(spawn->spawn.type==entry.type().get()))actual.add(b.getKey().location().toString());
+            });
+            var expected=new java.util.HashSet<>(species.spawnBiomes());era.getAsJsonArray(species.id()).forEach(b->expected.add("dinoworld:"+b.getAsString()));
+            test.assertTrue(actual.equals(expected),"Spawn biomes for "+species.id()+": "+actual);
+            if(species.hybrid()==null)continue;
+            hybrids++;
+            player.getInventory().clearContent();
+            var parents=species.hybrid().parents();
+            player.getInventory().setItem(5,new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD));
+            player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(byId.get(parents.getLast()).dna().get()));
+            player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(byId.get(parents.getFirst()).dna().get()));
+            (hybrids%2==0?state:upper).useItemOn(player.getMainHandItem(),test.getLevel(),player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));
+            test.assertTrue(player.getInventory().contains(new ItemStack(entry.embryo().get())),"Recipe for "+species.id());
+        }
+        test.assertTrue(hybrids==18,"Expected 18 hybrid recipes");
+        long overworldExtant = byId.values().stream().filter(e -> !e.species().spawnBiomes().isEmpty()).count();
+        test.assertTrue(overworldExtant == 11, "Expected exactly 11 extant living species in Overworld, got " + overworldExtant);
+        test.assertTrue(byId.get("t_rex").species().spawnBiomes().isEmpty()
+                        && byId.get("triceratops").species().spawnBiomes().isEmpty()
+                        && byId.get("woolly_mammoth").species().spawnBiomes().isEmpty(),
+                "Extinct species must not spawn wild in Overworld");
+        test.assertTrue(!byId.get("javan_rhinoceros").species().spawnBiomes().isEmpty()
+                        && !byId.get("coelacanth").species().spawnBiomes().isEmpty()
+                        && !byId.get("hammerhead_shark").species().spawnBiomes().isEmpty()
+                        && !byId.get("alligator_gar").species().spawnBiomes().isEmpty()
+                        && !byId.get("arapaima").species().spawnBiomes().isEmpty(),
+                "Living extant species must spawn wild in Overworld");
+        var eraBiomeReg = test.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
+        for (String eraId : java.util.List.of("fern_forest", "cycad_lowlands", "glacial_taiga")) {
+            var eb = eraBiomeReg.get(com.dinoworldteam.dinoworld.DinoWorld.id(eraId));
+            test.assertTrue(eb != null && eb.getMobSettings().getCreatureProbability() >= 0.25f,
+                    "Expected boosted creature spawn probability in dinoworld:" + eraId);
+            boolean hasBoosted = eb.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap()
+                    .stream().anyMatch(sd -> sd.getWeight().asInt() >= 14);
+            test.assertTrue(hasBoosted, "Expected boosted spawn weight >= 14 in dinoworld:" + eraId);
+        }
+        var tab=DinoRegistry.TAB.get();
+        test.assertTrue(tab.hasSearchBar(),"DinoWorld creative tab must have search bar");
+        test.assertTrue(!tab.getIconItem().isEmpty(),"DinoWorld creative tab icon");
+        tab.buildContents(new net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters(test.getLevel().enabledFeatures(),true,test.getLevel().registryAccess()));
+        var expectedItems=net.minecraft.core.registries.BuiltInRegistries.ITEM.entrySet().stream()
+                .filter(e->e.getKey().location().getNamespace().equals(com.dinoworldteam.dinoworld.DinoWorld.ID))
+                .map(java.util.Map.Entry::getValue).collect(Collectors.toSet());
+        var displayedItems=tab.getDisplayItems().stream().map(ItemStack::getItem).collect(Collectors.toSet());
+        test.assertTrue(displayedItems.equals(expectedItems) && tab.getDisplayItems().size()==expectedItems.size(),
+                "Creative tab mismatch: displayed="+tab.getDisplayItems().size()+", unique="+displayedItems.size()+", expected="+expectedItems.size());
+        for(var mId:java.util.List.of("dna_analyzer","archaeology_analyzer","egg_incubator","dna_splicer","hybrid_splicing_chamber","food_synthesizer","feeder","time_machine")){
+            var blk=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id(mId));
+            test.assertTrue(blk.defaultBlockState().hasProperty(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING),"Missing FACING on "+mId);
+        }
+        var chamberPos=pos.east(2);
+        var eastChamber=state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,Direction.EAST);
+        test.getLevel().setBlockAndUpdate(chamberPos,eastChamber);
+        state.getBlock().setPlacedBy(test.getLevel(),chamberPos,eastChamber,player,state.getBlock().asItem().getDefaultInstance());
+        var eastUpper=test.getLevel().getBlockState(chamberPos.above());
+        test.assertTrue(eastUpper.is(state.getBlock()) && eastUpper.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)==Direction.EAST,"HybridChamber upper half must preserve FACING");
+        var guideIds=new java.util.HashSet<String>();
+        for(var ge:com.dinoworldteam.dinoworld.gameplay.GuidebookData.entries()){
+            for(var gid:ge.items()){
+                var loc=gid.contains(":")?net.minecraft.resources.ResourceLocation.parse(gid):com.dinoworldteam.dinoworld.DinoWorld.id(gid);
+                test.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(loc),"Unknown guidebook item "+gid);
+                if(loc.getNamespace().equals(com.dinoworldteam.dinoworld.DinoWorld.ID))guideIds.add(loc.getPath());
+            }
+        }
+        var expectedNames=expectedItems.stream().map(i->net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(i).getPath()).collect(Collectors.toSet());
+        test.assertTrue(guideIds.equals(expectedNames),"Guidebook missing items: "+expectedNames.stream().filter(x->!guideIds.contains(x)).toList());
+        test.assertTrue(test.getLevel().getRecipeManager().byKey(com.dinoworldteam.dinoworld.DinoWorld.id("guidebook")).isPresent(),"Missing guidebook crafting recipe");
+        verifyRecipesAndGuis(test,byId);
+        test.succeed();
+    }
+
+    private static void verifyRecipesAndGuis(GameTestHelper test, java.util.Map<String, DinoRegistry.Entry> byId) {
+        var world=test.getLevel();
+        var player=test.makeMockServerPlayerInLevel();
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.Expansion.LAB_MENU.get()!=null,"Missing LAB_MENU registration");
+
+        // Verify all 20 non-plank, non-guidebook crafting recipes are 3x3 ShapedRecipe with 6..9 non-empty ingredients
+        int harderRecipes=0;
+        for(var holder:world.getRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING)){
+            if(!holder.id().getNamespace().equals(com.dinoworldteam.dinoworld.DinoWorld.ID))continue;
+            String path=holder.id().getPath();
+            if(path.endsWith("_planks")||path.equals("guidebook"))continue;
+            harderRecipes++;
+            test.assertTrue(holder.value() instanceof net.minecraft.world.item.crafting.ShapedRecipe,
+                    "Expected ShapedRecipe for "+path);
+            int itemCount=(int)holder.value().getIngredients().stream().filter(i->!i.isEmpty()).count();
+            test.assertTrue(itemCount>=6 && itemCount<=9,
+                    "Expected 6..9 ingredients in "+path+", got "+itemCount);
+        }
+        test.assertTrue(harderRecipes==37,"Expected 37 harder crafting recipes, got "+harderRecipes);
+
+        // 1) DNA Analyzer GUI BlockEntity ticking (fossil -> DNA, natural DNA + Egg -> Embryo)
+        var workPos=test.absolutePos(new BlockPos(2,2,0));
+        world.setBlockAndUpdate(workPos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("dna_analyzer")).defaultBlockState());
+        var dnaLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
+        test.assertTrue(dnaLab!=null,"Expected LabStorage on dna_analyzer");
+        dnaLab.setItem(0,new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil")));
+        for(int i=0;i<60;i++)dnaLab.tick(world);
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.LabStorage.isNaturalDna(dnaLab.getItem(2)),"DNA Analyzer GUI tick should output natural DNA");
+        dnaLab.clearContent();
+        dnaLab.setItem(0,new ItemStack(byId.get("dodo").dna().get()));
+        dnaLab.setItem(1,new ItemStack(net.minecraft.world.item.Items.EGG));
+        for(int i=0;i<60;i++)dnaLab.tick(world);
+        test.assertTrue(dnaLab.getItem(2).is(byId.get("dodo").embryo().get()),"DNA Analyzer GUI tick should combine DNA+Egg into Embryo");
+
+        // 2) Archaeology Analyzer GUI BlockEntity ticking (plant fossil -> plant)
+        world.setBlockAndUpdate(workPos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("archaeology_analyzer")).defaultBlockState());
+        var archLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
+        test.assertTrue(archLab!=null,"Expected LabStorage on archaeology_analyzer");
+        archLab.setItem(0,new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("prehistoric_plant_fossil")));
+        for(int i=0;i<50;i++)archLab.tick(world);
+        test.assertTrue(!archLab.getItem(1).isEmpty(),"Archaeology Analyzer GUI tick should restore a prehistoric plant");
+
+        // 3) Hybrid Splicing Chamber GUI BlockEntity ticking (LOWER only + T. rex + Raptor + Amethyst -> Indominus)
+        var chamberBlock=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("hybrid_splicing_chamber"));
+        var lowerState=chamberBlock.defaultBlockState();
+        world.setBlockAndUpdate(workPos,lowerState);
+        chamberBlock.setPlacedBy(world,workPos,lowerState,player,ItemStack.EMPTY);
+        test.assertTrue(world.getBlockEntity(workPos.above())==null,"Hybrid Chamber upper half should not allocate a second LabStorage");
+        var hybLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
+        test.assertTrue(hybLab!=null,"Expected LabStorage on hybrid_splicing_chamber lower half");
+        hybLab.setItem(0,new ItemStack(byId.get("t_rex").dna().get()));
+        hybLab.setItem(1,new ItemStack(byId.get("velociraptor").dna().get()));
+        hybLab.setItem(2,new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD));
+        for(int i=0;i<100;i++)hybLab.tick(world);
+        test.assertTrue(hybLab.getItem(3).is(byId.get("indominus_rex").embryo().get()),"Hybrid Chamber GUI tick should produce Indominus rex embryo");
+        world.removeBlock(workPos.above(),false);
+
+        // 4) Food Synthesizer GUI BlockEntity ticking (2x beef -> carnivore_ration)
+        world.setBlockAndUpdate(workPos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("food_synthesizer")).defaultBlockState());
+        var foodLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
+        test.assertTrue(foodLab!=null,"Expected LabStorage on food_synthesizer");
+        foodLab.setItem(0,new ItemStack(net.minecraft.world.item.Items.BEEF,2));
+        for(int i=0;i<40;i++)foodLab.tick(world);
+        test.assertTrue(foodLab.getItem(2).is(com.dinoworldteam.dinoworld.gameplay.Expansion.item("carnivore_ration")),"Food Synthesizer GUI tick should output carnivore_ration");
+
+        // 5) Automatic Feeder 6-slot helper check (Slot 2 non-zero works alongside Slot 0)
+        world.setBlockAndUpdate(workPos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("feeder")).defaultBlockState());
+        var feederLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
+        feederLab.setItem(2,new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("herbivore_ration")));
+        var trike=byId.get("triceratops").species();
+        test.assertTrue(feederLab.hasFoodFor(trike) && feederLab.consumeFoodFor(trike)==45 && feederLab.getItem(2).isEmpty(),"Feeder multi-slot GUI helper must feed from slot 2");
+
+        // 6) Time Machine LabMenu + Ignite button (buttonId = 0) places portal above machine
+        world.removeBlock(workPos.above(),false);
+        world.removeBlock(workPos.above(2),false);
+        world.setBlockAndUpdate(workPos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("time_machine")).defaultBlockState());
+        var timeLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
+        test.assertTrue(timeLab!=null,"Expected LabStorage on time_machine");
+        timeLab.setItem(0,new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_portal_key")));
+        var timeMenu=(com.dinoworldteam.dinoworld.gameplay.LabMenu)timeLab.createMenu(1,player.getInventory(),player);
+        test.assertTrue(timeMenu.clickMenuButton(player,0),"Time Machine Ignite button should open portal above machine");
+        var gateLo=world.getBlockState(workPos.above());
+        var gateHi=world.getBlockState(workPos.above(2));
+        var gateBlock=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("mesozoic_gate"));
+        test.assertTrue(gateLo.is(gateBlock) && gateHi.is(gateBlock)
+                && gateLo.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
+                && gateHi.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
+                && gateLo.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)==net.minecraft.core.Direction.NORTH
+                && gateHi.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)==net.minecraft.core.Direction.NORTH,
+                "Expected 2-half directional mesozoic_gate above time_machine");
+        world.removeBlock(workPos,false);
+        test.assertTrue(world.isEmptyBlock(workPos.above()) && world.isEmptyBlock(workPos.above(2)),
+                "Removing time_machine must cleanly collapse both halves of the portal");
+        verifyScannerAndGear(test, byId);
+    }
+
+    private static void verifyScannerAndGear(GameTestHelper test, java.util.Map<String, DinoRegistry.Entry> byId) {
+        var world = test.getLevel();
+        var player = test.makeMockServerPlayerInLevel();
+        var scannerItem = com.dinoworldteam.dinoworld.gameplay.Expansion.item("field_scanner_book");
+        test.assertTrue(scannerItem instanceof com.dinoworldteam.dinoworld.gameplay.FieldScannerItem,
+                "field_scanner_book must use FieldScannerItem");
+
+        var rex = byId.get("t_rex").type().get().create(world);
+        test.assertTrue(rex != null, "Expected test t_rex");
+        var anchor = test.absolutePos(new BlockPos(2, 2, 2));
+        player.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5);
+        world.getEntitiesOfClass(com.dinoworldteam.dinoworld.entity.Dinosaur.class, player.getBoundingBox().inflate(8.0))
+                .forEach(net.minecraft.world.entity.Entity::discard);
+        rex.setPos(anchor.getX() + 1.5, anchor.getY(), anchor.getZ() + 0.5);
+        world.addFreshEntity(rex);
+
+        // 1) Normal air right-click -> 48m Bio-Radar applies Glowing
+        player.setShiftKeyDown(false);
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(scannerItem));
+        scannerItem.use(world, player, InteractionHand.MAIN_HAND);
+        test.assertTrue(rex.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING),
+                "FieldScannerItem radar pulse must highlight nearby dinosaur with Glowing");
+
+        // 2) Shift + right-click air -> 3-page Expedition Log
+        player.setShiftKeyDown(true);
+        scannerItem.use(world, player, InteractionHand.MAIN_HAND);
+        player.setShiftKeyDown(false);
+        var logBook = player.getMainHandItem().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+        test.assertTrue(logBook != null && logBook.pages().size() == 3,
+                "Expected 3-page Expedition Log on Shift-use");
+
+        // 3) Creature dossier scan -> 4 pages including Taming & Care Guide
+        com.dinoworldteam.dinoworld.gameplay.Care.scan(rex, player, InteractionHand.MAIN_HAND);
+        var dinoBook = player.getMainHandItem().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+        test.assertTrue(dinoBook != null && dinoBook.pages().size() == 4,
+                "Expected 4-page Dossier with Taming Guide");
+
+        // 4) Era Boss scan -> 2-page Tactical Dossier
+        var boss = com.dinoworldteam.dinoworld.gameplay.TimeTravel.TYRANT.get().create(world);
+        test.assertTrue(boss != null, "Expected test EraBoss");
+        com.dinoworldteam.dinoworld.gameplay.FieldScannerItem.scanBoss(boss, player, InteractionHand.MAIN_HAND);
+        var bossBook = player.getMainHandItem().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
+        test.assertTrue(bossBook != null && bossBook.pages().size() == 2,
+                "Expected 2-page Boss Tactical Dossier");
+
+        rex.discard();
+        boss.discard();
+        verifyGrowthAndFriendliness(test, byId, player);
+    }
+
+    private static void verifyGrowthAndFriendliness(GameTestHelper test, java.util.Map<String, DinoRegistry.Entry> byId,
+                                                    net.minecraft.server.level.ServerPlayer player) {
+        var world = test.getLevel();
+        var growthItem = com.dinoworldteam.dinoworld.gameplay.Expansion.item("growth_serum");
+        var stuntItem = com.dinoworldteam.dinoworld.gameplay.Expansion.item("stunt_elixir");
+        test.assertTrue(growthItem != net.minecraft.world.item.Items.AIR && stuntItem != net.minecraft.world.item.Items.AIR,
+                "Missing growth_serum or stunt_elixir");
+
+        var dino = byId.get("triceratops").type().get().create(world);
+        test.assertTrue(dino != null, "Expected triceratops for growth test");
+        var anchor = test.absolutePos(new BlockPos(3, 2, 2));
+        dino.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5);
+        world.addFreshEntity(dino);
+
+        // 1) Hatching -> starts tiny (0% growth, 0.35x scale, 75 friendliness)
+        dino.hatch();
+        dino.bond(player);
+        test.assertTrue(dino.growth() == 0 && Math.abs(dino.growthScale() - 0.35f) < 0.01f
+                && dino.friendliness() == 75 && dino.isBaby() && dino.skin().equals("juvenile"),
+                "Hatching must initialize continuous growth & friendliness");
+
+        // 2) Growth serum -> accelerates growth (+34) and reduces friendliness (-20)
+        dino.applyGrowthSerum(player);
+        test.assertTrue(dino.growth() == 34 && dino.growthScale() > 0.5f && dino.friendliness() == 55,
+                "First growth serum should boost to 34% and lower friendliness to 55");
+        dino.applyGrowthSerum(player);
+        dino.applyGrowthSerum(player);
+        test.assertTrue(dino.growth() == 100 && !dino.isBaby() && dino.friendliness() == 15,
+                "Three growth serums should reach 100% maturity and 15 friendliness");
+
+        // 3) Feeding recovers friendliness
+        com.dinoworldteam.dinoworld.gameplay.Care.feed(dino, 45, false);
+        test.assertTrue(dino.friendliness() == 30 && dino.hunger() == 100,
+                "Feeding should restore hunger & recover +15 friendliness");
+
+        // 4) Stunt elixir -> shrinks & pauses natural maturation
+        dino.applyStuntElixir(player);
+        test.assertTrue(dino.stunted() && dino.growth() == 70, "Stunt elixir should reduce growth to 70% and freeze");
+        int frozenGrowth = dino.growth();
+        dino.aiStep();
+        test.assertTrue(dino.growth() == frozenGrowth, "Stunted dinosaur must not grow on aiStep");
+
+        // 5) Very low friendliness -> turns hostile to owner & suffers 1.5x stress damage
+        dino.setFriendliness(10);
+        test.assertTrue(!dino.isAlliedTo(player), "Friendliness <20 must turn hostile against owner");
+        float beforeHp = dino.getHealth();
+        dino.hurt(world.damageSources().generic(), 4.0f);
+        test.assertTrue(Math.abs((beforeHp - dino.getHealth()) - 6.0f) < 0.1f,
+                "Friendliness <25 must take 1.5x stress damage");
+
+        dino.discard();
+    }
+
+    @GameTest(template="empty")
+    public static void verifySaddleAndRiding(GameTestHelper test) {
+        var world = test.getLevel();
+        var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
+
+        long rideableCount = byId.values().stream().filter(e -> e.species().canRide()).count();
+        test.assertTrue(rideableCount == 85, "Expected 85 rideable large species, got " + rideableCount);
+        for (String large : java.util.List.of("t_rex", "brachiosaurus", "quetzalcoatlus", "mosasaurus", "indoraptor", "triceratops")) {
+            test.assertTrue(byId.get(large).species().canRide(), large + " must be rideable");
+        }
+        for (String small : java.util.List.of("dodo", "compsognathus", "velociraptor", "trilobite")) {
+            test.assertTrue(!byId.get(small).species().canRide(), small + " must NOT be rideable");
+        }
+
+        var saddleItem = com.dinoworldteam.dinoworld.gameplay.Expansion.item("dino_saddle");
+        test.assertTrue(saddleItem != net.minecraft.world.item.Items.AIR, "Missing dinoworld:dino_saddle");
+
+        var owner = test.makeMockServerPlayerInLevel();
+        var stranger = test.makeMockServerPlayerInLevel();
+        var anchor = test.absolutePos(new BlockPos(2, 2, 2));
+        owner.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5);
+        stranger.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 1.5);
+
+        // Small species reject saddle even when tamed and grown
+        var dodo = byId.get("dodo").type().get().create(world);
+        test.assertTrue(dodo != null, "Expected dodo");
+        dodo.setPos(anchor.getX() + 1.5, anchor.getY(), anchor.getZ() + 0.5);
+        world.addFreshEntity(dodo);
+        dodo.bond(owner);
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(saddleItem));
+        owner.interactOn(dodo, InteractionHand.MAIN_HAND);
+        test.assertTrue(!dodo.saddled() && !dodo.canMountBy(owner), "Small species must not accept saddle or mount");
+        dodo.discard();
+
+        // Giant t_rex lifecycle & owner-only riding
+        var rex = byId.get("t_rex").type().get().create(world);
+        test.assertTrue(rex != null, "Expected t_rex");
+        rex.setPos(anchor.getX() + 1.5, anchor.getY(), anchor.getZ() + 0.5);
+        world.addFreshEntity(rex);
+        rex.hatch();
+        rex.bond(owner);
+
+        // 1) Baby (<80% growth) rejects saddle and mounting
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(saddleItem));
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(!rex.saddled(), "Baby t_rex must reject saddle");
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(owner.getVehicle() == null, "Baby t_rex must reject mounting");
+
+        // Grow to adult & restore healthy friendliness
+        rex.applyGrowthSerum(owner);
+        rex.applyGrowthSerum(owner);
+        rex.applyGrowthSerum(owner);
+        rex.setFriendliness(75);
+        test.assertTrue(rex.isRideableAdult(), "Grown t_rex should be rideable adult");
+
+        // 2) Untamed stranger cannot saddle & owner cannot mount without saddle
+        stranger.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(saddleItem));
+        stranger.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(!rex.saddled(), "Non-owner must not saddle owned dinosaur");
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(owner.getVehicle() == null, "Cannot mount without a saddle equipped");
+
+        // 3) Owner equips dinoworld:dino_saddle
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(saddleItem));
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(rex.saddled() && rex.saddleItemId().equals("dinoworld:dino_saddle"),
+                "Owner must be able to equip dinoworld:dino_saddle");
+
+        // 4) Low friendliness (<25) refuses mount; stranger also refused
+        rex.setFriendliness(20);
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(owner.getVehicle() == null, "Friendliness <25 must refuse mounting");
+
+        rex.setFriendliness(75);
+        stranger.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        stranger.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(stranger.getVehicle() == null, "Non-owner must never mount");
+
+        // 5) Owner mounts cleanly & controls mount
+        owner.setShiftKeyDown(false);
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(owner.getVehicle() == rex && rex.getControllingPassenger() == owner,
+                "Owner must mount saddled adult t_rex and become controlling passenger");
+
+        // 6) Friendliness dropping below 20 auto-ejects rider on aiStep
+        rex.setFriendliness(15);
+        rex.aiStep();
+        test.assertTrue(owner.getVehicle() == null && !rex.isVehicle(),
+                "Friendliness <20 must auto-eject rider");
+
+        // 7) Shift + Shears removes saddle and drops exact saddle item
+        owner.setShiftKeyDown(true);
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.SHEARS));
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        owner.setShiftKeyDown(false);
+        test.assertTrue(!rex.saddled(), "Shift+Shears must remove saddle");
+        var drops = world.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class, rex.getBoundingBox().inflate(3.0));
+        test.assertTrue(drops.stream().anyMatch(d -> d.getItem().is(saddleItem)),
+                "Shift+Shears must drop dinoworld:dino_saddle");
+        drops.forEach(net.minecraft.world.entity.Entity::discard);
+
+        // 8) Vanilla Saddle also works interchangeably
+        rex.setFriendliness(75);
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(net.minecraft.world.item.Items.SADDLE));
+        owner.interactOn(rex, InteractionHand.MAIN_HAND);
+        test.assertTrue(rex.saddled() && rex.saddleItemId().equals("minecraft:saddle"),
+                "Vanilla Saddle must also equip on large dinosaurs");
+
+        rex.discard();
+
+        // 9) Extended lungs & no drowning when riding air-breathing aquatic/semi-aquatic species
+        var waterType = net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value();
+        var mosa = byId.get("mosasaurus").type().get().create(world);
+        var spino = byId.get("spinosaurus").type().get().create(world);
+        var megalodon = byId.get("megalodon").type().get().create(world);
+        test.assertTrue(mosa != null && spino != null && megalodon != null, "Expected aquatic/semi-aquatic test species");
+        mosa.setPos(anchor.getX() + 1.5, anchor.getY(), anchor.getZ() + 0.5);
+        spino.setPos(anchor.getX() + 2.5, anchor.getY(), anchor.getZ() + 0.5);
+        megalodon.setPos(anchor.getX() + 3.5, anchor.getY(), anchor.getZ() + 0.5);
+        world.addFreshEntity(mosa);
+        world.addFreshEntity(spino);
+        world.addFreshEntity(megalodon);
+
+        test.assertTrue(mosa.getMaxAirSupply() == 4800 && mosa.getAirSupply() == 4800,
+                "Air-breathing aquatic species must have 4800-tick (4 min) lungs");
+        test.assertTrue(spino.getMaxAirSupply() == 2400 && spino.getAirSupply() == 2400,
+                "Air-breathing semi-aquatic species must have 2400-tick (2 min) lungs");
+        test.assertTrue(!megalodon.canDrownInFluidType(waterType),
+                "Gill-breathing megalodon must never drown in water");
+        test.assertTrue(mosa.canDrownInFluidType(waterType),
+                "Unmounted air-breathing mosasaurus still uses air supply underwater");
+
+        mosa.bond(owner);
+        owner.setShiftKeyDown(false);
+        owner.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(saddleItem));
+        owner.interactOn(mosa, InteractionHand.MAIN_HAND);
+        owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        owner.interactOn(mosa, InteractionHand.MAIN_HAND);
+        test.assertTrue(owner.getVehicle() == mosa && !mosa.canDrownInFluidType(waterType),
+                "Mounted air-breathing aquatic dinosaur must never drown while ridden");
+
+        owner.stopRiding();
+        mosa.discard();
+        spino.discard();
+        megalodon.discard();
+        test.succeed();
+    }
+
+    @GameTest(template="empty")
+    public static void verifyStructuresAndTemplates(GameTestHelper test) {
+        var world = test.getLevel();
+        var mgr = world.getStructureManager();
+        var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
+        var expected = java.util.Map.of(
+                "abandoned_research_station", java.util.List.of(26, 22, 22, "dinoworld:dna_analyzer", "dinoworld:egg_incubator", "minecraft:iron_bars", "minecraft:oxidized_cut_copper_slab", "minecraft:chest"),
+                "fossil_excavation_ruins", java.util.List.of(29, 19, 27, "minecraft:bone_block", "minecraft:chain", "minecraft:campfire", "dinoworld:mesozoic_fossil_ore", "minecraft:chest"),
+                "prehistoric_volcano", java.util.List.of(38, 28, 38, "dinoworld:volcanic_basalt", "minecraft:lava", "minecraft:gilded_blackstone", "minecraft:obsidian", "minecraft:chest"),
+                "meteor_impact_crater", java.util.List.of(34, 15, 34, "dinoworld:meteorite_rock", "minecraft:ancient_debris", "minecraft:crying_obsidian", "minecraft:amethyst_block", "minecraft:chest"),
+                "frozen_mammoth_cavern", java.util.List.of(33, 20, 29, "dinoworld:ancient_glacier_ice", "minecraft:bone_block", "dinoworld:ice_age_fossil_ore", "minecraft:brown_wool", "minecraft:chest"),
+                "sunken_marine_lab", java.util.List.of(34, 18, 26, "minecraft:prismarine_bricks", "minecraft:sea_lantern", "dinoworld:dna_analyzer", "dinoworld:ancient_kelp", "minecraft:chest"),
+                "ancient_amber_ziggurat", java.util.List.of(31, 24, 31, "minecraft:honey_block", "minecraft:shroomlight", "minecraft:chiseled_stone_bricks", "minecraft:red_sandstone", "minecraft:chest"),
+                "ruined_aviary_biodome", java.util.List.of(27, 25, 29, "dinoworld:metasequoia_log", "dinoworld:metasequoia_leaves", "minecraft:oxidized_cut_copper", "dinoworld:egg_incubator", "minecraft:chest"),
+                "jurassic_gate_outpost", java.util.List.of(33, 24, 25, "minecraft:dark_oak_planks", "minecraft:fire", "dinoworld:feeder", "minecraft:white_concrete", "minecraft:chest")
+        );
+
+        for (var e : expected.entrySet()) {
+            String site = e.getKey();
+            var vals = e.getValue();
+            var opt = mgr.get(com.dinoworldteam.dinoworld.DinoWorld.id(site));
+            test.assertTrue(opt.isPresent(), "Missing redesigned structure template: " + site);
+            var tpl = opt.get();
+            var sz = tpl.getSize();
+            int ex = (int) vals.get(0), ey = (int) vals.get(1), ez = (int) vals.get(2);
+            test.assertTrue(sz.getX() == ex && sz.getY() == ey && sz.getZ() == ez,
+                    site + " expected size " + ex + "x" + ey + "x" + ez + ", got " + sz);
+            for (int i = 3; i < vals.size(); i++) {
+                String blockId = (String) vals.get(i);
+                var blk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(blockId));
+                test.assertTrue(blk != net.minecraft.world.level.block.Blocks.AIR, "Unknown block " + blockId);
+                test.assertTrue(!tpl.filterBlocks(BlockPos.ZERO, settings, blk).isEmpty(),
+                        site + " template missing signature block " + blockId);
+            }
+            var ltKey = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE, com.dinoworldteam.dinoworld.DinoWorld.id("chests/" + site));
+            test.assertTrue(world.getServer().reloadableRegistries().getLootTable(ltKey) != net.minecraft.world.level.storage.loot.LootTable.EMPTY,
+                    "Missing chest loot table chests/" + site);
+        }
+        verifyModernBuildingAndDoors(test);
+        test.succeed();
+    }
+
+    private static void verifyModernBuildingAndDoors(GameTestHelper test) {
+        var world = test.getLevel();
+        var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
+        var player = test.makeMockServerPlayerInLevel();
+
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.GuidebookData.CATEGORIES.contains("building"),
+                "Guidebook must contain building category");
+
+        // 1) Verify all 14 modern blocks are registered (and not AIR)
+        var newIds = java.util.List.of(
+                "electric_fence_post", "electric_fence", "reinforced_observation_glass", "reinforced_glass_pane",
+                "containment_concrete", "hazard_warning_block", "lab_wall_panel", "lab_floor_tile",
+                "lab_light_panel", "steel_catwalk_grate", "auto_sliding_door", "modern_glass_door",
+                "containment_blast_door", "quarantine_lab_door"
+        );
+        for (String id : newIds) {
+            var blk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id(id));
+            test.assertTrue(blk != net.minecraft.world.level.block.Blocks.AIR, "Missing registered block " + id);
+        }
+
+        // 2) Electric fence connects to electric_fence_post via #minecraft:walls & shocks only wild dinos
+        var fPos = test.absolutePos(new BlockPos(3, 2, 3));
+        var fenceBlk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("electric_fence"));
+        var postBlk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("electric_fence_post"));
+        world.setBlockAndUpdate(fPos, fenceBlk.defaultBlockState());
+        world.setBlockAndUpdate(fPos.east(), postBlk.defaultBlockState());
+        var fState = world.getBlockState(fPos);
+        test.assertTrue(fState.getValue(net.minecraft.world.level.block.IronBarsBlock.EAST),
+                "Electric fence must snap onto adjacent Electric Fence Post");
+
+        var wildRex = byId.get("t_rex").type().get().create(world);
+        var tameRex = byId.get("t_rex").type().get().create(world);
+        test.assertTrue(wildRex != null && tameRex != null, "Expected t_rex instances");
+        wildRex.setPos(fPos.getX() + 0.5, fPos.getY(), fPos.getZ() + 0.5);
+        tameRex.setPos(fPos.getX() + 0.5, fPos.getY(), fPos.getZ() + 0.5);
+        tameRex.bond(player);
+        world.addFreshEntity(wildRex);
+        world.addFreshEntity(tameRex);
+        float wildBefore = wildRex.getHealth();
+        float tameBefore = tameRex.getHealth();
+        fState.entityInside(world, fPos, wildRex);
+        fState.entityInside(world, fPos, tameRex);
+        test.assertTrue(wildRex.getHealth() < wildBefore, "Electric fence must shock untamed wild dinosaurs");
+        test.assertTrue(tameRex.getHealth() == tameBefore, "Electric fence must not damage tamed dinosaurs");
+        wildRex.discard();
+        tameRex.discard();
+
+        // 3) Automatic Sliding Lab Door: proximity open & auto-close after player moves away
+        var autoPos = test.absolutePos(new BlockPos(1, 2, 3));
+        var autoBlk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("auto_sliding_door"));
+        var lowerAuto = autoBlk.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.DoorBlock.FACING, Direction.NORTH)
+                .setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER);
+        world.setBlockAndUpdate(autoPos, lowerAuto);
+        world.setBlockAndUpdate(autoPos.above(), lowerAuto.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+        var autoBe = (com.dinoworldteam.dinoworld.gameplay.ModernArchitecture.AutoDoorEntity) world.getBlockEntity(autoPos);
+        test.assertTrue(autoBe != null, "Expected AutoDoorEntity on auto_sliding_door lower half");
+
+        player.setPos(autoPos.getX() + 0.5, autoPos.getY(), autoPos.getZ() + 1.5);
+        autoBe.stepProximity(world, autoPos, world.getBlockState(autoPos));
+        var openedAuto = world.getBlockState(autoPos);
+        test.assertTrue(openedAuto.getValue(net.minecraft.world.level.block.DoorBlock.OPEN)
+                        && openedAuto.getCollisionShape(world, autoPos).isEmpty(),
+                "Auto sliding door must open and have empty collision when player is nearby");
+
+        player.setPos(autoPos.getX() + 24.0, autoPos.getY(), autoPos.getZ() + 24.0);
+        for (int step = 0; step < 5; step++) {
+            autoBe.stepProximity(world, autoPos, world.getBlockState(autoPos));
+        }
+        test.assertTrue(!world.getBlockState(autoPos).getValue(net.minecraft.world.level.block.DoorBlock.OPEN),
+                "Auto sliding door must close automatically once player moves away");
+
+        // 4) Manual toggle & collision checks on Blast Door, Modern Glass Door & Quarantine Lab Door
+        for (String doorId : java.util.List.of("containment_blast_door", "modern_glass_door", "quarantine_lab_door")) {
+            var dPos = test.absolutePos(new BlockPos(2, 2, 4));
+            var dBlk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id(doorId));
+            var dLo = dBlk.defaultBlockState().setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER);
+            world.setBlockAndUpdate(dPos, dLo);
+            world.setBlockAndUpdate(dPos.above(), dLo.setValue(net.minecraft.world.level.block.DoorBlock.HALF, net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER));
+            test.assertTrue(!world.getBlockState(dPos).getCollisionShape(world, dPos).isEmpty(), doorId + " closed must have solid collision");
+            world.getBlockState(dPos).useWithoutItem(world, player, new BlockHitResult(Vec3.atCenterOf(dPos), Direction.NORTH, dPos, false));
+            test.assertTrue(world.getBlockState(dPos).getValue(net.minecraft.world.level.block.DoorBlock.OPEN), doorId + " must toggle OPEN on click");
+            if (doorId.equals("containment_blast_door")) {
+                test.assertTrue(world.getBlockState(dPos).getCollisionShape(world, dPos).isEmpty(), "Open blast door must have empty collision");
+            }
+            world.removeBlock(dPos, false);
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:dunkleosteus_dna",
+    "dinoworld:mosasaurus_dna"
+  ],
+  "result": "dinoworld:dunkleosaurus_embryo",
+  "tier": "tournament_hybrid"
+}

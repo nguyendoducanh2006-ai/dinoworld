@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dinoworld:block/archaeology_analyzer"
+    },
+    "facing=east": {
+      "model": "dinoworld:block/archaeology_analyzer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dinoworld:block/archaeology_analyzer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dinoworld:block/archaeology_analyzer",
+      "y": 270
+    }
+  }
+}

@@ -7,7 +7,7 @@ plugins {
 }
 
 group = 'com.dinoworldteam.dinoworld'
-version = '0.1.1'
+version = '0.2.0'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
@@ -26,6 +26,12 @@ neoForge {
     version = '21.1.267'
     runs {
         client { client() }
+        gameTestServer {
+            type = "gameTestServer"
+            gameDirectory = file('build/species-gametest')
+            programArguments.addAll '--world', 'era-integration'
+            systemProperty 'neoforge.enabledGameTestNamespaces', 'dinoworld'
+        }
         data {
             data()
             programArguments.addAll '--mod', 'dinoworld', '--all', '--output',
@@ -35,30 +41,78 @@ neoForge {
     mods { dinoworld { sourceSet(sourceSets.main) } }
 }
 
-def catalog = file('catalog/species.json')
-def implemented = file('catalog/implemented.json')
-def runtimeResources = layout.buildDirectory.dir('generated/dinoworld')
-def generateSpecies = tasks.register('generateSpecies') {
-    inputs.files(catalog, implemented)
-    outputs.dir(runtimeResources)
+// Import the authored Blockbench exports without changing the model sources.
+def manifest = file('docs/all_127_species_manifest.json')
+def gameAssets = layout.buildDirectory.dir('generated/prehistoric')
+def importSpecies = tasks.register('importSpecies') {
+    inputs.file(manifest)
+    inputs.files(fileTree('models') { include '*/*.json', '*/textures/*.png' })
+    outputs.dir(gameAssets)
     doLast {
-        def json = new JsonSlurper()
-        def all = json.parse(catalog, 'UTF-8').species
-        def byId = all.collectEntries { [(it.id): it] }
-        if (all.size() != byId.size()) throw new GradleException('Duplicate species ID')
-        def enabled = json.parse(implemented, 'UTF-8')
-        def species = enabled.collect { id, appearance ->
-            def spec = byId[id]
-            if (!spec) throw new GradleException("Unknown species: ${id}")
-            spec.subMap(['id', 'english_name', 'vietnamese_name', 'archetype', 'stats']) + appearance
+        def root = gameAssets.get().asFile
+        def assets = new File(root, 'assets/dinoworld')
+        def species = new JsonSlurper().parse(manifest, 'UTF-8')
+        if (species.size() != 127 || species.id.toSet().size() != 127)
+            throw new GradleException('Invalid species manifest')
+        def write = { dest, value -> dest.parentFile.mkdirs(); dest.setText(JsonOutput.toJson(value), 'UTF-8') }
+        def copyAsset = { src, dst ->
+            def dest = new File(assets, dst)
+            dest.parentFile.mkdirs()
+            java.nio.file.Files.copy(file(src).toPath(), dest.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         }
-        def output = runtimeResources.get().file('dinoworld/species.json').asFile
-        output.parentFile.mkdirs()
-        output.setText(JsonOutput.prettyPrint(JsonOutput.toJson(species)), 'UTF-8')
+        species.each { s ->
+            def geo = new JsonSlurper().parse(file(s.sources.geometry), 'UTF-8')
+            geo['minecraft:geometry'][0].description.identifier = 'geometry.' + s.id
+            write(new File(assets, s.assets.geometry), geo)
+            copyAsset(s.sources.animation, s.assets.animation)
+            copyAsset(s.sources.animData, s.assets.animData)
+            s.sources.textures.each { key, src -> copyAsset(src, s.assets.textures[key]) }
+            def data = new JsonSlurper().parse(file(s.sources.animData), 'UTF-8').animations
+            s.movement = data.collectEntries { name, value -> [(name.tokenize('.').last()): value.blocks_per_second] }
+        }
+        write(new File(root, 'dinoworld/species.json'), species)
     }
 }
 sourceSets.main.resources {
-    srcDir generateSpecies
+    srcDir importSpecies
     srcDir 'src/generated/resources'
     exclude '.cache/**'
 }
+
+tasks.named('processResources') {
+    ['geo':'*/*.geo.json', 'animations':'*/*.animation.json','textures/entity':'*/textures/*.png'].each { folder, glob ->
+        from('models/bosses') {
+            include glob
+            eachFile { path = "assets/dinoworld/${folder}/bosses/${name}" }
+            includeEmptyDirs = false
+        }
+    }
+}
+
+// GameTestServer bakes the flat preset against an empty dimension registry.
+// Extend that preset only in the disposable test world to exercise real era travel.
+def eraTestPack = tasks.register('prepareEraTestPack') {
+    dependsOn 'createMinecraftArtifacts'
+    def dimensions = fileTree('src/generated/resources/data/dinoworld/dimension') { include '*.json' }
+    def vanilla = layout.buildDirectory.file('moddev/artifacts/neoforge-21.1.267-client-extra-aka-minecraft-resources.jar')
+    def target = layout.buildDirectory.dir('species-gametest/era-integration/datapacks/dinoworld-test-eras')
+    inputs.files(dimensions, vanilla)
+    outputs.dir(target)
+    doLast {
+        def preset = new java.util.zip.ZipFile(vanilla.get().asFile).withCloseable { jar ->
+            jar.getInputStream(jar.getEntry('data/minecraft/worldgen/world_preset/flat.json')).withCloseable {
+                new JsonSlurper().parse(it)
+            }
+        }
+        dimensions.each { dimension ->
+            preset.dimensions['dinoworld:' + dimension.name - '.json'] = new JsonSlurper().parse(dimension)
+        }
+        def dir = target.get().asFile
+        dir.mkdirs()
+        new File(dir,'pack.mcmeta').text = JsonOutput.toJson([pack:[pack_format:48,description:'DinoWorld era integration tests']])
+        def file = new File(dir,'data/minecraft/worldgen/world_preset/flat.json')
+        file.parentFile.mkdirs()
+        file.text = JsonOutput.toJson(preset)
+    }
+}
+tasks.named('runGameTestServer') { dependsOn eraTestPack }

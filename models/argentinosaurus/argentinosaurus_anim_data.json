@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.argentinosaurus.walk": {
+      "blocks_per_second": 0.4
+    },
+    "animation.argentinosaurus.run": {
+      "blocks_per_second": 0.85
+    }
+  }
+}

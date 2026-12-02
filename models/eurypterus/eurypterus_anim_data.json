@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.eurypterus.walk": {
+      "blocks_per_second": 0.65
+    },
+    "animation.eurypterus.swim": {
+      "blocks_per_second": 2.6
+    }
+  }
+}

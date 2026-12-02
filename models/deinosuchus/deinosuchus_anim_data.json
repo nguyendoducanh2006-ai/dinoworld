@@ -1,0 +1,16 @@
+{
+  "animations": {
+    "animation.deinosuchus.walk": {
+      "blocks_per_second": 0.7
+    },
+    "animation.deinosuchus.run": {
+      "blocks_per_second": 1.8
+    },
+    "animation.deinosuchus.swim": {
+      "blocks_per_second": 2.1
+    },
+    "animation.deinosuchus.swim_fast": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

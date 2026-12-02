@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.javan_rhinoceros.walk": {
+      "blocks_per_second": 0.9
+    },
+    "animation.javan_rhinoceros.run": {
+      "blocks_per_second": 3.2
+    }
+  }
+}

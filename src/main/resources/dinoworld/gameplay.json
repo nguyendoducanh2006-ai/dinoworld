@@ -1,0 +1,833 @@
+{
+  "items": {
+    "guidebook": {
+      "kind": "guide",
+      "texture": "book",
+      "en": "DinoWorld Guidebook",
+      "vi": "Cẩm nang DinoWorld"
+    },
+    "ancient_inscribed_stone": {
+      "kind": "item",
+      "texture": "brick",
+      "en": "Ancient Inscribed Stone",
+      "vi": "Đá khắc cổ"
+    },
+    "prehistoric_plant_fossil": {
+      "kind": "item",
+      "texture": "pitcher_pod",
+      "en": "Prehistoric Plant Fossil",
+      "vi": "Hóa thạch thực vật"
+    },
+    "mesozoic_fossil": {
+      "kind": "item",
+      "texture": "nautilus_shell",
+      "en": "Mesozoic Fossil",
+      "vi": "Hóa thạch Kỷ Khủng Long"
+    },
+    "ice_age_fossil": {
+      "kind": "item",
+      "texture": "nautilus_shell",
+      "en": "Ice Age Fossil",
+      "vi": "Hóa thạch Kỷ Băng Hà"
+    },
+    "dinosaur_bone": {
+      "kind": "item",
+      "texture": "bone",
+      "en": "Dinosaur Bone",
+      "vi": "Đốt xương khủng long"
+    },
+    "ice_age_bone": {
+      "kind": "item",
+      "texture": "bone",
+      "en": "Ice Age Bone",
+      "vi": "Xương thú cổ"
+    },
+    "frozen_meat": {
+      "kind": "item",
+      "texture": "beef",
+      "en": "Frozen Meat",
+      "vi": "Thịt đông lạnh"
+    },
+    "mesozoic_relic": {
+      "kind": "item",
+      "texture": "honeycomb",
+      "en": "Mesozoic Relic",
+      "vi": "Di vật hổ phách"
+    },
+    "glacial_relic": {
+      "kind": "item",
+      "texture": "prismarine_crystals",
+      "en": "Glacial Relic",
+      "vi": "Di vật băng cổ"
+    },
+    "ancient_map_fragment": {
+      "kind": "item",
+      "texture": "paper",
+      "en": "Ancient Map Fragment",
+      "vi": "Mảnh bản đồ cổ"
+    },
+    "ancient_explorer_map": {
+      "kind": "map",
+      "texture": "map",
+      "en": "Ancient Explorer Map",
+      "vi": "Bản đồ thám hiểm cổ"
+    },
+    "carnivore_ration": {
+      "kind": "item",
+      "texture": "cooked_beef",
+      "en": "Carnivore Ration",
+      "vi": "Khẩu phần thịt"
+    },
+    "herbivore_ration": {
+      "kind": "item",
+      "texture": "dried_kelp",
+      "en": "Herbivore Ration",
+      "vi": "Khẩu phần thực vật"
+    },
+    "fish_ration": {
+      "kind": "item",
+      "texture": "cooked_cod",
+      "en": "Fish Ration",
+      "vi": "Khẩu phần cá"
+    },
+    "insect_ration": {
+      "kind": "item",
+      "texture": "spider_eye",
+      "en": "Insect Ration",
+      "vi": "Khẩu phần côn trùng"
+    },
+    "field_scanner_book": {
+      "kind": "item",
+      "texture": "book",
+      "en": "Field Scanner Book",
+      "vi": "Sổ khảo sát sinh vật"
+    },
+    "basic_tranq_rifle": {
+      "kind": "tranq",
+      "texture": "crossbow_standby",
+      "en": "Basic Tranq Rifle",
+      "vi": "Súng gây mê cơ bản"
+    },
+    "apex_tranq_rifle": {
+      "kind": "tranq",
+      "texture": "crossbow_standby",
+      "en": "Apex Tranq Rifle",
+      "vi": "Súng gây mê tối thượng"
+    },
+    "tranq_dart": {
+      "kind": "item",
+      "texture": "spectral_arrow",
+      "en": "Tranq Dart",
+      "vi": "Phi tiêu gây mê"
+    },
+    "apex_tranq_dart": {
+      "kind": "item",
+      "texture": "tipped_arrow_base",
+      "en": "Apex Tranq Dart",
+      "vi": "Phi tiêu gây mê cường hóa"
+    },
+    "basic_taming_treat": {
+      "kind": "item",
+      "texture": "golden_carrot",
+      "en": "Basic Taming Treat",
+      "vi": "Thức ăn kết bạn"
+    },
+    "amber_taming_treat": {
+      "kind": "item",
+      "texture": "honeycomb",
+      "en": "Amber Taming Treat",
+      "vi": "Mồi thuần hóa hổ phách"
+    },
+    "glacial_taming_treat": {
+      "kind": "item",
+      "texture": "prismarine_crystals",
+      "en": "Glacial Taming Treat",
+      "vi": "Mồi thuần hóa băng hà"
+    },
+    "apex_taming_treat": {
+      "kind": "item",
+      "texture": "golden_apple",
+      "en": "Apex Taming Treat",
+      "vi": "Mồi ổn định sinh vật lai"
+    },
+    "growth_serum": {
+      "kind": "item",
+      "texture": "honey_bottle",
+      "en": "Growth Serum",
+      "vi": "Huyết thanh tăng trưởng"
+    },
+    "stunt_elixir": {
+      "kind": "item",
+      "texture": "glass_bottle",
+      "en": "Stunt Elixir",
+      "vi": "Tinh chất thu nhỏ"
+    },
+    "dino_saddle": {
+      "kind": "item",
+      "texture": "saddle",
+      "en": "Prehistoric Riding Saddle",
+      "vi": "Yên cưỡi khủng long"
+    },
+    "mesozoic_portal_key": {
+      "kind": "item",
+      "texture": "blaze_powder",
+      "en": "Mesozoic portal core",
+      "vi": "Lõi cổng Kỷ Khủng Long"
+    },
+    "ice_age_portal_key": {
+      "kind": "item",
+      "texture": "heart_of_the_sea",
+      "en": "Ice Age portal core",
+      "vi": "Lõi cổng Kỷ Băng Hà"
+    }
+  },
+  "blocks": {
+    "mesozoic_fossil_ore": {
+      "kind": "ore",
+      "texture": "copper_ore",
+      "en": "Mesozoic Fossil Ore",
+      "vi": "Quặng hóa thạch khủng long"
+    },
+    "deepslate_mesozoic_fossil_ore": {
+      "kind": "ore",
+      "texture": "deepslate_copper_ore",
+      "en": "Deepslate Mesozoic Fossil Ore",
+      "vi": "Quặng hóa thạch khủng long đá sâu"
+    },
+    "ice_age_fossil_ore": {
+      "kind": "ore",
+      "texture": "lapis_ore",
+      "en": "Ice Age Fossil Ore",
+      "vi": "Quặng hóa thạch băng hà"
+    },
+    "deepslate_ice_age_fossil_ore": {
+      "kind": "ore",
+      "texture": "deepslate_lapis_ore",
+      "en": "Deepslate Ice Age Fossil Ore",
+      "vi": "Quặng hóa thạch băng hà đá sâu"
+    },
+    "permafrost_ice_age_fossil_ore": {
+      "kind": "ore",
+      "texture": "packed_ice",
+      "en": "Permafrost Ice Age Fossil Ore",
+      "vi": "Quặng hóa thạch đất băng"
+    },
+    "dna_analyzer": {
+      "kind": "machine",
+      "texture": "observer_front",
+      "en": "Dna Analyzer",
+      "vi": "Máy phân tích DNA"
+    },
+    "archaeology_analyzer": {
+      "kind": "machine",
+      "texture": "chiseled_stone_bricks",
+      "en": "Archaeology Analyzer",
+      "vi": "Máy giải mã khảo cổ"
+    },
+    "egg_incubator": {
+      "kind": "machine",
+      "texture": "copper_bulb",
+      "en": "Egg Incubator",
+      "vi": "Máy ấp trứng"
+    },
+    "hybrid_splicing_chamber": {
+      "kind": "chamber",
+      "texture": "respawn_anchor_side0",
+      "en": "Hybrid Splicing Chamber",
+      "vi": "Buồng ghép phôi lai"
+    },
+    "food_synthesizer": {
+      "kind": "machine",
+      "texture": "smoker_front",
+      "en": "Food Synthesizer",
+      "vi": "Máy sản xuất thức ăn"
+    },
+    "feeder": {
+      "kind": "machine",
+      "texture": "composter_side",
+      "en": "Feeder",
+      "vi": "Máng ăn tự động"
+    },
+    "lepidodendron_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Lepidodendron",
+      "en": "Lepidodendron Log"
+    },
+    "lepidodendron_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Lepidodendron",
+      "en": "Lepidodendron Planks"
+    },
+    "lepidodendron_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Lepidodendron",
+      "en": "Lepidodendron Leaves"
+    },
+    "lepidodendron_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Lepidodendron",
+      "en": "Lepidodendron Sapling"
+    },
+    "sigillaria_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Sigillaria",
+      "en": "Sigillaria Log"
+    },
+    "sigillaria_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Sigillaria",
+      "en": "Sigillaria Planks"
+    },
+    "sigillaria_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Sigillaria",
+      "en": "Sigillaria Leaves"
+    },
+    "sigillaria_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Sigillaria",
+      "en": "Sigillaria Sapling"
+    },
+    "araucaria_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Araucaria",
+      "en": "Araucaria Log"
+    },
+    "araucaria_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Araucaria",
+      "en": "Araucaria Planks"
+    },
+    "araucaria_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Araucaria",
+      "en": "Araucaria Leaves"
+    },
+    "araucaria_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Araucaria",
+      "en": "Araucaria Sapling"
+    },
+    "metasequoia_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Metasequoia",
+      "en": "Metasequoia Log"
+    },
+    "metasequoia_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Metasequoia",
+      "en": "Metasequoia Planks"
+    },
+    "metasequoia_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Metasequoia",
+      "en": "Metasequoia Leaves"
+    },
+    "metasequoia_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Metasequoia",
+      "en": "Metasequoia Sapling"
+    },
+    "ginkgo_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Ginkgo",
+      "en": "Ginkgo Log"
+    },
+    "ginkgo_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Ginkgo",
+      "en": "Ginkgo Planks"
+    },
+    "ginkgo_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Ginkgo",
+      "en": "Ginkgo Leaves"
+    },
+    "ginkgo_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Ginkgo",
+      "en": "Ginkgo Sapling"
+    },
+    "williamsonia_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Williamsonia",
+      "en": "Williamsonia Log"
+    },
+    "williamsonia_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Williamsonia",
+      "en": "Williamsonia Planks"
+    },
+    "williamsonia_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Williamsonia",
+      "en": "Williamsonia Leaves"
+    },
+    "williamsonia_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Williamsonia",
+      "en": "Williamsonia Sapling"
+    },
+    "cycadeoidea_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Cycadeoidea",
+      "en": "Cycadeoidea Log"
+    },
+    "cycadeoidea_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Cycadeoidea",
+      "en": "Cycadeoidea Planks"
+    },
+    "cycadeoidea_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Cycadeoidea",
+      "en": "Cycadeoidea Leaves"
+    },
+    "cycadeoidea_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Cycadeoidea",
+      "en": "Cycadeoidea Sapling"
+    },
+    "podocarpus_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Podocarpus",
+      "en": "Podocarpus Log"
+    },
+    "podocarpus_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Podocarpus",
+      "en": "Podocarpus Planks"
+    },
+    "podocarpus_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Podocarpus",
+      "en": "Podocarpus Leaves"
+    },
+    "podocarpus_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Podocarpus",
+      "en": "Podocarpus Sapling"
+    },
+    "wollemia_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Wollemia",
+      "en": "Wollemia Log"
+    },
+    "wollemia_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Wollemia",
+      "en": "Wollemia Planks"
+    },
+    "wollemia_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Wollemia",
+      "en": "Wollemia Leaves"
+    },
+    "wollemia_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Wollemia",
+      "en": "Wollemia Sapling"
+    },
+    "glossopteris_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Glossopteris",
+      "en": "Glossopteris Log"
+    },
+    "glossopteris_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Glossopteris",
+      "en": "Glossopteris Planks"
+    },
+    "glossopteris_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Glossopteris",
+      "en": "Glossopteris Leaves"
+    },
+    "glossopteris_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Glossopteris",
+      "en": "Glossopteris Sapling"
+    },
+    "cordaites_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Cordaites",
+      "en": "Cordaites Log"
+    },
+    "cordaites_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Cordaites",
+      "en": "Cordaites Planks"
+    },
+    "cordaites_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Cordaites",
+      "en": "Cordaites Leaves"
+    },
+    "cordaites_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Cordaites",
+      "en": "Cordaites Sapling"
+    },
+    "archaeopteris_log": {
+      "kind": "log",
+      "texture": "spruce_log",
+      "vi": "Thân Archaeopteris",
+      "en": "Archaeopteris Log"
+    },
+    "archaeopteris_planks": {
+      "kind": "planks",
+      "texture": "spruce_planks",
+      "vi": "Ván Archaeopteris",
+      "en": "Archaeopteris Planks"
+    },
+    "archaeopteris_leaves": {
+      "kind": "leaves",
+      "texture": "spruce_leaves",
+      "vi": "Tán lá Archaeopteris",
+      "en": "Archaeopteris Leaves"
+    },
+    "archaeopteris_sapling": {
+      "kind": "sapling",
+      "texture": "spruce_sapling",
+      "vi": "Cây non Archaeopteris",
+      "en": "Archaeopteris Sapling"
+    },
+    "calamites": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Calamites",
+      "en": "Calamites"
+    },
+    "dicksonia": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Dicksonia",
+      "en": "Dicksonia"
+    },
+    "osmunda": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Osmunda",
+      "en": "Osmunda"
+    },
+    "cooksonia": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Cooksonia",
+      "en": "Cooksonia"
+    },
+    "rhynia": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Rhynia",
+      "en": "Rhynia"
+    },
+    "tempskya": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Tempskya",
+      "en": "Tempskya"
+    },
+    "equisetum": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Equisetum",
+      "en": "Equisetum"
+    },
+    "cladoxylon": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Cladoxylon",
+      "en": "Cladoxylon"
+    },
+    "psilophyton": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Psilophyton",
+      "en": "Psilophyton"
+    },
+    "neuropteris": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Neuropteris",
+      "en": "Neuropteris"
+    },
+    "pecopteris": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Pecopteris",
+      "en": "Pecopteris"
+    },
+    "sagenopteris": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Sagenopteris",
+      "en": "Sagenopteris"
+    },
+    "pachypteris": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Pachypteris",
+      "en": "Pachypteris"
+    },
+    "sanmiguelia": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Cây Sanmiguelia",
+      "en": "Sanmiguelia"
+    },
+    "ancient_moss": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Thảm rêu cổ",
+      "en": "Ancient Moss"
+    },
+    "fern_meadow": {
+      "kind": "plant",
+      "texture": "fern",
+      "vi": "Thảm dương xỉ",
+      "en": "Fern Meadow"
+    },
+    "archaefructus": {
+      "kind": "aquatic_plant",
+      "texture": "seagrass",
+      "vi": "Cây Archaefructus",
+      "en": "Archaefructus"
+    },
+    "ancient_kelp": {
+      "kind": "aquatic_plant",
+      "texture": "seagrass",
+      "vi": "Tảo bẹ cổ",
+      "en": "Ancient Kelp"
+    },
+    "volcanic_basalt": {
+      "kind": "rock",
+      "texture": "basalt_side",
+      "vi": "Đá núi lửa cổ",
+      "en": "Volcanic Basalt"
+    },
+    "volcanic_ash": {
+      "kind": "rock",
+      "texture": "tuff",
+      "vi": "Tro núi lửa",
+      "en": "Volcanic Ash"
+    },
+    "meteorite_rock": {
+      "kind": "rock",
+      "texture": "gilded_blackstone",
+      "vi": "Đá thiên thạch",
+      "en": "Meteorite Rock"
+    },
+    "prehistoric_mud": {
+      "kind": "rock",
+      "texture": "mud",
+      "vi": "Bùn đầm lầy tiền sử",
+      "en": "Prehistoric Mud"
+    },
+    "permafrost_dirt": {
+      "kind": "rock",
+      "texture": "rooted_dirt",
+      "vi": "Đất đóng băng vĩnh cửu",
+      "en": "Permafrost Dirt"
+    },
+    "ancient_glacier_ice": {
+      "kind": "rock",
+      "texture": "blue_ice",
+      "vi": "Băng cổ đại",
+      "en": "Ancient Glacier Ice"
+    },
+    "time_machine": {
+      "kind": "device",
+      "texture": "lodestone_side",
+      "en": "Time Machine",
+      "vi": "Cỗ máy thời gian"
+    },
+    "mesozoic_gate": {
+      "kind": "gate",
+      "texture": "amethyst_block",
+      "en": "Mesozoic gate",
+      "vi": "Cổng Kỷ Khủng Long"
+    },
+    "ice_age_gate": {
+      "kind": "gate",
+      "texture": "blue_ice",
+      "en": "Ice Age gate",
+      "vi": "Cổng Kỷ Băng Hà"
+    },
+    "frost_spike": {
+      "kind": "spike",
+      "texture": "packed_ice",
+      "en": "Frost spike",
+      "vi": "Gai băng"
+    },
+    "electric_fence_post": {
+      "kind": "fence_post",
+      "texture": "iron_block",
+      "en": "Electric Fence Post",
+      "vi": "Cột hàng rào điện"
+    },
+    "electric_fence": {
+      "kind": "electric_fence",
+      "texture": "iron_bars",
+      "en": "High-Voltage Containment Fence",
+      "vi": "Hàng rào điện cao thế"
+    },
+    "reinforced_observation_glass": {
+      "kind": "reinforced_glass",
+      "texture": "tinted_glass",
+      "en": "Reinforced Observation Glass",
+      "vi": "Kính quan sát cường lực"
+    },
+    "reinforced_glass_pane": {
+      "kind": "reinforced_pane",
+      "texture": "glass_pane",
+      "en": "Reinforced Glass Pane",
+      "vi": "Tấm kính cường lực"
+    },
+    "containment_concrete": {
+      "kind": "building",
+      "texture": "smooth_stone",
+      "en": "Containment Concrete",
+      "vi": "Bê tông gia cố chuồng"
+    },
+    "hazard_warning_block": {
+      "kind": "building",
+      "texture": "yellow_concrete",
+      "en": "Hazard Warning Block",
+      "vi": "Khối sọc cảnh báo"
+    },
+    "lab_wall_panel": {
+      "kind": "building",
+      "texture": "quartz_block_side",
+      "en": "Laboratory Wall Panel",
+      "vi": "Tấm tường phòng lab"
+    },
+    "lab_floor_tile": {
+      "kind": "building",
+      "texture": "smooth_quartz",
+      "en": "Cleanroom Lab Tile",
+      "vi": "Gạch sàn phòng lab"
+    },
+    "lab_light_panel": {
+      "kind": "light",
+      "texture": "sea_lantern",
+      "en": "LED Lab Light Panel",
+      "vi": "Đèn LED phòng lab"
+    },
+    "steel_catwalk_grate": {
+      "kind": "grate",
+      "texture": "iron_bars",
+      "en": "Steel Catwalk Grate",
+      "vi": "Sàn lưới thép công nghiệp"
+    },
+    "auto_sliding_door": {
+      "kind": "auto_door",
+      "texture": "iron_door",
+      "en": "Automatic Sliding Lab Door",
+      "vi": "Cửa trượt tự động"
+    },
+    "modern_glass_door": {
+      "kind": "modern_door",
+      "texture": "glass",
+      "en": "Modern Glass Door",
+      "vi": "Cửa kính hiện đại"
+    },
+    "containment_blast_door": {
+      "kind": "blast_door",
+      "texture": "iron_door",
+      "en": "Containment Blast Door",
+      "vi": "Cửa hầm chống nổ"
+    },
+    "quarantine_lab_door": {
+      "kind": "lab_door",
+      "texture": "iron_door",
+      "en": "Quarantine Lab Door",
+      "vi": "Cửa phòng cách ly"
+    }
+  },
+  "incubationTicks": 2400,
+  "fragmentChance": 0.35,
+  "feederRadius": 12,
+  "flora": {
+    "trees": [
+      "lepidodendron",
+      "sigillaria",
+      "araucaria",
+      "metasequoia",
+      "ginkgo",
+      "williamsonia",
+      "cycadeoidea",
+      "podocarpus",
+      "wollemia",
+      "glossopteris",
+      "cordaites",
+      "archaeopteris"
+    ],
+    "land": [
+      "calamites",
+      "dicksonia",
+      "osmunda",
+      "cooksonia",
+      "rhynia",
+      "tempskya",
+      "equisetum",
+      "cladoxylon",
+      "psilophyton",
+      "neuropteris",
+      "pecopteris",
+      "sagenopteris",
+      "pachypteris",
+      "sanmiguelia",
+      "ancient_moss",
+      "fern_meadow"
+    ],
+    "water": [
+      "archaefructus",
+      "ancient_kelp"
+    ]
+  }
+}

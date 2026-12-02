@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.giganotosaurus.walk": {
+      "blocks_per_second": 0.7
+    },
+    "animation.giganotosaurus.run": {
+      "blocks_per_second": 2.2
+    }
+  }
+}

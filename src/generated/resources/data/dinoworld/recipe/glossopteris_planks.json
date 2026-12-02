@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "dinoworld:glossopteris_log"
+    }
+  ],
+  "result": {
+    "id": "dinoworld:glossopteris_planks",
+    "count": 4
+  }
+}

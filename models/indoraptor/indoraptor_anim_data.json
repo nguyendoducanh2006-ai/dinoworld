@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.indoraptor.walk": {
+      "blocks_per_second": 1.1
+    },
+    "animation.indoraptor.run": {
+      "blocks_per_second": 4.2
+    },
+    "animation.indoraptor.stalk_quad": {
+      "blocks_per_second": 1.4
+    }
+  }
+}

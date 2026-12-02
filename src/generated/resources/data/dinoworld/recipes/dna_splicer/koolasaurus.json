@@ -1,0 +1,9 @@
+{
+  "type": "dinoworld:dna_splicer",
+  "parents": [
+    "dinoworld:koolasuchus_dna",
+    "dinoworld:sarcosuchus_dna"
+  ],
+  "result": "dinoworld:koolasaurus_embryo",
+  "tier": "legendary"
+}

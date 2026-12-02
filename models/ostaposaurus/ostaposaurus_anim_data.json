@@ -1,0 +1,13 @@
+{
+  "animations": {
+    "animation.ostaposaurus.walk": {
+      "blocks_per_second": 0.8
+    },
+    "animation.ostaposaurus.run": {
+      "blocks_per_second": 2.0
+    },
+    "animation.ostaposaurus.swim": {
+      "blocks_per_second": 2.8
+    }
+  }
+}

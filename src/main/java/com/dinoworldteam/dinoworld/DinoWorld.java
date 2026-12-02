@@ -2,6 +2,7 @@ package com.dinoworldteam.dinoworld;
 
 import com.dinoworldteam.dinoworld.datagen.SpeciesData;
 import com.dinoworldteam.dinoworld.registry.DinoRegistry;
+import com.dinoworldteam.dinoworld.registry.DinosaurSounds;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -12,7 +13,23 @@ public final class DinoWorld {
 
     public DinoWorld(IEventBus bus) {
         DinoRegistry.register(bus);
+        com.dinoworldteam.dinoworld.gameplay.Expansion.register(bus);
+        DinosaurSounds.register(bus);
         bus.addListener(SpeciesData::gather);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.dinoworldteam.dinoworld.splicer.DnaSplicer::registerRecipes);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(DinoWorld::venom);
+    }
+
+    private static void venom(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
+        if(!event.getProjectile().level().isClientSide && event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult impact
+                && impact.getEntity() instanceof com.dinoworldteam.dinoworld.entity.Dinosaur d){
+            var tags=event.getProjectile().getTags();
+            if(tags.contains("dw_dart")||tags.contains("dw_apex_dart"))com.dinoworldteam.dinoworld.gameplay.Care.dart(d,tags.contains("dw_apex_dart"));
+        }
+        if(event.getProjectile().getTags().contains("dinoworld_venom") && !event.getProjectile().level().isClientSide
+                && event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult hit
+                && hit.getEntity() instanceof net.minecraft.world.entity.LivingEntity victim)
+            victim.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.POISON,100));
     }
 
     public static ResourceLocation id(String path) {

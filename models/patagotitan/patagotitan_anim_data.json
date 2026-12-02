@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.patagotitan.walk": {
+      "blocks_per_second": 0.45
+    },
+    "animation.patagotitan.run": {
+      "blocks_per_second": 1.05
+    }
+  }
+}

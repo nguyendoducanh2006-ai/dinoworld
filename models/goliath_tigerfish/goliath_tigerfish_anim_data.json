@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.goliath_tigerfish.swim": {
+      "blocks_per_second": 2.4
+    },
+    "animation.goliath_tigerfish.swim_fast": {
+      "blocks_per_second": 5.4
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MGM",
+    "BDB",
+    "GHG"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:bone_meal"
+    },
+    "G": {
+      "item": "minecraft:golden_carrot"
+    },
+    "B": {
+      "item": "dinoworld:dinosaur_bone"
+    },
+    "D": {
+      "item": "minecraft:blaze_powder"
+    },
+    "H": {
+      "item": "minecraft:honey_bottle"
+    }
+  },
+  "result": {
+    "id": "dinoworld:growth_serum",
+    "count": 1
+  }
+}

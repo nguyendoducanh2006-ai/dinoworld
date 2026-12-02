@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.mastodon.walk": {
+      "blocks_per_second": 0.65
+    },
+    "animation.mastodon.run": {
+      "blocks_per_second": 2.1
+    }
+  }
+}

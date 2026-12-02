@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dinoworld:block/dna_splicer"
+    },
+    "facing=east": {
+      "model": "dinoworld:block/dna_splicer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dinoworld:block/dna_splicer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dinoworld:block/dna_splicer",
+      "y": 270
+    }
+  }
+}

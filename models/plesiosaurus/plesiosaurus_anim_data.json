@@ -1,0 +1,10 @@
+{
+  "animations": {
+    "animation.plesiosaurus.swim": {
+      "blocks_per_second": 2.0
+    },
+    "animation.plesiosaurus.swim_fast": {
+      "blocks_per_second": 4.2
+    }
+  }
+}

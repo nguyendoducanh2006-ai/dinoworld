@@ -1,0 +1,24 @@
+{
+  "display": {
+    "title": {
+      "translate": "adv.dinoworld.excavate"
+    },
+    "description": {
+      "translate": "adv.dinoworld.excavate.desc"
+    },
+    "icon": {
+      "id": "dinoworld:mesozoic_fossil"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible",
+      "conditions": {}
+    }
+  },
+  "parent": "dinoworld:prehistoric_journey"
+}
