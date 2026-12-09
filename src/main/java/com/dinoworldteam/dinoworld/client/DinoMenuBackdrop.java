@@ -7,8 +7,11 @@ import java.lang.reflect.Field;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.GenericMessageScreen;
+import net.minecraft.client.gui.screens.LevelLoadingScreen;
 import net.minecraft.client.gui.screens.LoadingOverlay;
 import net.minecraft.client.gui.screens.Overlay;
+import net.minecraft.client.gui.screens.ProgressScreen;
 import net.minecraft.client.gui.screens.ReceivingLevelScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.TitleScreen;
@@ -28,13 +31,6 @@ public final class DinoMenuBackdrop {
     private static final ResourceLocation LOGO_TEX = DinoWorld.id("textures/gui/title/dinoworld_logo.png");
     private static final int TEX_W = 1920;
     private static final int TEX_H = 1080;
-
-    private static final class DinoTitleScreen extends TitleScreen {
-        @Override
-        protected void renderPanorama(GuiGraphics g, float partialTick) {
-            renderAnimatedBackdrop(g, this.width, this.height, 1.0f, false);
-        }
-    }
 
     private static final class DinoLoadingOverlay extends Overlay {
         private static final Field FIELD_CURRENT_PROGRESS = findField("currentProgress");
@@ -169,17 +165,14 @@ public final class DinoMenuBackdrop {
     }
 
     @SubscribeEvent
-    public static void onScreenOpen(ScreenEvent.Opening event) {
-        if (event.getNewScreen() != null && event.getNewScreen().getClass() == TitleScreen.class) {
-            event.setNewScreen(new DinoTitleScreen());
-        }
-    }
-
-    @SubscribeEvent
     public static void onBackgroundRendered(ScreenEvent.BackgroundRendered event) {
         Minecraft mc = Minecraft.getInstance();
         Screen screen = event.getScreen();
-        if (mc.level == null && !(screen instanceof TitleScreen)) {
+        if (!(screen instanceof TitleScreen)
+                && (mc.level == null
+                || screen instanceof LevelLoadingScreen
+                || screen instanceof ProgressScreen
+                || screen instanceof GenericMessageScreen)) {
             renderAnimatedBackdrop(event.getGuiGraphics(), screen.width, screen.height, 1.0f, true);
         }
     }

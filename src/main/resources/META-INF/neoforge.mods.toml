@@ -25,3 +25,6 @@ type="required"
 versionRange="[4.9.3,5)"
 ordering="AFTER"
 side="BOTH"
+
+[[mixins]]
+config="dinoworld.mixins.json"
