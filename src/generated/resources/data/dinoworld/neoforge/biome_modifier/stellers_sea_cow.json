@@ -7,8 +7,8 @@
   ],
   "spawners": {
     "type": "dinoworld:stellers_sea_cow",
-    "weight": 4,
+    "weight": 1,
     "minCount": 1,
-    "maxCount": 3
+    "maxCount": 2
   }
 }

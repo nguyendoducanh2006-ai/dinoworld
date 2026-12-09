@@ -138,11 +138,11 @@ public final class LabBlock extends Block implements EntityBlock {
                     return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                 }
                 if (player instanceof ServerPlayer p) {
-                    var pool = all.stream().filter(e -> e.species().hybrid() == null && Expansion.ice(e.species()) == cold).toList();
                     held.consume(1, p);
                     if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.DNA_FAIL_CHANCE)) {
-                        give(p, new ItemStack(pool.get(level.random.nextInt(pool.size())).dna().get()));
-                        Expansion.award(p, "analyze_dna");
+                        ItemStack result = LabStorage.rollFossilResult(level.random, cold);
+                        give(p, result);
+                        if (LabStorage.isNaturalDna(result)) Expansion.award(p, "analyze_dna");
                     }
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);

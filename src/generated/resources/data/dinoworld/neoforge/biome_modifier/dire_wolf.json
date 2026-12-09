@@ -8,8 +8,8 @@
   ],
   "spawners": {
     "type": "dinoworld:dire_wolf",
-    "weight": 5,
+    "weight": 1,
     "minCount": 1,
-    "maxCount": 3
+    "maxCount": 2
   }
 }

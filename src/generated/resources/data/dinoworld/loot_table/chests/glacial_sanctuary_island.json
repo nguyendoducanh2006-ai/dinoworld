@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 6,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:wollemia_sapling",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:podocarpus_sapling",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:glacial_taming_treat",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:woolly_mammoth_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:smilodon_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:glacial_relic",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:frozen_meat",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 6,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ginkgo_sapling",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:lepidodendron_sapling",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:amber_taming_treat",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:spinosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:therizinosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mutagen_dna",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:growth_serum",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

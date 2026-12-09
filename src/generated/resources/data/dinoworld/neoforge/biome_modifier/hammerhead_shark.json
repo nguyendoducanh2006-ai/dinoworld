@@ -8,7 +8,7 @@
   ],
   "spawners": {
     "type": "dinoworld:hammerhead_shark",
-    "weight": 9,
+    "weight": 6,
     "minCount": 1,
     "maxCount": 3
   }

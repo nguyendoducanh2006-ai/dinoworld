@@ -6,8 +6,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dinoworld:archaeopteris_leaves",
+          "name": "dinoworld:archaeopteris_sapling",
           "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
         }
       ]
     }

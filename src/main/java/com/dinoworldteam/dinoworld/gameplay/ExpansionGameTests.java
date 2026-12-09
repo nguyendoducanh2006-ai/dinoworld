@@ -28,8 +28,8 @@ public class ExpansionGameTests {
         world.setBlockAndUpdate(pos,block("dna_analyzer").defaultBlockState());
         for(boolean cold:new boolean[]{false,true}){
             p.getInventory().clearContent();
-            LabStorage.disableRandomFailuresForTest=true;
-            try{operate(t,pos,p,Expansion.item(cold?"frozen_meat":"mesozoic_fossil"));}finally{LabStorage.disableRandomFailuresForTest=false;}
+            LabStorage.disableRandomFailuresForTest=true;LabStorage.forceFossilDnaForTest=true;
+            try{operate(t,pos,p,Expansion.item(cold?"frozen_meat":"mesozoic_fossil"));}finally{LabStorage.disableRandomFailuresForTest=false;LabStorage.forceFossilDnaForTest=false;}
             t.assertTrue(DinoRegistry.ENTRIES.stream().anyMatch(e->e.species().hybrid()==null && Expansion.ice(e.species())==cold && p.getInventory().contains(e.dna().get().getDefaultInstance())),"Wrong era DNA output");
         }
         var animal=species("dodo");

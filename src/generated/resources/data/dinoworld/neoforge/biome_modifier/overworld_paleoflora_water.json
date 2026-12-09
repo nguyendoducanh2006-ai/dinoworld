@@ -11,8 +11,8 @@
     "minecraft:river"
   ],
   "features": [
-    "dinoworld:archaefructus_patch",
-    "dinoworld:ancient_kelp_patch"
+    "dinoworld:ancient_kelp_patch",
+    "dinoworld:archaefructus_patch"
   ],
   "step": "vegetal_decoration"
 }

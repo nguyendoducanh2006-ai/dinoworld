@@ -20,6 +20,9 @@ SITES = [
     "jurassic_gate_outpost",
     "mesozoic_dna_vault",
     "glacial_dna_outpost",
+    "prehistoric_sanctuary_island",
+    "prehistoric_lost_valley",
+    "glacial_sanctuary_island",
 ]
 
 
@@ -1335,7 +1338,261 @@ def build_jurassic_gate_outpost() -> dict:
     return _save_template("jurassic_gate_outpost", cells)
 
 
-def structure(id: str, template_name: str, biomes, spacing: int, salt: int, terrain_adaptation: str = "beard_thin", start_y: int = 0, heightmap: str = "WORLD_SURFACE_WG", liquid_settings: str | None = None):
+def _place_prehistoric_tree(put, x, base_y, z, log_id: str, leaf_id: str, height: int, canopy_r: int = 3):
+    for dy in range(height):
+        put(x, base_y + dy, z, log_id, {"axis": "y"})
+    top_y = base_y + height - 1
+    for dx in range(-canopy_r, canopy_r + 1):
+        for dz in range(-canopy_r, canopy_r + 1):
+            for dy in range(-1, 3):
+                dist = math.hypot(dx, dz) + abs(dy) * 0.85
+                if dist <= canopy_r + 0.4 and not (dx == 0 and dz == 0 and dy <= 0):
+                    lx, ly, lz = x + dx, top_y + dy, z + dz
+                    if 0 <= lx <= 37 and 0 <= ly <= 21 and 0 <= lz <= 37:
+                        put(lx, ly, lz, leaf_id, {"distance": "1", "persistent": "true", "waterlogged": "false"})
+
+
+# ==============================================================================
+# 12. PREHISTORIC SANCTUARY ISLAND (Ocean Primeval Isle 38x22x38)
+# ==============================================================================
+def build_prehistoric_sanctuary_island() -> dict:
+    cells = {}
+    rng = random.Random("dinoworld:prehistoric_sanctuary_island")
+
+    def put(x, y, z, b, props=None, nbt=None):
+        if 0 <= x <= 37 and 0 <= y <= 21 and 0 <= z <= 37:
+            cells[(x, y, z)] = (b, props, nbt)
+
+    put(0, 0, 0, "minecraft:air")
+    put(37, 21, 37, "minecraft:air")
+
+    cx, cz = 18.5, 18.5
+    top_heights = {}
+    flora_choices = [
+        rid("dicksonia"),
+        rid("osmunda"),
+        rid("fern_meadow"),
+        rid("tempskya"),
+        rid("calamites"),
+    ]
+    for x in range(38):
+        for z in range(38):
+            r = math.hypot(x - cx, z - cz) + 1.1 * math.sin(x * 0.31) + 0.9 * math.cos(z * 0.29)
+            if r > 18.2:
+                continue
+            crater = math.hypot(x - 18.5, z - 19.5)
+            h = 3 if r > 14.5 else (6 if crater < 5.0 else min(8, int(3 + (18.0 - r) * 0.36)))
+            top_heights[(x, z)] = h
+            for y in range(0, h + 1):
+                if crater < 4.5 and y >= 4:
+                    put(x, y, z, "minecraft:water" if y <= 5 else "minecraft:air")
+                elif y == h:
+                    if r > 15.2:
+                        put(x, y, z, "minecraft:sand")
+                    elif crater < 5.8:
+                        put(x, y, z, rid("prehistoric_mud"))
+                    else:
+                        put(x, y, z, "minecraft:grass_block", {"snowy": "false"})
+                elif y >= h - 1:
+                    put(x, y, z, "minecraft:sand" if r > 15.2 else "minecraft:dirt")
+                else:
+                    if rng.random() < 0.08:
+                        put(x, y, z, rid("mesozoic_fossil_ore"))
+                    else:
+                        put(x, y, z, "minecraft:stone" if y < 2 else "minecraft:mossy_cobblestone")
+            if crater < 4.0:
+                put(x, 4, z, rid("ancient_kelp"))
+
+    # Amber-gold outcrop & ancient stone sanctuary shrine
+    for x, y, z in [(14, 7, 13), (15, 7, 13), (14, 8, 13), (23, 7, 15), (23, 8, 15)]:
+        put(x, y, z, "minecraft:honey_block")
+    put(18, 7, 11, "minecraft:mossy_stone_bricks")
+    put(19, 7, 11, "minecraft:mossy_stone_bricks")
+    put(17, 7, 11, "minecraft:chiseled_stone_bricks")
+    put(20, 7, 11, "minecraft:chiseled_stone_bricks")
+    for yy in (8, 9, 10):
+        put(17, yy, 11, "minecraft:mossy_stone_bricks")
+        put(20, yy, 11, "minecraft:mossy_stone_bricks")
+    put(18, 10, 11, "minecraft:gilded_blackstone")
+    put(19, 10, 11, "minecraft:gilded_blackstone")
+    put(18, 8, 11, "minecraft:chest", {"facing": "south", "type": "single", "waterlogged": "false"}, {"id": "minecraft:chest", "LootTable": rid("chests/prehistoric_sanctuary_island")})
+    put(19, 8, 11, "minecraft:lantern", {"hanging": "false", "waterlogged": "false"})
+
+    # Dense prehistoric tree canopy
+    trees = [
+        (11, 14, rid("araucaria_log"), rid("araucaria_leaves"), 9, 3),
+        (26, 13, rid("lepidodendron_log"), rid("lepidodendron_leaves"), 10, 3),
+        (12, 26, rid("metasequoia_log"), rid("metasequoia_leaves"), 10, 3),
+        (25, 25, rid("ginkgo_log"), rid("ginkgo_leaves"), 8, 3),
+        (19, 28, rid("araucaria_log"), rid("araucaria_leaves"), 8, 2),
+    ]
+    for tx, tz, l_id, lf_id, th, cr in trees:
+        base = top_heights.get((tx, tz), 6)
+        _place_prehistoric_tree(put, tx, base + 1, tz, l_id, lf_id, th, cr)
+
+    # Undergrowth ferns & cycads
+    for (x, z), h in top_heights.items():
+        if math.hypot(x - 18.5, z - 19.5) < 5.2:
+            continue
+        if (x, z) in [(18, 11), (19, 11), (17, 11), (20, 11)]:
+            continue
+        if h >= 4 and rng.random() < 0.34 and (x, h + 1, z) not in cells:
+            put(x, h + 1, z, rng.choice(flora_choices))
+
+    return _save_template("prehistoric_sanctuary_island", cells)
+
+
+# ==============================================================================
+# 13. PREHISTORIC LOST VALLEY (Overworld Oasis Sanctuary Grove 38x22x38)
+# ==============================================================================
+def build_prehistoric_lost_valley() -> dict:
+    cells = {}
+    rng = random.Random("dinoworld:prehistoric_lost_valley")
+
+    def put(x, y, z, b, props=None, nbt=None):
+        if 0 <= x <= 37 and 0 <= y <= 21 and 0 <= z <= 37:
+            cells[(x, y, z)] = (b, props, nbt)
+
+    put(0, 0, 0, "minecraft:air")
+    put(37, 21, 37, "minecraft:air")
+
+    cx, cz = 18.5, 18.5
+    top_heights = {}
+    flora_choices = [
+        rid("dicksonia"),
+        rid("osmunda"),
+        rid("fern_meadow"),
+        rid("ancient_moss"),
+        rid("neuropteris"),
+    ]
+    for x in range(38):
+        for z in range(38):
+            r = math.hypot(x - cx, z - cz) + 1.0 * math.sin(x * 0.25 + z * 0.2)
+            if r > 18.2:
+                continue
+            pond = math.hypot(x - 18.5, z - 18.5)
+            ridge = 11.5 <= r <= 16.5 and not (16 <= x <= 21 and z > 18)
+            h = 3 if pond < 4.5 else (min(11, 6 + int((16.8 - abs(r - 14.0)) * 0.35)) if ridge else 5)
+            top_heights[(x, z)] = h
+            for y in range(0, h + 1):
+                if pond < 4.5 and y >= 3:
+                    put(x, y, z, "minecraft:water" if y <= 4 else "minecraft:air")
+                elif y == h:
+                    if pond < 6.0:
+                        put(x, y, z, rid("prehistoric_mud"))
+                    elif ridge and h >= 9:
+                        put(x, y, z, "minecraft:moss_block")
+                    else:
+                        put(x, y, z, "minecraft:grass_block", {"snowy": "false"})
+                elif y >= h - 2:
+                    put(x, y, z, "minecraft:dirt" if y < h else "minecraft:mossy_cobblestone")
+                else:
+                    if rng.random() < 0.09:
+                        put(x, y, z, rid("mesozoic_fossil_ore"))
+                    else:
+                        put(x, y, z, "minecraft:mossy_stone_bricks" if y < 2 else "minecraft:stone")
+
+    # Small Lost-World Ranger Camp & Treasure Chest
+    for x in range(15, 22):
+        for z in range(10, 14):
+            put(x, 5, z, "minecraft:spruce_planks")
+            put(x, 6, z, "minecraft:air")
+            put(x, 7, z, "minecraft:air")
+    put(16, 6, 11, "minecraft:chest", {"facing": "south", "type": "single", "waterlogged": "false"}, {"id": "minecraft:chest", "LootTable": rid("chests/prehistoric_lost_valley")})
+    put(18, 6, 11, "minecraft:campfire", {"facing": "north", "lit": "true", "signal_fire": "false", "waterlogged": "false"})
+    put(20, 6, 11, "minecraft:lantern", {"hanging": "false", "waterlogged": "false"})
+
+    trees = [
+        (10, 14, rid("metasequoia_log"), rid("metasequoia_leaves"), 11, 3),
+        (26, 14, rid("ginkgo_log"), rid("ginkgo_leaves"), 10, 3),
+        (11, 26, rid("araucaria_log"), rid("araucaria_leaves"), 10, 3),
+        (26, 26, rid("lepidodendron_log"), rid("lepidodendron_leaves"), 11, 3),
+        (18, 28, rid("cycadeoidea_log"), rid("cycadeoidea_leaves"), 7, 2),
+    ]
+    for tx, tz, l_id, lf_id, th, cr in trees:
+        base = top_heights.get((tx, tz), 6)
+        _place_prehistoric_tree(put, tx, base + 1, tz, l_id, lf_id, th, cr)
+
+    for (x, z), h in top_heights.items():
+        if math.hypot(x - 18.5, z - 18.5) < 5.0 or (15 <= x <= 21 and 10 <= z <= 13):
+            continue
+        if h >= 5 and rng.random() < 0.36 and (x, h + 1, z) not in cells:
+            put(x, h + 1, z, rng.choice(flora_choices))
+
+    return _save_template("prehistoric_lost_valley", cells)
+
+
+# ==============================================================================
+# 14. GLACIAL SANCTUARY ISLAND (Ice Age Sea Sanctuary 38x22x38)
+# ==============================================================================
+def build_glacial_sanctuary_island() -> dict:
+    cells = {}
+    rng = random.Random("dinoworld:glacial_sanctuary_island")
+
+    def put(x, y, z, b, props=None, nbt=None):
+        if 0 <= x <= 37 and 0 <= y <= 21 and 0 <= z <= 37:
+            cells[(x, y, z)] = (b, props, nbt)
+
+    put(0, 0, 0, "minecraft:air")
+    put(37, 21, 37, "minecraft:air")
+
+    cx, cz = 18.5, 18.5
+    top_heights = {}
+    for x in range(38):
+        for z in range(38):
+            r = math.hypot(x - cx, z - cz) + 1.2 * math.cos(x * 0.27) + 1.0 * math.sin(z * 0.24)
+            if r > 18.2:
+                continue
+            basin = math.hypot(x - 19.0, z - 19.0)
+            h = 3 if r > 14.5 else (4 if basin < 4.0 else min(9, int(3 + (18.0 - r) * 0.4)))
+            top_heights[(x, z)] = h
+            for y in range(0, h + 1):
+                if y == h:
+                    if basin < 4.0:
+                        put(x, y, z, "minecraft:blue_ice")
+                    elif r > 14.8:
+                        put(x, y, z, "minecraft:packed_ice")
+                    else:
+                        put(x, y, z, "minecraft:snow_block")
+                elif y >= h - 1:
+                    put(x, y, z, "minecraft:packed_ice")
+                else:
+                    if rng.random() < 0.10:
+                        put(x, y, z, rid("ice_age_fossil_ore"))
+                    else:
+                        put(x, y, z, rid("ancient_glacier_ice") if y < 3 else "minecraft:packed_ice")
+
+    # Sculpted Glacial Ice Spire & Ice-Age Research Alcove
+    for dy in range(0, 12):
+        radius = max(0.8, 3.2 - dy * 0.22)
+        for dx in range(-3, 4):
+            for dz in range(-3, 4):
+                if math.hypot(dx, dz) <= radius:
+                    put(18 + dx, 8 + dy, 12 + dz, "minecraft:blue_ice" if dy > 6 else "minecraft:packed_ice")
+    put(18, 8, 17, "minecraft:chest", {"facing": "south", "type": "single", "waterlogged": "false"}, {"id": "minecraft:chest", "LootTable": rid("chests/glacial_sanctuary_island")})
+    put(19, 8, 17, "minecraft:soul_lantern", {"hanging": "false", "waterlogged": "false"})
+
+    # Hardy glacial conifers & frost moss
+    trees = [
+        (11, 22, rid("wollemia_log"), rid("wollemia_leaves"), 9, 3),
+        (25, 22, rid("podocarpus_log"), rid("podocarpus_leaves"), 9, 3),
+        (13, 12, rid("wollemia_log"), rid("wollemia_leaves"), 7, 2),
+        (25, 12, rid("podocarpus_log"), rid("podocarpus_leaves"), 8, 2),
+    ]
+    for tx, tz, l_id, lf_id, th, cr in trees:
+        base = top_heights.get((tx, tz), 6)
+        _place_prehistoric_tree(put, tx, base + 1, tz, l_id, lf_id, th, cr)
+
+    for (x, z), h in top_heights.items():
+        if math.hypot(x - 19.0, z - 19.0) < 4.5:
+            continue
+        if h >= 5 and rng.random() < 0.18 and (x, h + 1, z) not in cells:
+            put(x, h + 1, z, rid("ancient_moss"))
+
+    return _save_template("glacial_sanctuary_island", cells)
+
+
+def structure(id: str, template_name: str, biomes, spacing: int, salt: int, terrain_adaptation: str = "beard_thin", start_y: int = 0, heightmap: str = "WORLD_SURFACE_WG", liquid_settings: str | None = None, spawn_overrides: dict | None = None):
     write(
         DATA / f"worldgen/template_pool/{id}.json",
         {
@@ -1358,7 +1615,7 @@ def structure(id: str, template_name: str, biomes, spacing: int, salt: int, terr
         "biomes": biomes,
         "step": "surface_structures",
         "terrain_adaptation": terrain_adaptation,
-        "spawn_overrides": {},
+        "spawn_overrides": spawn_overrides or {},
         "start_pool": rid(id),
         "size": 1,
         "start_height": {"absolute": start_y},
@@ -1792,6 +2049,9 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "jurassic_gate_outpost": build_jurassic_gate_outpost,
         "mesozoic_dna_vault": build_mesozoic_dna_vault,
         "glacial_dna_outpost": build_glacial_dna_outpost,
+        "prehistoric_sanctuary_island": build_prehistoric_sanctuary_island,
+        "prehistoric_lost_valley": build_prehistoric_lost_valley,
+        "glacial_sanctuary_island": build_glacial_sanctuary_island,
     }
     biome_sets = {
         "abandoned_research_station": ["minecraft:plains", "minecraft:savanna", "minecraft:forest", "minecraft:jungle", "minecraft:bamboo_jungle"],
@@ -1805,6 +2065,9 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "jurassic_gate_outpost": ["minecraft:plains", "minecraft:savanna", "minecraft:sparse_jungle", "minecraft:savanna_plateau"],
         "mesozoic_dna_vault": [rid("fern_forest"), rid("cycad_lowlands"), rid("paleo_marsh")],
         "glacial_dna_outpost": [rid("mammoth_steppe"), rid("glacial_taiga"), rid("ice_valley")],
+        "prehistoric_sanctuary_island": ["minecraft:ocean", "minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_ocean"],
+        "prehistoric_lost_valley": ["minecraft:plains", "minecraft:savanna", "minecraft:forest", "minecraft:jungle"],
+        "glacial_sanctuary_island": ["minecraft:cold_ocean", "minecraft:frozen_ocean", "minecraft:deep_cold_ocean", "minecraft:snowy_plains"],
     }
     # (spacing, terrain_adaptation, start_y, heightmap, liquid_settings)
     configs = {
@@ -1819,15 +2082,61 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "jurassic_gate_outpost": (36, "beard_thin", 0, "WORLD_SURFACE_WG", None),
         "mesozoic_dna_vault": (24, "beard_thin", 0, "WORLD_SURFACE_WG", None),
         "glacial_dna_outpost": (24, "beard_thin", 0, "WORLD_SURFACE_WG", None),
+        "prehistoric_sanctuary_island": (38, "beard_thin", -2, "WORLD_SURFACE_WG", None),
+        "prehistoric_lost_valley": (42, "beard_thin", -2, "WORLD_SURFACE_WG", None),
+        "glacial_sanctuary_island": (40, "beard_thin", -2, "WORLD_SURFACE_WG", None),
+    }
+    sanctuary_spawns = {
+        "prehistoric_sanctuary_island": {
+            "creature": {
+                "bounding_box": "piece",
+                "spawns": [
+                    {"type": rid("triceratops"), "weight": 28, "minCount": 2, "maxCount": 4},
+                    {"type": rid("velociraptor"), "weight": 26, "minCount": 2, "maxCount": 4},
+                    {"type": rid("stegosaurus"), "weight": 24, "minCount": 2, "maxCount": 4},
+                    {"type": rid("parasauralophus"), "weight": 24, "minCount": 2, "maxCount": 4},
+                    {"type": rid("t_rex"), "weight": 20, "minCount": 1, "maxCount": 2},
+                    {"type": rid("brachiosaurus"), "weight": 20, "minCount": 1, "maxCount": 3},
+                    {"type": rid("pteranodon"), "weight": 22, "minCount": 2, "maxCount": 4},
+                ],
+            }
+        },
+        "prehistoric_lost_valley": {
+            "creature": {
+                "bounding_box": "piece",
+                "spawns": [
+                    {"type": rid("triceratops"), "weight": 28, "minCount": 2, "maxCount": 4},
+                    {"type": rid("velociraptor"), "weight": 26, "minCount": 2, "maxCount": 4},
+                    {"type": rid("stegosaurus"), "weight": 25, "minCount": 2, "maxCount": 4},
+                    {"type": rid("parasauralophus"), "weight": 25, "minCount": 2, "maxCount": 4},
+                    {"type": rid("ankylosaurus"), "weight": 24, "minCount": 2, "maxCount": 3},
+                    {"type": rid("spinosaurus"), "weight": 20, "minCount": 1, "maxCount": 2},
+                    {"type": rid("therizinosaurus"), "weight": 20, "minCount": 1, "maxCount": 2},
+                ],
+            }
+        },
+        "glacial_sanctuary_island": {
+            "creature": {
+                "bounding_box": "piece",
+                "spawns": [
+                    {"type": rid("woolly_mammoth"), "weight": 28, "minCount": 2, "maxCount": 4},
+                    {"type": rid("smilodon"), "weight": 26, "minCount": 2, "maxCount": 4},
+                    {"type": rid("dire_wolf"), "weight": 26, "minCount": 2, "maxCount": 4},
+                    {"type": rid("woolly_rhinoceros"), "weight": 24, "minCount": 2, "maxCount": 3},
+                    {"type": rid("dodo"), "weight": 30, "minCount": 3, "maxCount": 5},
+                    {"type": rid("megaloceros"), "weight": 24, "minCount": 2, "maxCount": 4},
+                ],
+            }
+        },
     }
 
     built = {}
     for i, name in enumerate(SITES):
         built[name] = builders[name]()
         spacing, adapt, sy, hmap, liq = configs[name]
-        structure(name, name, biome_sets[name], spacing, 64621 + i, adapt, sy, hmap, liq)
+        structure(name, name, biome_sets[name], spacing, 64621 + i, adapt, sy, hmap, liq, sanctuary_spawns.get(name))
 
-    # Chest Loot Tables (all 11 sites + End City Time Machine)
+    # Chest Loot Tables (all 14 sites + End City Time Machine)
     loot_tables = {
         "abandoned_research_station": ([("field_scanner_book", 2), ("t_rex_dna", 2), ("velociraptor_dna", 2), ("ancient_inscribed_stone", 6), ("ancient_map_fragment", 5), ("mutagen_dna", 5), ("growth_serum", 1), ("dino_saddle", 1)], 5),
         "fossil_excavation_ruins": ([("mesozoic_fossil", 10), ("mutagen_dna", 6), ("mesozoic_relic", 3), ("ancient_map_fragment", 4), ("prehistoric_plant_fossil", 4), ("basic_taming_treat", 2)], 5),
@@ -1840,6 +2149,9 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "jurassic_gate_outpost": ([("field_scanner_book", 1), ("basic_tranq_rifle", 1), ("tranq_dart", 5), ("amber_taming_treat", 3), ("dino_saddle", 2), ("t_rex_dna", 1), ("ancient_map_fragment", 4)], 5),
         "mesozoic_dna_vault": ([("boss_locator_map", 5), ("mesozoic_relic", 4), ("mesozoic_fossil", 6), ("ancient_inscribed_stone", 5), ("mutagen_dna", 6), ("t_rex_dna", 2), ("spinosaurus_dna", 2), ("triceratops_dna", 2), ("velociraptor_dna", 2), ("amber_taming_treat", 2)], 6),
         "glacial_dna_outpost": ([("boss_locator_map", 5), ("glacial_relic", 4), ("ice_age_fossil", 6), ("frozen_meat", 5), ("ancient_inscribed_stone", 5), ("mutagen_dna", 6), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("dire_wolf_dna", 2), ("dodo_dna", 2), ("glacial_taming_treat", 2)], 6),
+        "prehistoric_sanctuary_island": ([("araucaria_sapling", 3), ("metasequoia_sapling", 3), ("amber_taming_treat", 3), ("t_rex_dna", 2), ("triceratops_dna", 2), ("mesozoic_relic", 4), ("ancient_map_fragment", 4), ("dino_saddle", 1)], 6),
+        "prehistoric_lost_valley": ([("ginkgo_sapling", 3), ("lepidodendron_sapling", 3), ("amber_taming_treat", 3), ("spinosaurus_dna", 2), ("therizinosaurus_dna", 2), ("mutagen_dna", 6), ("ancient_map_fragment", 4), ("growth_serum", 1)], 6),
+        "glacial_sanctuary_island": ([("wollemia_sapling", 3), ("podocarpus_sapling", 3), ("glacial_taming_treat", 3), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("glacial_relic", 4), ("frozen_meat", 6), ("ancient_map_fragment", 4)], 6),
     }
     for sname, (entries, rolls) in loot_tables.items():
         write(DATA / f"loot_table/chests/{sname}.json", loot(entries, rolls, "chest"))

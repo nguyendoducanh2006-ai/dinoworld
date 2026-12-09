@@ -6,8 +6,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dinoworld:podocarpus_leaves",
+          "name": "dinoworld:podocarpus_sapling",
           "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
         }
       ]
     }

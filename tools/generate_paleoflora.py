@@ -1152,8 +1152,30 @@ def write_flora_preview(out_path: str):
     print(f"Saved 30-family paleoflora preview to {out} ({sheet.size[0]}x{sheet.size[1]})")
 
 
+REFUGE_BIOMES = [
+    "minecraft:mushroom_fields",
+    "minecraft:bamboo_jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga",
+]
+
+REFUGE_SPAWNS = [
+    {"type": "dinoworld:t_rex", "weight": 20, "minCount": 1, "maxCount": 2},
+    {"type": "dinoworld:triceratops", "weight": 28, "minCount": 2, "maxCount": 4},
+    {"type": "dinoworld:velociraptor", "weight": 26, "minCount": 2, "maxCount": 4},
+    {"type": "dinoworld:stegosaurus", "weight": 25, "minCount": 2, "maxCount": 4},
+    {"type": "dinoworld:brachiosaurus", "weight": 20, "minCount": 1, "maxCount": 3},
+    {"type": "dinoworld:parasauralophus", "weight": 26, "minCount": 2, "maxCount": 4},
+    {"type": "dinoworld:spinosaurus", "weight": 18, "minCount": 1, "maxCount": 2},
+    {"type": "dinoworld:ankylosaurus", "weight": 24, "minCount": 2, "maxCount": 3},
+    {"type": "dinoworld:pteranodon", "weight": 24, "minCount": 2, "maxCount": 4},
+    {"type": "dinoworld:therizinosaurus", "weight": 20, "minCount": 1, "maxCount": 2},
+]
+
+
 def write_overworld_flora_modifiers(trees, land, water):
-    """Register natural prehistoric trees and higher-density prehistoric plants in Overworld."""
+    """Register subtle Overworld prehistoric flora plus dense Primeval Refuge biomes."""
     write(DATA / "neoforge/biome_modifier/overworld_paleoflora_trees.json", {
         "type": "neoforge:add_features",
         "biomes": [
@@ -1176,13 +1198,13 @@ def write_overworld_flora_modifiers(trees, land, water):
             "minecraft:swamp",
             "minecraft:mangrove_swamp",
         ],
-        "features": [rid(t + "_tree") for t in trees],
+        "features": sorted([rid(t + "_tree") for t in trees]),
         "step": "vegetal_decoration",
     })
     write(DATA / "neoforge/biome_modifier/overworld_paleoflora_plants.json", {
         "type": "neoforge:add_features",
         "biomes": "#minecraft:is_overworld",
-        "features": [rid(p + "_patch") for p in land],
+        "features": sorted([rid(p + "_patch") for p in land]),
         "step": "vegetal_decoration",
     })
     write(DATA / "neoforge/biome_modifier/overworld_paleoflora_water.json", {
@@ -1197,8 +1219,19 @@ def write_overworld_flora_modifiers(trees, land, water):
             "minecraft:deep_cold_ocean",
             "minecraft:river",
         ],
-        "features": [rid(w + "_patch") for w in water],
+        "features": sorted([rid(w + "_patch") for w in water]),
         "step": "vegetal_decoration",
+    })
+    write(DATA / "neoforge/biome_modifier/overworld_refuge_flora.json", {
+        "type": "neoforge:add_features",
+        "biomes": REFUGE_BIOMES,
+        "features": sorted([rid(t + "_tree_refuge") for t in trees] + [rid(p + "_patch_refuge") for p in land]),
+        "step": "vegetal_decoration",
+    })
+    write(DATA / "neoforge/biome_modifier/overworld_refuge_spawns.json", {
+        "type": "neoforge:add_spawns",
+        "biomes": REFUGE_BIOMES,
+        "spawners": REFUGE_SPAWNS,
     })
 
 
@@ -1227,9 +1260,13 @@ def generate(preview_path=None):
 
         place = vanilla("worldgen/placed_feature/trees_plains")
         place["feature"] = rid(s + "_tree")
-        place["placement"][0] = {"type": "minecraft:rarity_filter", "chance": 2}
+        place["placement"][0] = {"type": "minecraft:rarity_filter", "chance": 24}
         place["placement"][-2]["predicate"]["state"]["Name"] = rid(s + "_sapling")
         write(DATA / f"worldgen/placed_feature/{s}_tree.json", place)
+
+        place_refuge = json.loads(json.dumps(place))
+        place_refuge["placement"][0] = {"type": "minecraft:count", "count": 2}
+        write(DATA / f"worldgen/placed_feature/{s}_tree_refuge.json", place_refuge)
 
         place_era = json.loads(json.dumps(place))
         place_era["placement"][0] = {"type": "minecraft:count", "count": 4}
@@ -1295,13 +1332,17 @@ def generate(preview_path=None):
         base_patch = {
             "feature": rid(n + "_patch"),
             "placement": [
-                {"type": "minecraft:count", "count": 2},
+                {"type": "minecraft:rarity_filter", "chance": 10 if n in water else 16},
                 {"type": "minecraft:in_square"},
                 {"type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR_WG" if n in water else "WORLD_SURFACE_WG"},
                 {"type": "minecraft:biome"},
             ],
         }
         write(DATA / f"worldgen/placed_feature/{n}_patch.json", base_patch)
+        if n in land:
+            refuge_patch = json.loads(json.dumps(base_patch))
+            refuge_patch["placement"][0] = {"type": "minecraft:count", "count": 3}
+            write(DATA / f"worldgen/placed_feature/{n}_patch_refuge.json", refuge_patch)
         era_patch = json.loads(json.dumps(base_patch))
         era_patch["placement"][0] = {"type": "minecraft:count", "count": 7 if n in water else 5}
         write(DATA / f"worldgen/placed_feature/{n}_patch_era.json", era_patch)

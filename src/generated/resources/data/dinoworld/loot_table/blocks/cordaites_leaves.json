@@ -6,8 +6,14 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dinoworld:cordaites_leaves",
+          "name": "dinoworld:cordaites_sapling",
           "weight": 1
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.1
         }
       ]
     }

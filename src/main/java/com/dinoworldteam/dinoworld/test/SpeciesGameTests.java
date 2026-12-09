@@ -16,6 +16,8 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder("dinoworld")
 @PrefixGameTestTemplate(false)
 public class SpeciesGameTests {
+    private static final java.util.Set<String> REFUGE_SPECIES=java.util.Set.of("t_rex","triceratops","velociraptor","stegosaurus","brachiosaurus","parasauralophus","spinosaurus","ankylosaurus","pteranodon","therizinosaurus");
+    private static final java.util.Set<String> REFUGE_BIOMES=java.util.Set.of("minecraft:mushroom_fields","minecraft:bamboo_jungle","minecraft:sparse_jungle","minecraft:old_growth_pine_taiga","minecraft:old_growth_spruce_taiga");
     @GameTest(template="empty")
     public static void createSpeciesAndSpliceParents(GameTestHelper test){
         var byId=DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e->e.species().id(),e->e));
@@ -47,6 +49,7 @@ public class SpeciesGameTests {
                         .anyMatch(spawn->spawn.type==entry.type().get()))actual.add(b.getKey().location().toString());
             });
             var expected=new java.util.HashSet<>(species.spawnBiomes());era.getAsJsonArray(species.id()).forEach(b->expected.add("dinoworld:"+b.getAsString()));
+            if(REFUGE_SPECIES.contains(species.id()))expected.addAll(REFUGE_BIOMES);
             test.assertTrue(actual.equals(expected),"Spawn biomes for "+species.id()+": "+actual);
             if(species.hybrid()==null)continue;
             hybrids++;
@@ -160,8 +163,16 @@ public class SpeciesGameTests {
         var dnaLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
         test.assertTrue(dnaLab!=null,"Expected LabStorage on dna_analyzer");
         dnaLab.setItem(0,new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil")));
+        com.dinoworldteam.dinoworld.gameplay.LabStorage.forceFossilDnaForTest=true;
         for(int i=0;i<60;i++)dnaLab.tick(world);
+        com.dinoworldteam.dinoworld.gameplay.LabStorage.forceFossilDnaForTest=false;
         test.assertTrue(com.dinoworldteam.dinoworld.gameplay.LabStorage.isNaturalDna(dnaLab.getItem(2)),"DNA Analyzer GUI tick should output natural DNA");
+        // Yield check: 64 fossils must give only a small share of DNA (rest common items)
+        int dnaCount=0;
+        for(int i=0;i<400;i++){
+            if(com.dinoworldteam.dinoworld.gameplay.LabStorage.isNaturalDna(com.dinoworldteam.dinoworld.gameplay.LabStorage.rollFossilResult(world.random,false)))dnaCount++;
+        }
+        test.assertTrue(dnaCount>=20&&dnaCount<=90,"Expected ~12.5% DNA yield from fossils, got "+dnaCount+"/400");
         dnaLab.clearContent();
         dnaLab.setItem(0,new ItemStack(byId.get("dodo").dna().get()));
         dnaLab.setItem(1,new ItemStack(net.minecraft.world.item.Items.EGG));
@@ -505,7 +516,10 @@ public class SpeciesGameTests {
                 java.util.Map.entry("ruined_aviary_biodome", java.util.List.of(27, 25, 29, "dinoworld:metasequoia_log", "dinoworld:metasequoia_leaves", "minecraft:oxidized_cut_copper", "dinoworld:egg_incubator", "minecraft:chest")),
                 java.util.Map.entry("jurassic_gate_outpost", java.util.List.of(33, 24, 25, "minecraft:dark_oak_planks", "minecraft:fire", "dinoworld:feeder", "minecraft:white_concrete", "minecraft:chest")),
                 java.util.Map.entry("mesozoic_dna_vault", java.util.List.of(13, 8, 13, "dinoworld:dna_analyzer", "minecraft:polished_blackstone_bricks", "minecraft:gilded_blackstone", "minecraft:chest")),
-                java.util.Map.entry("glacial_dna_outpost", java.util.List.of(13, 8, 13, "dinoworld:archaeology_analyzer", "minecraft:packed_ice", "minecraft:quartz_bricks", "minecraft:chest"))
+                java.util.Map.entry("glacial_dna_outpost", java.util.List.of(13, 8, 13, "dinoworld:archaeology_analyzer", "minecraft:packed_ice", "minecraft:quartz_bricks", "minecraft:chest")),
+                java.util.Map.entry("prehistoric_sanctuary_island", java.util.List.of(38, 22, 38, "dinoworld:araucaria_log", "dinoworld:araucaria_leaves", "minecraft:honey_block", "minecraft:chest")),
+                java.util.Map.entry("prehistoric_lost_valley", java.util.List.of(38, 22, 38, "dinoworld:metasequoia_log", "dinoworld:prehistoric_mud", "minecraft:campfire", "minecraft:chest")),
+                java.util.Map.entry("glacial_sanctuary_island", java.util.List.of(38, 22, 38, "dinoworld:wollemia_log", "minecraft:blue_ice", "minecraft:soul_lantern", "minecraft:chest"))
         );
 
         for (var e : expected.entrySet()) {

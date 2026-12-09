@@ -1,7 +1,16 @@
 {
   "variants": {
-    "": {
+    "axis=x": {
+      "model": "dinoworld:block/metasequoia_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
       "model": "dinoworld:block/metasequoia_log"
+    },
+    "axis=z": {
+      "model": "dinoworld:block/metasequoia_log",
+      "x": 90
     }
   }
 }

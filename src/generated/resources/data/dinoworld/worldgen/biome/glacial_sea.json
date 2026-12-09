@@ -95,9 +95,9 @@
     "creature": [
       {
         "type": "dinoworld:great_auk",
-        "weight": 64,
+        "weight": 36,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       }
     ],
     "misc": [],
@@ -107,15 +107,15 @@
     "water_creature": [
       {
         "type": "dinoworld:basilosaurus",
-        "weight": 32,
+        "weight": 16,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:stellers_sea_cow",
-        "weight": 32,
+        "weight": 16,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       }
     ]
   },

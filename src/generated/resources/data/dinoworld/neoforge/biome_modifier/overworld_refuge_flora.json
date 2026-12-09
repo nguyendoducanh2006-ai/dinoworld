@@ -1,0 +1,41 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": [
+    "minecraft:mushroom_fields",
+    "minecraft:bamboo_jungle",
+    "minecraft:sparse_jungle",
+    "minecraft:old_growth_pine_taiga",
+    "minecraft:old_growth_spruce_taiga"
+  ],
+  "features": [
+    "dinoworld:ancient_moss_patch_refuge",
+    "dinoworld:araucaria_tree_refuge",
+    "dinoworld:archaeopteris_tree_refuge",
+    "dinoworld:calamites_patch_refuge",
+    "dinoworld:cladoxylon_patch_refuge",
+    "dinoworld:cooksonia_patch_refuge",
+    "dinoworld:cordaites_tree_refuge",
+    "dinoworld:cycadeoidea_tree_refuge",
+    "dinoworld:dicksonia_patch_refuge",
+    "dinoworld:equisetum_patch_refuge",
+    "dinoworld:fern_meadow_patch_refuge",
+    "dinoworld:ginkgo_tree_refuge",
+    "dinoworld:glossopteris_tree_refuge",
+    "dinoworld:lepidodendron_tree_refuge",
+    "dinoworld:metasequoia_tree_refuge",
+    "dinoworld:neuropteris_patch_refuge",
+    "dinoworld:osmunda_patch_refuge",
+    "dinoworld:pachypteris_patch_refuge",
+    "dinoworld:pecopteris_patch_refuge",
+    "dinoworld:podocarpus_tree_refuge",
+    "dinoworld:psilophyton_patch_refuge",
+    "dinoworld:rhynia_patch_refuge",
+    "dinoworld:sagenopteris_patch_refuge",
+    "dinoworld:sanmiguelia_patch_refuge",
+    "dinoworld:sigillaria_tree_refuge",
+    "dinoworld:tempskya_patch_refuge",
+    "dinoworld:williamsonia_tree_refuge",
+    "dinoworld:wollemia_tree_refuge"
+  ],
+  "step": "vegetal_decoration"
+}

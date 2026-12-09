@@ -1,0 +1,68 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:savanna",
+    "minecraft:forest",
+    "minecraft:jungle"
+  ],
+  "step": "surface_structures",
+  "terrain_adaptation": "beard_thin",
+  "spawn_overrides": {
+    "creature": {
+      "bounding_box": "piece",
+      "spawns": [
+        {
+          "type": "dinoworld:triceratops",
+          "weight": 28,
+          "minCount": 2,
+          "maxCount": 4
+        },
+        {
+          "type": "dinoworld:velociraptor",
+          "weight": 26,
+          "minCount": 2,
+          "maxCount": 4
+        },
+        {
+          "type": "dinoworld:stegosaurus",
+          "weight": 25,
+          "minCount": 2,
+          "maxCount": 4
+        },
+        {
+          "type": "dinoworld:parasauralophus",
+          "weight": 25,
+          "minCount": 2,
+          "maxCount": 4
+        },
+        {
+          "type": "dinoworld:ankylosaurus",
+          "weight": 24,
+          "minCount": 2,
+          "maxCount": 3
+        },
+        {
+          "type": "dinoworld:spinosaurus",
+          "weight": 20,
+          "minCount": 1,
+          "maxCount": 2
+        },
+        {
+          "type": "dinoworld:therizinosaurus",
+          "weight": 20,
+          "minCount": 1,
+          "maxCount": 2
+        }
+      ]
+    }
+  },
+  "start_pool": "dinoworld:prehistoric_lost_valley",
+  "size": 1,
+  "start_height": {
+    "absolute": -2
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE_WG",
+  "max_distance_from_center": 80,
+  "use_expansion_hack": false
+}

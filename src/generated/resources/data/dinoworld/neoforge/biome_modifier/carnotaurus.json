@@ -9,8 +9,8 @@
   ],
   "spawners": {
     "type": "dinoworld:carnotaurus",
-    "weight": 4,
+    "weight": 1,
     "minCount": 1,
-    "maxCount": 3
+    "maxCount": 2
   }
 }

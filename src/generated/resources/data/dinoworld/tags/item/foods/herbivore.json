@@ -1,10 +1,28 @@
 {
   "replace": false,
   "values": [
-    "minecraft:wheat",
-    "minecraft:carrot",
+    "dinoworld:ancient_kelp",
+    "dinoworld:ancient_moss",
+    "dinoworld:archaefructus",
+    "dinoworld:calamites",
+    "dinoworld:cladoxylon",
+    "dinoworld:cooksonia",
+    "dinoworld:dicksonia",
+    "dinoworld:equisetum",
+    "dinoworld:fern_meadow",
+    "dinoworld:neuropteris",
+    "dinoworld:osmunda",
+    "dinoworld:pachypteris",
+    "dinoworld:pecopteris",
+    "dinoworld:psilophyton",
+    "dinoworld:rhynia",
+    "dinoworld:sagenopteris",
+    "dinoworld:sanmiguelia",
+    "dinoworld:tempskya",
+    "minecraft:apple",
     "minecraft:beetroot",
+    "minecraft:carrot",
     "minecraft:kelp",
-    "minecraft:apple"
+    "minecraft:wheat"
   ]
 }

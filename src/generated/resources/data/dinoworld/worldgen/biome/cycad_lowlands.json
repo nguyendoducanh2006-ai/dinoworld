@@ -101,249 +101,249 @@
     "creature": [
       {
         "type": "dinoworld:allosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:ankylosaurus",
-        "weight": 42,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:apatosaurus",
-        "weight": 42,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:archaeopteryx",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:argentinosaurus",
-        "weight": 42,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:brachiosaurus",
-        "weight": 42,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:carnotaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:compsognathus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:deinonychus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:dilophosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:dimetrodon",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:dimorphodon",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:diplodocus",
-        "weight": 42,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:dsungaripterus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:giganotosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:iguanodon",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:kentrosaurus",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:maiasaura",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:mamenchisaurus",
-        "weight": 42,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:megalosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:meganeura",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:metriacanthosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:monolophosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:ostafrikasaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:pachycephalosaurus",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:pachyrhinosaurus",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:parasauralophus",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:patagotitan",
-        "weight": 42,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:protoceratops",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:pteranodon",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:pterodactylus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:pyroraptor",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:quetzalcoatlus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:stegosaurus",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:t_rex",
-        "weight": 28,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:therizinosaurus",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:triceratops",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:troodon",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:utahraptor",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:velociraptor",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:yutyrannus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       }
     ],
     "misc": [],

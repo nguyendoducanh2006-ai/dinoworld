@@ -91,67 +91,67 @@
     "creature": [
       {
         "type": "dinoworld:baryonyx",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:deinosuchus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:diplocaulus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:koolasuchus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:microposaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:prionosuchus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:sarcosuchus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:spinosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:suchomimus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:tiktaalik",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:titanoboa",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       }
@@ -163,9 +163,9 @@
     "water_creature": [
       {
         "type": "dinoworld:stethacanthus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       }
     ]
   },

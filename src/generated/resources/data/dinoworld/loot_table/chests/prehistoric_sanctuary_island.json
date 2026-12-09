@@ -1,0 +1,50 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 6,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:araucaria_sapling",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:metasequoia_sapling",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:amber_taming_treat",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:t_rex_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:triceratops_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_relic",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:dino_saddle",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

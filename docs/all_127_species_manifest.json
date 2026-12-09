@@ -22,9 +22,9 @@
       "minecraft:plains",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -102,7 +102,7 @@
       "minecraft:swamp",
       "minecraft:mangrove_swamp"
     ],
-    "spawnWeight": 10,
+    "spawnWeight": 7,
     "groupMin": 1,
     "groupMax": 3,
     "hybrid": null,
@@ -183,9 +183,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -264,9 +264,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -428,7 +428,7 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -508,7 +508,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:ocean"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -589,7 +589,7 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -669,7 +669,7 @@
       "minecraft:swamp",
       "minecraft:mangrove_swamp"
     ],
-    "spawnWeight": 9,
+    "spawnWeight": 6,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -750,9 +750,9 @@
       "minecraft:sparse_jungle",
       "minecraft:stony_peaks"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -831,7 +831,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -911,9 +911,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -993,7 +993,7 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -1073,7 +1073,7 @@
       "minecraft:swamp",
       "minecraft:mangrove_swamp"
     ],
-    "spawnWeight": 10,
+    "spawnWeight": 7,
     "groupMin": 1,
     "groupMax": 3,
     "hybrid": null,
@@ -1153,7 +1153,7 @@
       "minecraft:forest",
       "minecraft:dark_forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -1233,9 +1233,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -1314,7 +1314,7 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -1394,7 +1394,7 @@
       "minecraft:deep_cold_ocean",
       "minecraft:frozen_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -1476,7 +1476,7 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -1639,9 +1639,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -1721,9 +1721,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -1802,9 +1802,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -1882,7 +1882,7 @@
       "minecraft:deep_lukewarm_ocean",
       "minecraft:deep_cold_ocean"
     ],
-    "spawnWeight": 8,
+    "spawnWeight": 5,
     "groupMin": 1,
     "groupMax": 3,
     "hybrid": null,
@@ -1963,9 +1963,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2044,9 +2044,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2125,9 +2125,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2208,7 +2208,7 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -2290,9 +2290,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2372,9 +2372,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2454,9 +2454,9 @@
       "minecraft:sparse_jungle",
       "minecraft:stony_peaks"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2536,9 +2536,9 @@
       "minecraft:plains",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2617,9 +2617,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2699,7 +2699,7 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -2780,9 +2780,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2861,9 +2861,9 @@
       "minecraft:plains",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -2942,9 +2942,9 @@
       "minecraft:sparse_jungle",
       "minecraft:stony_peaks"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -3105,9 +3105,9 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -3188,7 +3188,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -3268,9 +3268,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -3350,7 +3350,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -3430,7 +3430,7 @@
       "minecraft:warm_ocean",
       "minecraft:lukewarm_ocean"
     ],
-    "spawnWeight": 8,
+    "spawnWeight": 5,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -3511,9 +3511,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -3592,9 +3592,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -3671,7 +3671,7 @@
       "minecraft:river",
       "minecraft:swamp"
     ],
-    "spawnWeight": 8,
+    "spawnWeight": 5,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -3750,9 +3750,9 @@
       "minecraft:frozen_river",
       "minecraft:snowy_beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -3830,7 +3830,7 @@
       "minecraft:grove",
       "minecraft:plains"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -3911,9 +3911,9 @@
       "minecraft:lukewarm_ocean",
       "minecraft:ocean"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -3991,7 +3991,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:deep_lukewarm_ocean"
     ],
-    "spawnWeight": 9,
+    "spawnWeight": 6,
     "groupMin": 1,
     "groupMax": 3,
     "hybrid": null,
@@ -4071,9 +4071,9 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -4151,9 +4151,9 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -4232,9 +4232,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -4558,7 +4558,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -4639,7 +4639,7 @@
       "minecraft:bamboo_jungle",
       "minecraft:sparse_jungle"
     ],
-    "spawnWeight": 8,
+    "spawnWeight": 5,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -4720,9 +4720,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -4884,9 +4884,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -4965,7 +4965,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -5046,9 +5046,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -5128,9 +5128,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -5209,7 +5209,7 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -5373,7 +5373,7 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -5454,9 +5454,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -5534,9 +5534,9 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -5616,9 +5616,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -5698,7 +5698,7 @@
       "minecraft:sparse_jungle",
       "minecraft:stony_peaks"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -5859,7 +5859,7 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -5940,9 +5940,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -6104,9 +6104,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -6186,9 +6186,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -6350,7 +6350,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -6432,9 +6432,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -6597,9 +6597,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -6762,9 +6762,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -6844,9 +6844,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -6925,9 +6925,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7008,9 +7008,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7088,9 +7088,9 @@
       "minecraft:grove",
       "minecraft:plains"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7170,7 +7170,7 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -7251,7 +7251,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -7332,9 +7332,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7496,9 +7496,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7577,7 +7577,7 @@
       "minecraft:sparse_jungle",
       "minecraft:stony_peaks"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -7658,9 +7658,9 @@
       "minecraft:sparse_jungle",
       "minecraft:stony_peaks"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7738,9 +7738,9 @@
       "minecraft:forest",
       "minecraft:dark_forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7820,9 +7820,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7901,9 +7901,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -7983,9 +7983,9 @@
       "minecraft:sparse_jungle",
       "minecraft:stony_peaks"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -8062,7 +8062,7 @@
       "minecraft:swamp",
       "minecraft:mangrove_swamp"
     ],
-    "spawnWeight": 10,
+    "spawnWeight": 7,
     "groupMin": 1,
     "groupMax": 3,
     "hybrid": null,
@@ -8142,7 +8142,7 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -8224,7 +8224,7 @@
       "minecraft:warm_ocean",
       "minecraft:lukewarm_ocean"
     ],
-    "spawnWeight": 8,
+    "spawnWeight": 5,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -8304,9 +8304,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -8467,9 +8467,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -8632,9 +8632,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -8712,9 +8712,9 @@
       "minecraft:deep_cold_ocean",
       "minecraft:frozen_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -8792,9 +8792,9 @@
       "minecraft:lukewarm_ocean",
       "minecraft:warm_ocean"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -8871,7 +8871,7 @@
       "minecraft:cold_ocean",
       "minecraft:frozen_river"
     ],
-    "spawnWeight": 9,
+    "spawnWeight": 6,
     "groupMin": 1,
     "groupMax": 3,
     "hybrid": null,
@@ -8951,9 +8951,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -9115,7 +9115,7 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 2,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -9198,9 +9198,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -9279,7 +9279,7 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -9359,9 +9359,9 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -9440,7 +9440,7 @@
       "minecraft:river",
       "minecraft:beach"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -9522,9 +9522,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -9604,9 +9604,9 @@
       "minecraft:jungle",
       "minecraft:taiga"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -9685,7 +9685,7 @@
       "minecraft:lukewarm_ocean",
       "minecraft:ocean"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -9766,9 +9766,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -9848,9 +9848,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -9930,9 +9930,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -10011,9 +10011,9 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 5,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",
@@ -10091,7 +10091,7 @@
       "minecraft:grove",
       "minecraft:ice_spikes"
     ],
-    "spawnWeight": 3,
+    "spawnWeight": 1,
     "groupMin": 1,
     "groupMax": 2,
     "hybrid": null,
@@ -10255,9 +10255,9 @@
       "minecraft:jungle",
       "minecraft:forest"
     ],
-    "spawnWeight": 4,
+    "spawnWeight": 1,
     "groupMin": 1,
-    "groupMax": 3,
+    "groupMax": 2,
     "hybrid": null,
     "clips": [
       "idle",

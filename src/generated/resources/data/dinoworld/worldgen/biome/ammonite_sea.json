@@ -97,85 +97,85 @@
     "water_creature": [
       {
         "type": "dinoworld:anomalocaris",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:archelon",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:dunkleosteus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:elasmosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:eurypterus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:hallucigenia",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:helicoprion",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:ichthyosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:jaekelopterus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:liopleurodon",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:megalodon",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
-        "maxCount": 5
+        "maxCount": 4
       },
       {
         "type": "dinoworld:mosasaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:plesiosaurus",
-        "weight": 56,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:trilobite",
-        "weight": 70,
+        "weight": 24,
         "minCount": 2,
         "maxCount": 4
       }

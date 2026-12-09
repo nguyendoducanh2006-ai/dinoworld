@@ -45,6 +45,25 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
     public static final double HYBRID_FAIL_CHANCE = 0.20;
     public static final double FOOD_FAIL_CHANCE = 0.10;
     public static volatile boolean disableRandomFailuresForTest = false;
+    /** Fraction of analyzed fossil samples that yield DNA (rest yield common items): 64 fossils ~ 8 DNA. */
+    public static final double FOSSIL_DNA_CHANCE = 0.125;
+    public static volatile boolean forceFossilDnaForTest = false;
+    private ItemStack pendingFossilOut = ItemStack.EMPTY;
+
+    public static ItemStack rollFossilResult(net.minecraft.util.RandomSource random, boolean cold) {
+        if (forceFossilDnaForTest || random.nextDouble() < FOSSIL_DNA_CHANCE) {
+            var pool = DinoRegistry.ENTRIES.stream()
+                    .filter(e -> e.species().hybrid() == null && Expansion.ice(e.species()) == cold)
+                    .toList();
+            if (!pool.isEmpty()) return new ItemStack(pool.get(random.nextInt(pool.size())).dna().get());
+        }
+        Item[] commons = cold
+                ? new Item[]{Items.BONE_MEAL, Items.BONE_MEAL, Items.BONE, Items.SNOWBALL, Items.FLINT, Items.GRAVEL, Items.CLAY_BALL}
+                : new Item[]{Items.BONE_MEAL, Items.BONE_MEAL, Items.BONE, Items.FLINT, Items.GRAVEL, Items.CLAY_BALL, Items.COARSE_DIRT};
+        Item pick = commons[random.nextInt(commons.length)];
+        int count = pick == Items.BONE_MEAL ? 1 + random.nextInt(3) : 1 + random.nextInt(2);
+        return new ItemStack(pick, count);
+    }
     boolean skipFailureForTest = false;
 
     private static final int DNA_TICKS = 60;
@@ -334,30 +353,28 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
         boolean cold = isColdSample(in0);
         boolean warm = isWarmSample(in0);
         if (cold || warm) {
-            if (!getItem(2).isEmpty()) {
-                resetProgress(3);
+            if (progress < DNA_TICKS - 1) {
+                lastStatus = 1;
+                progress++;
+                setChanged();
                 return;
             }
-            var pool = DinoRegistry.ENTRIES.stream()
-                    .filter(e -> e.species().hybrid() == null && Expansion.ice(e.species()) == cold)
-                    .toList();
-            if (pool.isEmpty()) {
-                resetProgress(0);
+            if (pendingFossilOut.isEmpty()) pendingFossilOut = rollFossilResult(world.random, cold);
+            if (!canAcceptOutput(2, pendingFossilOut)) {
+                lastStatus = 3;
                 return;
             }
-            lastStatus = 1;
-            progress++;
-            setChanged();
-            if (progress >= DNA_TICKS) {
-                var picked = pool.get(world.random.nextInt(pool.size()));
-                removeItem(0, 1);
-                progress = 0;
-                if (rollFailure(world, DNA_FAIL_CHANCE)) return;
-                insertOutput(2, new ItemStack(picked.dna().get()));
+            ItemStack result = pendingFossilOut;
+            pendingFossilOut = ItemStack.EMPTY;
+            removeItem(0, 1);
+            progress = 0;
+            if (rollFailure(world, DNA_FAIL_CHANCE)) return;
+            insertOutput(2, result);
+            if (LabStorage.isNaturalDna(result)) {
                 var sp = onlineOperator(world);
                 if (sp != null) Expansion.award(sp, "analyze_dna");
-                setChanged();
             }
+            setChanged();
             return;
         }
         resetProgress(0);
@@ -592,6 +609,7 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
     }
 
     private void resetProgress(int status) {
+        pendingFossilOut = ItemStack.EMPTY;
         boolean dirty = progress != 0;
         progress = 0;
         lastStatus = failTicks > 0 ? 5 : status;

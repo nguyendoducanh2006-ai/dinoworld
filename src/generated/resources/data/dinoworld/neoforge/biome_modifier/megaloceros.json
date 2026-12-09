@@ -8,8 +8,8 @@
   ],
   "spawners": {
     "type": "dinoworld:megaloceros",
-    "weight": 5,
+    "weight": 1,
     "minCount": 1,
-    "maxCount": 3
+    "maxCount": 2
   }
 }

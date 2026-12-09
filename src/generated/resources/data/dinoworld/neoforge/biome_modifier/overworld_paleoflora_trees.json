@@ -21,18 +21,18 @@
     "minecraft:mangrove_swamp"
   ],
   "features": [
-    "dinoworld:lepidodendron_tree",
-    "dinoworld:sigillaria_tree",
     "dinoworld:araucaria_tree",
-    "dinoworld:metasequoia_tree",
-    "dinoworld:ginkgo_tree",
-    "dinoworld:williamsonia_tree",
-    "dinoworld:cycadeoidea_tree",
-    "dinoworld:podocarpus_tree",
-    "dinoworld:wollemia_tree",
-    "dinoworld:glossopteris_tree",
+    "dinoworld:archaeopteris_tree",
     "dinoworld:cordaites_tree",
-    "dinoworld:archaeopteris_tree"
+    "dinoworld:cycadeoidea_tree",
+    "dinoworld:ginkgo_tree",
+    "dinoworld:glossopteris_tree",
+    "dinoworld:lepidodendron_tree",
+    "dinoworld:metasequoia_tree",
+    "dinoworld:podocarpus_tree",
+    "dinoworld:sigillaria_tree",
+    "dinoworld:williamsonia_tree",
+    "dinoworld:wollemia_tree"
   ],
   "step": "vegetal_decoration"
 }
