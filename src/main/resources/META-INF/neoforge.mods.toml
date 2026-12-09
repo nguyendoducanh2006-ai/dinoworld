@@ -5,6 +5,7 @@ license="All Rights Reserved"
 modId="dinoworld"
 version="0.2.0"
 displayName="DinoWorld"
+logoFile="logo.png"
 description="Prehistoric animals with data-driven behaviours."
 [[dependencies.dinoworld]]
 modId="neoforge"
