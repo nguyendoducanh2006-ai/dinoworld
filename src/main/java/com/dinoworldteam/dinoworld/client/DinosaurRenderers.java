@@ -27,6 +27,8 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
@@ -58,6 +60,16 @@ public final class DinosaurRenderers {
     }
 
     @SubscribeEvent
+    public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
+        event.register(DinoGunClient.RELOAD_KEY);
+    }
+
+    @SubscribeEvent
+    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
+        event.registerAboveAll(DinoWorld.id("tranq_scope_hud"), DinoGunClient::renderHud);
+    }
+
+    @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         IClientItemExtensions rifleExtensions = new IClientItemExtensions() {
             @Override
@@ -68,12 +80,24 @@ public final class DinosaurRenderers {
             @Override
             public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm,
                                                    ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
+                if (arm == HumanoidArm.RIGHT && DinoGunClient.isScopeVisible()) {
+                    // Move rifle off-screen cleanly when peering down the 2D optical scope overlay
+                    poseStack.translate(0.0f, -4.0f, 0.0f);
+                    return true;
+                }
                 int side = arm == HumanoidArm.RIGHT ? 1 : -1;
-                float cd = player.getCooldowns().getCooldownPercent(itemInHand.getItem(), partialTick);
-                float recoil = (float) Math.sin(Math.min(1.0f, cd * 2.5f) * Math.PI);
-                poseStack.translate(side * 0.44f, -0.34f - equipProcess * 0.42f + recoil * 0.04f, -0.76f + recoil * 0.14f);
-                poseStack.mulPose(Axis.XP.rotationDegrees(recoil * 9.0f));
-                poseStack.mulPose(Axis.YP.rotationDegrees(side * 2.5f));
+                float recoil = arm == HumanoidArm.RIGHT ? DinoGunClient.recoilProgress() : 0.0f;
+                float reloadProg = com.dinoworldteam.dinoworld.gameplay.TranqItem.getReloadProgress(itemInHand);
+                float reloadDip = reloadProg > 0.0f ? (float) Math.sin(reloadProg * Math.PI) : 0.0f;
+
+                poseStack.translate(
+                        side * (0.44f - reloadDip * 0.10f),
+                        -0.34f - equipProcess * 0.42f + recoil * 0.045f - reloadDip * 0.18f,
+                        -0.76f + recoil * 0.16f + reloadDip * 0.08f
+                );
+                poseStack.mulPose(Axis.XP.rotationDegrees(recoil * 11.0f - reloadDip * 28.0f));
+                poseStack.mulPose(Axis.YP.rotationDegrees(side * 2.5f + reloadDip * 22.0f));
+                poseStack.mulPose(Axis.ZP.rotationDegrees(reloadDip * -18.0f));
                 return true;
             }
         };
@@ -129,7 +153,7 @@ public final class DinosaurRenderers {
             }
             if (entity.growth() < 100 || entity.stunted()) {
                 int color = entity.stunted() ? 0xFFC880FF : 0xFF55E6FF;
-                String prefix = entity.stunted() ? "★ MINI " : "▲ ";
+                String prefix = entity.stunted() ? "* MINI " : "^ ";
                 rows.add(Component.literal(prefix + entity.growth() + "%").withColor(color));
             }
 
@@ -148,9 +172,12 @@ public final class DinosaurRenderers {
             poseStack.scale(0.022f, -0.022f, 0.022f);
             var mat = poseStack.last().pose();
             int y = -(rows.size() - 1) * 10;
+            int fullBright = net.minecraft.client.renderer.LightTexture.FULL_BRIGHT;
             for (Component row : rows) {
                 float x = -font.width(row) / 2.0f;
-                font.drawInBatch(row, x, y, 0xFFFFFFFF, false, mat, buffer, Font.DisplayMode.NORMAL, 0xA8101620, packedLight);
+                // Two-pass draw prevents Z-fighting/glyph culling against the dark background box at oblique angles.
+                font.drawInBatch(row, x, y, 0x20FFFFFF, false, mat, buffer, Font.DisplayMode.SEE_THROUGH, 0x90101620, fullBright);
+                font.drawInBatch(row, x, y, 0xFFFFFFFF, false, mat, buffer, Font.DisplayMode.POLYGON_OFFSET, 0, fullBright);
                 y += 10;
             }
             poseStack.popPose();
@@ -159,10 +186,10 @@ public final class DinosaurRenderers {
         private static Component buildBarRow(String labelKey, int value, int barColor, boolean warn) {
             int filled = Math.clamp((value + 5) / 10, 0, 10);
             var c = Component.translatable(labelKey).withColor(0xFFD2DCE8)
-                    .append(Component.literal(" "))
-                    .append(Component.literal("■".repeat(filled)).withColor(barColor))
-                    .append(Component.literal("□".repeat(10 - filled)).withColor(0xFF4F5D6E))
-                    .append(Component.literal(" " + value + "%" + (warn ? " !" : "")).withColor(barColor));
+                    .append(Component.literal(" [").withColor(0xFF8EA2B8))
+                    .append(Component.literal("|".repeat(filled)).withColor(barColor))
+                    .append(Component.literal(".".repeat(10 - filled)).withColor(0xFF4F5D6E))
+                    .append(Component.literal("] " + value + "%" + (warn ? " !" : "")).withColor(barColor));
             return c;
         }
     }

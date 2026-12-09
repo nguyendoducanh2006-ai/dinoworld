@@ -9,15 +9,6 @@
           "name": "dinoworld:auto_sliding_door",
           "weight": 1
         }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "dinoworld:auto_sliding_door",
-          "properties": {
-            "half": "lower"
-          }
-        }
       ]
     }
   ]

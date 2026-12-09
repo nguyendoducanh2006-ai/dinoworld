@@ -6,14 +6,8 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dinoworld:cycadeoidea_sapling",
+          "name": "dinoworld:cycadeoidea_leaves",
           "weight": 1
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
         }
       ]
     }

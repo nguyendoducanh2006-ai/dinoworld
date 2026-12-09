@@ -1,34 +1,7 @@
 {
   "variants": {
-    "facing=north,half=lower": {
+    "": {
       "model": "dinoworld:block/hybrid_splicing_chamber"
-    },
-    "facing=east,half=lower": {
-      "model": "dinoworld:block/hybrid_splicing_chamber",
-      "y": 90
-    },
-    "facing=south,half=lower": {
-      "model": "dinoworld:block/hybrid_splicing_chamber",
-      "y": 180
-    },
-    "facing=west,half=lower": {
-      "model": "dinoworld:block/hybrid_splicing_chamber",
-      "y": 270
-    },
-    "facing=north,half=upper": {
-      "model": "dinoworld:block/hybrid_splicing_chamber_upper"
-    },
-    "facing=east,half=upper": {
-      "model": "dinoworld:block/hybrid_splicing_chamber_upper",
-      "y": 90
-    },
-    "facing=south,half=upper": {
-      "model": "dinoworld:block/hybrid_splicing_chamber_upper",
-      "y": 180
-    },
-    "facing=west,half=upper": {
-      "model": "dinoworld:block/hybrid_splicing_chamber_upper",
-      "y": 270
     }
   }
 }

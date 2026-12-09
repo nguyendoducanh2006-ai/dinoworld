@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/cube_column",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "end": "dinoworld:block/cycadeoidea_log_top",
-    "side": "dinoworld:block/cycadeoidea_log"
+    "all": "minecraft:block/spruce_log"
   }
 }

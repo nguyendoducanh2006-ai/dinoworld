@@ -9,15 +9,6 @@
           "name": "dinoworld:hybrid_splicing_chamber",
           "weight": 1
         }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "dinoworld:hybrid_splicing_chamber",
-          "properties": {
-            "half": "lower"
-          }
-        }
       ]
     }
   ]

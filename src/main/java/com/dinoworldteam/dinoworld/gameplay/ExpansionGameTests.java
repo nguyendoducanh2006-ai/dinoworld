@@ -127,4 +127,27 @@ public class ExpansionGameTests {
         }
         sequence.thenSucceed();
     }
+    @GameTest(template="empty")
+    public static void tranqMagazineFireAndReload(GameTestHelper t){
+        var p=t.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);var world=t.getLevel();
+        var anchor=t.absolutePos(new BlockPos(2,2,2));
+        p.setPos(anchor.getX()+.5,anchor.getY(),anchor.getZ()+.5);
+        p.getInventory().clearContent();
+        ItemStack gun=new ItemStack(Expansion.item("basic_tranq_rifle"));
+        p.setItemInHand(InteractionHand.MAIN_HAND,gun);
+        t.assertTrue(TranqItem.getAmmo(gun)==6,"Basic rifle must initialize with 6 darts");
+        t.assertTrue(TranqItem.tryFire(p,InteractionHand.MAIN_HAND,true),"Left-click fire with loaded ammo must succeed");
+        t.assertTrue(TranqItem.getAmmo(gun)==5,"Firing must consume 1 dart from magazine");
+        t.assertTrue(!world.getEntitiesOfClass(net.minecraft.world.entity.projectile.Snowball.class,p.getBoundingBox().inflate(12),e->e.getTags().contains("dw_dart")).isEmpty(),"Firing must spawn dw_dart projectile");
+        // Empty magazine and test R-key reload consuming darts from inventory
+        TranqItem.setAmmo(gun,0);
+        p.getCooldowns().removeCooldown(gun.getItem());
+        p.getInventory().setItem(5,new ItemStack(Expansion.item("tranq_dart"),10));
+        t.assertTrue(TranqItem.startReload(p,InteractionHand.MAIN_HAND) && TranqItem.isReloading(gun),"startReload must begin reload timer");
+        int ticks=((TranqItem)gun.getItem()).reloadTicks();
+        for(int i=0;i<ticks;i++)gun.inventoryTick(world,p,0,true);
+        t.assertTrue(!TranqItem.isReloading(gun) && TranqItem.getAmmo(gun)==6,"Completed reload must refill magazine to 6");
+        t.assertTrue(TranqItem.countSpareDarts(p,gun)==4,"Completed reload must consume 6 spare darts from inventory");
+        t.succeed();
+    }
 }

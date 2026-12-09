@@ -1,16 +1,7 @@
 {
   "variants": {
-    "axis=x": {
-      "model": "dinoworld:block/podocarpus_log",
-      "x": 90,
-      "y": 90
-    },
-    "axis=y": {
+    "": {
       "model": "dinoworld:block/podocarpus_log"
-    },
-    "axis=z": {
-      "model": "dinoworld:block/podocarpus_log",
-      "x": 90
     }
   }
 }

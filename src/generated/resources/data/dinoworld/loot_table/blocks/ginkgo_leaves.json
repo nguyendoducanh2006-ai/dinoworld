@@ -6,14 +6,8 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dinoworld:ginkgo_sapling",
+          "name": "dinoworld:ginkgo_leaves",
           "weight": 1
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
         }
       ]
     }

@@ -1,7 +1,6 @@
 {
-  "parent": "minecraft:block/leaves",
-  "render_type": "minecraft:cutout_mipped",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "dinoworld:block/sigillaria_leaves"
+    "all": "minecraft:block/spruce_leaves"
   }
 }

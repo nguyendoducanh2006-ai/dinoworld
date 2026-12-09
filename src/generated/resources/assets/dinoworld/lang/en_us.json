@@ -1020,7 +1020,7 @@
   "msg.dinoworld.feeder": "Feed: %s ×%s",
   "msg.dinoworld.growth_used": "%s grew to %s%% (Friendliness: %s%%)",
   "msg.dinoworld.incubator_required": "Place this in an egg incubator.",
-  "msg.dinoworld.lab": "%s  %s  %s%%  %s°C",
+  "msg.dinoworld.lab": "%s ×%s  %s  %s/%s s",
   "msg.dinoworld.machine_failed": "Process failed! Sample lost during operation.",
   "msg.dinoworld.mutagen_short": "Splice requires %s Purple Mutagen DNA (only have %s).",
   "msg.dinoworld.no_site": "No expedition site in range. Try another region or the End.",
@@ -1094,5 +1094,11 @@
   "tooltip.dinoworld.hybrid": "Hybrid of: %s + %s",
   "tooltip.dinoworld.scanner_1": "Right-click air: 48m Bio-Radar | Shift+Air: Expedition Log",
   "tooltip.dinoworld.scanner_2": "Right-click creature/boss: Scan Dossier | Shift+Pet: Cycle Order",
-  "tooltip.dinoworld.splicer": "Upgrade to a hybrid splicing chamber."
+  "tooltip.dinoworld.splicer": "Upgrade to a hybrid splicing chamber.",
+  "key.categories.dinoworld": "DinoWorld",
+  "key.dinoworld.reload": "Reload Tranq Rifle",
+  "hud.dinoworld.ammo": "Ammo: %s / %s",
+  "hud.dinoworld.reloading": "Reloading...",
+  "hud.dinoworld.out_of_ammo": "Out of darts! Press [R] to reload.",
+  "tooltip.dinoworld.gun_controls": "LMB: Shoot · RMB: Scope · [R]: Reload"
 }

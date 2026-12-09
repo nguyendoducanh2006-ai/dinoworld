@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "dinoworld:item/auto_sliding_door"
-  }
+  "parent": "dinoworld:block/auto_sliding_door"
 }

@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "dinoworld:item/electric_fence"
-  }
+  "parent": "dinoworld:block/electric_fence"
 }

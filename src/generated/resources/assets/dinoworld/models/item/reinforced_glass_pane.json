@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "dinoworld:item/reinforced_glass_pane"
-  }
+  "parent": "dinoworld:block/reinforced_glass_pane"
 }

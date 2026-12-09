@@ -6,14 +6,8 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dinoworld:glossopteris_sapling",
+          "name": "dinoworld:glossopteris_leaves",
           "weight": 1
-        }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:random_chance",
-          "chance": 0.1
         }
       ]
     }

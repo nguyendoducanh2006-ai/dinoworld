@@ -29,7 +29,8 @@ def common():
             for loc,lang in langs.items():lang[key]=row['en' if loc=='en_us' else 'vi']
             if category=='items':
                 tex=rid('item/'+name) if name in CUSTOM_ITEM_ICONS else 'minecraft:item/'+row['texture']
-                write(ASSET/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':tex}})
+                if not ((ROOT/f'models/weapons/{name}.bbmodel').exists() and (ASSET/f'models/item/{name}.json').exists()):
+                    write(ASSET/f'models/item/{name}.json',{'parent':'minecraft:item/generated','textures':{'layer0':tex}})
             else:
                 t=rid('block/'+name) if name in CUSTOM_BLOCK_TEX else 'minecraft:block/'+row['texture']
                 write(ASSET/f'blockstates/{name}.json',{'variants':{'':{'model':'dinoworld:block/'+name}}})
@@ -46,6 +47,14 @@ def common():
       'mutagen_short':('Splice requires %s Purple Mutagen DNA (only have %s).','Cần %s DNA Đột Biến Tím cho lần lai này (chỉ có %s).'),
       'machine_failed':('Process failed! Sample lost during operation.','Quá trình thất bại! Mẫu vật đã bị hỏng.')}.items():
         langs['en_us']['msg.dinoworld.'+key]=en;langs['vi_vn']['msg.dinoworld.'+key]=vi
+    for key,(en,vi) in {
+      'key.categories.dinoworld':('DinoWorld','DinoWorld'),
+      'key.dinoworld.reload':('Reload Tranq Rifle','Nạp đạn súng gây mê'),
+      'hud.dinoworld.ammo':('Ammo: %s / %s','Đạn: %s / %s'),
+      'hud.dinoworld.reloading':('Reloading...','Đang nạp đạn...'),
+      'hud.dinoworld.out_of_ammo':('Out of darts! Press [R] to reload.','Hết đạn! Nhấn [R] để nạp đạn.'),
+      'tooltip.dinoworld.gun_controls':('LMB: Shoot · RMB: Scope · [R]: Reload','Chuột trái: Bắn · Chuột phải: Ống ngắm · [R]: Nạp đạn')}.items():
+        langs['en_us'][key]=en;langs['vi_vn'][key]=vi
     for k,lang in langs.items():write(ASSET/f'lang/{k}.json',lang)
     for era in ('mesozoic','ice_age'):
         entries=[('ancient_inscribed_stone',15),('prehistoric_plant_fossil',10),(era+'_fossil',28),('mutagen_dna',16),('minecraft:bone',10),('minecraft:bone_meal',8)]

@@ -16,6 +16,8 @@ public final class DinoWorld {
         com.dinoworldteam.dinoworld.gameplay.Expansion.register(bus);
         DinosaurSounds.register(bus);
         bus.addListener(SpeciesData::gather);
+        bus.addListener(com.dinoworldteam.dinoworld.gameplay.GunNetwork::register);
+        com.dinoworldteam.dinoworld.gameplay.GunNetwork.registerGameplayHooks();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.dinoworldteam.dinoworld.splicer.DnaSplicer::registerRecipes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(DinoWorld::venom);
     }

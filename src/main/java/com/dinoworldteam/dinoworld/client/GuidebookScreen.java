@@ -8,15 +8,19 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -42,6 +46,20 @@ public final class GuidebookScreen extends Screen {
     private final List<Entry> filtered = new ArrayList<>();
     private final List<RowHit> rowHits = new ArrayList<>();
     private ItemStack hoveredTip = ItemStack.EMPTY;
+
+    private static final long FLIP_DURATION_MS = 280L;
+    private long flipStartMs;
+    private int flipDir = 1;
+
+    private void triggerFlip(int dir) {
+        flipDir = dir >= 0 ? 1 : -1;
+        flipStartMs = Util.getMillis();
+        Minecraft mc = Minecraft.getInstance();
+        if (mc != null) {
+            mc.getSoundManager().play(SimpleSoundInstance.forUI(
+                    SoundEvents.BOOK_PAGE_TURN, 0.95f + (float) Math.random() * 0.1f, 0.7f));
+        }
+    }
 
     public GuidebookScreen() {
         super(Component.translatable("guide.dinoworld.title"));
@@ -93,12 +111,15 @@ public final class GuidebookScreen extends Screen {
             String cat = GuidebookData.CATEGORIES.get(i);
             int tx = left + 4 + i * (tabW + gap);
             Button btn = Button.builder(Component.translatable("guide.dinoworld.cat." + cat), b -> {
+                int oldIdx = GuidebookData.CATEGORIES.indexOf(activeCat);
+                int newIdx = GuidebookData.CATEGORIES.indexOf(cat);
                 activeCat = cat;
                 if (!query.isBlank() && searchBox != null) {
                     query = "";
                     searchBox.setValue("");
                 }
                 rebuildFilter(true);
+                if (oldIdx != newIdx) triggerFlip(newIdx >= oldIdx ? 1 : -1);
             }).bounds(tx, top - 19, tabW, 18).build();
             tabButtons.add(btn);
             addRenderableWidget(btn);
@@ -119,11 +140,17 @@ public final class GuidebookScreen extends Screen {
 
         int footY = top + bookH - 22;
         prevBtn = Button.builder(Component.literal("<"), b -> {
-            if (listPage > 0) listPage--;
+            if (listPage > 0) {
+                listPage--;
+                triggerFlip(-1);
+            }
         }).bounds(left + 8, footY, 20, 14).build();
         nextBtn = Button.builder(Component.literal(">"), b -> {
             int maxPage = Math.max(0, (filtered.size() - 1) / rowsPerPage);
-            if (listPage < maxPage) listPage++;
+            if (listPage < maxPage) {
+                listPage++;
+                triggerFlip(1);
+            }
         }).bounds(left + leftW - 26, footY, 20, 14).build();
         addRenderableWidget(prevBtn);
         addRenderableWidget(nextBtn);
@@ -296,6 +323,8 @@ public final class GuidebookScreen extends Screen {
             renderRightPage(g, active, vi, mouseX, mouseY);
         }
 
+        renderPageFlipAnimation(g);
+
         if (!hoveredTip.isEmpty()) {
             g.renderTooltip(font, hoveredTip, mouseX, mouseY);
         }
@@ -402,12 +431,67 @@ public final class GuidebookScreen extends Screen {
                     if (!hit.entry().id().equals(selectedId)) {
                         selectedId = hit.entry().id();
                         bodyScroll = 0;
+                        triggerFlip(1);
                     }
                     return true;
                 }
             }
         }
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    private void renderPageFlipAnimation(GuiGraphics g) {
+        if (flipStartMs <= 0L) return;
+        long elapsed = Util.getMillis() - flipStartMs;
+        if (elapsed >= FLIP_DURATION_MS) {
+            flipStartMs = 0L;
+            return;
+        }
+        float t = Mth.clamp((float) elapsed / FLIP_DURATION_MS, 0.0f, 1.0f);
+        // Cubic ease-in-out
+        float eased = t < 0.5f ? 4.0f * t * t * t : 1.0f - (float) Math.pow(-2.0f * t + 2.0f, 3) * 0.5f;
+        float cos = (float) Math.cos(eased * Math.PI); // +1 -> 0 -> -1
+        float foldRatio = Math.abs(cos);
+
+        int pageTop = top + 4;
+        int pageBot = top + bookH - 4;
+        int spineX = left + leftW + 6;
+        int leftSpan = leftW + 3;
+        int rightSpan = bookW - leftW - 10;
+
+        boolean movingRightToLeft = flipDir >= 0;
+        boolean sheetOnRight = (cos >= 0.0f) == movingRightToLeft;
+        int span = sheetOnRight ? rightSpan : leftSpan;
+        int sheetW = Math.max(2, Math.round(span * foldRatio));
+
+        int sx0 = sheetOnRight ? spineX : spineX - sheetW;
+        int sx1 = sheetOnRight ? spineX + sheetW : spineX;
+
+        // Subtle shadow across underlying page
+        int shadowAlpha = Mth.clamp(Math.round((1.0f - foldRatio) * 105.0f), 12, 105);
+        int shadowW = Math.max(6, Math.round(span * 0.25f * (1.0f - foldRatio * 0.5f)));
+        if (sheetOnRight) {
+            g.fill(sx1, pageTop, Math.min(left + bookW - 3, sx1 + shadowW), pageBot, (shadowAlpha << 24));
+        } else {
+            g.fill(Math.max(left + 3, sx0 - shadowW), pageTop, sx0, pageBot, (shadowAlpha << 24));
+        }
+
+        // Turning parchment sheet with shaded curl highlight along leading edge
+        int edgeLift = Math.round((1.0f - foldRatio) * 5.0f);
+        int yTop = pageTop - edgeLift / 2;
+        int yBot = pageBot + edgeLift / 2;
+        int sheetCol = 0xFAF3E0;
+        int shadeCol = 0xE2D0AA;
+        int sheetAlpha = 235;
+        if (sheetOnRight) {
+            g.fillGradient(sx0, yTop, sx1, yBot, (sheetAlpha << 24) | sheetCol, (sheetAlpha << 24) | shadeCol);
+            g.fill(sx1 - 2, yTop, sx1, yBot, 0xFFDFB85A);
+            g.fill(sx0, yTop, sx0 + 2, yBot, 0x888E7347);
+        } else {
+            g.fillGradient(sx0, yTop, sx1, yBot, (sheetAlpha << 24) | sheetCol, (sheetAlpha << 24) | shadeCol);
+            g.fill(sx0, yTop, sx0 + 2, yBot, 0xFFDFB85A);
+            g.fill(sx1 - 2, yTop, sx1, yBot, 0x888E7347);
+        }
     }
 
     @Override
@@ -418,8 +502,13 @@ public final class GuidebookScreen extends Screen {
         }
         if (mouseX >= left && mouseX < rightX - 4) {
             int maxPage = Math.max(0, (filtered.size() - 1) / rowsPerPage);
-            if (scrollY < 0 && listPage < maxPage) listPage++;
-            else if (scrollY > 0 && listPage > 0) listPage--;
+            if (scrollY < 0 && listPage < maxPage) {
+                listPage++;
+                triggerFlip(1);
+            } else if (scrollY > 0 && listPage > 0) {
+                listPage--;
+                triggerFlip(-1);
+            }
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
