@@ -53,6 +53,11 @@ public final class DinosaurRenderers {
     }
 
     @SubscribeEvent
+    public static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
+        event.enqueueWork(() -> Minecraft.getInstance().execute(DinoMenuBackdrop::wrapOverlayIfNeeded));
+    }
+
+    @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
         IClientItemExtensions rifleExtensions = new IClientItemExtensions() {
             @Override
