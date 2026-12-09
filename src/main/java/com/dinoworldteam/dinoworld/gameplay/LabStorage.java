@@ -10,12 +10,16 @@ import java.util.UUID;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
+import net.minecraft.world.Containers;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Inventory;
@@ -33,6 +37,16 @@ import net.minecraft.world.phys.BlockHitResult;
 
 public final class LabStorage extends BlockEntity implements Container, MenuProvider {
     public static final int SLOT_COUNT = 6;
+    public static final int MUTAGEN_MAX_BUFFER = 256;
+    public static final double DNA_FAIL_CHANCE = 0.15;
+    public static final double ARCH_FAIL_CHANCE = 0.15;
+    public static final double INCUBATOR_FAIL_CHANCE = 0.10;
+    public static final double INCUBATOR_COLD_FAIL_CHANCE = 0.18;
+    public static final double HYBRID_FAIL_CHANCE = 0.20;
+    public static final double FOOD_FAIL_CHANCE = 0.10;
+    public static volatile boolean disableRandomFailuresForTest = false;
+    boolean skipFailureForTest = false;
+
     private static final int DNA_TICKS = 60;
     private static final int ARCHAEOLOGY_TICKS = 50;
     private static final int HYBRID_TICKS = 100;
@@ -46,6 +60,9 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
     int progress;
     UUID operator;
     private int lastStatus;
+    int mutagenStored;
+    int pendingMutagenCost;
+    int failTicks;
 
     private final ContainerData data = new ContainerData() {
         @Override
@@ -55,6 +72,8 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
                 case 1 -> maxProgress();
                 case 2 -> temperature();
                 case 3 -> statusCode();
+                case 4 -> mutagenStored;
+                case 5 -> pendingMutagenCost;
                 default -> 0;
             };
         }
@@ -63,11 +82,13 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
         public void set(int index, int value) {
             if (index == 0) progress = value;
             else if (index == 3) lastStatus = value;
+            else if (index == 4) mutagenStored = value;
+            else if (index == 5) pendingMutagenCost = value;
         }
 
         @Override
         public int getCount() {
-            return 4;
+            return 6;
         }
     };
 
@@ -108,17 +129,16 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
     }
 
     public int statusCode() {
-        if (!machineId().equals("time_machine")) return lastStatus;
+        if (!machineId().equals("time_machine")) return failTicks > 0 ? 5 : lastStatus;
         if (level == null) return 0;
-        var up1 = getBlockPos().above();
-        var up2 = up1.above();
-        var s1 = level.getBlockState(up1);
-        if (s1.is(BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("mesozoic_gate")))
-                || s1.is(BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("ice_age_gate")))) {
+        Direction facing = getBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING)
+                ? getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING)
+                : Direction.NORTH;
+        if (TimeTravel.hasSidePortal(level, getBlockPos(), facing)) {
             return 4;
         }
         if (slot.isEmpty()) return 0;
-        if (!level.isEmptyBlock(up1) || !level.isEmptyBlock(up2)) return 3;
+        if (!TimeTravel.canPlaceSidePortal(level, getBlockPos(), facing)) return 3;
         if (slot.is(Expansion.item("mesozoic_portal_key"))) return 1;
         if (slot.is(Expansion.item("ice_age_portal_key"))) return 2;
         return 0;
@@ -126,13 +146,11 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
 
     public static boolean isColdSample(ItemStack stack) {
         return stack.is(Expansion.item("frozen_meat"))
-                || stack.is(Expansion.item("ice_age_bone"))
                 || stack.is(Expansion.item("ice_age_fossil"));
     }
 
     public static boolean isWarmSample(ItemStack stack) {
-        return stack.is(Expansion.item("mesozoic_fossil"))
-                || stack.is(Expansion.item("dinosaur_bone"));
+        return stack.is(Expansion.item("mesozoic_fossil"));
     }
 
     public static boolean isNaturalDna(ItemStack stack) {
@@ -214,17 +232,51 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
     public boolean ignitePortal(ServerLevel world) {
         if (!machineId().equals("time_machine") || !isPortalKey(slot)) return false;
         boolean ice = slot.is(Expansion.item("ice_age_portal_key"));
-        var base = getBlockPos().above();
-        if (!world.isEmptyBlock(base) || !world.isEmptyBlock(base.above())) return false;
         Direction facing = getBlockState().hasProperty(BlockStateProperties.HORIZONTAL_FACING)
                 ? getBlockState().getValue(BlockStateProperties.HORIZONTAL_FACING)
                 : Direction.NORTH;
-        TimeTravel.placePortal(world, base, ice, facing);
+        if (!TimeTravel.canPlaceSidePortal(world, getBlockPos(), facing)) return false;
+        TimeTravel.placePortalSide(world, getBlockPos(), ice, facing);
         setChanged();
         return true;
     }
 
+    private boolean rollFailure(ServerLevel world, double chance) {
+        if (skipFailureForTest || disableRandomFailuresForTest || world.random.nextDouble() >= chance) return false;
+        failTicks = 80;
+        lastStatus = 5;
+        world.playSound(null, getBlockPos(), SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 0.85f);
+        world.sendParticles(ParticleTypes.SMOKE, getBlockPos().getX() + 0.5, getBlockPos().getY() + 1.05, getBlockPos().getZ() + 0.5, 12, 0.25, 0.25, 0.25, 0.03);
+        var sp = onlineOperator(world);
+        if (sp != null) sp.displayClientMessage(Component.translatable("msg.dinoworld.machine_failed"), true);
+        setChanged();
+        return true;
+    }
+
+    public static boolean rollQuickFailure(ServerLevel world, BlockPos pos, ServerPlayer player, double chance) {
+        if (disableRandomFailuresForTest || world.random.nextDouble() >= chance) return false;
+        world.playSound(null, pos, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.7f, 0.85f);
+        world.sendParticles(ParticleTypes.SMOKE, pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 12, 0.25, 0.25, 0.25, 0.03);
+        if (player != null) player.displayClientMessage(Component.translatable("msg.dinoworld.machine_failed"), true);
+        return true;
+    }
+
+    public void dropMutagen(net.minecraft.world.level.Level world, BlockPos pos) {
+        int remaining = mutagenStored;
+        mutagenStored = 0;
+        Item mutagen = Expansion.item("mutagen_dna");
+        while (remaining > 0) {
+            int drop = Math.min(64, remaining);
+            Containers.dropItemStack(world, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, new ItemStack(mutagen, drop));
+            remaining -= drop;
+        }
+    }
+
     public void tick(ServerLevel world) {
+        if (failTicks > 0) {
+            failTicks--;
+            if (failTicks == 0) setChanged();
+        }
         switch (machineId()) {
             case "dna_analyzer" -> tickDnaAnalyzer(world);
             case "archaeology_analyzer" -> tickArchaeologyAnalyzer(world);
@@ -268,8 +320,9 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
                 if (progress >= DNA_TICKS) {
                     removeItem(0, 1);
                     removeItem(1, 1);
-                    insertOutput(2, embryoOut);
                     progress = 0;
+                    if (rollFailure(world, DNA_FAIL_CHANCE)) return;
+                    insertOutput(2, embryoOut);
                     var sp = onlineOperator(world);
                     if (sp != null) Expansion.award(sp, "analyze_dna");
                     setChanged();
@@ -298,8 +351,9 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
             if (progress >= DNA_TICKS) {
                 var picked = pool.get(world.random.nextInt(pool.size()));
                 removeItem(0, 1);
-                insertOutput(2, new ItemStack(picked.dna().get()));
                 progress = 0;
+                if (rollFailure(world, DNA_FAIL_CHANCE)) return;
+                insertOutput(2, new ItemStack(picked.dna().get()));
                 var sp = onlineOperator(world);
                 if (sp != null) Expansion.award(sp, "analyze_dna");
                 setChanged();
@@ -333,8 +387,9 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
             if (progress >= ARCHAEOLOGY_TICKS) {
                 var chosen = plants.get(world.random.nextInt(plants.size())).getKey();
                 removeItem(0, 1);
-                insertOutput(1, new ItemStack(Expansion.item(chosen)));
                 progress = 0;
+                if (rollFailure(world, ARCH_FAIL_CHANCE)) return;
+                insertOutput(1, new ItemStack(Expansion.item(chosen)));
                 setChanged();
             }
             return;
@@ -351,6 +406,8 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
             setChanged();
             if (progress >= ARCHAEOLOGY_TICKS) {
                 removeItem(0, 1);
+                progress = 0;
+                if (rollFailure(world, ARCH_FAIL_CHANCE)) return;
                 var sp = onlineOperator(world);
                 if (sp != null) {
                     var pData = sp.getPersistentData();
@@ -409,6 +466,14 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
                     lastStatus = 3;
                     return;
                 }
+                double failChance = temperature() < 30 ? INCUBATOR_COLD_FAIL_CHANCE : INCUBATOR_FAIL_CHANCE;
+                if (rollFailure(world, failChance)) {
+                    slot = ItemStack.EMPTY;
+                    progress = 0;
+                    operator = null;
+                    setChanged();
+                    return;
+                }
                 if (e.type().get().spawn(world, Dinosaur::hatch, pos, MobSpawnType.BREEDING, false, false) != null) {
                     var sp = onlineOperator(world);
                     if (sp != null) Expansion.award(sp, "hatch");
@@ -424,18 +489,31 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
     }
 
     private void tickHybridChamber(ServerLevel world) {
+        ItemStack cat = getItem(2);
+        if (!cat.isEmpty() && cat.is(Expansion.item("mutagen_dna")) && mutagenStored < MUTAGEN_MAX_BUFFER) {
+            int take = Math.min(cat.getCount(), MUTAGEN_MAX_BUFFER - mutagenStored);
+            removeItem(2, take);
+            mutagenStored += take;
+            setChanged();
+        }
         ItemStack in0 = getItem(0);
         ItemStack in1 = getItem(1);
         if (in0.isEmpty() || in1.isEmpty()) {
+            pendingMutagenCost = 0;
             resetProgress(0);
             return;
         }
         Item product = DnaSplicer.lookup(in0.getItem(), in1.getItem());
         if (product == null) {
+            pendingMutagenCost = 0;
             resetProgress(2);
             return;
         }
-        if (!getItem(2).is(Items.AMETHYST_SHARD)) {
+        if (pendingMutagenCost < DnaSplicer.MUTAGEN_MIN || pendingMutagenCost > DnaSplicer.MUTAGEN_MAX) {
+            pendingMutagenCost = DnaSplicer.rollMutagenCost(world.random);
+            setChanged();
+        }
+        if (mutagenStored < pendingMutagenCost) {
             resetProgress(3);
             return;
         }
@@ -450,9 +528,11 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
         if (progress >= HYBRID_TICKS) {
             removeItem(0, 1);
             removeItem(1, 1);
-            removeItem(2, 1);
-            insertOutput(3, out);
+            mutagenStored = Math.max(0, mutagenStored - pendingMutagenCost);
+            pendingMutagenCost = 0;
             progress = 0;
+            if (rollFailure(world, HYBRID_FAIL_CHANCE)) return;
+            insertOutput(3, out);
             var sp = onlineOperator(world);
             if (sp != null) {
                 Expansion.award(sp, "splice");
@@ -504,8 +584,9 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
             } else {
                 removeItem(1, 2);
             }
-            insertOutput(2, out);
             progress = 0;
+            if (rollFailure(world, FOOD_FAIL_CHANCE)) return;
+            insertOutput(2, out);
             setChanged();
         }
     }
@@ -513,7 +594,7 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
     private void resetProgress(int status) {
         boolean dirty = progress != 0;
         progress = 0;
-        lastStatus = status;
+        lastStatus = failTicks > 0 ? 5 : status;
         if (dirty) setChanged();
     }
 
@@ -609,6 +690,9 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
         }
         if (!extraTag.isEmpty()) tag.put("Extra", extraTag);
         tag.putInt("Progress", progress);
+        tag.putInt("MutagenStored", mutagenStored);
+        tag.putInt("PendingMutagenCost", pendingMutagenCost);
+        tag.putInt("FailTicks", failTicks);
         if (operator != null) tag.putUUID("Operator", operator);
     }
 
@@ -622,6 +706,9 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
             extra[i] = extraTag.contains(key) ? ItemStack.parseOptional(regs, extraTag.getCompound(key)) : ItemStack.EMPTY;
         }
         progress = tag.getInt("Progress");
+        mutagenStored = Math.clamp(tag.getInt("MutagenStored"), 0, MUTAGEN_MAX_BUFFER);
+        pendingMutagenCost = tag.getInt("PendingMutagenCost");
+        failTicks = tag.getInt("FailTicks");
         operator = tag.hasUUID("Operator") ? tag.getUUID("Operator") : null;
     }
 }

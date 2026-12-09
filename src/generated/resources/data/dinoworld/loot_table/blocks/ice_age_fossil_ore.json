@@ -17,7 +17,12 @@
         {
           "type": "minecraft:item",
           "name": "dinoworld:ice_age_fossil",
-          "weight": 26
+          "weight": 28
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mutagen_dna",
+          "weight": 16
         },
         {
           "type": "minecraft:item",
@@ -31,18 +36,13 @@
         },
         {
           "type": "minecraft:item",
-          "name": "dinoworld:ice_age_bone",
-          "weight": 16
-        },
-        {
-          "type": "minecraft:item",
           "name": "dinoworld:glacial_relic",
-          "weight": 4
+          "weight": 6
         },
         {
           "type": "minecraft:item",
           "name": "dinoworld:frozen_meat",
-          "weight": 12
+          "weight": 14
         },
         {
           "type": "minecraft:item",
@@ -58,6 +58,25 @@
           "type": "minecraft:item",
           "name": "minecraft:mutton",
           "weight": 3
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mutagen_dna",
+          "functions": [
+            {
+              "function": "minecraft:set_count",
+              "count": {
+                "type": "minecraft:uniform",
+                "min": 6,
+                "max": 14
+              }
+            }
+          ]
         }
       ]
     }

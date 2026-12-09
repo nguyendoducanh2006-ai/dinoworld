@@ -18,6 +18,8 @@ SITES = [
     "ancient_amber_ziggurat",
     "ruined_aviary_biodome",
     "jurassic_gate_outpost",
+    "mesozoic_dna_vault",
+    "glacial_dna_outpost",
 ]
 
 
@@ -1662,6 +1664,63 @@ def write_preview_sheet(structs: list, out_path: str, header_title: str, header_
     print(f"Saved preview sheet to {out} ({sheet.size[0]}x{sheet.size[1]})")
 
 
+def build_mesozoic_dna_vault() -> dict:
+    """Compact stepped amber-stone vault in Dinosaur Era hiding era fossils, DNA & Boss Locator Map."""
+    cells = {}
+    for x in range(13):
+        for z in range(13):
+            for y in range(1, 8):
+                cells[(x, y, z)] = ("minecraft:air", None, None)
+            edge = x in (0, 12) or z in (0, 12)
+            floor_b = "minecraft:chiseled_polished_blackstone" if edge else (
+                "minecraft:gilded_blackstone" if (x in (5, 7) and z in (5, 7)) else "minecraft:polished_blackstone_bricks"
+            )
+            cells[(x, 0, z)] = (floor_b, None, None)
+            if (x in (1, 11) and z in (1, 11)) or (x in (1, 11) and z in (5, 7)):
+                for y in range(1, 7):
+                    cells[(x, y, z)] = ("minecraft:obsidian" if y in (1, 6) else "minecraft:polished_blackstone_bricks", None, None)
+            elif edge and not (5 <= x <= 7 and z == 12):
+                for y in range(1, 5):
+                    cells[(x, y, z)] = ("minecraft:cracked_polished_blackstone_bricks" if (x + y + z) % 4 == 0 else "minecraft:polished_blackstone_bricks", None, None)
+            if 2 <= x <= 10 and 2 <= z <= 10:
+                cells[(x, 7, z)] = ("minecraft:gilded_blackstone" if (x in (4, 8) or z in (4, 8)) else "minecraft:polished_blackstone_bricks", None, None)
+    cells[(6, 1, 2)] = ("minecraft:lantern", {"hanging": "false", "waterlogged": "false"}, None)
+    cells[(6, 6, 6)] = ("minecraft:shroomlight", None, None)
+    cells[(6, 1, 6)] = (rid("dna_analyzer"), {"facing": "south"}, None)
+    cells[(5, 1, 5)] = ("minecraft:chest", {"facing": "south", "type": "single", "waterlogged": "false"}, {"id": "minecraft:chest", "LootTable": rid("chests/mesozoic_dna_vault")})
+    cells[(7, 1, 5)] = ("minecraft:chest", {"facing": "south", "type": "single", "waterlogged": "false"}, {"id": "minecraft:chest", "LootTable": rid("chests/mesozoic_dna_vault")})
+    return _save_template("mesozoic_dna_vault", cells)
+
+
+def build_glacial_dna_outpost() -> dict:
+    """Frost-insulated cryo outpost in Ice Age Era with Ice Age DNA, relics & Boss Locator Map."""
+    cells = {}
+    for x in range(13):
+        for z in range(13):
+            for y in range(1, 8):
+                cells[(x, y, z)] = ("minecraft:air", None, None)
+            edge = x in (0, 12) or z in (0, 12)
+            floor_b = "minecraft:packed_ice" if edge else (
+                "minecraft:blue_ice" if (x in (5, 7) and z in (5, 7)) else "minecraft:quartz_bricks"
+            )
+            cells[(x, 0, z)] = (floor_b, None, None)
+            if x in (1, 11) and z in (1, 11):
+                for y in range(1, 7):
+                    cells[(x, y, z)] = ("minecraft:spruce_log", {"axis": "y"}, None)
+            elif edge and not (5 <= x <= 7 and z == 12):
+                for y in range(1, 5):
+                    cells[(x, y, z)] = ("minecraft:snow_block" if y >= 3 else "minecraft:stone_bricks", None, None)
+            if 2 <= x <= 10 and 2 <= z <= 10:
+                cells[(x, 7, z)] = ("minecraft:packed_ice" if (x + z) % 3 == 0 else "minecraft:quartz_slab", {"type": "bottom", "waterlogged": "false"}, None)
+    cells[(6, 6, 6)] = ("minecraft:sea_lantern", None, None)
+    cells[(4, 1, 2)] = ("minecraft:soul_lantern", {"hanging": "false", "waterlogged": "false"}, None)
+    cells[(8, 1, 2)] = ("minecraft:soul_lantern", {"hanging": "false", "waterlogged": "false"}, None)
+    cells[(6, 1, 6)] = (rid("archaeology_analyzer"), {"facing": "south"}, None)
+    cells[(5, 1, 5)] = ("minecraft:chest", {"facing": "south", "type": "single", "waterlogged": "false"}, {"id": "minecraft:chest", "LootTable": rid("chests/glacial_dna_outpost")})
+    cells[(7, 1, 5)] = ("minecraft:chest", {"facing": "south", "type": "single", "waterlogged": "false"}, {"id": "minecraft:chest", "LootTable": rid("chests/glacial_dna_outpost")})
+    return _save_template("glacial_dna_outpost", cells)
+
+
 def write_new_5_preview_sheet(built: dict, out_path: str):
     cols, rows = 3, 2
     cw, ch = 430, 310
@@ -1731,6 +1790,8 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "ancient_amber_ziggurat": build_ancient_amber_ziggurat,
         "ruined_aviary_biodome": build_ruined_aviary_biodome,
         "jurassic_gate_outpost": build_jurassic_gate_outpost,
+        "mesozoic_dna_vault": build_mesozoic_dna_vault,
+        "glacial_dna_outpost": build_glacial_dna_outpost,
     }
     biome_sets = {
         "abandoned_research_station": ["minecraft:plains", "minecraft:savanna", "minecraft:forest", "minecraft:jungle", "minecraft:bamboo_jungle"],
@@ -1742,6 +1803,8 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "ancient_amber_ziggurat": ["minecraft:jungle", "minecraft:sparse_jungle", "minecraft:swamp", "minecraft:mangrove_swamp"],
         "ruined_aviary_biodome": ["minecraft:jungle", "minecraft:bamboo_jungle", "minecraft:sparse_jungle", "minecraft:forest"],
         "jurassic_gate_outpost": ["minecraft:plains", "minecraft:savanna", "minecraft:sparse_jungle", "minecraft:savanna_plateau"],
+        "mesozoic_dna_vault": [rid("fern_forest"), rid("cycad_lowlands"), rid("paleo_marsh")],
+        "glacial_dna_outpost": [rid("mammoth_steppe"), rid("glacial_taiga"), rid("ice_valley")],
     }
     # (spacing, terrain_adaptation, start_y, heightmap, liquid_settings)
     configs = {
@@ -1754,6 +1817,8 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "ancient_amber_ziggurat": (38, "beard_thin", -1, "WORLD_SURFACE_WG", None),
         "ruined_aviary_biodome": (40, "beard_thin", 0, "WORLD_SURFACE_WG", None),
         "jurassic_gate_outpost": (36, "beard_thin", 0, "WORLD_SURFACE_WG", None),
+        "mesozoic_dna_vault": (24, "beard_thin", 0, "WORLD_SURFACE_WG", None),
+        "glacial_dna_outpost": (24, "beard_thin", 0, "WORLD_SURFACE_WG", None),
     }
 
     built = {}
@@ -1762,17 +1827,19 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         spacing, adapt, sy, hmap, liq = configs[name]
         structure(name, name, biome_sets[name], spacing, 64621 + i, adapt, sy, hmap, liq)
 
-    # Chest Loot Tables (all 9 sites + End City Time Machine)
+    # Chest Loot Tables (all 11 sites + End City Time Machine)
     loot_tables = {
-        "abandoned_research_station": ([("field_scanner_book", 2), ("t_rex_dna", 2), ("velociraptor_dna", 2), ("ancient_inscribed_stone", 6), ("ancient_map_fragment", 5), ("growth_serum", 1), ("dino_saddle", 1)], 5),
-        "fossil_excavation_ruins": ([("dinosaur_bone", 8), ("mesozoic_fossil", 6), ("mesozoic_relic", 3), ("ancient_map_fragment", 4), ("prehistoric_plant_fossil", 4), ("basic_taming_treat", 2)], 5),
+        "abandoned_research_station": ([("field_scanner_book", 2), ("t_rex_dna", 2), ("velociraptor_dna", 2), ("ancient_inscribed_stone", 6), ("ancient_map_fragment", 5), ("mutagen_dna", 5), ("growth_serum", 1), ("dino_saddle", 1)], 5),
+        "fossil_excavation_ruins": ([("mesozoic_fossil", 10), ("mutagen_dna", 6), ("mesozoic_relic", 3), ("ancient_map_fragment", 4), ("prehistoric_plant_fossil", 4), ("basic_taming_treat", 2)], 5),
         "prehistoric_volcano": ([("mesozoic_relic", 4), ("ancient_inscribed_stone", 5), ("meteorite_rock", 4), ("amber_taming_treat", 3), ("minecraft:obsidian", 4), ("ancient_map_fragment", 3)], 4),
-        "meteor_impact_crater": ([("meteorite_rock", 6), ("minecraft:ancient_debris", 1), ("minecraft:amethyst_shard", 5), ("mesozoic_relic", 3), ("apex_tranq_dart", 2), ("ancient_map_fragment", 4)], 4),
-        "frozen_mammoth_cavern": ([("glacial_relic", 4), ("frozen_meat", 6), ("ice_age_bone", 7), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("glacial_taming_treat", 2), ("ancient_map_fragment", 4)], 5),
+        "meteor_impact_crater": ([("meteorite_rock", 6), ("minecraft:ancient_debris", 1), ("mutagen_dna", 8), ("mesozoic_relic", 3), ("apex_tranq_dart", 2), ("ancient_map_fragment", 4)], 4),
+        "frozen_mammoth_cavern": ([("glacial_relic", 4), ("frozen_meat", 6), ("ice_age_fossil", 7), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("glacial_taming_treat", 2), ("ancient_map_fragment", 4)], 5),
         "sunken_marine_lab": ([("mosasaurus_dna", 2), ("megalodon_dna", 2), ("plesiosaurus_dna", 2), ("dino_saddle", 2), ("apex_tranq_dart", 2), ("minecraft:heart_of_the_sea", 1), ("ancient_map_fragment", 3)], 5),
         "ancient_amber_ziggurat": ([("mesozoic_relic", 5), ("amber_taming_treat", 3), ("ancient_inscribed_stone", 5), ("growth_serum", 2), ("minecraft:raw_gold", 4), ("spinosaurus_dna", 2), ("ancient_map_fragment", 4)], 5),
         "ruined_aviary_biodome": ([("quetzalcoatlus_dna", 2), ("pteranodon_dna", 2), ("archaeopteryx_dna", 2), ("stunt_elixir", 2), ("dino_saddle", 1), ("metasequoia_sapling", 3), ("ancient_map_fragment", 3)], 5),
         "jurassic_gate_outpost": ([("field_scanner_book", 1), ("basic_tranq_rifle", 1), ("tranq_dart", 5), ("amber_taming_treat", 3), ("dino_saddle", 2), ("t_rex_dna", 1), ("ancient_map_fragment", 4)], 5),
+        "mesozoic_dna_vault": ([("boss_locator_map", 5), ("mesozoic_relic", 4), ("mesozoic_fossil", 6), ("ancient_inscribed_stone", 5), ("mutagen_dna", 6), ("t_rex_dna", 2), ("spinosaurus_dna", 2), ("triceratops_dna", 2), ("velociraptor_dna", 2), ("amber_taming_treat", 2)], 6),
+        "glacial_dna_outpost": ([("boss_locator_map", 5), ("glacial_relic", 4), ("ice_age_fossil", 6), ("frozen_meat", 5), ("ancient_inscribed_stone", 5), ("mutagen_dna", 6), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("dire_wolf_dna", 2), ("dodo_dna", 2), ("glacial_taming_treat", 2)], 6),
     }
     for sname, (entries, rolls) in loot_tables.items():
         write(DATA / f"loot_table/chests/{sname}.json", loot(entries, rolls, "chest"))

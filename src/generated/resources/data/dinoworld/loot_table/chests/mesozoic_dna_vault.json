@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 6,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:boss_locator_map",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_relic",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_fossil",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_inscribed_stone",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mutagen_dna",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:t_rex_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:spinosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:triceratops_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:velociraptor_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:amber_taming_treat",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

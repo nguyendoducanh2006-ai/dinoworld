@@ -8,19 +8,28 @@ import com.dinoworldteam.dinoworld.gameplay.Expansion;
 import com.dinoworldteam.dinoworld.registry.DinoRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
@@ -41,6 +50,29 @@ public final class DinosaurRenderers {
     @SubscribeEvent
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(Expansion.LAB_MENU.get(), LabScreen::new);
+    }
+
+    @SubscribeEvent
+    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        IClientItemExtensions rifleExtensions = new IClientItemExtensions() {
+            @Override
+            public HumanoidModel.ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
+                return !itemStack.isEmpty() ? HumanoidModel.ArmPose.CROSSBOW_HOLD : HumanoidModel.ArmPose.EMPTY;
+            }
+
+            @Override
+            public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm,
+                                                   ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
+                int side = arm == HumanoidArm.RIGHT ? 1 : -1;
+                float cd = player.getCooldowns().getCooldownPercent(itemInHand.getItem(), partialTick);
+                float recoil = (float) Math.sin(Math.min(1.0f, cd * 2.5f) * Math.PI);
+                poseStack.translate(side * 0.44f, -0.34f - equipProcess * 0.42f + recoil * 0.04f, -0.76f + recoil * 0.14f);
+                poseStack.mulPose(Axis.XP.rotationDegrees(recoil * 9.0f));
+                poseStack.mulPose(Axis.YP.rotationDegrees(side * 2.5f));
+                return true;
+            }
+        };
+        event.registerItem(rifleExtensions, Expansion.item("basic_tranq_rifle"), Expansion.item("apex_tranq_rifle"));
     }
 
     private static final class DinosaurRenderer extends GeoEntityRenderer<Dinosaur> {

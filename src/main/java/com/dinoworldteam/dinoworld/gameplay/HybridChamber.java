@@ -70,6 +70,7 @@ public final class HybridChamber extends DnaSplicer implements EntityBlock {
             if (state.getValue(HALF) == DoubleBlockHalf.UPPER && world.getBlockState(pos.below()).is(this)) {
                 if (world.getBlockEntity(pos.below()) instanceof LabStorage lab) {
                     Containers.dropContents(world, pos.below(), lab);
+                    lab.dropMutagen(world, pos.below());
                 }
                 world.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL | Block.UPDATE_SUPPRESS_DROPS);
             }
@@ -95,6 +96,7 @@ public final class HybridChamber extends DnaSplicer implements EntityBlock {
                 && old.getValue(HALF) == DoubleBlockHalf.LOWER
                 && level.getBlockEntity(pos) instanceof LabStorage lab) {
             Containers.dropContents(level, pos, lab);
+            lab.dropMutagen(level, pos);
         }
         super.onRemove(old, level, pos, next, moved);
     }

@@ -391,7 +391,8 @@
         "if_true": {
           "type": "minecraft:biome",
           "biome_is": [
-            "dinoworld:ice_valley"
+            "dinoworld:ice_valley",
+            "dinoworld:mammoth_steppe"
           ]
         },
         "then_run": {
@@ -406,7 +407,7 @@
           "then_run": {
             "type": "minecraft:block",
             "result_state": {
-              "Name": "dinoworld:permafrost_dirt"
+              "Name": "minecraft:snow_block"
             }
           }
         }

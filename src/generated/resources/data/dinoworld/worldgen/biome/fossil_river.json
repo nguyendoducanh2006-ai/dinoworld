@@ -6,7 +6,7 @@
       "minecraft:canyon"
     ]
   },
-  "downfall": 0.8,
+  "downfall": 0.9,
   "effects": {
     "fog_color": 12638463,
     "mood_sound": {
@@ -91,68 +91,68 @@
     "creature": [
       {
         "type": "dinoworld:baryonyx",
-        "weight": 30,
-        "minCount": 1,
+        "weight": 56,
+        "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:deinosuchus",
-        "weight": 14,
-        "minCount": 1,
-        "maxCount": 2
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:diplocaulus",
-        "weight": 30,
-        "minCount": 1,
-        "maxCount": 4
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:koolasuchus",
-        "weight": 30,
-        "minCount": 1,
-        "maxCount": 4
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:microposaurus",
-        "weight": 30,
-        "minCount": 1,
-        "maxCount": 4
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:prionosuchus",
-        "weight": 30,
-        "minCount": 1,
-        "maxCount": 4
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:sarcosuchus",
-        "weight": 14,
-        "minCount": 1,
-        "maxCount": 2
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 4
       },
       {
         "type": "dinoworld:spinosaurus",
-        "weight": 14,
-        "minCount": 1,
-        "maxCount": 2
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:suchomimus",
-        "weight": 30,
-        "minCount": 1,
-        "maxCount": 4
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:tiktaalik",
-        "weight": 30,
-        "minCount": 1,
-        "maxCount": 4
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:titanoboa",
-        "weight": 30,
-        "minCount": 1,
+        "weight": 56,
+        "minCount": 2,
         "maxCount": 4
       }
     ],
@@ -162,55 +162,13 @@
     "water_ambient": [],
     "water_creature": [
       {
-        "type": "dinoworld:alligator_gar",
-        "weight": 100,
-        "minCount": 1,
-        "maxCount": 4
-      },
-      {
-        "type": "dinoworld:arapaima",
-        "weight": 90,
-        "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "dinoworld:arowana",
-        "weight": 100,
-        "minCount": 1,
-        "maxCount": 4
-      },
-      {
-        "type": "dinoworld:coelacanth",
-        "weight": 80,
-        "minCount": 1,
-        "maxCount": 4
-      },
-      {
-        "type": "dinoworld:goliath_tigerfish",
-        "weight": 80,
-        "minCount": 1,
-        "maxCount": 3
-      },
-      {
-        "type": "dinoworld:redtail_catfish",
-        "weight": 100,
-        "minCount": 1,
-        "maxCount": 4
-      },
-      {
         "type": "dinoworld:stethacanthus",
-        "weight": 30,
-        "minCount": 1,
-        "maxCount": 4
-      },
-      {
-        "type": "dinoworld:sturgeon",
-        "weight": 90,
-        "minCount": 1,
-        "maxCount": 4
+        "weight": 56,
+        "minCount": 2,
+        "maxCount": 5
       }
     ]
   },
   "temperature": 0.95,
-  "creature_spawn_probability": 0.3
+  "creature_spawn_probability": 0.58
 }

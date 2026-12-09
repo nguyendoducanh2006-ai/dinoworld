@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EFE",
+    "RMR",
+    "EFE"
+  ],
+  "key": {
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "F": {
+      "item": "dinoworld:ancient_map_fragment"
+    },
+    "R": {
+      "item": "dinoworld:mutagen_dna"
+    },
+    "M": {
+      "item": "dinoworld:ancient_explorer_map"
+    }
+  },
+  "result": {
+    "id": "dinoworld:boss_locator_map",
+    "count": 1
+  }
+}

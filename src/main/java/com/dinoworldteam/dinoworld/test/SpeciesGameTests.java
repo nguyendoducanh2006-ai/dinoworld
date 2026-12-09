@@ -28,11 +28,14 @@ public class SpeciesGameTests {
         state.getBlock().setPlacedBy(test.getLevel(),pos,state,player,state.getBlock().asItem().getDefaultInstance());
         var upper=test.getLevel().getBlockState(pos.above());
         test.assertTrue(upper.is(state.getBlock()),"Chamber upper half");
+        com.dinoworldteam.dinoworld.gameplay.LabStorage.disableRandomFailuresForTest = true;
+        try {
         int hybrids=0;
         for(var entry:byId.values()){
             var species=entry.species();
             var animal=entry.type().get().create(test.getLevel());
             test.assertTrue(animal!=null && animal.getMaxHealth()==species.maxHealth(),"Attributes for "+species.id());
+            test.assertTrue(animal.skin().equals("male"),"Adult base skin for "+species.id());
             animal.hatch();test.assertTrue(animal.skin().equals("juvenile"),"Juvenile "+species.id());
             CompoundTag nbt=new CompoundTag();
             animal.saveWithoutId(nbt);nbt.putBoolean("Skeleton",true);animal.load(nbt);
@@ -49,33 +52,43 @@ public class SpeciesGameTests {
             hybrids++;
             player.getInventory().clearContent();
             var parents=species.hybrid().parents();
-            player.getInventory().setItem(5,new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD));
+            var mutagenItem=com.dinoworldteam.dinoworld.gameplay.Expansion.item("mutagen_dna");
+            player.getInventory().setItem(5,new ItemStack(mutagenItem,64));
+            player.getInventory().setItem(6,new ItemStack(mutagenItem,64));
             player.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(byId.get(parents.getLast()).dna().get()));
             player.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(byId.get(parents.getFirst()).dna().get()));
             (hybrids%2==0?state:upper).useItemOn(player.getMainHandItem(),test.getLevel(),player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));
             test.assertTrue(player.getInventory().contains(new ItemStack(entry.embryo().get())),"Recipe for "+species.id());
         }
         test.assertTrue(hybrids==18,"Expected 18 hybrid recipes");
-        long overworldExtant = byId.values().stream().filter(e -> !e.species().spawnBiomes().isEmpty()).count();
-        test.assertTrue(overworldExtant == 11, "Expected exactly 11 extant living species in Overworld, got " + overworldExtant);
-        test.assertTrue(byId.get("t_rex").species().spawnBiomes().isEmpty()
-                        && byId.get("triceratops").species().spawnBiomes().isEmpty()
-                        && byId.get("woolly_mammoth").species().spawnBiomes().isEmpty(),
-                "Extinct species must not spawn wild in Overworld");
-        test.assertTrue(!byId.get("javan_rhinoceros").species().spawnBiomes().isEmpty()
-                        && !byId.get("coelacanth").species().spawnBiomes().isEmpty()
-                        && !byId.get("hammerhead_shark").species().spawnBiomes().isEmpty()
-                        && !byId.get("alligator_gar").species().spawnBiomes().isEmpty()
-                        && !byId.get("arapaima").species().spawnBiomes().isEmpty(),
-                "Living extant species must spawn wild in Overworld");
+        long overworldNatural = byId.values().stream().filter(e -> !e.species().spawnBiomes().isEmpty()).count();
+        test.assertTrue(overworldNatural == 109, "Expected all 109 natural species in Overworld, got " + overworldNatural);
+        test.assertTrue(!byId.get("t_rex").species().spawnBiomes().isEmpty()
+                        && !byId.get("triceratops").species().spawnBiomes().isEmpty()
+                        && !byId.get("woolly_mammoth").species().spawnBiomes().isEmpty()
+                        && !byId.get("javan_rhinoceros").species().spawnBiomes().isEmpty(),
+                "Natural prehistoric and living species must spawn in Overworld");
         var eraBiomeReg = test.getLevel().registryAccess().registryOrThrow(Registries.BIOME);
-        for (String eraId : java.util.List.of("fern_forest", "cycad_lowlands", "glacial_taiga")) {
+        for (String eraId : java.util.List.of("fern_forest", "cycad_lowlands", "glacial_taiga", "mammoth_steppe")) {
             var eb = eraBiomeReg.get(com.dinoworldteam.dinoworld.DinoWorld.id(eraId));
-            test.assertTrue(eb != null && eb.getMobSettings().getCreatureProbability() >= 0.25f,
+            test.assertTrue(eb != null && eb.getMobSettings().getCreatureProbability() >= 0.45f,
                     "Expected boosted creature spawn probability in dinoworld:" + eraId);
             boolean hasBoosted = eb.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap()
-                    .stream().anyMatch(sd -> sd.getWeight().asInt() >= 14);
-            test.assertTrue(hasBoosted, "Expected boosted spawn weight >= 14 in dinoworld:" + eraId);
+                    .stream().anyMatch(sd -> sd.getWeight().asInt() >= 24);
+            test.assertTrue(hasBoosted, "Expected boosted spawn weight >= 24 in dinoworld:" + eraId);
+            for (String modernId : java.util.List.of("javan_rhinoceros", "alligator_gar", "arapaima", "coelacanth")) {
+                var mType = byId.get(modernId).type().get();
+                boolean hasModern = eb.getMobSettings().getMobs(mType.getCategory()).unwrap().stream().anyMatch(sd -> sd.type == mType);
+                test.assertTrue(!hasModern, "Modern extant species " + modernId + " must not spawn inside dinoworld:" + eraId);
+            }
+        }
+        for (String iceId : java.util.List.of("glacial_taiga", "mammoth_steppe", "ice_valley")) {
+            var ib = eraBiomeReg.get(com.dinoworldteam.dinoworld.DinoWorld.id(iceId));
+            boolean hasRabbit = ib.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap()
+                    .stream().anyMatch(sd -> sd.type == net.minecraft.world.entity.EntityType.RABBIT);
+            boolean hasFox = ib.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap()
+                    .stream().anyMatch(sd -> sd.type == net.minecraft.world.entity.EntityType.FOX);
+            test.assertTrue(hasRabbit && hasFox, "Ice Age biome " + iceId + " must keep vanilla Rabbit and Fox");
         }
         var tab=DinoRegistry.TAB.get();
         test.assertTrue(tab.hasSearchBar(),"DinoWorld creative tab must have search bar");
@@ -109,6 +122,9 @@ public class SpeciesGameTests {
         test.assertTrue(guideIds.equals(expectedNames),"Guidebook missing items: "+expectedNames.stream().filter(x->!guideIds.contains(x)).toList());
         test.assertTrue(test.getLevel().getRecipeManager().byKey(com.dinoworldteam.dinoworld.DinoWorld.id("guidebook")).isPresent(),"Missing guidebook crafting recipe");
         verifyRecipesAndGuis(test,byId);
+        } finally {
+            com.dinoworldteam.dinoworld.gameplay.LabStorage.disableRandomFailuresForTest = false;
+        }
         test.succeed();
     }
 
@@ -130,7 +146,13 @@ public class SpeciesGameTests {
             test.assertTrue(itemCount>=6 && itemCount<=9,
                     "Expected 6..9 ingredients in "+path+", got "+itemCount);
         }
-        test.assertTrue(harderRecipes==37,"Expected 37 harder crafting recipes, got "+harderRecipes);
+        test.assertTrue(harderRecipes==39,"Expected 39 harder crafting recipes, got "+harderRecipes);
+        test.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("dinosaur_bone"))
+                && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("ice_age_bone")),
+                "dinosaur_bone and ice_age_bone must be removed");
+        test.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("mutagen_dna"))
+                && net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("boss_locator_map")),
+                "mutagen_dna and boss_locator_map must be registered");
 
         // 1) DNA Analyzer GUI BlockEntity ticking (fossil -> DNA, natural DNA + Egg -> Embryo)
         var workPos=test.absolutePos(new BlockPos(2,2,0));
@@ -154,7 +176,7 @@ public class SpeciesGameTests {
         for(int i=0;i<50;i++)archLab.tick(world);
         test.assertTrue(!archLab.getItem(1).isEmpty(),"Archaeology Analyzer GUI tick should restore a prehistoric plant");
 
-        // 3) Hybrid Splicing Chamber GUI BlockEntity ticking (LOWER only + T. rex + Raptor + Amethyst -> Indominus)
+        // 3) Hybrid Splicing Chamber GUI BlockEntity ticking (LOWER only + T. rex + Raptor + Purple Mutagen DNA -> Indominus)
         var chamberBlock=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("hybrid_splicing_chamber"));
         var lowerState=chamberBlock.defaultBlockState();
         world.setBlockAndUpdate(workPos,lowerState);
@@ -164,7 +186,10 @@ public class SpeciesGameTests {
         test.assertTrue(hybLab!=null,"Expected LabStorage on hybrid_splicing_chamber lower half");
         hybLab.setItem(0,new ItemStack(byId.get("t_rex").dna().get()));
         hybLab.setItem(1,new ItemStack(byId.get("velociraptor").dna().get()));
-        hybLab.setItem(2,new ItemStack(net.minecraft.world.item.Items.AMETHYST_SHARD));
+        var mutItem=com.dinoworldteam.dinoworld.gameplay.Expansion.item("mutagen_dna");
+        hybLab.setItem(2,new ItemStack(mutItem,64));
+        hybLab.tick(world);
+        hybLab.setItem(2,new ItemStack(mutItem,64));
         for(int i=0;i<100;i++)hybLab.tick(world);
         test.assertTrue(hybLab.getItem(3).is(byId.get("indominus_rex").embryo().get()),"Hybrid Chamber GUI tick should produce Indominus rex embryo");
         world.removeBlock(workPos.above(),false);
@@ -184,27 +209,27 @@ public class SpeciesGameTests {
         var trike=byId.get("triceratops").species();
         test.assertTrue(feederLab.hasFoodFor(trike) && feederLab.consumeFoodFor(trike)==45 && feederLab.getItem(2).isEmpty(),"Feeder multi-slot GUI helper must feed from slot 2");
 
-        // 6) Time Machine LabMenu + Ignite button (buttonId = 0) places portal above machine
-        world.removeBlock(workPos.above(),false);
-        world.removeBlock(workPos.above(2),false);
+        // 6) Time Machine LabMenu + Ignite button (buttonId = 0) places 4x5 portal to right of machine
+        Direction tmRight=Direction.NORTH.getCounterClockWise();
+        for(int col=1;col<=4;col++)for(int dy=0;dy<=4;dy++)world.removeBlock(workPos.relative(tmRight,col).above(dy),false);
         world.setBlockAndUpdate(workPos,net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("time_machine")).defaultBlockState());
         var timeLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
         test.assertTrue(timeLab!=null,"Expected LabStorage on time_machine");
         timeLab.setItem(0,new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_portal_key")));
         var timeMenu=(com.dinoworldteam.dinoworld.gameplay.LabMenu)timeLab.createMenu(1,player.getInventory(),player);
-        test.assertTrue(timeMenu.clickMenuButton(player,0),"Time Machine Ignite button should open portal above machine");
-        var gateLo=world.getBlockState(workPos.above());
-        var gateHi=world.getBlockState(workPos.above(2));
+        test.assertTrue(timeMenu.clickMenuButton(player,0),"Time Machine Ignite button should open 4x5 portal to right of machine");
+        var gateLo=world.getBlockState(workPos.relative(tmRight,2).above(1));
+        var gateHi=world.getBlockState(workPos.relative(tmRight,2).above(3));
         var gateBlock=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("mesozoic_gate"));
         test.assertTrue(gateLo.is(gateBlock) && gateHi.is(gateBlock)
                 && gateLo.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
                 && gateHi.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.DOUBLE_BLOCK_HALF)==net.minecraft.world.level.block.state.properties.DoubleBlockHalf.UPPER
                 && gateLo.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)==net.minecraft.core.Direction.NORTH
-                && gateHi.getValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING)==net.minecraft.core.Direction.NORTH,
-                "Expected 2-half directional mesozoic_gate above time_machine");
+                && !world.isEmptyBlock(workPos.relative(tmRight,1).above(4)),
+                "Expected 4x5 frame & 2x3 directional mesozoic_gate to right of time_machine");
         world.removeBlock(workPos,false);
-        test.assertTrue(world.isEmptyBlock(workPos.above()) && world.isEmptyBlock(workPos.above(2)),
-                "Removing time_machine must cleanly collapse both halves of the portal");
+        test.assertTrue(world.isEmptyBlock(workPos.relative(tmRight,2).above(1)) && world.isEmptyBlock(workPos.relative(tmRight,3).above(3)),
+                "Removing time_machine must cleanly collapse all 2x3 gate blocks");
         verifyScannerAndGear(test, byId);
     }
 
@@ -469,16 +494,18 @@ public class SpeciesGameTests {
         var world = test.getLevel();
         var mgr = world.getStructureManager();
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
-        var expected = java.util.Map.of(
-                "abandoned_research_station", java.util.List.of(26, 22, 22, "dinoworld:dna_analyzer", "dinoworld:egg_incubator", "minecraft:iron_bars", "minecraft:oxidized_cut_copper_slab", "minecraft:chest"),
-                "fossil_excavation_ruins", java.util.List.of(29, 19, 27, "minecraft:bone_block", "minecraft:chain", "minecraft:campfire", "dinoworld:mesozoic_fossil_ore", "minecraft:chest"),
-                "prehistoric_volcano", java.util.List.of(38, 28, 38, "dinoworld:volcanic_basalt", "minecraft:lava", "minecraft:gilded_blackstone", "minecraft:obsidian", "minecraft:chest"),
-                "meteor_impact_crater", java.util.List.of(34, 15, 34, "dinoworld:meteorite_rock", "minecraft:ancient_debris", "minecraft:crying_obsidian", "minecraft:amethyst_block", "minecraft:chest"),
-                "frozen_mammoth_cavern", java.util.List.of(33, 20, 29, "dinoworld:ancient_glacier_ice", "minecraft:bone_block", "dinoworld:ice_age_fossil_ore", "minecraft:brown_wool", "minecraft:chest"),
-                "sunken_marine_lab", java.util.List.of(34, 18, 26, "minecraft:prismarine_bricks", "minecraft:sea_lantern", "dinoworld:dna_analyzer", "dinoworld:ancient_kelp", "minecraft:chest"),
-                "ancient_amber_ziggurat", java.util.List.of(31, 24, 31, "minecraft:honey_block", "minecraft:shroomlight", "minecraft:chiseled_stone_bricks", "minecraft:red_sandstone", "minecraft:chest"),
-                "ruined_aviary_biodome", java.util.List.of(27, 25, 29, "dinoworld:metasequoia_log", "dinoworld:metasequoia_leaves", "minecraft:oxidized_cut_copper", "dinoworld:egg_incubator", "minecraft:chest"),
-                "jurassic_gate_outpost", java.util.List.of(33, 24, 25, "minecraft:dark_oak_planks", "minecraft:fire", "dinoworld:feeder", "minecraft:white_concrete", "minecraft:chest")
+        var expected = java.util.Map.ofEntries(
+                java.util.Map.entry("abandoned_research_station", java.util.List.of(26, 22, 22, "dinoworld:dna_analyzer", "dinoworld:egg_incubator", "minecraft:iron_bars", "minecraft:oxidized_cut_copper_slab", "minecraft:chest")),
+                java.util.Map.entry("fossil_excavation_ruins", java.util.List.of(29, 19, 27, "minecraft:bone_block", "minecraft:chain", "minecraft:campfire", "dinoworld:mesozoic_fossil_ore", "minecraft:chest")),
+                java.util.Map.entry("prehistoric_volcano", java.util.List.of(38, 28, 38, "dinoworld:volcanic_basalt", "minecraft:lava", "minecraft:gilded_blackstone", "minecraft:obsidian", "minecraft:chest")),
+                java.util.Map.entry("meteor_impact_crater", java.util.List.of(34, 15, 34, "dinoworld:meteorite_rock", "minecraft:ancient_debris", "minecraft:crying_obsidian", "minecraft:amethyst_block", "minecraft:chest")),
+                java.util.Map.entry("frozen_mammoth_cavern", java.util.List.of(33, 20, 29, "dinoworld:ancient_glacier_ice", "minecraft:bone_block", "dinoworld:ice_age_fossil_ore", "minecraft:brown_wool", "minecraft:chest")),
+                java.util.Map.entry("sunken_marine_lab", java.util.List.of(34, 18, 26, "minecraft:prismarine_bricks", "minecraft:sea_lantern", "dinoworld:dna_analyzer", "dinoworld:ancient_kelp", "minecraft:chest")),
+                java.util.Map.entry("ancient_amber_ziggurat", java.util.List.of(31, 24, 31, "minecraft:honey_block", "minecraft:shroomlight", "minecraft:chiseled_stone_bricks", "minecraft:red_sandstone", "minecraft:chest")),
+                java.util.Map.entry("ruined_aviary_biodome", java.util.List.of(27, 25, 29, "dinoworld:metasequoia_log", "dinoworld:metasequoia_leaves", "minecraft:oxidized_cut_copper", "dinoworld:egg_incubator", "minecraft:chest")),
+                java.util.Map.entry("jurassic_gate_outpost", java.util.List.of(33, 24, 25, "minecraft:dark_oak_planks", "minecraft:fire", "dinoworld:feeder", "minecraft:white_concrete", "minecraft:chest")),
+                java.util.Map.entry("mesozoic_dna_vault", java.util.List.of(13, 8, 13, "dinoworld:dna_analyzer", "minecraft:polished_blackstone_bricks", "minecraft:gilded_blackstone", "minecraft:chest")),
+                java.util.Map.entry("glacial_dna_outpost", java.util.List.of(13, 8, 13, "dinoworld:archaeology_analyzer", "minecraft:packed_ice", "minecraft:quartz_bricks", "minecraft:chest"))
         );
 
         for (var e : expected.entrySet()) {
@@ -503,7 +530,44 @@ public class SpeciesGameTests {
                     "Missing chest loot table chests/" + site);
         }
         verifyModernBuildingAndDoors(test);
+        verifyMutagenFailuresAndBossSpacing(test);
         test.succeed();
+    }
+
+    private static void verifyMutagenFailuresAndBossSpacing(GameTestHelper test) {
+        var world = test.getLevel();
+        for (int i = 0; i < 60; i++) {
+            int c = com.dinoworldteam.dinoworld.splicer.DnaSplicer.rollMutagenCost(world.random);
+            test.assertTrue(c >= 30 && c <= 100, "Mutagen cost must be in [30, 100], got " + c);
+        }
+        // Check distributed boss spacing >= 1000 blocks across grid sectors [-2..2]x[-2..2]
+        var centers = new java.util.ArrayList<BlockPos>();
+        for (int cx = -2; cx <= 2; cx++) {
+            for (int cz = -2; cz <= 2; cz++) {
+                if (cx == 0 && cz == 0) continue;
+                centers.add(com.dinoworldteam.dinoworld.gameplay.TimeTravel.bossCenterForSector(cx, cz));
+            }
+        }
+        for (int i = 0; i < centers.size(); i++) {
+            for (int j = i + 1; j < centers.size(); j++) {
+                double d = Math.hypot(centers.get(i).getX() - centers.get(j).getX(), centers.get(i).getZ() - centers.get(j).getZ());
+                test.assertTrue(d >= 1000.0, "Expected boss centers >= 1000 blocks apart, got " + d);
+            }
+        }
+        // Check failure rate activation (DNA Analyzer across 50 deterministic trials with failures enabled)
+        com.dinoworldteam.dinoworld.gameplay.LabStorage.disableRandomFailuresForTest = false;
+        var pos = test.absolutePos(new BlockPos(2, 2, 1));
+        world.setBlockAndUpdate(pos, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("dna_analyzer")).defaultBlockState());
+        var lab = (com.dinoworldteam.dinoworld.gameplay.LabStorage) world.getBlockEntity(pos);
+        int failures = 0;
+        for (int trial = 0; trial < 50; trial++) {
+            lab.clearContent();
+            lab.setItem(0, new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil")));
+            for (int t = 0; t < 60; t++) lab.tick(world);
+            if (lab.statusCode() == 5 && lab.getItem(2).isEmpty()) failures++;
+        }
+        test.assertTrue(failures > 0 && failures < 50, "Expected realistic non-zero, non-100% failure rate in DNA Analyzer, got " + failures + "/50");
+        world.removeBlock(pos, false);
     }
 
     private static void verifyModernBuildingAndDoors(GameTestHelper test) {

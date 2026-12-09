@@ -126,8 +126,10 @@ public final class LabBlock extends Block implements EntityBlock {
                                 if (player instanceof ServerPlayer p) {
                                     p.getOffhandItem().consume(1, p);
                                     held.consume(1, p);
-                                    give(p, new ItemStack(entry.embryo().get()));
-                                    Expansion.award(p, "analyze_dna");
+                                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.DNA_FAIL_CHANCE)) {
+                                        give(p, new ItemStack(entry.embryo().get()));
+                                        Expansion.award(p, "analyze_dna");
+                                    }
                                 }
                                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
                             }
@@ -138,8 +140,10 @@ public final class LabBlock extends Block implements EntityBlock {
                 if (player instanceof ServerPlayer p) {
                     var pool = all.stream().filter(e -> e.species().hybrid() == null && Expansion.ice(e.species()) == cold).toList();
                     held.consume(1, p);
-                    give(p, new ItemStack(pool.get(level.random.nextInt(pool.size())).dna().get()));
-                    Expansion.award(p, "analyze_dna");
+                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.DNA_FAIL_CHANCE)) {
+                        give(p, new ItemStack(pool.get(level.random.nextInt(pool.size())).dna().get()));
+                        Expansion.award(p, "analyze_dna");
+                    }
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -151,7 +155,9 @@ public final class LabBlock extends Block implements EntityBlock {
                     if (plants.isEmpty()) return ItemInteractionResult.FAIL;
                     if (player instanceof ServerPlayer p) {
                         held.consume(1, p);
-                        give(p, new ItemStack(Expansion.item(plants.get(level.random.nextInt(plants.size())).getKey())));
+                        if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.ARCH_FAIL_CHANCE)) {
+                            give(p, new ItemStack(Expansion.item(plants.get(level.random.nextInt(plants.size())).getKey())));
+                        }
                     }
                     return ItemInteractionResult.sidedSuccess(level.isClientSide);
                 }
@@ -159,21 +165,23 @@ public final class LabBlock extends Block implements EntityBlock {
                     return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                 }
                 if (player instanceof ServerPlayer p) {
-                    var data = p.getPersistentData();
-                    var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
-                    var missing = all.stream().filter(e -> !saved.getBoolean("dw_lore_" + e.species().id())).toList();
-                    if (!missing.isEmpty()) {
-                        var e = missing.get(level.random.nextInt(missing.size()));
-                        saved.putBoolean("dw_lore_" + e.species().id(), true);
-                        data.put(Player.PERSISTED_NBT_TAG, saved);
-                        p.displayClientMessage(Component.translatable("msg.dinoworld.discovered",
-                                Component.translatable(e.type().get().getDescriptionId())), false);
-                    }
                     held.consume(1, p);
-                    if (level.random.nextDouble() < Expansion.CONFIG.fragmentChance()) {
-                        give(p, new ItemStack(Expansion.item("ancient_map_fragment")));
+                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.ARCH_FAIL_CHANCE)) {
+                        var data = p.getPersistentData();
+                        var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
+                        var missing = all.stream().filter(e -> !saved.getBoolean("dw_lore_" + e.species().id())).toList();
+                        if (!missing.isEmpty()) {
+                            var e = missing.get(level.random.nextInt(missing.size()));
+                            saved.putBoolean("dw_lore_" + e.species().id(), true);
+                            data.put(Player.PERSISTED_NBT_TAG, saved);
+                            p.displayClientMessage(Component.translatable("msg.dinoworld.discovered",
+                                    Component.translatable(e.type().get().getDescriptionId())), false);
+                        }
+                        if (level.random.nextDouble() < Expansion.CONFIG.fragmentChance()) {
+                            give(p, new ItemStack(Expansion.item("ancient_map_fragment")));
+                        }
+                        Expansion.award(p, "decode");
                     }
-                    Expansion.award(p, "decode");
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }
@@ -201,7 +209,9 @@ public final class LabBlock extends Block implements EntityBlock {
                 }
                 if (player instanceof ServerPlayer p) {
                     held.consume(2, p);
-                    give(p, new ItemStack(Expansion.item(food + "_ration")));
+                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.FOOD_FAIL_CHANCE)) {
+                        give(p, new ItemStack(Expansion.item(food + "_ration")));
+                    }
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);
             }

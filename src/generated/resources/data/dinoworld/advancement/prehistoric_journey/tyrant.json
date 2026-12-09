@@ -7,7 +7,7 @@
       "translate": "adv.dinoworld.tyrant.desc"
     },
     "icon": {
-      "id": "dinoworld:dinosaur_bone"
+      "id": "dinoworld:mesozoic_relic"
     },
     "frame": "challenge",
     "show_toast": true,

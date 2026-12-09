@@ -193,13 +193,13 @@ def build_overview():
             "overview",
             "5. Time Travel & 2 Era Bosses",
             "5. Du hành thời gian & 2 Boss 400 HP",
-            ["time_machine", "mesozoic_portal_key", "ice_age_portal_key", "dinosaur_bone"],
+            ["time_machine", "mesozoic_portal_key", "ice_age_portal_key", "boss_locator_map"],
             "1) Find a Time Machine in End City treasure chests (locatable with Ancient Explorer Map inside The End) and place it down.\n\n"
-            "2) Right-click the Time Machine with a Mesozoic Portal Core to ignite the Dinosaur Era Portal, or an Ice Age Portal Core for the Ice Age Portal.\n\n"
-            "3) Step inside to enter dedicated prehistoric dimensions (Volcanic Highlands, Fern Forest, Mammoth Steppe, Glacial Sea, etc.) and battle the 400-HP Era Guardians inside redesigned monumental colosseums: Volcanic Obsidian Colosseum (Tyrant T. rex) & Frozen Glacial Sanctum (Alpha Mammoth). Use the ceremonial return portal arch next to your landing point to come home.",
-            "1) Tìm Cỗ máy thời gian trong rương kho báu End City (dùng Bản đồ thám hiểm cổ ngay tại The End để định vị) rồi đặt xuống.\n\n"
-            "2) Chuột phải Lõi cổng Kỷ Khủng Long hoặc Lõi cổng Kỷ Băng Hà lên mặt máy để mở cổng không gian 2 tầng cao.\n\n"
-            "3) Bước qua cổng tới 11 quần xã tiền sử và đối đầu 2 Boss 400 HP ngay trong Đấu trường Cổ đại: Đấu trường Hắc thạch & 8 tháp lửa (T. rex Bạo Chúa) và Thánh địa Ngà Băng & đèn linh hồn (Ma Mút Đầu Đàn). Bước qua cổng vòm bên cạnh để trở về.",
+            "2) Insert or right-click a Mesozoic Portal Core or Ice Age Portal Core into the Time Machine to build a 4x5 prehistoric portal frame to its right.\n\n"
+            "3) Step through to arrive safely on a landing terrace (no boss at spawn!). Explore Era Vaults & Cryo Outposts to find Boss Locator Maps, then travel to distributed Boss Arenas spaced >= 1000 blocks apart.",
+            "1) Tìm Cỗ máy thời gian trong rương End City (dùng Bản đồ thám hiểm cổ ngay tại The End để định vị) rồi đặt xuống.\n\n"
+            "2) Nạp hoặc chuột phải Lõi cổng Kỷ Khủng Long / Kỷ Băng Hà vào Time Machine để mở cánh cổng không gian kích thước 4×5 ngay bên phải máy.\n\n"
+            "3) Bước qua cổng để tới điểm đáp an toàn (chưa gặp Boss ngay). Tìm các Đền DNA Khủng Long / Trạm Băng Hà lấy Bản đồ định vị Boss Kỷ nguyên để dẫn tới các Đấu trường Boss cách nhau ít nhất 1000 block.",
         ),
         entry(
             "overview_four_items",
@@ -229,15 +229,15 @@ def build_machines():
             "DNA Analyzer",
             "Máy phân tích DNA",
             ["dna_analyzer"],
-            "Right-click empty-handed (or with any non-sample item) to open its 3-slot Cyan Lab GUI (Sample/DNA slot, Egg slot, Output slot with DNA progress bar), OR use directly in hand:\n"
-            "1) Mesozoic Fossil / Dinosaur Bone -> random Dinosaur-era DNA (60 ticks in GUI).\n"
-            "2) Ice Age Fossil / Ice Age Bone / Frozen Meat -> random Ice-Age DNA.\n"
+            "Right-click empty-handed (or with any non-sample item) to open its 3-slot Cyan Lab GUI (Sample/DNA slot, Egg slot, Output slot with DNA progress bar), OR use directly in hand (15% processing risk of sample failure):\n"
+            "1) Mesozoic Fossil -> random Dinosaur-era DNA (60 ticks in GUI).\n"
+            "2) Ice Age Fossil / Frozen Meat -> random Ice-Age DNA.\n"
             "3) Natural DNA + Chicken Egg -> Species Embryo.",
-            "Chuột phải tay không (hoặc vật phẩm thường) để mở giao diện phòng Lab 3 ô (ô Mẫu/DNA, ô Trứng gà, ô Kết quả kèm thanh tiến độ 60 tick), HOẶC thao tác nhanh bằng tay:\n"
-            "1) Hóa thạch/Đốt xương Khủng Long -> DNA Kỷ Khủng Long.\n"
-            "2) Hóa thạch/Xương Băng Hà hoặc Thịt đông lạnh -> DNA Kỷ Băng Hà.\n"
+            "Chuột phải tay không (hoặc vật phẩm thường) để mở giao diện phòng Lab 3 ô (ô Mẫu/DNA, ô Trứng gà, ô Kết quả kèm thanh tiến độ 60 tick), HOẶC thao tác nhanh bằng tay (có 15% tỷ lệ hỏng mẫu vật):\n"
+            "1) Hóa thạch Khủng Long -> DNA Kỷ Khủng Long.\n"
+            "2) Hóa thạch Băng Hà hoặc Thịt đông lạnh -> DNA Kỷ Băng Hà.\n"
             "3) DNA loài tự nhiên + Trứng gà -> Phôi sinh vật.",
-            ["dinosaur_bone", "minecraft:egg"],
+            ["mesozoic_fossil", "minecraft:egg"],
             "t_rex_dna",
             "Input Sample + Egg -> DNA / Embryo",
             "Nạp hóa thạch lấy DNA • Cầm DNA + Trứng tạo Phôi",
@@ -292,15 +292,15 @@ def build_machines():
             "Buồng ghép phôi lai (Cao 2 block)",
             ["hybrid_splicing_chamber"],
             "Requires 2 vertical blocks of clearance when placing. Used to create all 18 Hybrid and Superhybrid species!\n\n"
-            "GUI MODE: Right-click either half (empty-handed or with 1 item) to open its shared 4-slot Bio-Violet GUI: insert DNA A + DNA B + Amethyst Shard (100 ticks) with live pair-validity feedback!\n"
-            "QUICK MODE: Hold Parent 1 DNA + Parent 2 DNA in main/offhand with an Amethyst Shard in your inventory and right-click either half.",
+            "GUI MODE: Right-click either half (empty-handed or with 1 item) to open its shared 4-slot Bio-Violet GUI: insert DNA A + DNA B and feed Purple Mutagen DNA (holds up to 256; each splice randomly consumes 30–100 Purple Mutagen DNA with a 20% mutation failure risk).\n"
+            "QUICK MODE: Hold Parent 1 DNA + Parent 2 DNA in main/offhand with 30–100 Purple Mutagen DNA in your inventory and right-click either half.",
             "Chiếm 2 block theo chiều cao khi đặt xuống. Dùng để lai tạo toàn bộ 18 loài Hybrid & Siêu lai!\n\n"
-            "GIAO DIỆN: Chuột phải nửa trên hoặc dưới (khi không cầm đủ 2 DNA) để mở chung giao diện Lai 4 ô: đặt DNA A + DNA B + Mảnh thạch anh tím (100 tick), tự báo cặp DNA hợp lệ!\n"
-            "THAO TÁC NHANH: Cầm 2 DNA ở hai tay + 1 Mảnh thạch anh tím trong túi rồi chuột phải.",
-            ["t_rex_dna", "velociraptor_dna", "minecraft:amethyst_shard"],
+            "GIAO DIỆN: Chuột phải nửa trên hoặc dưới (khi không cầm đủ 2 DNA) để mở chung giao diện Lai 4 ô: đặt DNA A + DNA B và nạp DNA Đột Biến Tím (chứa tối đa 256; mỗi lần lai tiêu hao ngẫu nhiên 30–100 DNA Đột Biến Tím, tỷ lệ thất bại 20%).\n"
+            "THAO TÁC NHANH: Cầm 2 DNA ở hai tay + 30–100 DNA Đột Biến Tím trong túi rồi chuột phải.",
+            ["t_rex_dna", "velociraptor_dna", "mutagen_dna"],
             "indominus_rex_embryo",
-            "2 Parent DNAs + Amethyst Shard -> Hybrid Embryo",
-            "2 DNA bố mẹ + Mảnh thạch anh tím -> Phôi Lai",
+            "2 DNAs + 30–100 Purple Mutagen DNA -> Hybrid Embryo",
+            "2 DNA bố mẹ + 30–100 DNA Đột Biến Tím -> Phôi Lai",
         ),
         entry(
             "machine_food_synthesizer",
@@ -413,14 +413,6 @@ def build_fossils(gp):
             "DNA Analyzer -> Dinosaur-Era DNA",
             "Máy phân tích DNA -> Thẻ DNA Kỷ Khủng Long",
         ),
-        "dinosaur_bone": (
-            "Fossilized vertebra from Mesozoic Fossil Ores & Ruins.\nFeed into the DNA Analyzer to recover natural Dinosaur-era DNA samples.",
-            "Đốt xương hóa thạch rơi từ Quặng Khủng Long & Di tích.\nNạp vào Máy phân tích DNA để tách mẫu DNA loài thuộc Kỷ Khủng Long.",
-            ["dinosaur_bone"],
-            "triceratops_dna",
-            "DNA Analyzer -> Dinosaur-Era DNA",
-            "Máy phân tích DNA -> Thẻ DNA Kỷ Khủng Long",
-        ),
         "ice_age_fossil": (
             "Preserved Cenozoic fossil from Ice Age Fossil Ores.\nFeed into the DNA Analyzer to extract Ice Age mammal, flightless bird, and marine mega-fauna DNA.",
             "Hóa thạch động vật Kỷ Băng Hà từ Quặng Băng Hà.\nNạp vào Máy phân tích DNA để tách thẻ DNA thú, chim không bay và hải thú Kỷ Băng Hà.",
@@ -429,13 +421,21 @@ def build_fossils(gp):
             "DNA Analyzer -> Ice-Age DNA",
             "Máy phân tích DNA -> Thẻ DNA Kỷ Băng Hà",
         ),
-        "ice_age_bone": (
-            "Cold-era skeletal remain mined from Ice Age Fossil Ores.\nProcess in the DNA Analyzer for Ice Age species DNA.",
-            "Xương thú cổ thu từ Quặng hóa thạch Kỷ Băng Hà.\nCho vào Máy phân tích DNA để chiết xuất thẻ DNA Kỷ Băng Hà.",
-            ["ice_age_bone"],
-            "smilodon_dna",
-            "DNA Analyzer -> Ice-Age DNA",
-            "Máy phân tích DNA -> Thẻ DNA Kỷ Băng Hà",
+        "mutagen_dna": (
+            "Volatile purple genetic catalyst crafted (x16) or mined from fossil ores and era vaults.\nRequired in random quantities of 30–100 per hybrid splicing attempt inside the Hybrid Splicing Chamber.",
+            "Chất xúc tác gen đột biến tím chế tạo (x16) hoặc khai thác từ quặng hóa thạch và hầm DNA.\nMỗi lần lai tạo tiêu hao ngẫu nhiên từ 30–100 đơn vị trong Buồng ghép phôi lai.",
+            ["minecraft:amethyst_shard*2", "minecraft:redstone*2", "minecraft:glowstone_dust*2", "minecraft:bone_meal", "minecraft:slime_ball*2"],
+            "mutagen_dna",
+            "Crafting Table (16x) / Fossil Ores -> Hybrid Chamber Tank",
+            "Bàn chế tạo (x16) / Quặng hóa thạch -> Buồng ghép phôi lai",
+        ),
+        "boss_locator_map": (
+            "Prehistoric tracker chart found inside Mesozoic DNA Vaults & Glacial DNA Outposts (or crafted late-game).\nRight-click inside Dinosaur Era or Ice Age Era to pinpoint the nearest Era Boss arena (each boss spaced >= 1000 blocks apart).",
+            "Bản đồ định vị tìm thấy trong Đền DNA Khủng Long & Trạm Băng Hà (hoặc tự chế tạo).\nDùng bên trong Kỷ Khủng Long / Kỷ Băng Hà để đánh dấu Đấu trường Boss gần nhất (các Boss cách nhau >= 1000 block).",
+            ["minecraft:ender_pearl*4", "ancient_map_fragment*2", "mutagen_dna*2", "ancient_explorer_map"],
+            "boss_locator_map",
+            "Era Vault Chests / Crafting Table -> Locates Nearest Boss",
+            "Rương hầm DNA Kỷ nguyên / Bàn chế tạo -> Chỉ đường Boss gần nhất",
         ),
         "frozen_meat": (
             "Permafrost-preserved tissue mined exclusively from Ice Age Fossil Ores.\nProcess in the DNA Analyzer to extract Ice-Age DNA, or craft Glacial Taming Treats.",
@@ -687,16 +687,16 @@ def build_species(species_list, era_spawns):
             en_body = (
                 f"TIER 3 HYBRID ({hyb['tier'].title()}) · Max HP: {hp} · Habitat: {en_hab}\n"
                 f"Diet: {en_diet}\n\n"
-                f"HOW TO OBTAIN: Cannot spawn naturally! Splice {pa['english_name']} DNA + {pb['english_name']} DNA + 1 Amethyst Shard inside the 2-block Hybrid Splicing Chamber, then hatch the Embryo in an Egg Incubator.\n\n"
+                f"HOW TO OBTAIN: Cannot spawn naturally! Splice {pa['english_name']} DNA + {pb['english_name']} DNA + 30–100 Purple Mutagen DNA inside the 2-block Hybrid Splicing Chamber (20% failure risk), then hatch the Embryo in an Egg Incubator.\n\n"
                 f"TAMING: Immune to Basic Tranq Rifle! Sedate using Apex Tranq Rifle + Apex Darts (4 shots), feed Apex Taming Treat, and keep Hunger >= 60 & Thirst >= 60 for 10 s within 12 blocks."
             )
             vi_body = (
                 f"SINH VẬT LAI CẤP 3 ({hyb['tier'].upper()}) · Máu tối đa: {hp} HP · Môi trường: {vi_hab}\n"
                 f"Chế độ ăn: {vi_diet}\n\n"
-                f"CÁCH TẠO: Không sinh tự nhiên! Cầm DNA {pa['vietnamese_name']} + DNA {pb['vietnamese_name']} ở 2 tay kèm 1 Mảnh thạch anh tím, dùng Buồng ghép phôi lai rồi đem Phôi ấp trong Máy ấp trứng.\n\n"
+                f"CÁCH TẠO: Không sinh tự nhiên! Ghép DNA {pa['vietnamese_name']} + DNA {pb['vietnamese_name']} cùng 30–100 DNA Đột Biến Tím trong Buồng ghép phôi lai (tỷ lệ thất bại 20%) rồi ấp trong Máy ấp trứng.\n\n"
                 f"THUẦN HÓA: Kháng đạn thường! Gây mê bằng Súng gây mê tối thượng (4 phát), cho ăn Mồi ổn định sinh vật lai và giữ Đói >= 60, Khát >= 60 suốt 10 giây trong vòng 12 block."
             )
-            fi = [f"{pa['id']}_dna", f"{pb['id']}_dna", "minecraft:amethyst_shard"]
+            fi = [f"{pa['id']}_dna", f"{pb['id']}_dna", "mutagen_dna"]
             fo = f"{sid}_embryo"
             fle = f"Hybrid Chamber ({pa['english_name']} + {pb['english_name']})"
             flv = f"Buồng lai ({pa['vietnamese_name']} × {pb['vietnamese_name']})"
@@ -800,7 +800,7 @@ def update_langs():
         "gui.dinoworld.slot.find": "Find",
         "gui.dinoworld.slot.byprod": "Byprod",
         "gui.dinoworld.slot.heater": "Heat +6°C",
-        "gui.dinoworld.slot.catalyst": "Amethyst",
+        "gui.dinoworld.slot.catalyst": "Mutagen",
         "gui.dinoworld.slot.embryo": "Embryo",
         "gui.dinoworld.slot.food_in": "Raw Food",
         "gui.dinoworld.slot.ration": "Ration",
@@ -816,7 +816,8 @@ def update_langs():
         "gui.dinoworld.status.idle_incubator": "Insert Egg/Embryo",
         "gui.dinoworld.status.splicing": "Splicing %s%%",
         "gui.dinoworld.status.bad_pair": "Incompatible DNA",
-        "gui.dinoworld.status.need_amethyst": "Need Amethyst Shard",
+        "gui.dinoworld.status.need_amethyst": "Need %s Mutagen DNA",
+        "gui.dinoworld.status.failed": "Failed! Sample lost",
         "gui.dinoworld.status.ready_hybrid": "Insert 2 DNAs",
         "gui.dinoworld.status.compressing": "Mixing %s%%",
         "gui.dinoworld.status.ready_food": "2× Matching Food",
@@ -902,7 +903,7 @@ def update_langs():
         "gui.dinoworld.slot.find": "Nhận",
         "gui.dinoworld.slot.byprod": "Phụ",
         "gui.dinoworld.slot.heater": "Sưởi +6°C",
-        "gui.dinoworld.slot.catalyst": "Thạch anh",
+        "gui.dinoworld.slot.catalyst": "DNA Tím",
         "gui.dinoworld.slot.embryo": "Phôi",
         "gui.dinoworld.slot.food_in": "Nguyên liệu",
         "gui.dinoworld.slot.ration": "Khẩu phần",
@@ -918,7 +919,8 @@ def update_langs():
         "gui.dinoworld.status.idle_incubator": "Đặt Phôi / Trứng",
         "gui.dinoworld.status.splicing": "Đang lai %s%%",
         "gui.dinoworld.status.bad_pair": "DNA không hợp nhau",
-        "gui.dinoworld.status.need_amethyst": "Cần Thạch anh tím",
+        "gui.dinoworld.status.need_amethyst": "Cần %s DNA Tím",
+        "gui.dinoworld.status.failed": "Thất bại! Mất mẫu",
         "gui.dinoworld.status.ready_hybrid": "Nạp 2 mẫu DNA",
         "gui.dinoworld.status.compressing": "Đang nén %s%%",
         "gui.dinoworld.status.ready_food": "2× Thức ăn cùng loại",

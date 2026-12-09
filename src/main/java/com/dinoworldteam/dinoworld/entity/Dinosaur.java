@@ -68,7 +68,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     protected Dinosaur(EntityType<? extends Dinosaur> type, Level level, Species species) {
         super(type, level);
         this.species = species;
-        entityData.set(APPEARANCE, (random.nextBoolean()?1:0) | (random.nextFloat()<.075f?2:0));
+        entityData.set(APPEARANCE, random.nextBoolean()?1:0);
         entityData.set(GROWTH, 100);
         entityData.set(STUNTED, false);
         entityData.set(HUNGER, 100);
@@ -204,13 +204,12 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         return p != null && p.getUUID().equals(owner()) && isRideableAdult() && saddled() && friendliness() >= 25 && !Care.asleep(this) && !museum();
     }
 
+    public boolean sleeping(){return entityData.get(REST).equals("sleep");}
     public String skin() {
         int bits=entityData.get(APPEARANCE);
         if ((bits&8)!=0) return "skeleton";
-        if (entityData.get(REST).equals("sleep"))return female()?"female_sleeping":"male_sleeping";
         if (isBaby()) return "juvenile";
-        String sex=(bits&1)!=0?"female":"male";
-        return (bits&2)!=0?species.altMorphName():sex;
+        return "male";
     }
 
     public void hatch() {

@@ -1,0 +1,23 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "dinoworld:calamites_patch",
+    "dinoworld:dicksonia_patch",
+    "dinoworld:osmunda_patch",
+    "dinoworld:cooksonia_patch",
+    "dinoworld:rhynia_patch",
+    "dinoworld:tempskya_patch",
+    "dinoworld:equisetum_patch",
+    "dinoworld:cladoxylon_patch",
+    "dinoworld:psilophyton_patch",
+    "dinoworld:neuropteris_patch",
+    "dinoworld:pecopteris_patch",
+    "dinoworld:sagenopteris_patch",
+    "dinoworld:pachypteris_patch",
+    "dinoworld:sanmiguelia_patch",
+    "dinoworld:ancient_moss_patch",
+    "dinoworld:fern_meadow_patch"
+  ],
+  "step": "vegetal_decoration"
+}

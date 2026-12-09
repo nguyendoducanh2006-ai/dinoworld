@@ -198,13 +198,16 @@ public final class LabScreen extends AbstractContainerScreen<LabMenu> {
         drawMicro(g, Component.translatable("gui.dinoworld.slot.egg").getString(), x + 20, y + 57, 0xFF9FB4C7, true);
         drawMicro(g, Component.translatable("gui.dinoworld.slot.output").getString(), x + 132, y + 59, accent, true);
 
+        int st = menu.statusCode();
         int pct = max > 0 ? Math.min(100, 100 * prog / max) : 0;
-        String status = menu.statusCode() == 3
-                ? Component.translatable("gui.dinoworld.status.output_full").getString()
-                : prog > 0
-                        ? Component.translatable("gui.dinoworld.status.extracting", pct).getString()
-                        : Component.translatable("gui.dinoworld.status.ready_dna").getString();
-        drawMicro(g, status, x + 116, y + 24, menu.statusCode() == 3 ? 0xFFFF6E6E : 0xFFB8D4E6, true);
+        String status = st == 5
+                ? Component.translatable("gui.dinoworld.status.failed").getString()
+                : st == 3
+                        ? Component.translatable("gui.dinoworld.status.output_full").getString()
+                        : prog > 0
+                                ? Component.translatable("gui.dinoworld.status.extracting", pct).getString()
+                                : Component.translatable("gui.dinoworld.status.ready_dna").getString();
+        drawMicro(g, status, x + 116, y + 24, (st == 3 || st == 5) ? 0xFFFF6E6E : 0xFFB8D4E6, true);
     }
 
     private void renderArchaeology(GuiGraphics g, int x, int y, int accent) {
@@ -218,13 +221,16 @@ public final class LabScreen extends AbstractContainerScreen<LabMenu> {
         drawMicro(g, Component.translatable("gui.dinoworld.slot.find").getString(), x + 122, y + 59, accent, true);
         drawMicro(g, Component.translatable("gui.dinoworld.slot.byprod").getString(), x + 144, y + 59, 0xFF9FB4C7, true);
 
+        int st = menu.statusCode();
         int pct = max > 0 ? Math.min(100, 100 * prog / max) : 0;
-        String status = menu.statusCode() == 3
-                ? Component.translatable("gui.dinoworld.status.output_full").getString()
-                : prog > 0
-                        ? Component.translatable("gui.dinoworld.status.decoding", pct).getString()
-                        : Component.translatable("gui.dinoworld.status.ready_arch").getString();
-        drawMicro(g, status, x + 92, y + 25, menu.statusCode() == 3 ? 0xFFFF6E6E : 0xFFEAD4B5, true);
+        String status = st == 5
+                ? Component.translatable("gui.dinoworld.status.failed").getString()
+                : st == 3
+                        ? Component.translatable("gui.dinoworld.status.output_full").getString()
+                        : prog > 0
+                                ? Component.translatable("gui.dinoworld.status.decoding", pct).getString()
+                                : Component.translatable("gui.dinoworld.status.ready_arch").getString();
+        drawMicro(g, status, x + 92, y + 25, (st == 3 || st == 5) ? 0xFFFF6E6E : 0xFFEAD4B5, true);
     }
 
     private void renderIncubator(GuiGraphics g, int x, int y, int accent) {
@@ -257,12 +263,13 @@ public final class LabScreen extends AbstractContainerScreen<LabMenu> {
 
         int st = menu.statusCode();
         String msgKey = switch (st) {
+            case 5 -> "gui.dinoworld.status.failed";
             case 3 -> "gui.dinoworld.status.clear_above";
             case 2 -> "gui.dinoworld.status.cold_slow";
             case 1 -> "gui.dinoworld.status.incubating";
             default -> "gui.dinoworld.status.idle_incubator";
         };
-        int col = st == 3 ? 0xFFFF6E6E : st == 2 ? 0xFF7CE0FF : 0xFFDDE8B8;
+        int col = (st == 3 || st == 5) ? 0xFFFF6E6E : st == 2 ? 0xFF7CE0FF : 0xFFDDE8B8;
         drawMicro(g, Component.translatable(msgKey).getString(), x + 148, y + 40, col, true);
     }
 
@@ -275,21 +282,34 @@ public final class LabScreen extends AbstractContainerScreen<LabMenu> {
 
         int prog = menu.progress();
         int max = menu.maxProgress();
+        int stored = menu.mutagenStored();
+        int cost = menu.mutagenCost();
         drawProgressBar(g, x + 84, y + 41, 44, 10, prog, max, accent);
-        drawMicro(g, "DNA A", x + 32, y + 43, 0xFFB89CE0, true);
-        drawMicro(g, Component.translatable("gui.dinoworld.slot.catalyst").getString(), x + 70, y + 59, 0xFFD89EFF, true);
+        // Purple Mutagen DNA tank gauge (0..256) below progress bar
+        int tankX = x + 84;
+        int tankY = y + 56;
+        g.fill(tankX, tankY, tankX + 44, tankY + 6, 0xFF120B1F);
+        if (stored > 0) {
+            int filled = Math.clamp(42 * Math.min(stored, 256) / 256, 2, 42);
+            g.fill(tankX + 1, tankY + 1, tankX + 1 + filled, tankY + 5, 0xFFB84DFF);
+        }
+        String needTxt = stored + "/" + (cost > 0 ? Integer.toString(cost) : "30-100");
+        drawMicro(g, needTxt, x + 106, y + 64, cost > 0 && stored < cost ? 0xFFFFCA66 : 0xFFE5B3FF, true);
+        drawMicro(g, "DNA", x + 32, y + 43, 0xFFB89CE0, true);
+        drawMicro(g, Component.translatable("gui.dinoworld.slot.catalyst").getString(), x + 68, y + 59, 0xFFD89EFF, true);
         drawMicro(g, Component.translatable("gui.dinoworld.slot.embryo").getString(), x + 142, y + 59, accent, true);
 
         int st = menu.statusCode();
         int pct = max > 0 ? Math.min(100, 100 * prog / max) : 0;
         String text = switch (st) {
+            case 5 -> Component.translatable("gui.dinoworld.status.failed").getString();
             case 1 -> Component.translatable("gui.dinoworld.status.splicing", pct).getString();
             case 2 -> Component.translatable("gui.dinoworld.status.bad_pair").getString();
-            case 3 -> Component.translatable("gui.dinoworld.status.need_amethyst").getString();
+            case 3 -> Component.translatable("gui.dinoworld.status.need_amethyst", Math.max(30, cost)).getString();
             case 4 -> Component.translatable("gui.dinoworld.status.output_full").getString();
             default -> Component.translatable("gui.dinoworld.status.ready_hybrid").getString();
         };
-        int color = (st == 2 || st == 4) ? 0xFFFF6E6E : st == 3 ? 0xFFFFCA66 : st == 1 ? 0xFFE5B3FF : 0xFFAD99CC;
+        int color = (st == 2 || st == 4 || st == 5) ? 0xFFFF6E6E : st == 3 ? 0xFFFFCA66 : st == 1 ? 0xFFE5B3FF : 0xFFAD99CC;
         drawMicro(g, text, x + 114, y + 25, color, true);
     }
 
@@ -307,13 +327,16 @@ public final class LabScreen extends AbstractContainerScreen<LabMenu> {
         drawMicro(g, Component.translatable("gui.dinoworld.slot.ration").getString(), x + 132, y + 59, accent, true);
         drawMicro(g, "2× → +45", x + 89, y + 31, 0xFF7BE897, true);
 
+        int st = menu.statusCode();
         int pct = max > 0 ? Math.min(100, 100 * prog / max) : 0;
-        String status = menu.statusCode() == 3
-                ? Component.translatable("gui.dinoworld.status.output_full").getString()
-                : prog > 0
-                        ? Component.translatable("gui.dinoworld.status.compressing", pct).getString()
-                        : Component.translatable("gui.dinoworld.status.ready_food").getString();
-        drawMicro(g, status, x + 116, y + 22, menu.statusCode() == 3 ? 0xFFFF6E6E : 0xFFB8EBC4, true);
+        String status = st == 5
+                ? Component.translatable("gui.dinoworld.status.failed").getString()
+                : st == 3
+                        ? Component.translatable("gui.dinoworld.status.output_full").getString()
+                        : prog > 0
+                                ? Component.translatable("gui.dinoworld.status.compressing", pct).getString()
+                                : Component.translatable("gui.dinoworld.status.ready_food").getString();
+        drawMicro(g, status, x + 116, y + 22, (st == 3 || st == 5) ? 0xFFFF6E6E : 0xFFB8EBC4, true);
     }
 
     private void renderFeeder(GuiGraphics g, int x, int y) {

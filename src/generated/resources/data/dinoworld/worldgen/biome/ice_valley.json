@@ -6,8 +6,8 @@
       "minecraft:canyon"
     ]
   },
-  "creature_spawn_probability": 0.3,
-  "downfall": 0.8,
+  "creature_spawn_probability": 0.52,
+  "downfall": 0.9,
   "effects": {
     "fog_color": 12638463,
     "mood_sound": {
@@ -19,7 +19,7 @@
     "sky_color": 11786747,
     "water_color": 4159204,
     "water_fog_color": 329011,
-    "grass_color": 8951169
+    "grass_color": 10467250
   },
   "features": [
     [],
@@ -80,9 +80,7 @@
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "dinoworld:wollemia_tree",
-      "dinoworld:ancient_moss_patch_era",
-      "dinoworld:equisetum_patch_era"
+      "dinoworld:ancient_moss_patch_era"
     ],
     [
       "minecraft:freeze_top_layer"
@@ -95,22 +93,112 @@
     "axolotls": [],
     "creature": [
       {
+        "type": "dinoworld:aepyornis",
+        "weight": 64,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:andrewsarchus",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:arctodus_simus",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:aurochs",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:cave_bear",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:cave_lion",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:dinornis",
+        "weight": 64,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:dodo",
+        "weight": 64,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
         "type": "dinoworld:elasmotherium",
-        "weight": 14,
-        "minCount": 1,
-        "maxCount": 2
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:macrauchenia",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:megaloceros",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:paraceratherium",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:quagga",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:smilodon",
+        "weight": 80,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:woolly_mammoth",
-        "weight": 14,
-        "minCount": 1,
-        "maxCount": 2
+        "weight": 40,
+        "minCount": 2,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:woolly_rhinoceros",
-        "weight": 14,
-        "minCount": 1,
-        "maxCount": 2
+        "weight": 24,
+        "minCount": 2,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:rabbit",
+        "weight": 34,
+        "minCount": 2,
+        "maxCount": 5
+      },
+      {
+        "type": "minecraft:fox",
+        "weight": 26,
+        "minCount": 2,
+        "maxCount": 4
       }
     ],
     "misc": [],
@@ -119,5 +207,5 @@
     "water_ambient": [],
     "water_creature": []
   },
-  "temperature": -0.7
+  "temperature": -0.85
 }

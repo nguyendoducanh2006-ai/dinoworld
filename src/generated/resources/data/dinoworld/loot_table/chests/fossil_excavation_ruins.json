@@ -6,12 +6,12 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "dinoworld:dinosaur_bone",
-          "weight": 8
+          "name": "dinoworld:mesozoic_fossil",
+          "weight": 10
         },
         {
           "type": "minecraft:item",
-          "name": "dinoworld:mesozoic_fossil",
+          "name": "dinoworld:mutagen_dna",
           "weight": 6
         },
         {

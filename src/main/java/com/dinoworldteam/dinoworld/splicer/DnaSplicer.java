@@ -2,6 +2,11 @@ package com.dinoworldteam.dinoworld.splicer;
 import java.util.*;
 import com.google.gson.*;
 import com.dinoworldteam.dinoworld.DinoWorld;
+import com.dinoworldteam.dinoworld.gameplay.Expansion;
+import com.dinoworldteam.dinoworld.gameplay.LabStorage;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -50,23 +55,53 @@ public class DnaSplicer extends Block {
             private Item item(JsonElement value){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(value.getAsString())).orElseThrow();}
         });
     }
+    public static final int MUTAGEN_MIN = 30;
+    public static final int MUTAGEN_MAX = 100;
+    public static int rollMutagenCost(net.minecraft.util.RandomSource random) {
+        return MUTAGEN_MIN + random.nextInt(MUTAGEN_MAX - MUTAGEN_MIN + 1);
+    }
     @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState state,Level level,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
         if(hand!=InteractionHand.MAIN_HAND)return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if(this==com.dinoworldteam.dinoworld.registry.DinoRegistry.SPLICER.get()){player.displayClientMessage(Component.translatable("msg.dinoworld.upgrade_chamber"),true);return ItemInteractionResult.FAIL;}
         var a=player.getMainHandItem();var b=player.getOffhandItem();
         if(!level.isClientSide){
             var product=recipes.get(Pair.of(a.getItem(),b.getItem()));
+            Item mutagen=Expansion.item("mutagen_dna");
+            int have=0;
+            if(!player.isCreative()){
+                for(int i=0;i<player.getInventory().getContainerSize();i++){
+                    ItemStack st=player.getInventory().getItem(i);
+                    if(st.is(mutagen))have+=st.getCount();
+                }
+            }
             if(product==null){player.displayClientMessage(Component.translatable("message.dinoworld.invalid_pair"),true);}
-            else if(!player.isCreative() && !player.getInventory().contains(new ItemStack(Items.AMETHYST_SHARD))){
+            else if(!player.isCreative() && have<MUTAGEN_MIN){
                 player.displayClientMessage(Component.translatable("msg.dinoworld.catalyst"),true);
             } else {
-                if(!player.isCreative())player.getInventory().clearOrCountMatchingItems(s->s.is(Items.AMETHYST_SHARD),1,player.inventoryMenu.getCraftSlots());
-                if(player instanceof net.minecraft.server.level.ServerPlayer sp){
-                    com.dinoworldteam.dinoworld.gameplay.Expansion.award(sp,"splice");
-                    String id=BuiltInRegistries.ITEM.getKey(product).getPath();
-                    if(id.equals("indoraptor_embryo")||id.equals("monostegotops_embryo"))com.dinoworldteam.dinoworld.gameplay.Expansion.award(sp,"superhybrid");
+                int cost=player.isCreative()?0:rollMutagenCost(level.random);
+                if(!player.isCreative() && have<cost){
+                    player.displayClientMessage(Component.translatable("msg.dinoworld.mutagen_short",cost,have),true);
+                    return ItemInteractionResult.FAIL;
                 }
-                a.consume(1,player);b.consume(1,player);var out=new ItemStack(product);if(!player.addItem(out))player.drop(out,false);}
+                if(!player.isCreative()){
+                    player.getInventory().clearOrCountMatchingItems(s->s.is(mutagen),cost,player.inventoryMenu.getCraftSlots());
+                }
+                a.consume(1,player);b.consume(1,player);
+                if(!LabStorage.disableRandomFailuresForTest && level.random.nextDouble()<LabStorage.HYBRID_FAIL_CHANCE){
+                    player.displayClientMessage(Component.translatable("msg.dinoworld.machine_failed"),true);
+                    level.playSound(null,pos,SoundEvents.FIRE_EXTINGUISH,SoundSource.BLOCKS,0.75f,0.8f);
+                    if(level instanceof net.minecraft.server.level.ServerLevel sl){
+                        sl.sendParticles(ParticleTypes.SMOKE,pos.getX()+0.5,pos.getY()+1.1,pos.getZ()+0.5,14,0.3,0.3,0.3,0.03);
+                    }
+                    return ItemInteractionResult.SUCCESS;
+                }
+                if(player instanceof net.minecraft.server.level.ServerPlayer sp){
+                    Expansion.award(sp,"splice");
+                    String id=BuiltInRegistries.ITEM.getKey(product).getPath();
+                    if(id.equals("indoraptor_embryo")||id.equals("monostegotops_embryo"))Expansion.award(sp,"superhybrid");
+                }
+                var out=new ItemStack(product);if(!player.addItem(out))player.drop(out,false);
+            }
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }

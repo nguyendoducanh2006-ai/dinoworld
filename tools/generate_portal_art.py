@@ -494,6 +494,41 @@ def build_portal_elements(atlas, pal):
     return lower_frame, lower_vortex, upper_frame, upper_vortex
 
 
+def build_vortex_curtain_elements():
+    """Build tileable full-16x16 3-layer glowing vortex curtain panels for the 2x3 interior of the 4x5 portal frame."""
+    vortex_elems = []
+    for z0, z1, faces, flip in (
+        (6.4, 6.55, ("north",), False),
+        (7.7, 8.3, ("north", "south"), False),
+        (9.45, 9.6, ("south",), True),
+    ):
+        uv_f = [16.0, 0.0, 0.0, 16.0] if flip else [0.0, 0.0, 16.0, 16.0]
+        fdict = {f: face_def("vortex", uv_f) for f in faces}
+        vortex_elems.append(pelem([0.0, 0.0, z0], [16.0, 16.0, z1], fdict, emissive=True))
+    return vortex_elems
+
+
+def make_vortex_curtain_model(name):
+    tex_vortex = rid(f"block/{name}_vortex")
+    return {
+        "parent": "minecraft:block/block",
+        "loader": "neoforge:composite",
+        "textures": {
+            "particle": tex_vortex,
+            "vortex": tex_vortex,
+        },
+        "children": {
+            "vortex": {
+                "parent": "minecraft:block/block",
+                "render_type": "minecraft:translucent",
+                "textures": {"vortex": tex_vortex},
+                "elements": build_vortex_curtain_elements(),
+            },
+        },
+        "item_render_order": ["vortex"],
+    }
+
+
 def make_composite_model(name, frame_elems, vortex_elems):
     tex_frame = rid(f"block/{name}")
     tex_vortex = rid(f"block/{name}_vortex")
@@ -818,8 +853,8 @@ def generate(preview_path=None):
         write(ASSET / f"textures/block/{name}_vortex.png.mcmeta", {"animation": {"frametime": 2, "interpolate": True}})
 
         lf, lv, uf, uv = build_portal_elements(atlas, pal)
-        lo_model = make_composite_model(name, lf, lv)
-        up_model = make_composite_model(name, uf, uv)
+        lo_model = make_vortex_curtain_model(name)
+        up_model = make_vortex_curtain_model(name)
 
         # Item miniature combining Lower + Upper scaled 0.48 into a 16px tall inventory frame
         item_frame = scale_elems_for_item(lf, 0.0, s=0.48) + scale_elems_for_item(uf, 16.0, s=0.48)

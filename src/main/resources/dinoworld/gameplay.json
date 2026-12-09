@@ -30,17 +30,17 @@
       "en": "Ice Age Fossil",
       "vi": "Hóa thạch Kỷ Băng Hà"
     },
-    "dinosaur_bone": {
+    "mutagen_dna": {
       "kind": "item",
-      "texture": "bone",
-      "en": "Dinosaur Bone",
-      "vi": "Đốt xương khủng long"
+      "texture": "amethyst_shard",
+      "en": "Purple Mutagen DNA",
+      "vi": "DNA Đột Biến Tím"
     },
-    "ice_age_bone": {
-      "kind": "item",
-      "texture": "bone",
-      "en": "Ice Age Bone",
-      "vi": "Xương thú cổ"
+    "boss_locator_map": {
+      "kind": "map",
+      "texture": "map",
+      "en": "Era Boss Locator Map",
+      "vi": "Bản đồ định vị Boss Kỷ nguyên"
     },
     "frozen_meat": {
       "kind": "item",

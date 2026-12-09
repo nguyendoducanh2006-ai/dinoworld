@@ -19,7 +19,7 @@ def shaped(name,pattern,key,amount=1):
     write(DATA/f'recipe/{name}.json',{'type':'minecraft:crafting_shaped','pattern':pattern,'key':{k:{'item':rid(v)} for k,v in key.items()},'result':{'id':rid(name),'count':amount}})
 def loot(entries,rolls=1,kind='block'):
     return {'type':'minecraft:'+kind,'pools':[{'rolls':rolls,'entries':[{'type':'minecraft:item','name':rid(i),'weight':w} for i,w in entries]}]}
-CUSTOM_ITEM_ICONS={'guidebook','ancient_explorer_map','ancient_map_fragment','field_scanner_book','basic_tranq_rifle','apex_tranq_rifle','tranq_dart','apex_tranq_dart','basic_taming_treat','amber_taming_treat','glacial_taming_treat','apex_taming_treat','growth_serum','stunt_elixir','dino_saddle','mesozoic_portal_key','ice_age_portal_key','mesozoic_fossil','ice_age_fossil','prehistoric_plant_fossil'}
+CUSTOM_ITEM_ICONS={'guidebook','ancient_explorer_map','ancient_map_fragment','boss_locator_map','mutagen_dna','field_scanner_book','basic_tranq_rifle','apex_tranq_rifle','tranq_dart','apex_tranq_dart','basic_taming_treat','amber_taming_treat','glacial_taming_treat','apex_taming_treat','growth_serum','stunt_elixir','dino_saddle','mesozoic_portal_key','ice_age_portal_key','mesozoic_fossil','ice_age_fossil','prehistoric_plant_fossil','frozen_meat','mesozoic_relic','glacial_relic','carnivore_ration','herbivore_ration','fish_ration','insect_ration','ancient_inscribed_stone'}
 CUSTOM_BLOCK_TEX={'mesozoic_fossil_ore','deepslate_mesozoic_fossil_ore','ice_age_fossil_ore','deepslate_ice_age_fossil_ore','permafrost_ice_age_fossil_ore','electric_fence_post','electric_fence','reinforced_observation_glass','reinforced_glass_pane','containment_concrete','hazard_warning_block','lab_wall_panel','lab_floor_tile','lab_light_panel','steel_catwalk_grate','auto_sliding_door','modern_glass_door','containment_blast_door','quarantine_lab_door'}
 def common():
     langs={k:json.loads((ASSET/f'lang/{k}.json').read_bytes()) for k in ['en_us','vi_vn']}
@@ -40,14 +40,20 @@ def common():
       'empty':('Empty','Trống'),'lab':('%s ×%s  %s  %s/%s s','%s ×%s  %s  %s/%s giây'),
       'discovered':('Decoded field record: %s','Đã giải mã hồ sơ: %s'),'incubator_required':('Place this in an egg incubator.','Hãy đặt vào máy ấp trứng.'),
       'no_site':('No expedition site in range. Try another region or the End.','Không tìm thấy di tích gần đây. Thử vùng khác hoặc The End.'),
-      'catalyst':('Requires an amethyst shard in your inventory.','Cần một mảnh thạch anh tím trong túi đồ.')}.items():
+      'boss_map_era_only':('Use this locator inside Dinosaur Era or Ice Age Era.','Chỉ dùng bản đồ này bên trong Kỷ Khủng Long hoặc Kỷ Băng Hà.'),
+      'boss_located':('Nearest Era Boss marked at X=%s, Z=%s.','Đã định vị Boss Kỷ nguyên gần nhất tại X=%s, Z=%s.'),
+      'catalyst':('Requires 30–100 Purple Mutagen DNA to splice.','Cần 30–100 DNA Đột Biến Tím để lai tạo.'),
+      'mutagen_short':('Splice requires %s Purple Mutagen DNA (only have %s).','Cần %s DNA Đột Biến Tím cho lần lai này (chỉ có %s).'),
+      'machine_failed':('Process failed! Sample lost during operation.','Quá trình thất bại! Mẫu vật đã bị hỏng.')}.items():
         langs['en_us']['msg.dinoworld.'+key]=en;langs['vi_vn']['msg.dinoworld.'+key]=vi
     for k,lang in langs.items():write(ASSET/f'lang/{k}.json',lang)
     for era in ('mesozoic','ice_age'):
-        entries=[('ancient_inscribed_stone',15),('prehistoric_plant_fossil',10),(era+'_fossil',26),('minecraft:bone',10),('minecraft:bone_meal',8)]
-        entries+= [('dinosaur_bone',20),('mesozoic_relic',4)] if era=='mesozoic' else [('ice_age_bone',16),('glacial_relic',4),('frozen_meat',12),('minecraft:beef',3),('minecraft:porkchop',3),('minecraft:mutton',3)]
+        entries=[('ancient_inscribed_stone',15),('prehistoric_plant_fossil',10),(era+'_fossil',28),('mutagen_dna',16),('minecraft:bone',10),('minecraft:bone_meal',8)]
+        entries+= [('mesozoic_relic',6)] if era=='mesozoic' else [('glacial_relic',6),('frozen_meat',14),('minecraft:beef',3),('minecraft:porkchop',3),('minecraft:mutton',3)]
         ore=era+'_fossil_ore'
-        for name in [k for k in CONFIG['blocks'] if k.endswith(ore)]:write(DATA/f'loot_table/blocks/{name}.json',loot(entries))
+        ore_loot=loot(entries)
+        ore_loot['pools'].append({'rolls':1,'entries':[{'type':'minecraft:item','name':rid('mutagen_dna'),'functions':[{'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':6,'max':14}}]}]})
+        for name in [k for k in CONFIG['blocks'] if k.endswith(ore)]:write(DATA/f'loot_table/blocks/{name}.json',ore_loot)
         targets=[{'target':{'predicate_type':'minecraft:tag_match','tag':'minecraft:'+tag},'state':{'Name':rid(prefix+ore)}} for tag,prefix in [('stone_ore_replaceables',''),('deepslate_ore_replaceables','deepslate_')]]
         if era=='ice_age':targets.append({'target':{'predicate_type':'minecraft:block_match','block':'minecraft:packed_ice'},'state':{'Name':rid('permafrost_'+ore)}})
         write(DATA/f'worldgen/configured_feature/{ore}.json',{'type':'minecraft:ore','config':{'size':7,'discard_chance_on_air_exposure':0.0,'targets':targets}})

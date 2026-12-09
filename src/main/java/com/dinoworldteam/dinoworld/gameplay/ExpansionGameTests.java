@@ -28,15 +28,18 @@ public class ExpansionGameTests {
         world.setBlockAndUpdate(pos,block("dna_analyzer").defaultBlockState());
         for(boolean cold:new boolean[]{false,true}){
             p.getInventory().clearContent();
-            operate(t,pos,p,Expansion.item(cold?"frozen_meat":"mesozoic_fossil"));
+            LabStorage.disableRandomFailuresForTest=true;
+            try{operate(t,pos,p,Expansion.item(cold?"frozen_meat":"mesozoic_fossil"));}finally{LabStorage.disableRandomFailuresForTest=false;}
             t.assertTrue(DinoRegistry.ENTRIES.stream().anyMatch(e->e.species().hybrid()==null && Expansion.ice(e.species())==cold && p.getInventory().contains(e.dna().get().getDefaultInstance())),"Wrong era DNA output");
         }
         var animal=species("dodo");
         p.setItemInHand(InteractionHand.OFF_HAND,new ItemStack(Items.EGG));
-        operate(t,pos,p,animal.dna().get());
+        LabStorage.disableRandomFailuresForTest=true;
+        try{operate(t,pos,p,animal.dna().get());}finally{LabStorage.disableRandomFailuresForTest=false;}
         t.assertTrue(p.getInventory().contains(new ItemStack(animal.embryo().get())),"Expected dodo embryo");
         world.setBlockAndUpdate(pos,block("egg_incubator").defaultBlockState());operate(t,pos,p,animal.embryo().get());
         var storage=(LabStorage)world.getBlockEntity(pos);
+        storage.skipFailureForTest=true;
         t.assertTrue(storage.slot.is(animal.embryo().get()),"Incubator must hold embryo");
         storage.progress=Expansion.CONFIG.incubationTicks()-1;
         t.succeedWhen(()->{
@@ -65,45 +68,62 @@ public class ExpansionGameTests {
     }
     @GameTest(template="empty",timeoutTicks=1800)
     public static void portalsBossesAndReturn(GameTestHelper t){
-        var p=t.makeMockServerPlayerInLevel();var origin=t.getLevel();var pos=t.absolutePos(new BlockPos(1,3,1));
-        var machine=block("time_machine").defaultBlockState();origin.setBlockAndUpdate(pos,machine);
+        var p=t.makeMockServerPlayerInLevel();var origin=t.getLevel();var pos=t.absolutePos(new BlockPos(5,3,2));
+        var machine=block("time_machine").defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
+        origin.setBlockAndUpdate(pos,machine);
+        Direction right=Direction.NORTH.getCounterClockWise();
         var sequence=t.startSequence();
         for(boolean ice:new boolean[]{false,true}){
+            final BlockPos[] bossGround=new BlockPos[1];
             sequence.thenExecute(()->{
-            origin.removeBlock(pos.above(),false);origin.removeBlock(pos.above(2),false);
-            operate(t,pos,p,Expansion.item(ice?"ice_age_portal_key":"mesozoic_portal_key"));
-            var gate=origin.getBlockState(pos.above());
-            var gateTop=origin.getBlockState(pos.above(2));
-            t.assertTrue(gate.is(block(ice?"ice_age_gate":"mesozoic_gate"))
-                    && gateTop.is(block(ice?"ice_age_gate":"mesozoic_gate"))
-                    && gate.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.LOWER
-                    && gateTop.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.UPPER,
-                    "Expected active 2-half gate");
-            p.setPos(pos.getX()+.5,pos.getY()+1,pos.getZ()+.5);p.setPortalCooldown(0);
-            gate.entityInside(origin,pos.above(),p);
-            var era=p.serverLevel();t.assertTrue(era.dimension().location().equals(DinoWorld.id(ice?"ice_age_era":"dinosaur_era")),"Travel into era (ice="+ice+", got="+era.dimension().location()+")");
+                for(int col=1;col<=4;col++)for(int dy=0;dy<=4;dy++)origin.removeBlock(pos.relative(right,col).above(dy),false);
+                operate(t,pos,p,Expansion.item(ice?"ice_age_portal_key":"mesozoic_portal_key"));
+                BlockPos gatePos=pos.relative(right,2).above();
+                var gate=origin.getBlockState(gatePos);
+                var gateTop=origin.getBlockState(gatePos.above(2));
+                var frame=origin.getBlockState(pos.relative(right,1).above(4));
+                t.assertTrue(gate.is(block(ice?"ice_age_gate":"mesozoic_gate"))
+                        && gateTop.is(block(ice?"ice_age_gate":"mesozoic_gate"))
+                        && gate.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.LOWER
+                        && gateTop.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.UPPER
+                        && !frame.isAir(),
+                        "Expected active 4x5 portal to the right of time_machine");
+                p.setPos(gatePos.getX()+.5,gatePos.getY(),gatePos.getZ()+.5);p.setPortalCooldown(0);
+                gate.entityInside(origin,gatePos,p);
+                var era=p.serverLevel();
+                t.assertTrue(era.dimension().location().equals(DinoWorld.id(ice?"ice_age_era":"dinosaur_era")),
+                        "Travel into era (ice="+ice+", got="+era.dimension().location()+")");
+                // Safe arrival: no boss directly at spawn
+                var nearBosses=era.getEntitiesOfClass(EraBoss.class,p.getBoundingBox().inflate(100));
+                t.assertTrue(nearBosses.isEmpty(),"Arriving through portal must land safely without an immediate boss");
+                // Boss Locator Map points to nearest distributed boss (>=1000 blocks away from origin & other sectors)
+                p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Expansion.item("boss_locator_map")));
+                var mapRes=Expansion.item("boss_locator_map").use(era,p,InteractionHand.MAIN_HAND);
+                t.assertTrue(mapRes.getResult().consumesAction(),"boss_locator_map must create locator map inside era");
+                BlockPos c1=TimeTravel.bossCenterForSector(1,0);
+                BlockPos c2=TimeTravel.bossCenterForSector(0,1);
+                t.assertTrue(Math.hypot(c1.getX()-c2.getX(),c1.getZ()-c2.getZ())>=1000.0,"Distributed boss arenas must be >=1000 blocks apart");
+                bossGround[0]=TimeTravel.ensureBossSectorAt(era,1,0,ice);
             });
-            sequence.thenWaitUntil(()->{var era=p.serverLevel();var bosses=era.getEntitiesOfClass(EraBoss.class,p.getBoundingBox().inflate(50));
-            var bc=new net.minecraft.world.level.ChunkPos(p.blockPosition().east(12));
-            t.assertTrue(bosses.size()==1&&bosses.getFirst().getMaxHealth()==400&&bosses.getFirst().frost==ice && bosses.getFirst().getY()>era.getMinBuildHeight()+8,
-                    "Expected era guardian in "+era.dimension().location()+" (near="+bosses.size()+", entLoaded="+era.areEntitiesLoaded(bc.toLong())+", entTick="+era.isPositionEntityTicking(p.blockPosition().east(12))+")");
+            sequence.thenWaitUntil(()->{
+                var era=p.serverLevel();
+                var bosses=era.getEntitiesOfClass(EraBoss.class,new AABB(bossGround[0]).inflate(50));
+                t.assertTrue(bosses.size()==1&&bosses.getFirst().getMaxHealth()==400&&bosses.getFirst().frost==ice,
+                        "Expected distributed EraBoss in sector (1,0)");
             });
-            sequence.thenExecute(()->{var era=p.serverLevel();var returnPos=p.blockPosition().east(2);p.setPortalCooldown(0);
-            var retLo=era.getBlockState(returnPos);
-            var retUp=era.getBlockState(returnPos.above());
-            t.assertTrue(retLo.is(block(ice?"ice_age_gate":"mesozoic_gate"))
-                    && retLo.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.LOWER
-                    && retLo.getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.WEST
-                    && retUp.is(block(ice?"ice_age_gate":"mesozoic_gate"))
-                    && retUp.getValue(BlockStateProperties.DOUBLE_BLOCK_HALF)==DoubleBlockHalf.UPPER
-                    && retUp.getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.WEST,
-                    "Expected Boss Arena return Chrono-Gate aligned WEST with lower/upper halves");
-            t.assertTrue(era.getBlockState(returnPos.above(4)).is(ice?net.minecraft.world.level.block.Blocks.BLUE_ICE:net.minecraft.world.level.block.Blocks.GILDED_BLACKSTONE)
-                    && era.getBlockState(returnPos.below()).is(ice?net.minecraft.world.level.block.Blocks.POLISHED_DEEPSLATE:net.minecraft.world.level.block.Blocks.POLISHED_BLACKSTONE_BRICKS),
-                    "Expected upgraded boss arena return portal arch & causeway floor");
-            retLo.entityInside(era,returnPos,p);
-            t.assertTrue(p.level()==origin,"Return gate");
+            sequence.thenExecute(()->{
+                var era=p.serverLevel();
+                // Verify 4x5 return portal behind player
+                var returnPos=p.blockPosition().east(2).above();
+                p.setPortalCooldown(0);
+                var retGate=era.getBlockState(returnPos);
+                t.assertTrue(retGate.is(block(ice?"ice_age_gate":"mesozoic_gate"))
+                        && retGate.getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.WEST,
+                        "Expected 4x5 return portal next to landing pad");
+                retGate.entityInside(era,returnPos,p);
+                t.assertTrue(p.level()==origin,"Return gate must teleport player back cleanly");
             });
+            sequence.thenIdle(2);
         }
         sequence.thenSucceed();
     }

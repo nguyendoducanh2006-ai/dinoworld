@@ -22,11 +22,15 @@ import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.registries.*;
 import org.joml.Vector3f;
 
 public final class TimeTravel{
+    public static final int BOSS_GRID_SPACING=1280;
+    public static final int BOSS_MAX_JITTER=120;
     private static final VoxelShape MACHINE_SHAPE=Shapes.or(Block.box(0,0,0,16,10.5,16),Block.box(4,10.5,4,12,16,12));
     private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,DinoWorld.ID);
     public static final DeferredHolder<EntityType<?>,EntityType<EraBoss>> TYRANT=type(false),ALPHA=type(true);
@@ -34,7 +38,19 @@ public final class TimeTravel{
         String id=frost?"boss_alpha_mammoth":"boss_tyrant_trex";
         return TYPES.register(id,()->EntityType.Builder.<EraBoss>of((t,l)->new EraBoss(t,l,frost),MobCategory.MONSTER).sized(4.8f,6.2f).clientTrackingRange(14).build(DinoWorld.id(id).toString()));
     }
-    public static void register(IEventBus bus){TYPES.register(bus);bus.addListener((EntityAttributeCreationEvent e)->{e.put(TYRANT.get(),EraBoss.attributes(false));e.put(ALPHA.get(),EraBoss.attributes(true));});}
+    public static void register(IEventBus bus){
+        TYPES.register(bus);
+        bus.addListener((EntityAttributeCreationEvent e)->{e.put(TYRANT.get(),EraBoss.attributes(false));e.put(ALPHA.get(),EraBoss.attributes(true));});
+        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e)->{
+            if(e.getEntity() instanceof ServerPlayer sp && sp.tickCount%40==0 && sp.level() instanceof ServerLevel sl && sl.dimension().location().getNamespace().equals(DinoWorld.ID)){
+                boolean ice=sl.dimension().location().getPath().equals("ice_age_era");
+                int[] sec=nearestBossSector(sp.blockPosition());
+                BlockPos center=bossCenterForSector(sec[0],sec[1]);
+                double distSq=sp.distanceToSqr(center.getX()+0.5,sp.getY(),center.getZ()+0.5);
+                if(distSq<=88.0*88.0) ensureBossSectorAt(sl,sec[0],sec[1],ice);
+            }
+        });
+    }
     static Block block(String name,BlockBehaviour.Properties p){
         if(name.equals("frost_spike"))return new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.ICE)){
             @Override protected void tick(BlockState s,ServerLevel w,BlockPos pos,RandomSource r){w.removeBlock(pos,false);}
@@ -42,16 +58,56 @@ public final class TimeTravel{
         if(name.endsWith("_gate"))return new PortalGateBlock(name.startsWith("ice_age"));
         return new TimeMachineBlock(p);
     }
-    static void placePortal(Level world,BlockPos base,boolean ice,Direction facing){
-        Direction dir=facing!=null && facing.getAxis().isHorizontal()?facing:Direction.NORTH;
+    private static Direction normalizeHorizontal(Direction facing){
+        return facing!=null && facing.getAxis().isHorizontal()?facing:Direction.NORTH;
+    }
+    static boolean canPlaceSidePortal(Level world,BlockPos tmPos,Direction facing){
+        Direction dir=normalizeHorizontal(facing);
+        Direction right=dir.getCounterClockWise();
+        for(int col=1;col<=4;col++){
+            for(int dy=0;dy<=4;dy++){
+                BlockPos p=tmPos.relative(right,col).above(dy);
+                if(world.isOutsideBuildHeight(p) || world.getBlockState(p).getDestroySpeed(world,p)<0)return false;
+            }
+        }
+        return true;
+    }
+    static boolean hasSidePortal(Level world,BlockPos tmPos,Direction facing){
+        Direction dir=normalizeHorizontal(facing);
+        Direction right=dir.getCounterClockWise();
+        return world.getBlockState(tmPos.relative(right,2).above()).getBlock() instanceof PortalGateBlock;
+    }
+    static void placePortalSide(Level world,BlockPos tmPos,boolean ice,Direction facing){
+        Direction dir=normalizeHorizontal(facing);
+        placePortal(world,tmPos.relative(dir.getCounterClockWise(),1),ice,dir);
+    }
+    /** Builds a full 4x5 portal frame (2x3 interior gate) starting at originBottomLeft extending along facing.getCounterClockWise(). */
+    static void placePortal(Level world,BlockPos originBottomLeft,boolean ice,Direction facing){
+        Direction dir=normalizeHorizontal(facing);
+        Direction right=dir.getCounterClockWise();
         Block gate=BuiltInRegistries.BLOCK.get(DinoWorld.id(ice?"ice_age_gate":"mesozoic_gate"));
-        BlockState lower=gate.defaultBlockState()
-                .setValue(BlockStateProperties.HORIZONTAL_FACING,dir)
-                .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,DoubleBlockHalf.LOWER);
-        BlockState upper=lower.setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,DoubleBlockHalf.UPPER);
-        world.setBlock(base,lower,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
-        world.setBlock(base.above(),upper,Block.UPDATE_ALL);
-        world.blockUpdated(base,gate);
+        Block primary=ice?Blocks.QUARTZ_BLOCK:Blocks.OBSIDIAN;
+        Block accent=ice?Blocks.BLUE_ICE:Blocks.GILDED_BLACKSTONE;
+        for(int col=0;col<4;col++){
+            for(int dy=0;dy<5;dy++){
+                BlockPos p=originBottomLeft.relative(right,col).above(dy);
+                boolean border=col==0||col==3||dy==0||dy==4;
+                if(border){
+                    Block b=((dy==0||dy==4)&&(col==1||col==2))?accent:primary;
+                    world.setBlockAndUpdate(p,b.defaultBlockState());
+                }else{
+                    BlockState st=gate.defaultBlockState()
+                            .setValue(BlockStateProperties.HORIZONTAL_FACING,dir)
+                            .setValue(BlockStateProperties.DOUBLE_BLOCK_HALF,dy==1?DoubleBlockHalf.LOWER:DoubleBlockHalf.UPPER);
+                    world.setBlock(p,st,Block.UPDATE_CLIENTS|Block.UPDATE_KNOWN_SHAPE);
+                }
+            }
+        }
+        for(int col=1;col<=2;col++){
+            for(int dy=1;dy<=3;dy++){
+                world.blockUpdated(originBottomLeft.relative(right,col).above(dy),gate);
+            }
+        }
     }
     private static final class PortalGateBlock extends Block {
         private static final EnumProperty<Direction> FACING=BlockStateProperties.HORIZONTAL_FACING;
@@ -73,9 +129,9 @@ public final class TimeTravel{
             return state.getValue(FACING).getAxis()==Direction.Axis.Z?SHAPE_NS:SHAPE_EW;
         }
         @Override protected BlockState updateShape(BlockState state,Direction side,BlockState other,LevelAccessor world,BlockPos pos,BlockPos neighbor){
-            DoubleBlockHalf half=state.getValue(HALF);
-            Direction joint=half==DoubleBlockHalf.LOWER?Direction.UP:Direction.DOWN;
-            if(side==joint && (!other.is(this) || other.getValue(HALF)==half))return Blocks.AIR.defaultBlockState();
+            if(side.getAxis()==Direction.Axis.Y && other.isAir())return Blocks.AIR.defaultBlockState();
+            Direction along=state.getValue(FACING).getClockWise();
+            if(side.getAxis()==along.getAxis() && other.isAir())return Blocks.AIR.defaultBlockState();
             return super.updateShape(state,side,other,world,pos,neighbor);
         }
         @Override protected void entityInside(BlockState s,Level l,BlockPos pos,Entity entity){
@@ -124,8 +180,10 @@ public final class TimeTravel{
         @Override protected void onRemove(BlockState old,Level level,BlockPos pos,BlockState next,boolean moved){
             if(old.getBlock()!=next.getBlock()){
                 if(level.getBlockEntity(pos) instanceof LabStorage lab)Containers.dropContents(level,pos,lab);
-                if(level.getBlockState(pos.above()).getBlock() instanceof PortalGateBlock){
-                    level.removeBlock(pos.above(),false);
+                Direction right=normalizeHorizontal(old.getValue(BlockStateProperties.HORIZONTAL_FACING)).getCounterClockWise();
+                for(int col=2;col<=3;col++)for(int dy=1;dy<=3;dy++){
+                    BlockPos gp=pos.relative(right,col).above(dy);
+                    if(level.getBlockState(gp).getBlock() instanceof PortalGateBlock)level.removeBlock(gp,false);
                 }
             }
             super.onRemove(old,level,pos,next,moved);
@@ -140,16 +198,84 @@ public final class TimeTravel{
         @Override protected ItemInteractionResult useItemOn(ItemStack stack,BlockState s,Level l,BlockPos pos,Player player,InteractionHand hand,BlockHitResult hit){
             boolean ice=stack.is(Expansion.item("ice_age_portal_key"));
             if(!ice&&!stack.is(Expansion.item("mesozoic_portal_key")))return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
-            var base=pos.relative(hit.getDirection());if(!l.isEmptyBlock(base)||!l.isEmptyBlock(base.above()))return ItemInteractionResult.FAIL;
-            Direction facing=hit.getDirection().getAxis().isHorizontal()?hit.getDirection():s.getValue(BlockStateProperties.HORIZONTAL_FACING);
-            if(!l.isClientSide){placePortal(l,base,ice,facing);}
+            Direction facing=s.getValue(BlockStateProperties.HORIZONTAL_FACING);
+            if(!canPlaceSidePortal(l,pos,facing))return ItemInteractionResult.FAIL;
+            if(!l.isClientSide){placePortalSide(l,pos,ice,facing);}
             return ItemInteractionResult.sidedSuccess(l.isClientSide);
         }
     }
     static final class Arena extends SavedData{
-        boolean built; BlockPos center;
-        @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){n.putBoolean("Built",built);if(center!=null)n.putLong("Center",center.asLong());return n;}
-        static Arena load(CompoundTag n,HolderLookup.Provider r){var a=new Arena();a.built=n.getBoolean("Built");if(n.contains("Center"))a.center=BlockPos.of(n.getLong("Center"));return a;}
+        boolean entryBuilt; BlockPos entryPos;
+        final Set<String> spawnedSectors=new HashSet<>();
+        @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){
+            n.putBoolean("EntryBuilt",entryBuilt);
+            if(entryPos!=null)n.putLong("EntryPos",entryPos.asLong());
+            var list=new net.minecraft.nbt.ListTag();
+            for(String s:spawnedSectors)list.add(net.minecraft.nbt.StringTag.valueOf(s));
+            n.put("BossSectors",list);
+            return n;
+        }
+        static Arena load(CompoundTag n,HolderLookup.Provider r){
+            var a=new Arena();
+            a.entryBuilt=n.getBoolean("EntryBuilt");
+            if(n.contains("EntryPos"))a.entryPos=BlockPos.of(n.getLong("EntryPos"));
+            var list=n.getList("BossSectors",8);
+            for(int i=0;i<list.size();i++)a.spawnedSectors.add(list.getString(i));
+            return a;
+        }
+    }
+    private static int sectorOffset(int cx,int cz,int salt){
+        long h=cx*341873128712L ^ cz*132897987541L ^ salt*918273645L;
+        h^=(h>>>30);h*=0xbf58476d1ce4e5b9L;h^=(h>>>27);
+        return (int)(Math.floorMod(h,BOSS_MAX_JITTER*2L+1L)-BOSS_MAX_JITTER);
+    }
+    public static BlockPos bossCenterForSector(int cx,int cz){
+        return new BlockPos(cx*BOSS_GRID_SPACING+sectorOffset(cx,cz,1),72,cz*BOSS_GRID_SPACING+sectorOffset(cx,cz,2));
+    }
+    public static int[] nearestBossSector(BlockPos from){
+        int scx=Math.round((float)from.getX()/BOSS_GRID_SPACING);
+        int scz=Math.round((float)from.getZ()/BOSS_GRID_SPACING);
+        int bestX=1,bestZ=0;double bestDist=Double.MAX_VALUE;
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++){
+            int cx=scx+dx,cz=scz+dz;
+            if(cx==0&&cz==0)continue;
+            BlockPos c=bossCenterForSector(cx,cz);
+            double d=Math.hypot(from.getX()-c.getX(),from.getZ()-c.getZ());
+            if(d<bestDist){bestDist=d;bestX=cx;bestZ=dz+scz;}
+        }
+        return new int[]{bestX,bestZ};
+    }
+    public static BlockPos nearestBossCenter(BlockPos from){
+        int[] sec=nearestBossSector(from);
+        return bossCenterForSector(sec[0],sec[1]);
+    }
+    public static BlockPos ensureBossSectorAt(ServerLevel target,int cx,int cz,boolean ice){
+        if(cx==0&&cz==0)return null;
+        var arena=target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
+        String key=cx+","+cz;
+        BlockPos raw=bossCenterForSector(cx,cz);
+        target.getChunkAt(raw);
+        BlockPos ground=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,raw);
+        ChunkPos bossChunk=new ChunkPos(ground);
+        target.getChunkSource().addRegionTicket(TicketType.PORTAL,bossChunk,1,ground);
+        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)target.getChunk(bossChunk.x+dx,bossChunk.z+dz);
+        if(!arena.spawnedSectors.contains(key)){
+            buildArena(target,ground,ice);
+            var boss=(ice?ALPHA:TYRANT).get().spawn(target,ground,MobSpawnType.EVENT);
+            if(boss!=null){arena.spawnedSectors.add(key);arena.setDirty();}
+        }
+        return ground;
+    }
+    private static void buildLandingPad(ServerLevel target,BlockPos entry,boolean ice){
+        Block floor=BuiltInRegistries.BLOCK.get(DinoWorld.id(ice?"ancient_glacier_ice":"volcanic_basalt"));
+        Block trim=ice?Blocks.QUARTZ_BLOCK:Blocks.POLISHED_BLACKSTONE_BRICKS;
+        for(int x=-3;x<=4;x++)for(int z=-3;z<=3;z++){
+            for(int y=0;y<=6;y++)target.removeBlock(entry.offset(x,y,z),false);
+            boolean rim=Math.abs(x)>=3||Math.abs(z)>=3;
+            target.setBlockAndUpdate(entry.offset(x,-1,z),(rim?trim:floor).defaultBlockState());
+            target.setBlockAndUpdate(entry.offset(x,-2,z),(ice?Blocks.PACKED_ICE:Blocks.BLACKSTONE).defaultBlockState());
+        }
+        placePortal(target,entry.offset(2,0,-1),ice,Direction.WEST);
     }
     private static void travel(ServerPlayer p,boolean ice){
         String id=ice?"ice_age_era":"dinosaur_era";
@@ -162,23 +288,22 @@ public final class TimeTravel{
         else{
             n.putString("DwReturnWorld",p.level().dimension().location().toString());n.putLong("DwReturnPos",p.blockPosition().asLong());
             var arena=target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
-            if(arena.center==null){
-                var near=target.findClosestBiome3d(b->b.is(ResourceKey.create(Registries.BIOME,DinoWorld.id(ice?"ice_valley":"volcanic_highlands"))),new BlockPos(8,70,8),2400,48,64);
+            if(arena.entryPos==null){
+                var near=target.findClosestBiome3d(b->b.is(ResourceKey.create(Registries.BIOME,DinoWorld.id(ice?"mammoth_steppe":"cycad_lowlands"))),new BlockPos(8,70,8),400,48,64);
                 var location=near==null?new BlockPos(8,70,8):near.getFirst();
                 target.getChunkAt(location);
-                arena.center=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,location);arena.setDirty();
+                arena.entryPos=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,location);
+                arena.setDirty();
             }
-            var ground=arena.center;
-            if(!arena.built){
-                buildArena(target,ground,ice);
-                var boss=(ice?ALPHA:TYRANT).get().spawn(target,ground,MobSpawnType.EVENT);
-                if(boss!=null){arena.built=true;arena.setDirty();}
+            var entry=arena.entryPos;
+            var entryChunk=new ChunkPos(entry);
+            target.getChunkSource().addRegionTicket(TicketType.PORTAL,entryChunk,1,entry);
+            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)target.getChunk(entryChunk.x+dx,entryChunk.z+dz);
+            if(!arena.entryBuilt){
+                buildLandingPad(target,entry,ice);
+                arena.entryBuilt=true;arena.setDirty();
             }
-            var bossChunk=new ChunkPos(ground);
-            target.getChunkSource().addRegionTicket(TicketType.PORTAL,bossChunk,1,ground);
-            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)target.getChunk(bossChunk.x+dx,bossChunk.z+dz);
-            dest=ground.offset(-12,0,0);
-            placePortal(target,dest.east(2),ice,Direction.WEST);
+            dest=entry;
         }
         p.setPortalCooldown(100);p.teleportTo(target,dest.getX()+.5,dest.getY(),dest.getZ()+.5,p.getYRot(),0);
     }
@@ -210,7 +335,7 @@ public final class TimeTravel{
             }
             target.setBlockAndUpdate(q,floorState);
 
-            if(r>=15.8 && r<=18.0 && !(x<-14 && Math.abs(z)<=2)){
+            if(r>=15.8 && r<=18.0 && Math.abs(x)>2 && Math.abs(z)>2){
                 double ang=Math.atan2(z,x);
                 int bestK=0;
                 double nearest=Math.PI;
@@ -244,12 +369,6 @@ public final class TimeTravel{
                 }
             }
         }
-        // Ceremonial Return Portal Arch framing (-10, 0..1, 0) without obstructing return gate or landing pos (-12, 0, 0)
-        for(int dz:new int[]{-2,2}){
-            for(int y=0;y<4;y++)target.setBlockAndUpdate(ground.offset(-10,y,dz),(ice?Blocks.QUARTZ_BLOCK:Blocks.OBSIDIAN).defaultBlockState());
-            target.setBlockAndUpdate(ground.offset(-10,5,dz),(ice?Blocks.SOUL_LANTERN:Blocks.LANTERN).defaultBlockState());
-        }
-        for(int dz=-2;dz<=2;dz++)target.setBlockAndUpdate(ground.offset(-10,4,dz),(ice?Blocks.BLUE_ICE:Blocks.GILDED_BLACKSTONE).defaultBlockState());
     }
     private static BlockPos safeLanding(ServerLevel w,BlockPos start){
         return BlockPos.findClosestMatch(start,5,4,p->w.getBlockState(p).isAir()&&w.getBlockState(p.above()).isAir()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP)).orElseGet(()->w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,start));

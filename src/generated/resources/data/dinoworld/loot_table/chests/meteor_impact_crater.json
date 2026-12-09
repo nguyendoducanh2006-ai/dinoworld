@@ -16,8 +16,8 @@
         },
         {
           "type": "minecraft:item",
-          "name": "minecraft:amethyst_shard",
-          "weight": 5
+          "name": "dinoworld:mutagen_dna",
+          "weight": 8
         },
         {
           "type": "minecraft:item",

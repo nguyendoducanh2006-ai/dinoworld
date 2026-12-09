@@ -1152,13 +1152,64 @@ def write_flora_preview(out_path: str):
     print(f"Saved 30-family paleoflora preview to {out} ({sheet.size[0]}x{sheet.size[1]})")
 
 
+def write_overworld_flora_modifiers(trees, land, water):
+    """Register natural prehistoric trees and higher-density prehistoric plants in Overworld."""
+    write(DATA / "neoforge/biome_modifier/overworld_paleoflora_trees.json", {
+        "type": "neoforge:add_features",
+        "biomes": [
+            "minecraft:forest",
+            "minecraft:flower_forest",
+            "minecraft:birch_forest",
+            "minecraft:old_growth_birch_forest",
+            "minecraft:dark_forest",
+            "minecraft:jungle",
+            "minecraft:sparse_jungle",
+            "minecraft:bamboo_jungle",
+            "minecraft:plains",
+            "minecraft:sunflower_plains",
+            "minecraft:meadow",
+            "minecraft:savanna",
+            "minecraft:savanna_plateau",
+            "minecraft:taiga",
+            "minecraft:old_growth_pine_taiga",
+            "minecraft:old_growth_spruce_taiga",
+            "minecraft:swamp",
+            "minecraft:mangrove_swamp",
+        ],
+        "features": [rid(t + "_tree") for t in trees],
+        "step": "vegetal_decoration",
+    })
+    write(DATA / "neoforge/biome_modifier/overworld_paleoflora_plants.json", {
+        "type": "neoforge:add_features",
+        "biomes": "#minecraft:is_overworld",
+        "features": [rid(p + "_patch") for p in land],
+        "step": "vegetal_decoration",
+    })
+    write(DATA / "neoforge/biome_modifier/overworld_paleoflora_water.json", {
+        "type": "neoforge:add_features",
+        "biomes": [
+            "minecraft:ocean",
+            "minecraft:deep_ocean",
+            "minecraft:warm_ocean",
+            "minecraft:lukewarm_ocean",
+            "minecraft:deep_lukewarm_ocean",
+            "minecraft:cold_ocean",
+            "minecraft:deep_cold_ocean",
+            "minecraft:river",
+        ],
+        "features": [rid(w + "_patch") for w in water],
+        "step": "vegetal_decoration",
+    })
+
+
 def generate(preview_path=None):
     flora = CONFIG["flora"]
     trees = flora["trees"]
     land = flora["land"]
     water = flora["water"]
+    write_overworld_flora_modifiers(trees, land, water)
 
-    # 1. 12 Prehistoric Trees (worldgen presets tuned to each genus + bespoke textures + 3D saplings)
+    # 1. 12 Prehistoric Trees (Overworld + dense Giant Dinosaur Era + Sparse Ice Age + bespoke textures)
     for idx, s in enumerate(trees):
         spec = TREE_SPECS[s]
         feat = vanilla("worldgen/configured_feature/" + spec["preset"])
@@ -1168,14 +1219,30 @@ def generate(preview_path=None):
         c["trunk_placer"]["base_height"] = spec["height"]
         write(DATA / f"worldgen/configured_feature/{s}_tree.json", feat)
 
+        giant_feat = json.loads(json.dumps(feat))
+        giant_feat["config"]["trunk_placer"]["base_height"] = spec["height"] + 6
+        if "height_rand_a" in giant_feat["config"]["trunk_placer"]:
+            giant_feat["config"]["trunk_placer"]["height_rand_a"] += 3
+        write(DATA / f"worldgen/configured_feature/{s}_giant_tree.json", giant_feat)
+
         place = vanilla("worldgen/placed_feature/trees_plains")
         place["feature"] = rid(s + "_tree")
-        place["placement"][0] = {"type": "minecraft:rarity_filter", "chance": 3}
+        place["placement"][0] = {"type": "minecraft:rarity_filter", "chance": 2}
         place["placement"][-2]["predicate"]["state"]["Name"] = rid(s + "_sapling")
         write(DATA / f"worldgen/placed_feature/{s}_tree.json", place)
+
         place_era = json.loads(json.dumps(place))
-        place_era["placement"][0] = {"type": "minecraft:count", "count": 2}
+        place_era["placement"][0] = {"type": "minecraft:count", "count": 4}
         write(DATA / f"worldgen/placed_feature/{s}_tree_era.json", place_era)
+
+        place_giant_era = json.loads(json.dumps(place_era))
+        place_giant_era["feature"] = rid(s + "_giant_tree")
+        place_giant_era["placement"][0] = {"type": "minecraft:count", "count": 5}
+        write(DATA / f"worldgen/placed_feature/{s}_giant_tree_era.json", place_giant_era)
+
+        place_sparse_era = json.loads(json.dumps(place))
+        place_sparse_era["placement"][0] = {"type": "minecraft:rarity_filter", "chance": 5}
+        write(DATA / f"worldgen/placed_feature/{s}_sparse_tree_era.json", place_sparse_era)
 
         recipe(s + "_planks", [s + "_log"], 4)
         table = loot([(s + "_sapling", 1)])

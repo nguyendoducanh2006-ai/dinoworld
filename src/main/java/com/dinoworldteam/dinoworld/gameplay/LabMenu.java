@@ -27,7 +27,7 @@ public final class LabMenu extends AbstractContainerMenu {
                 inv,
                 resolveStorage(inv, buf.readBlockPos()),
                 buf.readUtf(64),
-                new SimpleContainerData(4));
+                new SimpleContainerData(6));
     }
 
     private static LabStorage resolveStorage(Inventory inv, BlockPos pos) {
@@ -65,7 +65,7 @@ public final class LabMenu extends AbstractContainerMenu {
             case "hybrid_splicing_chamber" -> {
                 addSlot(filteredSlot(storage, 0, 24, 24, LabStorage::isAnyDna, 64));
                 addSlot(filteredSlot(storage, 1, 24, 52, LabStorage::isAnyDna, 64));
-                addSlot(filteredSlot(storage, 2, 62, 38, s -> s.is(Items.AMETHYST_SHARD), 64));
+                addSlot(filteredSlot(storage, 2, 62, 38, s -> s.is(Expansion.item("mutagen_dna")), 64));
                 addSlot(outputSlot(storage, 3, 134, 38));
             }
             case "food_synthesizer" -> {
@@ -145,6 +145,14 @@ public final class LabMenu extends AbstractContainerMenu {
 
     public int statusCode() {
         return data.get(3);
+    }
+
+    public int mutagenStored() {
+        return data.get(4);
+    }
+
+    public int mutagenCost() {
+        return data.get(5);
     }
 
     @Override

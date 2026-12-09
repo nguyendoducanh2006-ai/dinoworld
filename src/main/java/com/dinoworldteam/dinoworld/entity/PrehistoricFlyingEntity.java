@@ -34,7 +34,7 @@ public final class PrehistoricFlyingEntity extends Dinosaur {
     @Override public void aiStep(){
         super.aiStep();
         if(level().isClientSide || isNoAi())return;
-        if(!isVehicle() && getTarget()==null && getNavigation().isDone() && tickCount%60==0 && !skin().endsWith("_sleeping")){
+        if(!isVehicle() && getTarget()==null && getNavigation().isDone() && tickCount%60==0 && !sleeping()){
             int x=getBlockX()+random.nextInt(17)-8,z=getBlockZ()+random.nextInt(17)-8;
             int perch=level().getHeight(Heightmap.Types.MOTION_BLOCKING,x,z);
             int y=perch+(random.nextInt(4)==0?0:3+random.nextInt(6));
