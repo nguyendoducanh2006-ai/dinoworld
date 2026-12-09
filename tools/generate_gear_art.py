@@ -975,13 +975,19 @@ def write_preview_sheet(icons_by_id, out_path: str):
 
 def generate(preview_path=None):
     generated = {}
+    bb_weapons = {"basic_tranq_rifle", "apex_tranq_rifle", "tranq_dart", "apex_tranq_dart"}
     for gid, fn in RENDERERS.items():
         icon = fn()
         assert icon.size == (16, 16) and icon.mode == "RGBA", f"{gid} must be 16x16 RGBA"
         tex_path = ASSETS / f"textures/item/{gid}.png"
         tex_path.parent.mkdir(parents=True, exist_ok=True)
         icon.save(tex_path)
-        if gid in ("basic_tranq_rifle", "apex_tranq_rifle"):
+        bb_src = ROOT / f"models/weapons/{gid}.bbmodel"
+        bb_tex = ASSETS / f"textures/item/{gid}_3d.png"
+        bb_model = ASSETS / f"models/item/{gid}.json"
+        if gid in bb_weapons and bb_src.exists() and bb_tex.exists() and bb_model.exists():
+            pass
+        elif gid in ("basic_tranq_rifle", "apex_tranq_rifle"):
             atlas, gun_model = make_3d_gun_assets(gid.startswith("apex"))
             atlas.save(ASSETS / f"textures/item/{gid}_3d.png")
             write(ASSETS / f"models/item/{gid}.json", gun_model)
