@@ -25,6 +25,9 @@ SITES = [
     "glacial_sanctuary_island",
     "deep_dark_fossil_sanctum",
     "ancient_city_hybrid_vault",
+    "nether_soul_graveyard",
+    "nether_basalt_forge",
+    "end_chrono_observatory",
 ]
 
 
@@ -279,6 +282,21 @@ BLOCK_COLORS = {
     "minecraft:cyan_wool": (26, 138, 154),
     "dinoworld:hybrid_splicing_chamber": (146, 88, 214),
     "dinoworld:ancient_trap_plate": (118, 96, 48),
+    "dinoworld:paleontologist_desk": (148, 108, 62),
+    "minecraft:nether_bricks": (62, 32, 38),
+    "minecraft:cracked_nether_bricks": (54, 28, 34),
+    "minecraft:red_nether_bricks": (88, 28, 36),
+    "minecraft:nether_brick_wall": (62, 32, 38),
+    "minecraft:nether_brick_slab": (62, 32, 38),
+    "minecraft:nether_brick_stairs": (62, 32, 38),
+    "minecraft:soul_soil": (72, 56, 46),
+    "minecraft:end_stone_bricks": (218, 224, 162),
+    "minecraft:end_stone_brick_wall": (218, 224, 162),
+    "minecraft:end_stone_brick_slab": (218, 224, 162),
+    "minecraft:end_stone_brick_stairs": (218, 224, 162),
+    "minecraft:purpur_block": (168, 120, 174),
+    "minecraft:purpur_pillar": (178, 134, 184),
+    "minecraft:magenta_stained_glass": (196, 88, 206),
     "dinoworld:dna_analyzer": (196, 108, 48),
     "dinoworld:archaeology_analyzer": (68, 172, 156),
     "dinoworld:egg_incubator": (216, 134, 48),
@@ -451,6 +469,9 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "glacial_sanctuary_island": ["minecraft:cold_ocean", "minecraft:frozen_ocean", "minecraft:deep_cold_ocean", "minecraft:snowy_plains"],
         "deep_dark_fossil_sanctum": ["minecraft:deep_dark"],
         "ancient_city_hybrid_vault": ["minecraft:deep_dark"],
+        "nether_soul_graveyard": ["minecraft:soul_sand_valley", "minecraft:nether_wastes"],
+        "nether_basalt_forge": ["minecraft:basalt_deltas", "minecraft:crimson_forest", "minecraft:warped_forest"],
+        "end_chrono_observatory": ["minecraft:end_highlands", "minecraft:end_midlands"],
     }
     # (spacing, terrain_adaptation, start_y, heightmap, liquid_settings, step)
     configs = {
@@ -470,6 +491,9 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "glacial_sanctuary_island": (40, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
         "deep_dark_fossil_sanctum": (24, "encapsulate", -40, None, None, "underground_structures"),
         "ancient_city_hybrid_vault": (32, "beard_box", -51, None, None, "underground_structures"),
+        "nether_soul_graveyard": (26, "beard_box", 36, None, None, "underground_structures"),
+        "nether_basalt_forge": (28, "beard_box", 42, None, None, "underground_structures"),
+        "end_chrono_observatory": (34, "beard_box", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
     }
     sanctuary_spawns = {
         "prehistoric_sanctuary_island": {
@@ -540,6 +564,9 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "glacial_sanctuary_island": ([("wollemia_sapling", 3), ("podocarpus_sapling", 3), ("glacial_taming_treat", 3), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("glacial_relic", 4), ("frozen_meat", 6), ("ancient_map_fragment", 4)], 6),
         "deep_dark_fossil_sanctum": ([("t_rex_dna", 2), ("spinosaurus_dna", 2), ("velociraptor_dna", 3), ("triceratops_dna", 3), ("mosasaurus_dna", 2), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("allosaurus_dna", 2), ("mesozoic_fossil", 6), ("ice_age_fossil", 5), ("ancient_inscribed_stone", 4), ("basic_taming_treat", 4), ("tranq_dart", 6), ("archaeology_brush", 1), ("minecraft:torch", 8), ("minecraft:gray_wool", 6), ("minecraft:iron_ingot", 5)], 6),
         "ancient_city_hybrid_vault": ([("indominus_rex_dna", 2), ("indoraptor_dna", 2), ("spinoraptor_dna", 2), ("stegoceratops_dna", 2), ("ankylodocus_dna", 2), ("carnoraptor_dna", 2), ("koolasaurus_dna", 2), ("yudon_dna", 1), ("mammotherium_dna", 2), ("apex_tranq_rifle", 1), ("basic_tranq_rifle", 1), ("apex_tranq_dart", 5), ("mutagen_dna", 8), ("dino_cryo_pod", 1), ("boss_locator_map", 2), ("paleo_binoculars", 1), ("growth_serum", 2), ("apex_taming_treat", 3), ("ancient_map_fragment", 4), ("minecraft:echo_shard", 3), ("minecraft:enchanted_golden_apple", 1)], 7),
+        "nether_soul_graveyard": ([("mutagen_dna", 7), ("mesozoic_relic", 4), ("glacial_relic", 4), ("ancient_inscribed_stone", 5), ("t_rex_dna", 2), ("spinosaurus_dna", 2), ("allosaurus_dna", 2), ("woolly_mammoth_dna", 2), ("amber_taming_treat", 3), ("apex_tranq_dart", 4), ("ancient_map_fragment", 4), ("minecraft:soul_lantern", 4), ("minecraft:bone_block", 6), ("minecraft:gold_ingot", 5), ("minecraft:netherite_scrap", 2)], 6),
+        "nether_basalt_forge": ([("mutagen_dna", 8), ("meteorite_rock", 6), ("volcanic_basalt", 8), ("fossil_pickaxe", 1), ("dino_hide_helmet", 1), ("dino_hide_chestplate", 1), ("apex_tranq_dart", 5), ("growth_serum", 2), ("stunt_elixir", 2), ("mesozoic_relic", 4), ("ancient_map_fragment", 4), ("minecraft:ancient_debris", 2), ("minecraft:blaze_rod", 5), ("minecraft:obsidian", 6)], 6),
+        "end_chrono_observatory": ([("mesozoic_portal_key", 1), ("ice_age_portal_key", 1), ("time_machine", 1), ("indominus_rex_dna", 2), ("indoraptor_dna", 2), ("yudon_dna", 2), ("spinoraptor_dna", 2), ("mammotherium_dna", 2), ("ankylodocus_dna", 2), ("mutagen_dna", 10), ("dino_cryo_pod", 1), ("paleo_binoculars", 1), ("apex_tranq_rifle", 1), ("apex_taming_treat", 3), ("boss_locator_map", 2), ("minecraft:ender_pearl", 6), ("minecraft:shulker_shell", 3)], 7),
     }
     for sname, (entries, rolls) in loot_tables.items():
         write(DATA / f"loot_table/chests/{sname}.json", loot(entries, rolls, "chest"))

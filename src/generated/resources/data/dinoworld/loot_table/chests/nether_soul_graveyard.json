@@ -1,0 +1,85 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 6,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mutagen_dna",
+          "weight": 7
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:mesozoic_relic",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:glacial_relic",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_inscribed_stone",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:t_rex_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:spinosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:allosaurus_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:woolly_mammoth_dna",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:amber_taming_treat",
+          "weight": 3
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:apex_tranq_dart",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:ancient_map_fragment",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:soul_lantern",
+          "weight": 4
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:bone_block",
+          "weight": 6
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gold_ingot",
+          "weight": 5
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:netherite_scrap",
+          "weight": 2
+        }
+      ]
+    }
+  ]
+}

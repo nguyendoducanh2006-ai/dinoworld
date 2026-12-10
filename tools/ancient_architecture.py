@@ -24,6 +24,9 @@ PROFILES = {
     "glacial_arrival_shrine": (25, 25, "arrival", "ice"),
     "deep_dark_fossil_sanctum": (56, 56, "sculk_sanctum", "sculk"),
     "ancient_city_hybrid_vault": (64, 64, "ancient_city_vault", "sculk"),
+    "nether_soul_graveyard": (60, 60, "nether_graveyard", "nether_soul"),
+    "nether_basalt_forge": (56, 56, "nether_forge", "volcanic"),
+    "end_chrono_observatory": (64, 64, "end_observatory", "end"),
 }
 
 PALETTES = {
@@ -87,6 +90,30 @@ PALETTES = {
         "stairs": "deepslate_tile_stairs",
         "crown": "amethyst_block",
     },
+    "nether_soul": {
+        "trim": "polished_blackstone_bricks",
+        "accent": "bone_block",
+        "dark": "red_nether_bricks",
+        "glass": "light_blue_stained_glass",
+        "glow": "soul_lantern",
+        "beacon": "soul_lantern",
+        "wall": "nether_brick_wall",
+        "slab": "nether_brick_slab",
+        "stairs": "nether_brick_stairs",
+        "crown": "bone_block",
+    },
+    "end": {
+        "trim": "purpur_pillar",
+        "accent": "purpur_block",
+        "dark": "obsidian",
+        "glass": "magenta_stained_glass",
+        "glow": "sea_lantern",
+        "beacon": "sea_lantern",
+        "wall": "end_stone_brick_wall",
+        "slab": "end_stone_brick_slab",
+        "stairs": "end_stone_brick_stairs",
+        "crown": "amethyst_block",
+    },
 }
 
 
@@ -116,6 +143,10 @@ class Ruin:
             if noise > .72:
                 return "sculk"
             return "deepslate_tiles" if (x + 2 * y + z) % 5 < 2 else "deepslate_bricks"
+        if self.climate == "nether_soul":
+            return "cracked_nether_bricks" if (x + y + z) % 5 < 2 else "nether_bricks"
+        if self.climate == "end":
+            return "purpur_block" if (x + 2 * y + z) % 7 == 0 else "end_stone_bricks"
         if self.climate == "ice":
             return "cracked_stone_bricks" if (x + y + z) % 5 < 2 else "stone_bricks"
         if noise > .65:
@@ -988,6 +1019,11 @@ from arch_deepdark import (
     build_deep_dark_sanctum,
     build_ancient_city_vault,
 )
+from arch_dimensions import (
+    build_nether_graveyard,
+    build_nether_forge,
+    build_end_observatory,
+)
 
 BUILDERS = {
     "abandoned_research_station": build_research_station,
@@ -1010,6 +1046,9 @@ BUILDERS = {
     "glacial_arrival_shrine": build_glacial_arrival,
     "deep_dark_fossil_sanctum": build_deep_dark_sanctum,
     "ancient_city_hybrid_vault": build_ancient_city_vault,
+    "nether_soul_graveyard": build_nether_graveyard,
+    "nether_basalt_forge": build_nether_forge,
+    "end_chrono_observatory": build_end_observatory,
 }
 
 

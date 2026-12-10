@@ -525,7 +525,10 @@ public class SpeciesGameTests {
                 java.util.Map.entry("mesozoic_arrival_shrine", java.util.List.of(25, 25, 25, "minecraft:mossy_stone_bricks")),
                 java.util.Map.entry("glacial_arrival_shrine", java.util.List.of(25, 36, 25, "minecraft:stone_bricks")),
                 java.util.Map.entry("deep_dark_fossil_sanctum", java.util.List.of(55, 32, 54, "minecraft:sculk", "dinoworld:dna_analyzer", "minecraft:chest")),
-                java.util.Map.entry("ancient_city_hybrid_vault", java.util.List.of(62, 41, 62, "minecraft:reinforced_deepslate", "dinoworld:hybrid_splicing_chamber", "minecraft:chest"))
+                java.util.Map.entry("ancient_city_hybrid_vault", java.util.List.of(62, 41, 62, "minecraft:reinforced_deepslate", "dinoworld:hybrid_splicing_chamber", "minecraft:chest")),
+                java.util.Map.entry("nether_soul_graveyard", java.util.List.of(58, 39, 58, "minecraft:soul_soil", "dinoworld:archaeology_analyzer", "minecraft:chest")),
+                java.util.Map.entry("nether_basalt_forge", java.util.List.of(54, 35, 54, "minecraft:gilded_blackstone", "dinoworld:dna_analyzer", "minecraft:chest")),
+                java.util.Map.entry("end_chrono_observatory", java.util.List.of(63, 39, 63, "minecraft:end_stone_bricks", "minecraft:purpur_block", "dinoworld:hybrid_splicing_chamber", "minecraft:chest"))
         );
 
         for (var e : expected.entrySet()) {

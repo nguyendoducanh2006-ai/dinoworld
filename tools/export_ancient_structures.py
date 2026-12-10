@@ -18,6 +18,7 @@ LABELS = dict(zip(PROFILES, [
     "Thung lũng thất lạc", "Đảo bảo tồn Băng Hà", "Đấu trường Bạo Chúa",
     "Đấu trường Ma Mút", "Sân đền Khủng Long", "Sân đền Băng Hà",
     "Thánh điện Deep Dark", "Kho Hybrid Ancient City",
+    "Nghĩa địa Xương Nether", "Lò Rèn Bazan Nether", "Đài Thời Không The End",
 ]))
 DEST = ROOT / "models/structures"
 VANILLA = next((ROOT / "build/moddev/artifacts").glob("*client-extra*"))
