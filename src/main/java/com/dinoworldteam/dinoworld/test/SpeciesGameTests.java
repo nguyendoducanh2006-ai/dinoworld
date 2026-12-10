@@ -506,24 +506,24 @@ public class SpeciesGameTests {
         var mgr = world.getStructureManager();
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
         var expected = java.util.Map.ofEntries(
-                java.util.Map.entry("abandoned_research_station", java.util.List.of(62, 42, 54, "dinoworld:dna_analyzer", "dinoworld:egg_incubator", "minecraft:chest")),
-                java.util.Map.entry("fossil_excavation_ruins", java.util.List.of(63, 43, 63, "minecraft:bone_block", "dinoworld:mesozoic_fossil_ore", "minecraft:chest")),
-                java.util.Map.entry("prehistoric_volcano", java.util.List.of(79, 56, 80, "minecraft:lava", "dinoworld:volcanic_basalt", "minecraft:chest")),
-                java.util.Map.entry("meteor_impact_crater", java.util.List.of(71, 56, 72, "dinoworld:meteorite_rock", "minecraft:ancient_debris", "minecraft:chest")),
-                java.util.Map.entry("frozen_mammoth_cavern", java.util.List.of(67, 54, 63, "dinoworld:ancient_glacier_ice", "minecraft:bone_block", "minecraft:brown_wool", "minecraft:chest")),
-                java.util.Map.entry("sunken_marine_lab", java.util.List.of(62, 52, 62, "minecraft:prismarine_bricks", "dinoworld:dna_analyzer", "minecraft:chest")),
-                java.util.Map.entry("ancient_amber_ziggurat", java.util.List.of(70, 56, 70, "minecraft:honey_block", "minecraft:shroomlight", "minecraft:chest")),
-                java.util.Map.entry("ruined_aviary_biodome", java.util.List.of(62, 43, 62, "dinoworld:metasequoia_log", "dinoworld:egg_incubator", "minecraft:chest")),
-                java.util.Map.entry("jurassic_gate_outpost", java.util.List.of(70, 42, 46, "dinoworld:feeder", "minecraft:chiseled_stone_bricks", "minecraft:chest")),
-                java.util.Map.entry("mesozoic_dna_vault", java.util.List.of(54, 42, 54, "dinoworld:dna_analyzer", "minecraft:chest")),
-                java.util.Map.entry("glacial_dna_outpost", java.util.List.of(54, 42, 54, "dinoworld:archaeology_analyzer", "minecraft:chest")),
-                java.util.Map.entry("prehistoric_sanctuary_island", java.util.List.of(80, 50, 80, "dinoworld:metasequoia_log", "minecraft:chest")),
-                java.util.Map.entry("prehistoric_lost_valley", java.util.List.of(80, 50, 80, "dinoworld:metasequoia_log", "minecraft:campfire", "minecraft:chest")),
-                java.util.Map.entry("glacial_sanctuary_island", java.util.List.of(80, 50, 80, "dinoworld:wollemia_log", "minecraft:blue_ice", "minecraft:chest")),
+                java.util.Map.entry("abandoned_research_station", java.util.List.of(62, 50, 54, "dinoworld:dna_analyzer", "dinoworld:egg_incubator", "minecraft:chest")),
+                java.util.Map.entry("fossil_excavation_ruins", java.util.List.of(63, 29, 63, "minecraft:bone_block", "dinoworld:mesozoic_fossil_ore", "minecraft:chest")),
+                java.util.Map.entry("prehistoric_volcano", java.util.List.of(80, 54, 80, "minecraft:lava", "dinoworld:volcanic_basalt", "minecraft:chest")),
+                java.util.Map.entry("meteor_impact_crater", java.util.List.of(71, 44, 71, "dinoworld:meteorite_rock", "minecraft:ancient_debris", "minecraft:chest")),
+                java.util.Map.entry("frozen_mammoth_cavern", java.util.List.of(68, 52, 64, "dinoworld:ancient_glacier_ice", "minecraft:bone_block", "minecraft:brown_wool", "minecraft:chest")),
+                java.util.Map.entry("sunken_marine_lab", java.util.List.of(62, 56, 62, "minecraft:prismarine_bricks", "dinoworld:dna_analyzer", "minecraft:chest")),
+                java.util.Map.entry("ancient_amber_ziggurat", java.util.List.of(70, 46, 70, "minecraft:honey_block", "minecraft:shroomlight", "minecraft:chest")),
+                java.util.Map.entry("ruined_aviary_biodome", java.util.List.of(62, 41, 62, "dinoworld:metasequoia_log", "dinoworld:egg_incubator", "minecraft:chest")),
+                java.util.Map.entry("jurassic_gate_outpost", java.util.List.of(70, 39, 46, "dinoworld:feeder", "minecraft:chiseled_stone_bricks", "minecraft:chest")),
+                java.util.Map.entry("mesozoic_dna_vault", java.util.List.of(55, 39, 55, "dinoworld:dna_analyzer", "minecraft:chest")),
+                java.util.Map.entry("glacial_dna_outpost", java.util.List.of(55, 52, 55, "dinoworld:archaeology_analyzer", "minecraft:chest")),
+                java.util.Map.entry("prehistoric_sanctuary_island", java.util.List.of(79, 47, 79, "dinoworld:metasequoia_log", "minecraft:chest")),
+                java.util.Map.entry("prehistoric_lost_valley", java.util.List.of(79, 63, 79, "dinoworld:metasequoia_log", "minecraft:campfire", "minecraft:chest")),
+                java.util.Map.entry("glacial_sanctuary_island", java.util.List.of(79, 46, 79, "dinoworld:wollemia_log", "minecraft:blue_ice", "minecraft:chest")),
                 java.util.Map.entry("tyrant_ancient_arena", java.util.List.of(65, 59, 65, "minecraft:polished_blackstone_bricks")),
                 java.util.Map.entry("mammoth_ancient_arena", java.util.List.of(65, 59, 65, "minecraft:stone_bricks")),
-                java.util.Map.entry("mesozoic_arrival_shrine", java.util.List.of(24, 24, 24, "minecraft:mossy_stone_bricks")),
-                java.util.Map.entry("glacial_arrival_shrine", java.util.List.of(24, 33, 24, "minecraft:stone_bricks"))
+                java.util.Map.entry("mesozoic_arrival_shrine", java.util.List.of(25, 25, 25, "minecraft:mossy_stone_bricks")),
+                java.util.Map.entry("glacial_arrival_shrine", java.util.List.of(25, 36, 25, "minecraft:stone_bricks"))
         );
 
         for (var e : expected.entrySet()) {

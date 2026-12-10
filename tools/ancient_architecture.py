@@ -944,26 +944,53 @@ def arrival(r):
     r.clear(9, 3, 8, 17, 10, 17)
 
 
+from arch_overworld import (
+    build_research_station,
+    build_fossil_excavation,
+    build_amber_ziggurat,
+    build_aviary_biodome,
+    build_jurassic_gate,
+)
+from arch_elemental import (
+    build_volcano,
+    build_crater,
+    build_mammoth_cavern,
+    build_marine_lab,
+)
+from arch_eras import (
+    build_mesozoic_vault,
+    build_glacial_outpost,
+    build_sanctuary_island,
+    build_lost_valley,
+    build_glacial_island,
+    build_mesozoic_arrival,
+    build_glacial_arrival,
+)
+
 BUILDERS = {
-    "cloister": courtyard,
-    "vault": courtyard,
-    "excavation": fossil,
-    "volcano": mountain,
-    "crater": mountain,
-    "cavern": cavern,
-    "marine": marine,
-    "ziggurat": ziggurat,
-    "aviary": aviary,
-    "gate": gate,
-    "island": island,
-    "valley": island,
-    "arena": arena,
-    "arrival": arrival,
+    "abandoned_research_station": build_research_station,
+    "fossil_excavation_ruins": build_fossil_excavation,
+    "prehistoric_volcano": build_volcano,
+    "meteor_impact_crater": build_crater,
+    "frozen_mammoth_cavern": build_mammoth_cavern,
+    "sunken_marine_lab": build_marine_lab,
+    "ancient_amber_ziggurat": build_amber_ziggurat,
+    "ruined_aviary_biodome": build_aviary_biodome,
+    "jurassic_gate_outpost": build_jurassic_gate,
+    "mesozoic_dna_vault": build_mesozoic_vault,
+    "glacial_dna_outpost": build_glacial_outpost,
+    "prehistoric_sanctuary_island": build_sanctuary_island,
+    "prehistoric_lost_valley": build_lost_valley,
+    "glacial_sanctuary_island": build_glacial_island,
+    "tyrant_ancient_arena": arena,
+    "mammoth_ancient_arena": arena,
+    "mesozoic_arrival_shrine": build_mesozoic_arrival,
+    "glacial_arrival_shrine": build_glacial_arrival,
 }
 
 
 def build(name):
     r = Ruin(name)
-    BUILDERS[r.layout](r)
+    BUILDERS[name](r)
     r.weather()
     return r

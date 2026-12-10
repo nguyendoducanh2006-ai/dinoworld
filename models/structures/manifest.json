@@ -2,87 +2,75 @@
   "abandoned_research_station": {
     "size": [
       62,
-      42,
+      50,
       54
     ],
-    "blocks": 90643,
-    "preview_cubes": 6749,
+    "blocks": 64168,
+    "preview_cubes": 6570,
     "chests": [
       [
-        8,
+        10,
         3,
         38
       ],
       [
-        28,
-        3,
-        10
+        10,
+        10,
+        9
       ],
       [
-        36,
+        18,
         3,
-        10
+        19
       ],
       [
-        55,
+        50,
         3,
-        38
+        15
       ]
     ],
-    "entrances": [
-      [
-        32,
-        3,
-        51
-      ]
-    ]
+    "entrances": []
   },
   "fossil_excavation_ruins": {
     "size": [
       63,
-      43,
+      29,
       63
     ],
-    "blocks": 95007,
-    "preview_cubes": 7453,
+    "blocks": 93831,
+    "preview_cubes": 5989,
     "chests": [
       [
-        11,
-        8,
-        9
+        25,
+        3,
+        39
       ],
       [
-        53,
-        8,
-        9
+        13,
+        12,
+        7
       ]
     ],
-    "entrances": [
-      [
-        32,
-        8,
-        58
-      ]
-    ]
+    "entrances": []
   },
   "prehistoric_volcano": {
     "size": [
-      79,
-      56,
+      80,
+      54,
       80
     ],
-    "blocks": 76390,
-    "preview_cubes": 5016,
+    "blocks": 81727,
+    "preview_cubes": 9334,
     "chests": [
       [
-        22,
-        8,
-        58
+        18,
+        23,
+        38
       ],
       [
-        11,
-        8,
-        58
+        56,
+        23,
+        40
       ]
     ],
     "entrances": []
@@ -90,71 +78,65 @@
   "meteor_impact_crater": {
     "size": [
       71,
-      56,
-      72
+      44,
+      71
     ],
-    "blocks": 50288,
-    "preview_cubes": 5009,
+    "blocks": 35624,
+    "preview_cubes": 7524,
     "chests": [
       [
+        54,
         22,
-        8,
-        50
+        16
       ],
       [
-        11,
-        8,
-        50
+        39,
+        4,
+        41
       ]
     ],
     "entrances": []
   },
   "frozen_mammoth_cavern": {
     "size": [
-      67,
-      54,
-      63
+      68,
+      52,
+      64
     ],
-    "blocks": 108634,
-    "preview_cubes": 13013,
+    "blocks": 42910,
+    "preview_cubes": 9405,
     "chests": [
       [
-        24,
-        3,
-        32
+        46,
+        8,
+        25
       ],
       [
-        44,
-        3,
-        32
+        24,
+        4,
+        39
       ]
     ],
-    "entrances": [
-      [
-        34,
-        3,
-        56
-      ]
-    ]
+    "entrances": []
   },
   "sunken_marine_lab": {
     "size": [
       62,
-      52,
+      56,
       62
     ],
-    "blocks": 101558,
-    "preview_cubes": 11654,
+    "blocks": 35423,
+    "preview_cubes": 9330,
     "chests": [
       [
-        24,
+        25,
         3,
-        20
+        21
       ],
       [
-        40,
+        39,
         3,
-        20
+        21
       ]
     ],
     "entrances": []
@@ -162,266 +144,234 @@
   "ancient_amber_ziggurat": {
     "size": [
       70,
-      56,
+      46,
       70
     ],
-    "blocks": 119449,
-    "preview_cubes": 10552,
+    "blocks": 109898,
+    "preview_cubes": 8457,
     "chests": [
       [
-        16,
+        19,
         3,
-        32
+        20
+      ],
+      [
+        52,
+        3,
+        20
       ],
       [
         32,
-        3,
-        16
-      ],
-      [
-        40,
-        3,
-        16
+        27,
+        36
       ]
     ],
-    "entrances": [
-      [
-        30,
-        3,
-        4
-      ]
-    ]
+    "entrances": []
   },
   "ruined_aviary_biodome": {
     "size": [
       62,
-      43,
+      41,
       62
     ],
-    "blocks": 92209,
-    "preview_cubes": 9142,
+    "blocks": 62413,
+    "preview_cubes": 9608,
     "chests": [
       [
-        22,
+        24,
         3,
-        24
+        47
       ],
       [
-        22,
+        40,
         3,
-        40
+        47
       ],
       [
-        42,
-        3,
-        24
+        19,
+        15,
+        32
       ],
       [
-        42,
-        3,
-        40
+        40,
+        24,
+        32
       ]
     ],
-    "entrances": [
-      [
-        32,
-        3,
-        59
-      ]
-    ]
+    "entrances": []
   },
   "jurassic_gate_outpost": {
     "size": [
       70,
-      42,
+      39,
       46
     ],
-    "blocks": 80750,
-    "preview_cubes": 9691,
+    "blocks": 60766,
+    "preview_cubes": 6821,
     "chests": [
       [
-        28,
+        17,
         3,
-        14
+        24
       ],
       [
-        44,
-        3,
-        14
+        36,
+        23,
+        24
       ]
     ],
-    "entrances": [
-      [
-        36,
-        3,
-        22
-      ],
-      [
-        36,
-        3,
-        27
-      ]
-    ]
+    "entrances": []
   },
   "mesozoic_dna_vault": {
     "size": [
-      54,
-      42,
-      54
+      55,
+      39,
+      55
     ],
-    "blocks": 80239,
-    "preview_cubes": 6250,
+    "blocks": 81538,
+    "preview_cubes": 5224,
     "chests": [
       [
-        8,
-        3,
-        38
+        22,
+        4,
+        22
       ],
       [
-        24,
-        3,
-        10
+        22,
+        4,
+        34
       ],
       [
-        32,
-        3,
-        10
+        34,
+        4,
+        22
       ],
       [
-        47,
-        3,
-        38
+        34,
+        4,
+        34
       ]
     ],
     "entrances": [
       [
         28,
-        3,
-        51
+        7,
+        49
+      ],
+      [
+        28,
+        7,
+        7
+      ],
+      [
+        49,
+        7,
+        28
+      ],
+      [
+        7,
+        7,
+        28
       ]
     ]
   },
   "glacial_dna_outpost": {
     "size": [
-      54,
-      42,
-      54
+      55,
+      52,
+      55
     ],
-    "blocks": 80139,
-    "preview_cubes": 5820,
+    "blocks": 67874,
+    "preview_cubes": 5086,
     "chests": [
       [
-        8,
-        3,
-        38
+        11,
+        6,
+        35
+      ],
+      [
+        12,
+        6,
+        16
       ],
       [
         24,
-        3,
-        10
+        6,
+        16
       ],
       [
-        32,
-        3,
-        10
-      ],
-      [
-        47,
-        3,
-        38
+        25,
+        6,
+        35
       ]
     ],
-    "entrances": [
-      [
-        28,
-        3,
-        51
-      ]
-    ]
+    "entrances": []
   },
   "prehistoric_sanctuary_island": {
     "size": [
-      80,
-      50,
-      80
+      79,
+      47,
+      79
     ],
-    "blocks": 73962,
-    "preview_cubes": 7287,
+    "blocks": 35385,
+    "preview_cubes": 4881,
     "chests": [
       [
-        35,
-        11,
-        24
+        22,
+        21,
+        17
       ],
       [
-        45,
-        11,
-        24
+        58,
+        20,
+        18
       ]
     ],
-    "entrances": [
-      [
-        40,
-        11,
-        57
-      ]
-    ]
+    "entrances": []
   },
   "prehistoric_lost_valley": {
     "size": [
-      80,
-      50,
-      80
+      79,
+      63,
+      79
     ],
-    "blocks": 82602,
-    "preview_cubes": 9071,
+    "blocks": 123047,
+    "preview_cubes": 14898,
     "chests": [
       [
-        35,
-        11,
-        24
+        18,
+        12,
+        39
       ],
       [
-        45,
-        11,
-        24
+        61,
+        21,
+        31
       ]
     ],
-    "entrances": [
-      [
-        40,
-        11,
-        57
-      ]
-    ]
+    "entrances": []
   },
   "glacial_sanctuary_island": {
     "size": [
-      80,
-      50,
-      80
+      79,
+      46,
+      79
     ],
-    "blocks": 73760,
-    "preview_cubes": 6641,
+    "blocks": 29540,
+    "preview_cubes": 6184,
     "chests": [
       [
-        35,
-        11,
-        24
+        39,
+        6,
+        39
       ],
       [
-        45,
+        29,
         11,
-        24
+        39
       ]
     ],
-    "entrances": [
-      [
-        40,
-        11,
-        57
-      ]
-    ]
+    "entrances": []
   },
   "tyrant_ancient_arena": {
     "size": [
@@ -489,46 +439,24 @@
   },
   "mesozoic_arrival_shrine": {
     "size": [
-      24,
-      24,
-      24
+      25,
+      25,
+      25
     ],
-    "blocks": 11213,
-    "preview_cubes": 2231,
+    "blocks": 15529,
+    "preview_cubes": 1194,
     "chests": [],
-    "entrances": [
-      [
-        12,
-        3,
-        3
-      ],
-      [
-        12,
-        3,
-        22
-      ]
-    ]
+    "entrances": []
   },
   "glacial_arrival_shrine": {
     "size": [
-      24,
-      33,
-      24
+      25,
+      36,
+      25
     ],
-    "blocks": 11297,
-    "preview_cubes": 1700,
+    "blocks": 22303,
+    "preview_cubes": 939,
     "chests": [],
-    "entrances": [
-      [
-        12,
-        3,
-        3
-      ],
-      [
-        12,
-        3,
-        22
-      ]
-    ]
+    "entrances": []
   }
 }
