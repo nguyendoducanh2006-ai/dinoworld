@@ -257,8 +257,8 @@ public final class TimeTravel{
         target.getChunkAt(raw);
         BlockPos ground=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,raw);
         ChunkPos bossChunk=new ChunkPos(ground);
-        target.getChunkSource().addRegionTicket(TicketType.PORTAL,bossChunk,1,ground);
-        for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)target.getChunk(bossChunk.x+dx,bossChunk.z+dz);
+        target.getChunkSource().addRegionTicket(TicketType.PORTAL,bossChunk,2,ground);
+        for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++)target.getChunk(bossChunk.x+dx,bossChunk.z+dz);
         if(!arena.spawnedSectors.contains(key)){
             buildArena(target,ground,ice);
             var boss=(ice?ALPHA:TYRANT).get().spawn(target,ground,MobSpawnType.EVENT);
@@ -267,14 +267,8 @@ public final class TimeTravel{
         return ground;
     }
     private static void buildLandingPad(ServerLevel target,BlockPos entry,boolean ice){
-        Block floor=BuiltInRegistries.BLOCK.get(DinoWorld.id(ice?"ancient_glacier_ice":"volcanic_basalt"));
-        Block trim=ice?Blocks.QUARTZ_BLOCK:Blocks.POLISHED_BLACKSTONE_BRICKS;
-        for(int x=-3;x<=4;x++)for(int z=-3;z<=3;z++){
-            for(int y=0;y<=6;y++)target.removeBlock(entry.offset(x,y,z),false);
-            boolean rim=Math.abs(x)>=3||Math.abs(z)>=3;
-            target.setBlockAndUpdate(entry.offset(x,-1,z),(rim?trim:floor).defaultBlockState());
-            target.setBlockAndUpdate(entry.offset(x,-2,z),(ice?Blocks.PACKED_ICE:Blocks.BLACKSTONE).defaultBlockState());
-        }
+        placeAncientTemplate(target,entry.offset(-12,-3,-12),
+                ice?"glacial_arrival_shrine":"mesozoic_arrival_shrine");
         placePortal(target,entry.offset(2,0,-1),ice,Direction.WEST);
     }
     private static void travel(ServerPlayer p,boolean ice){
@@ -308,66 +302,17 @@ public final class TimeTravel{
         p.setPortalCooldown(100);p.teleportTo(target,dest.getX()+.5,dest.getY(),dest.getZ()+.5,p.getYRot(),0);
     }
     private static void buildArena(ServerLevel target,BlockPos ground,boolean ice){
-        var customFloor=BuiltInRegistries.BLOCK.get(DinoWorld.id(ice?"ancient_glacier_ice":"volcanic_basalt"));
-        int R=18;
-        for(int x=-R;x<=R;x++)for(int z=-R;z<=R;z++){
-            double r=Math.hypot(x,z);
-            if(r>R+0.3)continue;
-            for(int h=0;h<=14;h++)target.removeBlock(ground.offset(x,h,z),false);
-            var q=ground.offset(x,-1,z);
-            target.setBlockAndUpdate(q.below(),(ice?Blocks.DEEPSLATE:Blocks.BLACKSTONE).defaultBlockState());
-            boolean axial=Math.abs(x)<=1 || Math.abs(z)<=1;
-            BlockState floorState;
-            if(!ice){
-                if(r<=4.2) floorState=((Math.abs(x)+Math.abs(z))%2==0?Blocks.GILDED_BLACKSTONE:Blocks.CHISELED_POLISHED_BLACKSTONE).defaultBlockState();
-                else if((r>=7.2 && r<=8.2) || (r>=13.2 && r<=14.2)){
-                    target.setBlockAndUpdate(q.below(),Blocks.MAGMA_BLOCK.defaultBlockState());
-                    floorState=Blocks.ORANGE_STAINED_GLASS.defaultBlockState();
-                }else if(axial) floorState=Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState();
-                else floorState=((x*z)%3!=0?customFloor:Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS).defaultBlockState();
-            }else{
-                if(r<=4.2){
-                    target.setBlockAndUpdate(q.below(),Blocks.SEA_LANTERN.defaultBlockState());
-                    floorState=((Math.abs(x)+Math.abs(z))%2==0?Blocks.BLUE_ICE:Blocks.LIGHT_BLUE_STAINED_GLASS).defaultBlockState();
-                }else if((r>=7.5 && r<=8.3) || (r>=13.5 && r<=14.3)) floorState=Blocks.QUARTZ_BLOCK.defaultBlockState();
-                else if(axial) floorState=(x==0||z==0?Blocks.POLISHED_DEEPSLATE:Blocks.SNOW_BLOCK).defaultBlockState();
-                else floorState=((x+z)%3!=0?customFloor:Blocks.PACKED_ICE).defaultBlockState();
-            }
-            target.setBlockAndUpdate(q,floorState);
-
-            if(r>=15.8 && r<=18.0 && Math.abs(x)>2 && Math.abs(z)>2){
-                double ang=Math.atan2(z,x);
-                int bestK=0;
-                double nearest=Math.PI;
-                for(int k=0;k<8;k++){
-                    double diff=Math.abs(Math.IEEEremainder(ang-k*Math.PI/4.0,Math.PI*2.0));
-                    if(diff<nearest){nearest=diff;bestK=k;}
-                }
-                if(nearest<0.14){
-                    int th=ice?((bestK%2==1)?8:11):10;
-                    for(int y=0;y<=th;y++){
-                        if(!ice){
-                            Block b=y==th?Blocks.FIRE:(y==th-1?Blocks.NETHERRACK:(y>=3 && y<=6 && nearest<0.05?Blocks.SHROOMLIGHT:(y%4==0?Blocks.OBSIDIAN:Blocks.POLISHED_BLACKSTONE_BRICKS)));
-                            target.setBlockAndUpdate(ground.offset(x,y,z),b.defaultBlockState());
-                        }else if(bestK%2==1){
-                            Block b=y==th?(nearest<0.06?Blocks.SOUL_LANTERN:Blocks.SNOW_BLOCK):(y==0||y==th-1?Blocks.QUARTZ_BLOCK:Blocks.STONE_BRICKS);
-                            target.setBlockAndUpdate(ground.offset(x,y,z),b.defaultBlockState());
-                        }else if(y<=7){
-                            target.setBlockAndUpdate(ground.offset(x,y,z),(y%3==0?Blocks.BLUE_ICE:Blocks.PACKED_ICE).defaultBlockState());
-                        }else{
-                            int sx=x-(int)Math.round((y-7)*0.28*Math.cos(ang));
-                            int sz=z-(int)Math.round((y-7)*0.28*Math.sin(ang));
-                            target.setBlockAndUpdate(ground.offset(sx,y,sz),(y>=th-1?Blocks.BLUE_ICE:Blocks.PACKED_ICE).defaultBlockState());
-                        }
-                    }
-                }else{
-                    int wh=Math.floorMod(x+z,4)==0?3:2;
-                    for(int y=0;y<=wh;y++){
-                        Block b=!ice?(y%2==0?Blocks.POLISHED_BLACKSTONE_BRICKS:Blocks.CRACKED_POLISHED_BLACKSTONE_BRICKS):(y<wh?Blocks.STONE_BRICKS:Blocks.SNOW_BLOCK);
-                        target.setBlockAndUpdate(ground.offset(x,y,z),b.defaultBlockState());
-                    }
-                }
-            }
+        placeAncientTemplate(target,ground.offset(-32,-3,-32),
+                ice?"mammoth_ancient_arena":"tyrant_ancient_arena");
+    }
+    private static void placeAncientTemplate(ServerLevel target,BlockPos origin,String name){
+        var id=DinoWorld.id(name);
+        var template=target.getStructureManager().get(id).orElseThrow(
+            ()->new IllegalStateException("Missing ancient structure "+id));
+        var settings=new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings()
+                .setIgnoreEntities(true);
+        if(!template.placeInWorld(target,origin,origin,settings,target.random,Block.UPDATE_CLIENTS)){
+            throw new IllegalStateException("Could not place ancient structure "+id);
         }
     }
     private static BlockPos safeLanding(ServerLevel w,BlockPos start){
