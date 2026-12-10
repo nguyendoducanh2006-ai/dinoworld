@@ -1,6 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "dinoworld:end_city_machine"
+    "dinoworld:end_city_machine",
+    "dinoworld:ancient_city_paleo_loot"
   ]
 }

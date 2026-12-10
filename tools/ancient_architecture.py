@@ -22,6 +22,8 @@ PROFILES = {
     "mammoth_ancient_arena": (65, 65, "arena", "ice"),
     "mesozoic_arrival_shrine": (25, 25, "arrival", "warm"),
     "glacial_arrival_shrine": (25, 25, "arrival", "ice"),
+    "deep_dark_fossil_sanctum": (56, 56, "sculk_sanctum", "sculk"),
+    "ancient_city_hybrid_vault": (64, 64, "ancient_city_vault", "sculk"),
 }
 
 PALETTES = {
@@ -73,6 +75,18 @@ PALETTES = {
         "stairs": "prismarine_brick_stairs",
         "crown": "sea_lantern",
     },
+    "sculk": {
+        "trim": "polished_deepslate",
+        "accent": "sculk",
+        "dark": "reinforced_deepslate",
+        "glass": "cyan_stained_glass",
+        "glow": "soul_lantern",
+        "beacon": "sculk_catalyst",
+        "wall": "deepslate_tile_wall",
+        "slab": "deepslate_tile_slab",
+        "stairs": "deepslate_tile_stairs",
+        "crown": "amethyst_block",
+    },
 }
 
 
@@ -98,6 +112,10 @@ class Ruin:
             return "cracked_polished_blackstone_bricks" if (x + 2 * y + z) % 7 < 2 else "polished_blackstone_bricks"
         if self.climate == "marine":
             return "prismarine_bricks" if (x + y + z) % 4 else "prismarine"
+        if self.climate == "sculk":
+            if noise > .72:
+                return "sculk"
+            return "deepslate_tiles" if (x + 2 * y + z) % 5 < 2 else "deepslate_bricks"
         if self.climate == "ice":
             return "cracked_stone_bricks" if (x + y + z) % 5 < 2 else "stone_bricks"
         if noise > .65:
@@ -966,6 +984,10 @@ from arch_eras import (
     build_mesozoic_arrival,
     build_glacial_arrival,
 )
+from arch_deepdark import (
+    build_deep_dark_sanctum,
+    build_ancient_city_vault,
+)
 
 BUILDERS = {
     "abandoned_research_station": build_research_station,
@@ -986,6 +1008,8 @@ BUILDERS = {
     "mammoth_ancient_arena": arena,
     "mesozoic_arrival_shrine": build_mesozoic_arrival,
     "glacial_arrival_shrine": build_glacial_arrival,
+    "deep_dark_fossil_sanctum": build_deep_dark_sanctum,
+    "ancient_city_hybrid_vault": build_ancient_city_vault,
 }
 
 

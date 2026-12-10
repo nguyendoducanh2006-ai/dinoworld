@@ -23,6 +23,8 @@ SITES = [
     "prehistoric_sanctuary_island",
     "prehistoric_lost_valley",
     "glacial_sanctuary_island",
+    "deep_dark_fossil_sanctum",
+    "ancient_city_hybrid_vault",
 ]
 
 
@@ -100,7 +102,7 @@ def _save_template(name: str, cells: dict):
     return obj
 
 
-def structure(id: str, template_name: str, biomes, spacing: int, salt: int, terrain_adaptation: str = "beard_thin", start_y: int = 0, heightmap: str = "WORLD_SURFACE_WG", liquid_settings: str | None = None, spawn_overrides: dict | None = None):
+def structure(id: str, template_name: str, biomes, spacing: int, salt: int, terrain_adaptation: str = "beard_thin", start_y: int = 0, heightmap: str | None = "WORLD_SURFACE_WG", liquid_settings: str | None = None, spawn_overrides: dict | None = None, step: str = "surface_structures"):
     write(
         DATA / f"worldgen/template_pool/{id}.json",
         {
@@ -121,16 +123,17 @@ def structure(id: str, template_name: str, biomes, spacing: int, salt: int, terr
     struct_def = {
         "type": "minecraft:jigsaw",
         "biomes": biomes,
-        "step": "surface_structures",
+        "step": step,
         "terrain_adaptation": terrain_adaptation,
         "spawn_overrides": spawn_overrides or {},
         "start_pool": rid(id),
         "size": 1,
         "start_height": {"absolute": start_y},
-        "project_start_to_heightmap": heightmap,
         "max_distance_from_center": 80,
         "use_expansion_hack": False,
     }
+    if heightmap:
+        struct_def["project_start_to_heightmap"] = heightmap
     if liquid_settings:
         struct_def["liquid_settings"] = liquid_settings
     write(DATA / f"worldgen/structure/{id}.json", struct_def)
@@ -262,6 +265,20 @@ BLOCK_COLORS = {
     "minecraft:snow_block": (236, 244, 250),
     "minecraft:sand": (218, 206, 158),
     "minecraft:stone_brick_stairs": (124, 124, 126),
+    "minecraft:sculk": (14, 38, 48),
+    "minecraft:sculk_catalyst": (24, 96, 108),
+    "minecraft:reinforced_deepslate": (42, 52, 56),
+    "minecraft:deepslate_bricks": (64, 68, 74),
+    "minecraft:deepslate_tiles": (52, 56, 62),
+    "minecraft:polished_deepslate": (72, 76, 82),
+    "minecraft:deepslate_tile_wall": (52, 56, 62),
+    "minecraft:deepslate_tile_slab": (52, 56, 62),
+    "minecraft:deepslate_tile_stairs": (52, 56, 62),
+    "minecraft:gray_wool": (72, 76, 80),
+    "minecraft:blue_wool": (48, 72, 162),
+    "minecraft:cyan_wool": (26, 138, 154),
+    "dinoworld:hybrid_splicing_chamber": (146, 88, 214),
+    "dinoworld:ancient_trap_plate": (118, 96, 48),
     "dinoworld:dna_analyzer": (196, 108, 48),
     "dinoworld:archaeology_analyzer": (68, 172, 156),
     "dinoworld:egg_incubator": (216, 134, 48),
@@ -432,23 +449,27 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "prehistoric_sanctuary_island": ["minecraft:ocean", "minecraft:warm_ocean", "minecraft:lukewarm_ocean", "minecraft:deep_ocean"],
         "prehistoric_lost_valley": ["minecraft:plains", "minecraft:savanna", "minecraft:forest", "minecraft:jungle"],
         "glacial_sanctuary_island": ["minecraft:cold_ocean", "minecraft:frozen_ocean", "minecraft:deep_cold_ocean", "minecraft:snowy_plains"],
+        "deep_dark_fossil_sanctum": ["minecraft:deep_dark"],
+        "ancient_city_hybrid_vault": ["minecraft:deep_dark"],
     }
-    # (spacing, terrain_adaptation, start_y, heightmap, liquid_settings)
+    # (spacing, terrain_adaptation, start_y, heightmap, liquid_settings, step)
     configs = {
-        "abandoned_research_station": (34, "beard_thin", -3, "WORLD_SURFACE_WG", None),
-        "fossil_excavation_ruins": (28, "none", -12, "WORLD_SURFACE_WG", None),
-        "prehistoric_volcano": (75, "beard_thin", -3, "WORLD_SURFACE_WG", None),
-        "meteor_impact_crater": (48, "none", -4, "WORLD_SURFACE_WG", None),
-        "frozen_mammoth_cavern": (36, "beard_thin", -3, "WORLD_SURFACE_WG", None),
-        "sunken_marine_lab": (42, "beard_thin", -3, "OCEAN_FLOOR_WG", "ignore_waterlogging"),
-        "ancient_amber_ziggurat": (38, "beard_thin", -3, "WORLD_SURFACE_WG", None),
-        "ruined_aviary_biodome": (40, "beard_thin", -3, "WORLD_SURFACE_WG", None),
-        "jurassic_gate_outpost": (36, "beard_thin", -3, "WORLD_SURFACE_WG", None),
-        "mesozoic_dna_vault": (24, "beard_thin", -4, "WORLD_SURFACE_WG", None),
-        "glacial_dna_outpost": (24, "beard_thin", -4, "WORLD_SURFACE_WG", None),
-        "prehistoric_sanctuary_island": (38, "beard_thin", -3, "WORLD_SURFACE_WG", None),
-        "prehistoric_lost_valley": (42, "beard_thin", -4, "WORLD_SURFACE_WG", None),
-        "glacial_sanctuary_island": (40, "beard_thin", -3, "WORLD_SURFACE_WG", None),
+        "abandoned_research_station": (34, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "fossil_excavation_ruins": (28, "none", -12, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "prehistoric_volcano": (75, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "meteor_impact_crater": (48, "none", -4, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "frozen_mammoth_cavern": (36, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "sunken_marine_lab": (42, "beard_thin", -3, "OCEAN_FLOOR_WG", "ignore_waterlogging", "surface_structures"),
+        "ancient_amber_ziggurat": (38, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "ruined_aviary_biodome": (40, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "jurassic_gate_outpost": (36, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "mesozoic_dna_vault": (24, "beard_thin", -4, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "glacial_dna_outpost": (24, "beard_thin", -4, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "prehistoric_sanctuary_island": (38, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "prehistoric_lost_valley": (42, "beard_thin", -4, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "glacial_sanctuary_island": (40, "beard_thin", -3, "WORLD_SURFACE_WG", None, "surface_structures"),
+        "deep_dark_fossil_sanctum": (24, "encapsulate", -40, None, None, "underground_structures"),
+        "ancient_city_hybrid_vault": (32, "beard_box", -51, None, None, "underground_structures"),
     }
     sanctuary_spawns = {
         "prehistoric_sanctuary_island": {
@@ -498,8 +519,8 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
     for i, name in enumerate(SITES):
         from ancient_architecture import build
         built[name] = _save_template(name, build(name).cells)
-        spacing, adapt, sy, hmap, liq = configs[name]
-        structure(name, name, biome_sets[name], spacing, 64621 + i, adapt, sy, hmap, liq, sanctuary_spawns.get(name))
+        spacing, adapt, sy, hmap, liq, step = configs[name]
+        structure(name, name, biome_sets[name], spacing, 64621 + i, adapt, sy, hmap, liq, sanctuary_spawns.get(name), step=step)
 
     # Chest Loot Tables (all 14 sites + End City Time Machine)
     loot_tables = {
@@ -517,19 +538,29 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
         "prehistoric_sanctuary_island": ([("araucaria_sapling", 3), ("metasequoia_sapling", 3), ("amber_taming_treat", 3), ("t_rex_dna", 2), ("triceratops_dna", 2), ("mesozoic_relic", 4), ("ancient_map_fragment", 4), ("dino_saddle", 1)], 6),
         "prehistoric_lost_valley": ([("ginkgo_sapling", 3), ("lepidodendron_sapling", 3), ("amber_taming_treat", 3), ("spinosaurus_dna", 2), ("therizinosaurus_dna", 2), ("mutagen_dna", 6), ("ancient_map_fragment", 4), ("growth_serum", 1)], 6),
         "glacial_sanctuary_island": ([("wollemia_sapling", 3), ("podocarpus_sapling", 3), ("glacial_taming_treat", 3), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("glacial_relic", 4), ("frozen_meat", 6), ("ancient_map_fragment", 4)], 6),
+        "deep_dark_fossil_sanctum": ([("t_rex_dna", 2), ("spinosaurus_dna", 2), ("velociraptor_dna", 3), ("triceratops_dna", 3), ("mosasaurus_dna", 2), ("woolly_mammoth_dna", 2), ("smilodon_dna", 2), ("allosaurus_dna", 2), ("mesozoic_fossil", 6), ("ice_age_fossil", 5), ("ancient_inscribed_stone", 4), ("basic_taming_treat", 4), ("tranq_dart", 6), ("archaeology_brush", 1), ("minecraft:torch", 8), ("minecraft:gray_wool", 6), ("minecraft:iron_ingot", 5)], 6),
+        "ancient_city_hybrid_vault": ([("indominus_rex_dna", 2), ("indoraptor_dna", 2), ("spinoraptor_dna", 2), ("stegoceratops_dna", 2), ("ankylodocus_dna", 2), ("carnoraptor_dna", 2), ("koolasaurus_dna", 2), ("yudon_dna", 1), ("mammotherium_dna", 2), ("apex_tranq_rifle", 1), ("basic_tranq_rifle", 1), ("apex_tranq_dart", 5), ("mutagen_dna", 8), ("dino_cryo_pod", 1), ("boss_locator_map", 2), ("paleo_binoculars", 1), ("growth_serum", 2), ("apex_taming_treat", 3), ("ancient_map_fragment", 4), ("minecraft:echo_shard", 3), ("minecraft:enchanted_golden_apple", 1)], 7),
     }
     for sname, (entries, rolls) in loot_tables.items():
         write(DATA / f"loot_table/chests/{sname}.json", loot(entries, rolls, "chest"))
 
     for k, vals in [("expedition_ruins", [rid(n) for n in SITES]), ("expedition_end", ["minecraft:end_city"])]:
         write(DATA / f"tags/worldgen/structure/{k}.json", {"replace": False, "values": vals})
-    write(OUT / "data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [rid("end_city_machine")]})
+    write(OUT / "data/neoforge/loot_modifiers/global_loot_modifiers.json", {"replace": False, "entries": [rid("end_city_machine"), rid("ancient_city_paleo_loot")]})
     write(
         DATA / "loot_modifiers/end_city_machine.json",
         {
             "type": "neoforge:add_table",
             "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/end_city_treasure"}],
             "table": rid("chests/time_machine"),
+        },
+    )
+    write(
+        DATA / "loot_modifiers/ancient_city_paleo_loot.json",
+        {
+            "type": "neoforge:add_table",
+            "conditions": [{"condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/ancient_city"}],
+            "table": rid("chests/ancient_city_hybrid_vault"),
         },
     )
     write(DATA / "loot_table/chests/time_machine.json", loot([("time_machine", 1)], 1, "chest"))

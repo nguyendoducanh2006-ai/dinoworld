@@ -523,7 +523,9 @@ public class SpeciesGameTests {
                 java.util.Map.entry("tyrant_ancient_arena", java.util.List.of(65, 59, 65, "minecraft:polished_blackstone_bricks")),
                 java.util.Map.entry("mammoth_ancient_arena", java.util.List.of(65, 59, 65, "minecraft:stone_bricks")),
                 java.util.Map.entry("mesozoic_arrival_shrine", java.util.List.of(25, 25, 25, "minecraft:mossy_stone_bricks")),
-                java.util.Map.entry("glacial_arrival_shrine", java.util.List.of(25, 36, 25, "minecraft:stone_bricks"))
+                java.util.Map.entry("glacial_arrival_shrine", java.util.List.of(25, 36, 25, "minecraft:stone_bricks")),
+                java.util.Map.entry("deep_dark_fossil_sanctum", java.util.List.of(55, 32, 54, "minecraft:sculk", "dinoworld:dna_analyzer", "minecraft:chest")),
+                java.util.Map.entry("ancient_city_hybrid_vault", java.util.List.of(62, 41, 62, "minecraft:reinforced_deepslate", "dinoworld:hybrid_splicing_chamber", "minecraft:chest"))
         );
 
         for (var e : expected.entrySet()) {
