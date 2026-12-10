@@ -435,20 +435,20 @@ def generate(preview_path: str | None = None, new_preview_path: str | None = Non
     }
     # (spacing, terrain_adaptation, start_y, heightmap, liquid_settings)
     configs = {
-        "abandoned_research_station": (34, "beard_thin", 0, "WORLD_SURFACE_WG", None),
-        "fossil_excavation_ruins": (28, "none", -3, "WORLD_SURFACE_WG", None),
-        "prehistoric_volcano": (75, "beard_thin", -2, "WORLD_SURFACE_WG", None),
+        "abandoned_research_station": (34, "beard_thin", -3, "WORLD_SURFACE_WG", None),
+        "fossil_excavation_ruins": (28, "none", -12, "WORLD_SURFACE_WG", None),
+        "prehistoric_volcano": (75, "beard_thin", -3, "WORLD_SURFACE_WG", None),
         "meteor_impact_crater": (48, "none", -4, "WORLD_SURFACE_WG", None),
-        "frozen_mammoth_cavern": (36, "beard_thin", -1, "WORLD_SURFACE_WG", None),
-        "sunken_marine_lab": (42, "beard_thin", -1, "OCEAN_FLOOR_WG", "ignore_waterlogging"),
-        "ancient_amber_ziggurat": (38, "beard_thin", -1, "WORLD_SURFACE_WG", None),
-        "ruined_aviary_biodome": (40, "beard_thin", 0, "WORLD_SURFACE_WG", None),
-        "jurassic_gate_outpost": (36, "beard_thin", 0, "WORLD_SURFACE_WG", None),
-        "mesozoic_dna_vault": (24, "beard_thin", 0, "WORLD_SURFACE_WG", None),
-        "glacial_dna_outpost": (24, "beard_thin", 0, "WORLD_SURFACE_WG", None),
-        "prehistoric_sanctuary_island": (38, "beard_thin", -2, "WORLD_SURFACE_WG", None),
-        "prehistoric_lost_valley": (42, "beard_thin", -2, "WORLD_SURFACE_WG", None),
-        "glacial_sanctuary_island": (40, "beard_thin", -2, "WORLD_SURFACE_WG", None),
+        "frozen_mammoth_cavern": (36, "beard_thin", -3, "WORLD_SURFACE_WG", None),
+        "sunken_marine_lab": (42, "beard_thin", -3, "OCEAN_FLOOR_WG", "ignore_waterlogging"),
+        "ancient_amber_ziggurat": (38, "beard_thin", -3, "WORLD_SURFACE_WG", None),
+        "ruined_aviary_biodome": (40, "beard_thin", -3, "WORLD_SURFACE_WG", None),
+        "jurassic_gate_outpost": (36, "beard_thin", -3, "WORLD_SURFACE_WG", None),
+        "mesozoic_dna_vault": (24, "beard_thin", -4, "WORLD_SURFACE_WG", None),
+        "glacial_dna_outpost": (24, "beard_thin", -4, "WORLD_SURFACE_WG", None),
+        "prehistoric_sanctuary_island": (38, "beard_thin", -3, "WORLD_SURFACE_WG", None),
+        "prehistoric_lost_valley": (42, "beard_thin", -4, "WORLD_SURFACE_WG", None),
+        "glacial_sanctuary_island": (40, "beard_thin", -3, "WORLD_SURFACE_WG", None),
     }
     sanctuary_spawns = {
         "prehistoric_sanctuary_island": {

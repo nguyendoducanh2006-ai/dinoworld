@@ -134,7 +134,7 @@ def generate():
         settings['surface_rule']={'type':'minecraft:sequence','sequence':[top,settings['surface_rule']]}
         write(DATA/f'worldgen/noise_settings/{era}.json',settings)
         write(DATA/f'dimension/{era}.json',{'type':'minecraft:overworld','generator':{'type':'minecraft:noise','settings':rid(era),'biome_source':{'type':'minecraft:multi_noise','biomes':params}}})
-    structure('era_volcano','prehistoric_volcano',[rid(k) for k in ('volcanic_highlands','cycad_lowlands')],17,65002)
+    structure('era_volcano','prehistoric_volcano',[rid(k) for k in ('volcanic_highlands','cycad_lowlands')],17,65002,'beard_thin',-3)
     era_biomes = {
         'abandoned_research_station': ['fern_forest', 'cycad_lowlands'],
         'fossil_excavation_ruins': ['cycad_lowlands', 'volcanic_highlands', 'fern_forest'],
