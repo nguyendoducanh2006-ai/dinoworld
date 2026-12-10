@@ -51,7 +51,11 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     private String saddleItemId = "dinoworld:dino_saddle";
     protected int jumpPowerPending;
     private int jumpCooldownTicks;
-    public static final int MAX_JUVENILE_TICKS = 24000;
+    public static final int MAX_JUVENILE_DAYS = 30;
+    public static final int MAX_JUVENILE_TICKS = MAX_JUVENILE_DAYS * 24_000;
+    public static final int GROWTH_SERUM_STEP = 5;
+    public static final int GROWTH_SERUM_FRIENDLINESS_DELTA = -5;
+    public static final int STUNT_ELIXIR_STEP = 5;
     private final Map<String, RawAnimation> loops = new HashMap<>();
     private final Map<String, RawAnimation> actions = new HashMap<>();
     private int juvenileTicks;
@@ -125,13 +129,13 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     public float growthScale(){return 0.35f + 0.65f*(growth()/100.0f);}
     public void applyGrowthSerum(net.minecraft.server.level.ServerPlayer sp){
         entityData.set(STUNTED,false);
-        int next=Math.min(100,growth()+34);
+        int next=Math.min(100,growth()+GROWTH_SERUM_STEP);
         entityData.set(GROWTH,next);
-        juvenileTicks=(100-next)*MAX_JUVENILE_TICKS/100;
+        juvenileTicks=(int)((100L-next)*MAX_JUVENILE_TICKS/100L);
         int bits=entityData.get(APPEARANCE);
         entityData.set(APPEARANCE,next>=100?(bits&~4):(bits|4));
         refreshDimensions();
-        Care.changeFriendliness(this,-20);
+        Care.changeFriendliness(this,GROWTH_SERUM_FRIENDLINESS_DELTA);
         if(level() instanceof net.minecraft.server.level.ServerLevel sl){
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.HAPPY_VILLAGER,getX(),getY()+getBbHeight()*0.6,getZ(),10,0.4,0.4,0.4,0.05);
             sl.sendParticles(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER,getX(),getY()+getBbHeight()+0.2,getZ(),4,0.3,0.2,0.3,0.02);
@@ -141,9 +145,9 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     }
     public void applyStuntElixir(net.minecraft.server.level.ServerPlayer sp){
         entityData.set(STUNTED,true);
-        int next=Math.max(15,growth()-30);
+        int next=Math.max(15,growth()-STUNT_ELIXIR_STEP);
         entityData.set(GROWTH,next);
-        juvenileTicks=(100-next)*MAX_JUVENILE_TICKS/100;
+        juvenileTicks=(int)((100L-next)*MAX_JUVENILE_TICKS/100L);
         if(next<60) entityData.set(APPEARANCE,entityData.get(APPEARANCE)|4);
         refreshDimensions();
         if(level() instanceof net.minecraft.server.level.ServerLevel sl){
@@ -245,7 +249,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         entityData.set(OWNER,tag.hasUUID("TameOwner")?Optional.of(tag.getUUID("TameOwner")):Optional.empty());
         if(Care.asleep(this) && !museum()){setNoAi(true);restPose("sleep");}
         juvenileTicks=tag.getInt("JuvenileTicks");
-        int g=tag.contains("Growth")?tag.getInt("Growth"):(juvenileTicks>0?Math.clamp(100-(juvenileTicks*100/MAX_JUVENILE_TICKS),0,100):(isBaby()?35:100));
+        int g=tag.contains("Growth")?tag.getInt("Growth"):(juvenileTicks>0?Math.clamp(100-(int)((long)juvenileTicks*100L/MAX_JUVENILE_TICKS),0,100):(isBaby()?35:100));
         entityData.set(GROWTH,Math.clamp(g,0,100));
         entityData.set(STUNTED,tag.getBoolean("Stunted"));
         setFriendliness(tag.contains("Friendliness")?tag.getInt("Friendliness"):60);
@@ -452,7 +456,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         }
         if(!stunted() && juvenileTicks>0){
             juvenileTicks--;
-            int pct=juvenileTicks==0?100:Math.clamp(100-(juvenileTicks*100/MAX_JUVENILE_TICKS),0,99);
+            int pct=juvenileTicks==0?100:Math.clamp(100-(int)((long)juvenileTicks*100L/MAX_JUVENILE_TICKS),0,99);
             int prev=growth();
             if(pct!=prev){
                 entityData.set(GROWTH,pct);

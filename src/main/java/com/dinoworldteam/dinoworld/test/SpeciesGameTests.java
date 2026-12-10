@@ -1,5 +1,6 @@
 package com.dinoworldteam.dinoworld.test;
 
+import com.dinoworldteam.dinoworld.entity.Dinosaur;
 import com.dinoworldteam.dinoworld.registry.DinoRegistry;
 import net.minecraft.core.registries.Registries;
 import java.util.stream.Collectors;
@@ -308,6 +309,10 @@ public class SpeciesGameTests {
         dino.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5);
         world.addFreshEntity(dino);
 
+        // 0) Natural maturation must require at least 30 Minecraft days (720,000 ticks)
+        test.assertTrue(Dinosaur.MAX_JUVENILE_DAYS >= 30 && Dinosaur.MAX_JUVENILE_TICKS >= 30 * 24_000,
+                "Natural dinosaur maturation must take at least 30 Minecraft days");
+
         // 1) Hatching -> starts tiny (0% growth, 0.35x scale, 75 friendliness)
         dino.hatch();
         dino.bond(player);
@@ -315,23 +320,31 @@ public class SpeciesGameTests {
                 && dino.friendliness() == 75 && dino.isBaby() && dino.skin().equals("juvenile"),
                 "Hatching must initialize continuous growth & friendliness");
 
-        // 2) Growth serum -> accelerates growth (+34) and reduces friendliness (-20)
+        // 2) Growth serum -> accelerates growth (+5% = 1.5 days) and reduces friendliness (-5)
         dino.applyGrowthSerum(player);
-        test.assertTrue(dino.growth() == 34 && dino.growthScale() > 0.5f && dino.friendliness() == 55,
-                "First growth serum should boost to 34% and lower friendliness to 55");
-        dino.applyGrowthSerum(player);
-        dino.applyGrowthSerum(player);
-        test.assertTrue(dino.growth() == 100 && !dino.isBaby() && dino.friendliness() == 15,
-                "Three growth serums should reach 100% maturity and 15 friendliness");
+        test.assertTrue(dino.growth() == Dinosaur.GROWTH_SERUM_STEP && dino.growthScale() > 0.35f
+                && dino.friendliness() == 75 + Dinosaur.GROWTH_SERUM_FRIENDLINESS_DELTA,
+                "First growth serum should boost to 5% and lower friendliness to 70");
+        for (int i = 0; i < 11; i++) dino.applyGrowthSerum(player);
+        test.assertTrue(dino.growth() == 60 && dino.isBaby() && dino.friendliness() == 15,
+                "Twelve growth serums should reach 60% maturity and 15 friendliness");
 
         // 3) Feeding recovers friendliness
         com.dinoworldteam.dinoworld.gameplay.Care.feed(dino, 45, false);
         test.assertTrue(dino.friendliness() == 30 && dino.hunger() == 100,
                 "Feeding should restore hunger & recover +15 friendliness");
 
-        // 4) Stunt elixir -> shrinks & pauses natural maturation
+        for (int i = 0; i < 8; i++) {
+            dino.applyGrowthSerum(player);
+            if (dino.friendliness() < 40) com.dinoworldteam.dinoworld.gameplay.Care.feed(dino, 45, false);
+        }
+        test.assertTrue(dino.growth() == 100 && !dino.isBaby(),
+                "Twenty growth serums total should reach 100% maturity");
+
+        // 4) Stunt elixir -> shrinks (-5%) & pauses natural maturation
         dino.applyStuntElixir(player);
-        test.assertTrue(dino.stunted() && dino.growth() == 70, "Stunt elixir should reduce growth to 70% and freeze");
+        test.assertTrue(dino.stunted() && dino.growth() == 100 - Dinosaur.STUNT_ELIXIR_STEP,
+                "Stunt elixir should reduce growth to 95% and freeze");
         int frozenGrowth = dino.growth();
         dino.aiStep();
         test.assertTrue(dino.growth() == frozenGrowth, "Stunted dinosaur must not grow on aiStep");
@@ -398,9 +411,7 @@ public class SpeciesGameTests {
         test.assertTrue(owner.getVehicle() == null, "Baby t_rex must reject mounting");
 
         // Grow to adult & restore healthy friendliness
-        rex.applyGrowthSerum(owner);
-        rex.applyGrowthSerum(owner);
-        rex.applyGrowthSerum(owner);
+        while (rex.growth() < 100) rex.applyGrowthSerum(owner);
         rex.setFriendliness(75);
         test.assertTrue(rex.isRideableAdult(), "Grown t_rex should be rideable adult");
 
