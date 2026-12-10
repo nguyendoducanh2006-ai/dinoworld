@@ -868,8 +868,20 @@ public final class ExplorationGearAndHazards {
     }
 
     private static final class DinoHideArmorItem extends ArmorItem {
+        private static final ResourceLocation TEXTURE_3D = DinoWorld.id("textures/models/armor/dino_hide_3d.png");
+
         DinoHideArmorItem(Type type) {
             super(DINO_HIDE_ARMOR, type, new Properties().durability(type.getDurability(24)));
+        }
+
+        @Override
+        public ResourceLocation getArmorTexture(
+                ItemStack stack,
+                Entity entity,
+                EquipmentSlot slot,
+                ArmorMaterial.Layer layer,
+                boolean innerModel) {
+            return TEXTURE_3D;
         }
 
         @Override
@@ -881,8 +893,20 @@ public final class ExplorationGearAndHazards {
     }
 
     private static final class MammothFurArmorItem extends ArmorItem {
+        private static final ResourceLocation TEXTURE_3D = DinoWorld.id("textures/models/armor/mammoth_fur_3d.png");
+
         MammothFurArmorItem(Type type) {
             super(MAMMOTH_FUR_ARMOR, type, new Properties().durability(type.getDurability(26)));
+        }
+
+        @Override
+        public ResourceLocation getArmorTexture(
+                ItemStack stack,
+                Entity entity,
+                EquipmentSlot slot,
+                ArmorMaterial.Layer layer,
+                boolean innerModel) {
+            return TEXTURE_3D;
         }
 
         @Override

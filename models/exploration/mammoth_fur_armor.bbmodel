@@ -1,0 +1,2768 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "mammoth_fur_armor",
+  "parent": "",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "mammoth_fur_armor_part_0",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.3,
+        23.5,
+        3.3
+      ],
+      "to": [
+        12.7,
+        32.7,
+        12.7
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2.0,
+            0.0,
+            3.0,
+            2.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            2.0,
+            1.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            1.0,
+            2.0,
+            2.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3.0,
+            2.0,
+            4.0,
+            4.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "825145ca-d8ae-5ad3-829a-cf2929d81778"
+    },
+    {
+      "name": "mammoth_fur_armor_part_1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.6,
+        12.0,
+        5.4
+      ],
+      "to": [
+        12.4,
+        24.0,
+        10.6
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2.5,
+            4.0,
+            3.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2.0,
+            5.0,
+            2.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            2.5,
+            5.0,
+            3.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3.5,
+            5.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.0,
+            5.0,
+            5.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "ace4984e-b17f-5b8a-b57e-548248fc25a9"
+    },
+    {
+      "name": "mammoth_fur_armor_part_2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.7,
+        12.0,
+        5.6
+      ],
+      "to": [
+        3.6,
+        24.0,
+        10.4
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            4.0,
+            6.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.0,
+            4.0,
+            6.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.0,
+            5.0,
+            5.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            5.5,
+            5.0,
+            6.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.0,
+            5.0,
+            6.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.5,
+            5.0,
+            7.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "956e615b-7b50-5998-bef7-d27f23be55d7"
+    },
+    {
+      "name": "mammoth_fur_armor_part_3",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.4,
+        12.0,
+        5.6
+      ],
+      "to": [
+        16.7,
+        24.0,
+        10.4
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            4.0,
+            6.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.0,
+            4.0,
+            6.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.0,
+            5.0,
+            5.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            5.5,
+            5.0,
+            6.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.0,
+            5.0,
+            6.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.5,
+            5.0,
+            7.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b6daf184-717a-53d8-8306-4a42327e8d72"
+    },
+    {
+      "name": "mammoth_fur_armor_part_4",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.6,
+        0.0,
+        5.6
+      ],
+      "to": [
+        8.0,
+        12.0,
+        10.4
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            4.0,
+            1.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1.0,
+            4.0,
+            1.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            0.5,
+            5.0,
+            1.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.0,
+            5.0,
+            1.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1.5,
+            5.0,
+            2.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "474cd9f4-01a5-5b12-9992-e8f8c21ad8f8"
+    },
+    {
+      "name": "mammoth_fur_armor_part_5",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.0,
+        0.0,
+        5.6
+      ],
+      "to": [
+        12.4,
+        12.0,
+        10.4
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            4.0,
+            1.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1.0,
+            4.0,
+            1.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            0.5,
+            5.0,
+            1.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.0,
+            5.0,
+            1.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1.5,
+            5.0,
+            2.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3b4aec7b-62cd-5e0a-9a67-e62726cf45ad"
+    },
+    {
+      "name": "mammoth_fur_armor_part_6",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.5,
+        32.3,
+        4.2
+      ],
+      "to": [
+        11.5,
+        34.4,
+        11.8
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "26304d8f-9238-57c5-afe8-f2d22817e09e"
+    },
+    {
+      "name": "mammoth_fur_armor_part_7",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.8,
+        30.8,
+        2.5
+      ],
+      "to": [
+        12.2,
+        32.6,
+        4.2
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e3528d8c-48fc-525d-b825-5094b2a52aba"
+    },
+    {
+      "name": "mammoth_fur_armor_part_8",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.3,
+        24.0,
+        4.4
+      ],
+      "to": [
+        3.5,
+        29.2,
+        8.8
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        3.3,
+        27.5,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "03c917e8-0e0a-515b-b326-24071e6dbd18",
+      "rotation": [
+        0,
+        0,
+        22.5
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_9",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.5,
+        24.0,
+        4.4
+      ],
+      "to": [
+        13.7,
+        29.2,
+        8.8
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        12.7,
+        27.5,
+        6.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7337b336-a036-572d-9486-cbbae67b6399",
+      "rotation": [
+        0,
+        0,
+        -22.5
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_10",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.8,
+        24.1,
+        1.9
+      ],
+      "to": [
+        3.7,
+        26.1,
+        4.6
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b3905069-22d3-5ffa-a833-4f6fbf8b9860"
+    },
+    {
+      "name": "mammoth_fur_armor_part_11",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.9,
+        22.9,
+        -0.9
+      ],
+      "to": [
+        3.5,
+        24.8,
+        2.3
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        2.7,
+        24.2,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d0e1c284-5760-574a-931c-1c2c492c9e11",
+      "rotation": [
+        22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_12",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        1.7,
+        22.8,
+        -3.5
+      ],
+      "to": [
+        3.3,
+        25.6,
+        -0.3
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        2.5,
+        23.6,
+        -0.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3e684ba6-4d28-5570-b355-019299ebf302",
+      "rotation": [
+        -22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_13",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.3,
+        24.6,
+        -3.5
+      ],
+      "to": [
+        3.7,
+        29.2,
+        -1.7
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        3.0,
+        25.0,
+        -2.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "0faadafb-f65d-5418-8e5d-be2847c7c424",
+      "rotation": [
+        0,
+        0,
+        -22.5
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_14",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.3,
+        24.1,
+        1.9
+      ],
+      "to": [
+        14.2,
+        26.1,
+        4.6
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b044f839-67aa-5840-8f2f-4749d8b94a26"
+    },
+    {
+      "name": "mammoth_fur_armor_part_15",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.5,
+        22.9,
+        -0.9
+      ],
+      "to": [
+        14.1,
+        24.8,
+        2.3
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        13.3,
+        24.2,
+        2.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "f635b9ee-e47a-59c7-942c-0a60ab499eff",
+      "rotation": [
+        22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_16",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.7,
+        22.8,
+        -3.5
+      ],
+      "to": [
+        14.3,
+        25.6,
+        -0.3
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        13.5,
+        23.6,
+        -0.7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "02f09b95-f6dd-5882-87a5-2021cf5022e5",
+      "rotation": [
+        -22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_17",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.3,
+        24.6,
+        -3.5
+      ],
+      "to": [
+        13.7,
+        29.2,
+        -1.7
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        13.0,
+        25.0,
+        -2.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b5c4083e-72d9-5a6c-b551-f5d44e3bfcc6",
+      "rotation": [
+        0,
+        0,
+        22.5
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_18",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        2.2,
+        20.5,
+        4.6
+      ],
+      "to": [
+        13.8,
+        24.4,
+        11.8
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "fb1dd4fb-97d7-570b-8b6b-56cfab0c3da0"
+    },
+    {
+      "name": "mammoth_fur_armor_part_19",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.2,
+        16.5,
+        10.4
+      ],
+      "to": [
+        12.8,
+        22.5,
+        12.2
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        8,
+        22,
+        10.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5e9ce8ed-ec03-5438-a25a-8c5aea98ea7e",
+      "rotation": [
+        22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_20",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.6,
+        20.0,
+        4.4
+      ],
+      "to": [
+        9.4,
+        22.4,
+        5.6
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            5.75,
+            15.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.125,
+            5.75,
+            15.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.125,
+            5.75,
+            15.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.125,
+            5.75,
+            15.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.125,
+            5.75,
+            15.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.125,
+            5.75,
+            15.875,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "77a98651-4095-521e-bfc9-d20dbffb9c0c"
+    },
+    {
+      "name": "mammoth_fur_armor_part_21",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.8,
+        20.8,
+        5.0
+      ],
+      "to": [
+        3.8,
+        25.0,
+        11.0
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        3.4,
+        23.5,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "6808d482-6758-5971-82ec-c12bcbe6ed29",
+      "rotation": [
+        0,
+        0,
+        22.5
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_22",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.2,
+        20.8,
+        5.0
+      ],
+      "to": [
+        17.8,
+        25.0,
+        11.0
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        12.6,
+        23.5,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1148c42e-9686-5081-a2ee-4509191107ad",
+      "rotation": [
+        0,
+        0,
+        -22.5
+      ]
+    },
+    {
+      "name": "mammoth_fur_armor_part_23",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.2,
+        13.0,
+        5.3
+      ],
+      "to": [
+        4.0,
+        16.5,
+        10.7
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5c83a4ff-1322-5333-830f-acbff66139dc"
+    },
+    {
+      "name": "mammoth_fur_armor_part_24",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.0,
+        13.0,
+        5.3
+      ],
+      "to": [
+        17.2,
+        16.5,
+        10.7
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9aa5265d-36c4-5e8a-abcb-e8c735c15287"
+    },
+    {
+      "name": "mammoth_fur_armor_part_25",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.4,
+        5.0,
+        5.0
+      ],
+      "to": [
+        8.0,
+        8.4,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "02b0024b-dc52-5784-a84a-5e2b9f8bb7ff"
+    },
+    {
+      "name": "mammoth_fur_armor_part_26",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.0,
+        5.0,
+        5.0
+      ],
+      "to": [
+        12.6,
+        8.4,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "4cd2575e-696b-578f-b298-14778148f7cc"
+    },
+    {
+      "name": "mammoth_fur_armor_part_27",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.2,
+        0.0,
+        4.0
+      ],
+      "to": [
+        7.9,
+        3.6,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "da8fd667-7f48-54a5-b840-6661f6fab035"
+    },
+    {
+      "name": "mammoth_fur_armor_part_28",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.1,
+        0.0,
+        4.0
+      ],
+      "to": [
+        12.8,
+        3.6,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            7.875,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "52a2a2fe-ec43-5141-b118-fa92531f2495"
+    }
+  ],
+  "groups": [
+    {
+      "name": "hood_and_curved_tusks",
+      "uuid": "73c49875-58a6-549b-aef3-752f20674cdc",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        28,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "fur_cloak_and_pauldrons",
+      "uuid": "730d1fd9-ed06-5284-86a8-2c284d3e1028",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        19,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "greaves_and_snow_boots",
+      "uuid": "8e1fc4bb-869a-527d-92b9-5f62b008a3ff",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        6,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "73c49875-58a6-549b-aef3-752f20674cdc",
+      "isOpen": true,
+      "children": [
+        "825145ca-d8ae-5ad3-829a-cf2929d81778",
+        "26304d8f-9238-57c5-afe8-f2d22817e09e",
+        "e3528d8c-48fc-525d-b825-5094b2a52aba",
+        "03c917e8-0e0a-515b-b326-24071e6dbd18",
+        "7337b336-a036-572d-9486-cbbae67b6399",
+        "b3905069-22d3-5ffa-a833-4f6fbf8b9860",
+        "d0e1c284-5760-574a-931c-1c2c492c9e11",
+        "3e684ba6-4d28-5570-b355-019299ebf302",
+        "0faadafb-f65d-5418-8e5d-be2847c7c424",
+        "b044f839-67aa-5840-8f2f-4749d8b94a26",
+        "f635b9ee-e47a-59c7-942c-0a60ab499eff",
+        "02f09b95-f6dd-5882-87a5-2021cf5022e5",
+        "b5c4083e-72d9-5a6c-b551-f5d44e3bfcc6"
+      ]
+    },
+    {
+      "uuid": "730d1fd9-ed06-5284-86a8-2c284d3e1028",
+      "isOpen": true,
+      "children": [
+        "ace4984e-b17f-5b8a-b57e-548248fc25a9",
+        "956e615b-7b50-5998-bef7-d27f23be55d7",
+        "b6daf184-717a-53d8-8306-4a42327e8d72",
+        "fb1dd4fb-97d7-570b-8b6b-56cfab0c3da0",
+        "5e9ce8ed-ec03-5438-a25a-8c5aea98ea7e",
+        "77a98651-4095-521e-bfc9-d20dbffb9c0c",
+        "6808d482-6758-5971-82ec-c12bcbe6ed29",
+        "1148c42e-9686-5081-a2ee-4509191107ad",
+        "5c83a4ff-1322-5333-830f-acbff66139dc",
+        "9aa5265d-36c4-5e8a-abcb-e8c735c15287"
+      ]
+    },
+    {
+      "uuid": "8e1fc4bb-869a-527d-92b9-5f62b008a3ff",
+      "isOpen": true,
+      "children": [
+        "474cd9f4-01a5-5b12-9992-e8f8c21ad8f8",
+        "3b4aec7b-62cd-5e0a-9a67-e62726cf45ad",
+        "02b0024b-dc52-5784-a84a-5e2b9f8bb7ff",
+        "4cd2575e-696b-578f-b298-14778148f7cc",
+        "da8fd667-7f48-54a5-b840-6661f6fab035",
+        "52a2a2fe-ec43-5141-b118-fa92531f2495"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "mammoth_fur_3d",
+      "path": "",
+      "folder": "models/armor",
+      "namespace": "dinoworld",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 128,
+      "height": 64,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "use_as_default": true,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": false,
+      "uuid": "26eceddd-d1a3-5ddd-85c2-3dee6a803652",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAYAAADS1n9/AAADqElEQVR4nO2cz2sTQRTHZ0vOIhS1mIMESqiI+C8UgxVE9KZiboIUSU8eiyiC9OgpQYrgQQjosVB6SIgWDx6kIiKxQYQiWqkGL/4AWw+RWfpCmmZ/JLuZ72ze+8AyO812f81733nzZncdFUAhd6Ll93upVndUgileO+17fcOm8OAp8vBqLMxGx48d6bmMCksv30PrM6dOwupOGAXwauz1T98SrwCFAIUbdUIpwCjzYfMH61IUICcKICicB6KVSBQgJwoQiA72ei1x0NputpCL2h3ldHqFqTpRXFnd87upusahKJ8atHs9aJxaunHZ83+D1jtPiqi8fbdnmDLsejY9rjjjGoDXj3cWS6F2cne20G5MuqFh1qnOnWx6vH1fTJeuAeiK9gyN9o5+GrG7QUle5s5Nh7p4dB7hzNQENA+AVqAUncSr4tl9J0Tr1EjZ9Lh7s6qNLafa2HKTKN0XQPtJCpVdw0dBjoJSgHYi6PHKtrtEpXs/+kB+iy3MANOxGnIk06WDllitJgrI94+r0C5Ax0/kjbr71Ipgqq5JdB4/TgOtGB59UB0dA7CfC0B3AdbNBUSVbJLUw5PTTpi/R52/n3v0LNL+Wq1WrF3ArxezfW3/N31VIREFYI47DOTMvz+bse5vfW3NLfMLDbcsz0/5bp8BKwB7A6i/fq4445sKHoSg9DGljU0RlGnc+f0l1ut/s3ihr+0zF+8rJBIDMCeWLqAzvdid2NCp4VsPvw6UpuTAwYnJ5BuAV5qRxrqDpimFBCpAZ6mzXbYrQB0cBPYbM8SNEzUX7hfUUbYJ6dG2B4FoYgkCvdKMWgHuXT86cJpyFMkvNNo5AhuIrAC2E5R63jGsAGETRKZI5c9f2fdH7bUa3XcHUV5+MpQTG1XKljS8bxAYpuH9PMxrQgk9929jEIiGfSo4bvrt3zOHDigkqY3mz9h3aqOnC71x0O/HX5q/jTy8ivp8QtIZo3fVUSUFoaiSO7HPBiaNUsK/bxBbIgj1TJotx+eKKEBNFKDtDabfkiWoTg+TmKoLogCKvQKgn0tHl9yRGKAmMYAVHog+PldEAWqiAPBv5JiO/sN++YQDogA13gqQQnuDzskjv5HDHfgjYabfFOqmxFwBrHkzSEYBTBUAPS1bZf7wijUKIGBw6HOpKJqf68jDK/ZPBEHvvgAnhfZAdAzAHVEA5ogBMEcMgDliAMwRA2COGABzxACYIwbAHDEA5qQ2lm5CT2AYr6cL4REFULz5D8GZF+seQN69AAAAAElFTkSuQmCC"
+    }
+  ]
+}

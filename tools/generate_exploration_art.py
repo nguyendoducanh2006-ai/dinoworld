@@ -1191,47 +1191,51 @@ def draw_fossil_pickaxe() -> Image.Image:
 
 def _draw_dino_hide_palette():
     return {
-        "K": "#111F16",
+        "K": "#101E15",
         "G": "#367D4E",  # emerald scale mid
         "g": "#5DB572",  # scale highlight
         "d": "#204F30",  # scale shadow
         "L": "#6D5632",  # olive leather strap
         "l": "#947747",
-        "A": "#E3A42B",  # amber-gold stud/clasp
-        "a": "#FFE27D",
+        "A": "#E3A42B",  # amber-gold brow/clasp
+        "a": "#FFE27D",  # bright amber eye/crest
+        "W": "#F7F3E6",  # sharp white T-Rex fang/claw
+        "w": "#CFC7B0",  # fang shadow
     }
 
 
 def draw_dino_hide_helmet() -> Image.Image:
+    # T-Rex skull-hood helmet: protruding snout bridge, amber brow horns & slit eyes, sharp white fangs framing face!
     return grid([
         "................",
-        "......KKKK......",
-        "....KKaAAaKK....",
-        "...KgGGGGGGdK...",
-        "..KgGGgGGgGGdK..",
-        "..KGGGAAaAGGGK..",
-        "..KGGdGGGGdGGK..",
-        "..KgGKdKKdKddK..",
-        "..KGGK....KddK..",
-        "..KGGK....KdGK..",
-        "..KAdK....KdAK..",
+        "....KK....KK....",
+        "...KaGKKKKGaK...",
+        "..KAAgGGGGgAAK..",
+        "..KgGGGGGGGGdK..",
+        "..KaAKGGGGKAaK..",
+        ".KGGGGgGGgGGGGK.",
+        ".KGGdGGGGGGdGGK.",
+        ".KGWKWWKKWWKWGK.",
+        ".KGWK.w..w.KWGK.",
+        "..KGK......KGK..",
+        "..KWK......KWK..",
+        "..KgdK....KdgK..",
         "...KK......KK...",
-        "................",
-        "................",
         "................",
         "................",
     ], _draw_dino_hide_palette())
 
 
 def draw_dino_hide_chestplate() -> Image.Image:
+    # Spiked emerald shoulder pauldrons, dorsal spine collar, leather harness & amber clasp
     return grid([
         "................",
         ".KKKKK....KKKKK.",
-        "KgGGGdK..KdGGGgK",
-        "KGGGGGKKKKGGGGdK",
-        "KGGdLGGGGGGGLddK",
+        "KgAAgGK..KGgAAgK",
+        "KGGGGGGKKGGGGGGK",
+        "KGGdLGGaaGGLdddK",
         ".KKKLgGaaGGgLKK.",
-        "...KLGGaaGGGLK..",
+        "...KLGGAAaGGLK..",
         "...KgGGLLGGGdK..",
         "...KGGgGGdGGdK..",
         "...KdGGGGGGddK..",
@@ -1245,6 +1249,7 @@ def draw_dino_hide_chestplate() -> Image.Image:
 
 
 def draw_dino_hide_leggings() -> Image.Image:
+    # Emerald scaly greaves with amber belt buckle & layered knee armor plates
     return grid([
         "................",
         "...KKKKKKKKKK...",
@@ -1253,11 +1258,11 @@ def draw_dino_hide_leggings() -> Image.Image:
         "..KGGdGGGGdGGK..",
         "..KGGGKddKGGdK..",
         "..KgGGK..KGGdK..",
-        "..KLdK....KdLK..",
-        "..KGGK....KddK..",
-        "..KgGK....KGGK..",
-        "..KGGK....KddK..",
+        "..KAAAK..KAAAK..",
+        "..KGGgK..KgGGK..",
+        "..KGGdK..KddGK..",
         "..KddK....KddK..",
+        "..KLLK....KLLK..",
         "...KK......KK...",
         "................",
         "................",
@@ -1266,6 +1271,7 @@ def draw_dino_hide_leggings() -> Image.Image:
 
 
 def draw_dino_hide_boots() -> Image.Image:
+    # Emerald scale boots with 3 protruding white reptile claws at the toes
     return grid([
         "................",
         "................",
@@ -1276,8 +1282,8 @@ def draw_dino_hide_boots() -> Image.Image:
         "..KGGGK..KGGdK..",
         "..KGGdK..KdddK..",
         ".KgGGdK..KdGGdK.",
-        ".KLLLLK..KLLLLK.",
-        ".KKKKKK..KKKKKK.",
+        ".KWwWK....KWwWK.",
+        ".KKKKK....KKKKK.",
         "................",
         "................",
         "................",
@@ -1294,25 +1300,28 @@ def _draw_mammoth_fur_palette():
         "d": "#452818",  # fur shadow
         "C": "#EADCC0",  # thick cream fleece
         "c": "#FFF9EB",  # fleece bright
-        "B": "#C98D32",  # bronze clasp
+        "B": "#C98D32",  # bronze tusk collar / clasp
+        "I": "#FAF4E4",  # curved white ivory tusk
+        "i": "#D4C6A8",  # tusk shading
     }
 
 
 def draw_mammoth_fur_helmet() -> Image.Image:
+    # Shaggy woolly hood + cream fleece brow + TWO bold curved white ivory tusks framing the front!
     return grid([
         "................",
         ".....KKKKKK.....",
         "...KKffFFddKK...",
         "..KfFFFFFFFFdK..",
-        "..KfFFfFFfFFdK..",
-        "..KCCcCCCCcCCK..",
-        ".KBCKCCCCCCKCBK.",
+        "..KfCCcCCcCCdK..",
+        "..KCcCCCCCCcCK..",
         ".KBFK.KKKK.KFBK.",
-        "..KFK......KdK..",
-        "..KFK......KdK..",
-        "..KdK......KdK..",
-        "...KK......KK...",
-        "................",
+        ".KIBK......KBIK.",
+        "KIIK........KIIK",
+        "KIIK........KIIK",
+        "KIiKK......KKiIK",
+        ".KIIK......KIIK.",
+        "..KK........KK..",
         "................",
         "................",
         "................",
@@ -1320,16 +1329,17 @@ def draw_mammoth_fur_helmet() -> Image.Image:
 
 
 def draw_mammoth_fur_chestplate() -> Image.Image:
+    # Heavy cream-and-brown shaggy fur cloak collar draped over bulky pauldrons + bone/bronze clasps
     return grid([
         "................",
         ".KKKKK....KKKKK.",
         "KfFFddK..KddFFfK",
         "KCcCCCKKKKCCCcCK",
-        "KFFcCFFFFFFCcFFK",
-        ".KKKFFFBFFFFKKK.",
-        "...KfFFBBFFFdK..",
+        "KCcCcCFFFFCcCcCK",
+        ".KKKCCcBBcCCKKK.",
+        "...KfFFIIFFFdK..",
         "...KFFFdFFFFdK..",
-        "...KfFFFBFFFdK..",
+        "...KfFFBBFFFdK..",
         "...KFFdFFdFFdK..",
         "...KCCCCCCCCCK..",
         "...KcCCCCCCCcK..",
@@ -1352,7 +1362,7 @@ def draw_mammoth_fur_leggings() -> Image.Image:
         "..KCCCK..KCCCK..",
         "..KFFFK..KFFdK..",
         "..KfFFK..KFFdK..",
-        "..KCCCk..KCCCK..".replace("k", "K"),
+        "..KCCCK..KCCCK..",
         "..KddK....KddK..",
         "...KK......KK...",
         "................",
@@ -1495,6 +1505,412 @@ def build_dino_hide_armor_layers() -> tuple[Image.Image, Image.Image]:
     return l1, l2
 
 
+# ==============================================================================
+# 128x64 3D ARMOR TEXTURES, .BBMODEL MANNEQUINS & 3D ARMOR SHOWCASE PREVIEW
+# ==============================================================================
+
+def _tex_rect(im: Image.Image, x0: int, y0: int, x1: int, y1: int, base, hi=None, lo=None, pattern=None):
+    _fill_rect_rgba(im, x0, y0, x1, y1, base)
+    if hi:
+        _fill_rect_rgba(im, x0, y0, x1, min(y1, y0 + 2), hi)
+    if lo:
+        _fill_rect_rgba(im, x0, max(y0, y1 - 2), x1, y1, lo)
+    if pattern == "scales" and hi and lo:
+        for py in range(y0 + 1, y1 - 1, 2):
+            for px in range(x0 + (py % 4 == 0), x1 - 1, 3):
+                im.putpixel((px, py), _rgba(lo))
+                if px + 1 < x1:
+                    im.putpixel((px + 1, py), _rgba(hi))
+    elif pattern == "fur" and hi and lo:
+        for py in range(y0 + 1, y1 - 1, 2):
+            for px in range(x0 + (py % 3), x1 - 1, 2):
+                im.putpixel((px, py), _rgba(hi if (px + py) % 4 == 0 else lo))
+    elif pattern == "teeth" and hi and lo:
+        for px in range(x0, x1, 2):
+            for py in range(y0, y1):
+                im.putpixel((px, py), _rgba(hi if py > y0 + 3 else lo))
+
+
+def build_dino_hide_3d_texture(l1: Image.Image, l2: Image.Image) -> Image.Image:
+    """Build 128x64 3D armor texture matching DinoArmorClient's shared UV layout."""
+    G = "#367D4E"
+    G_HI = "#5DB572"
+    G_LO = "#204F30"
+    EDGE = "#13291B"
+    LEATH = "#6D5632"
+    LEATH_LO = "#47371E"
+    AMBER = "#E3A42B"
+    AMBER_HI = "#FFE27D"
+    WHITE = "#F7F3E6"
+    IVORY = "#D6CEB8"
+
+    tex = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    # (0,0)..(64,32): Base biped armor (merge layer_1 + legging upper leg into 0..16,20..26)
+    tex.alpha_composite(l1, (0, 0))
+    leg_crop = l2.crop((0, 16, 16, 26))
+    tex.alpha_composite(leg_crop, (0, 16))
+    # Hat overlay (32..64, 0..16): subtle amber brow & temple scale trim
+    _tex_rect(tex, 32, 8, 64, 11, G_HI, AMBER_HI, G_LO, pattern="scales")
+    for ex in (41, 42, 45, 46):
+        tex.putpixel((ex, 10), _rgba(AMBER_HI))
+
+    # (64,0)..(96,16): T-Rex snout scales (64..96, 0..11) + golden-amber brow ridge (64..96, 11..16)
+    _tex_rect(tex, 64, 0, 96, 11, G, G_HI, G_LO, pattern="scales")
+    _fill_rect_rgba(tex, 74, 3, 76, 5, EDGE)  # nostril dark dimples
+    _fill_rect_rgba(tex, 82, 3, 84, 5, EDGE)
+    _tex_rect(tex, 64, 11, 96, 16, AMBER, AMBER_HI, LEATH_LO, pattern="scales")
+
+    # (64,16)..(96,32): Sharp white T-Rex teeth/fangs (64..84, 16..32) + jaw gum/amber trim (84..96, 16..32)
+    _tex_rect(tex, 64, 16, 84, 32, WHITE, "#FFFFFF", IVORY, pattern="teeth")
+    _tex_rect(tex, 84, 16, 96, 32, G_LO, AMBER, EDGE, pattern="scales")
+
+    # (96,0)..(128,32): Osteoderm dorsal spines (96..128, 0..22) + neck armor scales (96..128, 22..32)
+    _tex_rect(tex, 96, 0, 128, 22, G_LO, AMBER_HI, EDGE, pattern="scales")
+    _fill_rect_rgba(tex, 108, 0, 116, 22, AMBER)
+    _tex_rect(tex, 96, 22, 128, 32, G, G_HI, LEATH_LO, pattern="scales")
+
+    # (0,32)..(32,64): Shoulder pauldrons (0..32, 32..50) + claw gauntlet bracers (0..32, 50..64)
+    _tex_rect(tex, 0, 32, 32, 50, G, G_HI, G_LO, pattern="scales")
+    _fill_rect_rgba(tex, 0, 46, 32, 49, AMBER)
+    _tex_rect(tex, 0, 50, 32, 64, LEATH, AMBER_HI, LEATH_LO)
+
+    # (32,32)..(64,64): Knee armor plates (32..64, 32..50) + 3D ivory boot claws & dark soles (32..64, 50..64)
+    _tex_rect(tex, 32, 32, 64, 50, G, G_HI, G_LO, pattern="scales")
+    _fill_rect_rgba(tex, 32, 46, 64, 49, LEATH)
+    _tex_rect(tex, 32, 50, 50, 64, WHITE, "#FFFFFF", IVORY, pattern="teeth")
+    _tex_rect(tex, 50, 50, 64, 64, LEATH_LO, LEATH, EDGE)
+
+    return tex
+
+
+def build_mammoth_fur_3d_texture(l1: Image.Image, l2: Image.Image) -> Image.Image:
+    """Build 128x64 3D armor texture matching DinoArmorClient's shared UV layout."""
+    F = "#6B432B"
+    F_HI = "#946242"
+    F_LO = "#452818"
+    EDGE = "#24130A"
+    CREAM = "#EADCC0"
+    CREAM_HI = "#FFF9EB"
+    BRONZE = "#C98D32"
+    BRONZE_HI = "#F2C166"
+    IVORY = "#FAF4E4"
+    IVORY_LO = "#CFC1A3"
+
+    tex = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    tex.alpha_composite(l1, (0, 0))
+    tex.alpha_composite(l2.crop((0, 16, 16, 26)), (0, 16))
+    # Hat overlay (32..64, 0..16): thick cream fleece brow hood edge
+    _tex_rect(tex, 32, 7, 64, 10, CREAM, CREAM_HI, F_LO, pattern="fur")
+
+    # (64,0)..(96,16): Mammoth shaggy crown (64..96, 0..11) + cream ear/cheek fleece trim (64..96, 11..16)
+    _tex_rect(tex, 64, 0, 96, 11, F, F_HI, F_LO, pattern="fur")
+    _tex_rect(tex, 64, 11, 96, 16, CREAM, CREAM_HI, F_LO, pattern="fur")
+
+    # (64,16)..(96,32): Curved ivory tusks (64..84, 16..32) + bronze tusk collars (84..96, 16..32)
+    _tex_rect(tex, 64, 16, 84, 32, IVORY, "#FFFFFF", IVORY_LO)
+    for gy in (19, 24, 29):
+        _fill_rect_rgba(tex, 64, gy, 84, gy + 1, IVORY_LO)
+    _tex_rect(tex, 84, 16, 96, 32, BRONZE, BRONZE_HI, EDGE)
+    _fill_rect_rgba(tex, 86, 18, 88, 20, EDGE)
+    _fill_rect_rgba(tex, 92, 26, 94, 28, EDGE)
+
+    # (96,0)..(128,32): Thick shaggy fur cloak collar (96..128, 0..22) + bone clasps (96..128, 22..32)
+    _tex_rect(tex, 96, 0, 128, 22, F, CREAM_HI, F_LO, pattern="fur")
+    _fill_rect_rgba(tex, 96, 16, 128, 22, CREAM)
+    _tex_rect(tex, 96, 22, 128, 32, BRONZE, IVORY, F_LO)
+
+    # (0,32)..(32,64): Fur pauldrons (0..32, 32..50) + bone-studded bracer cuffs (0..32, 50..64)
+    _tex_rect(tex, 0, 32, 32, 50, F, F_HI, F_LO, pattern="fur")
+    _fill_rect_rgba(tex, 0, 45, 32, 50, CREAM)
+    _tex_rect(tex, 0, 50, 32, 64, CREAM, CREAM_HI, BRONZE)
+
+    # (32,32)..(64,64): Shaggy fur knee greaves (32..64, 32..50) + winter snow-boot soles (32..64, 50..64)
+    _tex_rect(tex, 32, 32, 64, 50, F, CREAM, F_LO, pattern="fur")
+    _tex_rect(tex, 32, 50, 64, 64, F_LO, CREAM, EDGE)
+
+    return tex
+
+
+def _auv(px0: float, py0: float, px1: float, py1: float) -> list[float]:
+    """Convert pixel coordinates in 128x64 sheet to Minecraft [0..16] UV units."""
+    return [round(px0 / 8.0, 4), round(py0 / 4.0, 4), round(px1 / 8.0, 4), round(py1 / 4.0, 4)]
+
+
+def _armor_box(frm, to, face_uvs, rot=None):
+    if isinstance(face_uvs, list):
+        faces = {d: {"texture": "#tex", "uv": face_uvs} for d in ("north", "south", "east", "west", "up", "down")}
+    else:
+        faces = {d: {"texture": "#tex", "uv": uv} for d, uv in face_uvs.items()}
+    return _gelem(frm, to, faces, rot=rot)
+
+
+def _std_biped_uv_faces(u, v, w, h, d):
+    return {
+        "up": _auv(u + d, v, u + d + w, v + d),
+        "down": _auv(u + d + w, v, u + d + 2 * w, v + d),
+        "west": _auv(u, v + d, u + d, v + d + h),
+        "north": _auv(u + d, v + d, u + d + w, v + d + h),
+        "east": _auv(u + d + w, v + d, u + 2 * d + w, v + d + h),
+        "south": _auv(u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h),
+    }
+
+
+def build_dino_hide_armor_3d_model() -> tuple[dict, list]:
+    """Full 3D T-Rex fang & dorsal-spine biped armor mannequin for .bbmodel & preview."""
+    e = []
+    # Base Biped Silhouette (Y=0..32, centered X=8, Z=8, facing North -Z)
+    e.append(_armor_box([3.5, 23.5, 3.5], [12.5, 32.5, 12.5], _std_biped_uv_faces(0, 0, 8, 8, 8)))  # Head
+    e.append(_armor_box([3.8, 12.0, 5.6], [12.2, 24.0, 10.4], _std_biped_uv_faces(16, 16, 8, 12, 4)))  # Body
+    e.append(_armor_box([-0.5, 12.0, 5.8], [3.8, 24.0, 10.2], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # Right Arm
+    e.append(_armor_box([12.2, 12.0, 5.8], [16.5, 24.0, 10.2], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # Left Arm
+    e.append(_armor_box([3.8, 0.0, 5.8], [8.0, 12.0, 10.2], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # Right Leg
+    e.append(_armor_box([8.0, 0.0, 5.8], [12.2, 12.0, 10.2], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # Left Leg
+
+    # T-Rex Helmet Sculpted Snout, Brow Ridges, Cheek Jaw & 6 White Fangs
+    uv_snout = _auv(65, 1, 95, 10)
+    uv_brow = _auv(65, 12, 95, 15)
+    uv_fang = _auv(65, 17, 83, 31)
+    uv_jaw = _auv(85, 17, 95, 31)
+    e.append(_armor_box([5.0, 27.6, -2.0], [11.0, 31.4, 4.2], uv_snout))  # Protruding T-Rex snout
+    e.append(_armor_box([6.0, 31.2, -1.5], [10.0, 32.6, 5.5], uv_snout))  # Nasal ridge crest
+    # Flared golden-amber brow horns
+    e.append(_armor_box([3.2, 31.2, 0.5], [5.4, 33.2, 5.5], uv_brow, rot={"origin": [4.3, 31.5, 3.0], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([10.6, 31.2, 0.5], [12.8, 33.2, 5.5], uv_brow, rot={"origin": [11.7, 31.5, 3.0], "axis": "z", "angle": -22.5}))
+    # Lower jaw cheek frames
+    e.append(_armor_box([3.1, 23.6, 1.0], [4.2, 27.6, 6.5], uv_jaw))
+    e.append(_armor_box([11.8, 23.6, 1.0], [12.9, 27.6, 6.5], uv_jaw))
+    # 6 sharp downward-pointing white T-Rex fangs along upper snout rim
+    for fx, fz in ((5.15, -1.7), (10.0, -1.7), (5.1, 0.2), (10.05, 0.2), (5.15, 2.1), (10.0, 2.1)):
+        e.append(_armor_box([fx, 25.4, fz], [fx + 0.85, 27.7, fz + 0.95], uv_fang))
+    # Front central premaxillary fangs
+    e.append(_armor_box([6.45, 25.7, -2.1], [7.3, 27.7, -1.25], uv_fang))
+    e.append(_armor_box([8.7, 25.7, -2.1], [9.55, 27.7, -1.25], uv_fang))
+
+    # Chestplate Dorsal Osteoderm Spines (4 staggered crests down the back +Z)
+    uv_spine = _auv(97, 1, 127, 21)
+    for idx, sy in enumerate((21.8, 18.8, 15.8, 13.0)):
+        sz_to = 13.2 if idx < 2 else 12.4
+        e.append(_armor_box([7.1, sy, 10.2], [8.9, sy + 2.2, sz_to], uv_spine,
+                            rot={"origin": [8.0, sy + 1.0, 10.4], "axis": "x", "angle": -22.5}))
+
+    # Spiked Shoulder Pauldrons & Claw Bracers
+    uv_pauldron = _auv(1, 33, 31, 49)
+    uv_bracer = _auv(1, 51, 31, 63)
+    e.append(_armor_box([-1.8, 20.8, 5.2], [4.0, 25.0, 10.8], uv_pauldron, rot={"origin": [3.5, 23.5, 8.0], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([12.0, 20.8, 5.2], [17.8, 25.0, 10.8], uv_pauldron, rot={"origin": [12.5, 23.5, 8.0], "axis": "z", "angle": -22.5}))
+    e.append(_armor_box([-1.1, 13.2, 5.4], [4.1, 16.5, 10.6], uv_bracer))
+    e.append(_armor_box([11.9, 13.2, 5.4], [17.1, 16.5, 10.6], uv_bracer))
+
+    # Legging Knee Plates & 3D Reptile Boot Claws
+    uv_knee = _auv(33, 33, 63, 49)
+    uv_claw = _auv(33, 51, 49, 63)
+    e.append(_armor_box([4.2, 5.5, 4.9], [7.6, 8.2, 6.2], uv_knee))
+    e.append(_armor_box([8.4, 5.5, 4.9], [11.8, 8.2, 6.2], uv_knee))
+    for lx in (4.1, 5.4, 6.7, 8.3, 9.6, 10.9):
+        e.append(_armor_box([lx, 0.0, 3.3], [lx + 0.9, 1.6, 5.9], uv_claw))
+
+    model = {
+        "textures": {"tex": rid("models/armor/dino_hide_3d"), "particle": rid("item/dino_hide_helmet")},
+        "elements": e,
+    }
+    groups = [
+        ("helmet_trex_snout_fangs", [0] + list(range(6, 18)), [8, 28, 8]),
+        ("chestplate_spines_pauldrons", [1, 2, 3] + list(range(18, 26)), [8, 18, 8]),
+        ("leggings_and_claw_boots", [4, 5] + list(range(26, len(e))), [8, 6, 8]),
+    ]
+    return model, groups
+
+
+def build_mammoth_fur_armor_3d_model() -> tuple[dict, list]:
+    """Full 3D Mammoth Fur & Dual Curved Ivory Tusk biped armor mannequin for .bbmodel & preview."""
+    e = []
+    # Base Biped Silhouette
+    e.append(_armor_box([3.3, 23.5, 3.3], [12.7, 32.7, 12.7], _std_biped_uv_faces(0, 0, 8, 8, 8)))  # Hood
+    e.append(_armor_box([3.6, 12.0, 5.4], [12.4, 24.0, 10.6], _std_biped_uv_faces(16, 16, 8, 12, 4)))  # Parka
+    e.append(_armor_box([-0.7, 12.0, 5.6], [3.6, 24.0, 10.4], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # R Arm
+    e.append(_armor_box([12.4, 12.0, 5.6], [16.7, 24.0, 10.4], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # L Arm
+    e.append(_armor_box([3.6, 0.0, 5.6], [8.0, 12.0, 10.4], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # R Leg
+    e.append(_armor_box([8.0, 0.0, 5.6], [12.4, 12.0, 10.4], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # L Leg
+
+    # Shaggy Mammoth Hood Crest + Ear Flaps
+    uv_crown = _auv(65, 1, 95, 10)
+    uv_trim = _auv(65, 12, 95, 15)
+    uv_tusk = _auv(65, 17, 83, 31)
+    uv_bronze = _auv(85, 17, 95, 31)
+    e.append(_armor_box([4.5, 32.3, 4.2], [11.5, 34.4, 11.8], uv_crown))
+    e.append(_armor_box([3.8, 30.8, 2.5], [12.2, 32.6, 4.2], uv_trim))  # Plush cream brow ruff
+    e.append(_armor_box([2.3, 24.0, 4.4], [3.5, 29.2, 8.8], uv_crown, rot={"origin": [3.3, 27.5, 6.6], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([12.5, 24.0, 4.4], [13.7, 29.2, 8.8], uv_crown, rot={"origin": [12.7, 27.5, 6.6], "axis": "z", "angle": -22.5}))
+
+    # TWO BOLD MULTI-SEGMENT CURVED IVORY TUSKS protruding in front of helmet!
+    for side in (-1, 1):
+        cx = lambda off: 8.0 + side * off
+        xp = lambda a, b: (min(cx(a), cx(b)), max(cx(a), cx(b)))
+        # 1. Bronze socket collar on cheek
+        x0, x1 = xp(4.3, 6.2)
+        e.append(_armor_box([x0, 24.1, 1.9], [x1, 26.1, 4.6], uv_bronze))
+        # 2. Tusk base extending forward & slightly down
+        x0, x1 = xp(4.5, 6.1)
+        e.append(_armor_box([x0, 22.9, -0.9], [x1, 24.8, 2.3], uv_tusk,
+                            rot={"origin": [cx(5.3), 24.2, 2.0], "axis": "x", "angle": 22.5}))
+        # 3. Tusk mid curve sweeping forward & upward (overlapping base cleanly)
+        x0, x1 = xp(4.7, 6.3)
+        e.append(_armor_box([x0, 22.8, -3.5], [x1, 25.6, -0.3], uv_tusk,
+                            rot={"origin": [cx(5.5), 23.6, -0.7], "axis": "x", "angle": -22.5}))
+        # 4. Tusk upward-inward curved ivory tip (overlapping mid cleanly)
+        x0, x1 = xp(4.3, 5.7)
+        e.append(_armor_box([x0, 24.6, -3.5], [x1, 29.2, -1.7], uv_tusk,
+                            rot={"origin": [cx(5.0), 25.0, -2.6], "axis": "z", "angle": side * 22.5}))
+
+    # Thick Shaggy Fur Cloak Collar + Bone Clasps + Fur Pauldrons & Bracers
+    uv_cloak = _auv(97, 1, 127, 21)
+    uv_clasp = _auv(97, 23, 127, 31)
+    uv_pauldron = _auv(1, 33, 31, 49)
+    uv_cuff = _auv(1, 51, 31, 63)
+    e.append(_armor_box([2.2, 20.5, 4.6], [13.8, 24.4, 11.8], uv_cloak))
+    e.append(_armor_box([3.2, 16.5, 10.4], [12.8, 22.5, 12.2], uv_cloak, rot={"origin": [8, 22, 10.6], "axis": "x", "angle": 22.5}))
+    e.append(_armor_box([6.6, 20.0, 4.4], [9.4, 22.4, 5.6], uv_clasp))
+    e.append(_armor_box([-1.8, 20.8, 5.0], [3.8, 25.0, 11.0], uv_pauldron, rot={"origin": [3.4, 23.5, 8.0], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([12.2, 20.8, 5.0], [17.8, 25.0, 11.0], uv_pauldron, rot={"origin": [12.6, 23.5, 8.0], "axis": "z", "angle": -22.5}))
+    e.append(_armor_box([-1.2, 13.0, 5.3], [4.0, 16.5, 10.7], uv_cuff))
+    e.append(_armor_box([12.0, 13.0, 5.3], [17.2, 16.5, 10.7], uv_cuff))
+
+    # Fur Greaves & Wide Cream-Trimmed Snow Boots
+    uv_greave = _auv(33, 33, 63, 49)
+    uv_sole = _auv(33, 51, 63, 63)
+    e.append(_armor_box([3.4, 5.0, 5.0], [8.0, 8.4, 10.8], uv_greave))
+    e.append(_armor_box([8.0, 5.0, 5.0], [12.6, 8.4, 10.8], uv_greave))
+    e.append(_armor_box([3.2, 0.0, 4.0], [7.9, 3.6, 10.8], uv_sole))
+    e.append(_armor_box([8.1, 0.0, 4.0], [12.8, 3.6, 10.8], uv_sole))
+
+    model = {
+        "textures": {"tex": rid("models/armor/mammoth_fur_3d"), "particle": rid("item/mammoth_fur_helmet")},
+        "elements": e,
+    }
+    groups = [
+        ("hood_and_curved_tusks", [0] + list(range(6, 18)), [8, 28, 8]),
+        ("fur_cloak_and_pauldrons", [1, 2, 3] + list(range(18, 25)), [8, 19, 8]),
+        ("greaves_and_snow_boots", [4, 5] + list(range(25, len(e))), [8, 6, 8]),
+    ]
+    return model, groups
+
+
+def _armor_model_quads(model_json: dict, tex_arr: np.ndarray):
+    """Build quads supporting non-square 128x64 armor UV textures."""
+    th, tw, _ = tex_arr.shape
+    quads = []
+    for el in model_json["elements"]:
+        x0, y0, z0 = el["from"]
+        x1, y1, z1 = el["to"]
+        rot = json.loads(json.dumps(el["rotation"])) if "rotation" in el else None
+        c000 = np.array([x0, y0, z0], dtype=np.float64)
+        c100 = np.array([x1, y0, z0], dtype=np.float64)
+        c010 = np.array([x0, y1, z0], dtype=np.float64)
+        c110 = np.array([x1, y1, z0], dtype=np.float64)
+        c001 = np.array([x0, y0, z1], dtype=np.float64)
+        c101 = np.array([x1, y0, z1], dtype=np.float64)
+        c011 = np.array([x0, y1, z1], dtype=np.float64)
+        c111 = np.array([x1, y1, z1], dtype=np.float64)
+        face_verts = {
+            "north": [c110, c010, c000, c100],
+            "south": [c011, c111, c101, c001],
+            "east": [c111, c110, c100, c101],
+            "west": [c010, c011, c001, c000],
+            "up": [c111, c011, c010, c110],
+            "down": [c100, c000, c001, c101],
+        }
+        from generate_lab_art import _rot_vec
+        for fname, fdata in el["faces"].items():
+            pts = [_rot_vec(v, rot) for v in face_verts[fname]]
+            p0, p1, p2, p3 = pts
+            n = np.cross(p3 - p0, p1 - p0)
+            nl = np.linalg.norm(n)
+            if nl < 1e-8:
+                continue
+            n /= nl
+            u0 = fdata["uv"][0] * (tw / 16.0)
+            v0 = fdata["uv"][1] * (th / 16.0)
+            u1 = fdata["uv"][2] * (tw / 16.0)
+            v1 = fdata["uv"][3] * (th / 16.0)
+            uvs = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+            quads.append((pts, uvs, n, True, False))
+    return quads
+
+
+def write_armor_3d_preview(dino_model, dino_tex, mammoth_model, mammoth_tex, out_path: Path):
+    """Render Front, 3/4 Left, 3/4 Right, Back, Helmet Closeup, and 128x64 UV sheets for both 3D armor sets."""
+    W, H = 1284, 930
+    sheet = Image.new("RGBA", (W, H), (14, 18, 26, 255))
+    d = ImageDraw.Draw(sheet)
+
+    ft = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 22) if Path("C:/Windows/Fonts/segoeuib.ttf").exists() else ImageFont.load_default()
+    fh = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 15) if Path("C:/Windows/Fonts/segoeuib.ttf").exists() else ImageFont.load_default()
+    fs = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 11) if Path("C:/Windows/Fonts/segoeui.ttf").exists() else ImageFont.load_default()
+
+    d.text((22, 18), "DINOWORLD — 3D SCULPTED SPECIES ARMOR SHOWCASE (128×64 UV MANNEQUINS)", font=ft, fill=(242, 246, 255, 255))
+    d.text((22, 46), "T-Rex Fang & Osteoderm Armor (dino_hide_3d.png)  •  Woolly Mammoth Dual-Tusk Fur Armor (mammoth_fur_3d.png)", font=fs, fill=(154, 174, 198, 255))
+
+    sets = [
+        ("1. DINO HIDE EXPEDITION ARMOR — T-Rex Snout, White Fangs, Dorsal Spines & Boot Claws", dino_model, dino_tex, 78),
+        ("2. MAMMOTH FUR WINTER ARMOR — Shaggy Hood, Curved Twin Ivory Tusks & Fur Cloak", mammoth_model, mammoth_tex, 496),
+    ]
+    angles = [
+        ((0.0, 0.16, -0.98), "Front"),
+        ((-0.62, 0.30, -0.78), "3/4 Front-Left"),
+        ((0.62, 0.30, -0.78), "3/4 Front-Right"),
+        ((0.55, 0.25, 0.80), "3/4 Back-Spines/Cloak"),
+    ]
+
+    for title, mjson, tex_im, y0 in sets:
+        d.rounded_rectangle((22, y0, W - 22, y0 + 398), radius=12, fill=(24, 30, 41, 255), outline=(66, 82, 104, 255), width=2)
+        d.text((38, y0 + 12), title, font=fh, fill=(135, 232, 224, 255))
+
+        tex_arr = np.array(tex_im.convert("RGBA"), dtype=np.uint8)
+        quads = _armor_model_quads(mjson, tex_arr)
+        # Head-only closeup quads (helmet + snout/tusks)
+        head_only = {"elements": [el for el in mjson["elements"] if el["from"][1] >= 22.5 and el["from"][0] >= 1.5 and el["to"][0] <= 14.5]}
+        head_quads = _armor_model_quads(head_only, tex_arr)
+
+        for idx, (cam, lbl) in enumerate(angles):
+            bx = 38 + idx * 194
+            by = y0 + 42
+            d.rounded_rectangle((bx, by, bx + 184, by + 236), radius=8, fill=(17, 22, 30, 255), outline=(48, 60, 76, 255))
+            ren = render_mc_block_model(quads, tex_arr, cam, out_size=172, ss=2)
+            sheet.alpha_composite(ren, (bx + 6, by + 18))
+            d.text((bx + 92, by + 220), lbl, font=fs, fill=(145, 162, 184, 255), anchor="mm")
+
+        # Helmet Closeup + 128x64 UV Sheet on the right
+        hx, hy = 814, y0 + 42
+        d.rounded_rectangle((hx, hy, hx + 190, hy + 236), radius=8, fill=(17, 22, 30, 255), outline=(72, 92, 116, 255))
+        hren = render_mc_block_model(head_quads, tex_arr, (-0.48, 0.22, -0.85), out_size=172, ss=2)
+        sheet.alpha_composite(hren, (hx + 9, hy + 18))
+        d.text((hx + 95, hy + 220), "Helmet Closeup", font=fs, fill=(245, 200, 110, 255), anchor="mm")
+
+        ux, uy = 1018, y0 + 42
+        d.rounded_rectangle((ux, uy, ux + 230, uy + 236), radius=8, fill=(17, 22, 30, 255), outline=(48, 60, 76, 255))
+        d.text((ux + 115, uy + 18), "128×64 3D UV Sheet", font=fs, fill=(145, 162, 184, 255), anchor="mm")
+        # 128x64 scaled to 208x104 inside box
+        sheet.alpha_composite(tex_im.resize((208, 104), Image.NEAREST), (ux + 11, uy + 58))
+        d.rectangle((ux + 10, uy + 57, ux + 219, uy + 162), outline=(64, 78, 98, 255))
+
+        # Bottom caption bar inside card
+        d.text((38, y0 + 292), "Regions: (0,0)..(64,32) Biped Base  |  (64,0)..(96,16) Snout/Crown  |  (64,16)..(96,32) Fangs/Tusks  |  (96,0)..(128,32) Spines/Cloak  |  (0..64,32..64) Pauldrons/Claws/Boots", font=fs, fill=(165, 182, 204, 255))
+
+        # Also show the 4 redesigned 16x16 icons for this set cleanly below
+        prefix = "dino_hide" if "DINO" in title else "mammoth_fur"
+        for slot_i, slot in enumerate(("helmet", "chestplate", "leggings", "boots")):
+            ix = 38 + slot_i * 156
+            iy = y0 + 318
+            d.rounded_rectangle((ix, iy, ix + 146, iy + 64), radius=6, fill=(19, 25, 34, 255), outline=(52, 66, 84, 255))
+            icon_im = Image.open(ASSET / f"textures/item/{prefix}_{slot}.png").convert("RGBA")
+            sheet.alpha_composite(icon_im.resize((48, 48), Image.NEAREST), (ix + 8, iy + 8))
+            d.text((ix + 64, iy + 26), slot.title(), font=fs, fill=(210, 224, 240, 255))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out_path)
+    print(f"Saved 3D armor showcase to {out_path} ({sheet.size[0]}x{sheet.size[1]})")
+
+
 def build_mammoth_fur_armor_layers() -> tuple[Image.Image, Image.Image]:
     """Build standard 64x32 mammoth_fur_layer_1.png and mammoth_fur_layer_2.png."""
     F = "#6B432B"
@@ -1562,6 +1978,412 @@ def build_mammoth_fur_armor_layers() -> tuple[Image.Image, Image.Image]:
     _fill_rect_rgba(l2, 23, 27, 25, 29, BRONZE)
 
     return l1, l2
+
+
+# ==============================================================================
+# 128x64 3D ARMOR TEXTURES, .BBMODEL MANNEQUINS & 3D ARMOR SHOWCASE PREVIEW
+# ==============================================================================
+
+def _tex_rect(im: Image.Image, x0: int, y0: int, x1: int, y1: int, base, hi=None, lo=None, pattern=None):
+    _fill_rect_rgba(im, x0, y0, x1, y1, base)
+    if hi:
+        _fill_rect_rgba(im, x0, y0, x1, min(y1, y0 + 2), hi)
+    if lo:
+        _fill_rect_rgba(im, x0, max(y0, y1 - 2), x1, y1, lo)
+    if pattern == "scales" and hi and lo:
+        for py in range(y0 + 1, y1 - 1, 2):
+            for px in range(x0 + (py % 4 == 0), x1 - 1, 3):
+                im.putpixel((px, py), _rgba(lo))
+                if px + 1 < x1:
+                    im.putpixel((px + 1, py), _rgba(hi))
+    elif pattern == "fur" and hi and lo:
+        for py in range(y0 + 1, y1 - 1, 2):
+            for px in range(x0 + (py % 3), x1 - 1, 2):
+                im.putpixel((px, py), _rgba(hi if (px + py) % 4 == 0 else lo))
+    elif pattern == "teeth" and hi and lo:
+        for px in range(x0, x1, 2):
+            for py in range(y0, y1):
+                im.putpixel((px, py), _rgba(hi if py > y0 + 3 else lo))
+
+
+def build_dino_hide_3d_texture(l1: Image.Image, l2: Image.Image) -> Image.Image:
+    """Build 128x64 3D armor texture matching DinoArmorClient's shared UV layout."""
+    G = "#367D4E"
+    G_HI = "#5DB572"
+    G_LO = "#204F30"
+    EDGE = "#13291B"
+    LEATH = "#6D5632"
+    LEATH_LO = "#47371E"
+    AMBER = "#E3A42B"
+    AMBER_HI = "#FFE27D"
+    WHITE = "#F7F3E6"
+    IVORY = "#D6CEB8"
+
+    tex = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    # (0,0)..(64,32): Base biped armor (merge layer_1 + legging upper leg into 0..16,20..26)
+    tex.alpha_composite(l1, (0, 0))
+    leg_crop = l2.crop((0, 16, 16, 26))
+    tex.alpha_composite(leg_crop, (0, 16))
+    # Hat overlay (32..64, 0..16): subtle amber brow & temple scale trim
+    _tex_rect(tex, 32, 8, 64, 11, G_HI, AMBER_HI, G_LO, pattern="scales")
+    for ex in (41, 42, 45, 46):
+        tex.putpixel((ex, 10), _rgba(AMBER_HI))
+
+    # (64,0)..(96,16): T-Rex snout scales (64..96, 0..11) + golden-amber brow ridge (64..96, 11..16)
+    _tex_rect(tex, 64, 0, 96, 11, G, G_HI, G_LO, pattern="scales")
+    _fill_rect_rgba(tex, 74, 3, 76, 5, EDGE)  # nostril dark dimples
+    _fill_rect_rgba(tex, 82, 3, 84, 5, EDGE)
+    _tex_rect(tex, 64, 11, 96, 16, AMBER, AMBER_HI, LEATH_LO, pattern="scales")
+
+    # (64,16)..(96,32): Sharp white T-Rex teeth/fangs (64..84, 16..32) + jaw gum/amber trim (84..96, 16..32)
+    _tex_rect(tex, 64, 16, 84, 32, WHITE, "#FFFFFF", IVORY, pattern="teeth")
+    _tex_rect(tex, 84, 16, 96, 32, G_LO, AMBER, EDGE, pattern="scales")
+
+    # (96,0)..(128,32): Osteoderm dorsal spines (96..128, 0..22) + neck armor scales (96..128, 22..32)
+    _tex_rect(tex, 96, 0, 128, 22, G_LO, AMBER_HI, EDGE, pattern="scales")
+    _fill_rect_rgba(tex, 108, 0, 116, 22, AMBER)
+    _tex_rect(tex, 96, 22, 128, 32, G, G_HI, LEATH_LO, pattern="scales")
+
+    # (0,32)..(32,64): Shoulder pauldrons (0..32, 32..50) + claw gauntlet bracers (0..32, 50..64)
+    _tex_rect(tex, 0, 32, 32, 50, G, G_HI, G_LO, pattern="scales")
+    _fill_rect_rgba(tex, 0, 46, 32, 49, AMBER)
+    _tex_rect(tex, 0, 50, 32, 64, LEATH, AMBER_HI, LEATH_LO)
+
+    # (32,32)..(64,64): Knee armor plates (32..64, 32..50) + 3D ivory boot claws & dark soles (32..64, 50..64)
+    _tex_rect(tex, 32, 32, 64, 50, G, G_HI, G_LO, pattern="scales")
+    _fill_rect_rgba(tex, 32, 46, 64, 49, LEATH)
+    _tex_rect(tex, 32, 50, 50, 64, WHITE, "#FFFFFF", IVORY, pattern="teeth")
+    _tex_rect(tex, 50, 50, 64, 64, LEATH_LO, LEATH, EDGE)
+
+    return tex
+
+
+def build_mammoth_fur_3d_texture(l1: Image.Image, l2: Image.Image) -> Image.Image:
+    """Build 128x64 3D armor texture matching DinoArmorClient's shared UV layout."""
+    F = "#6B432B"
+    F_HI = "#946242"
+    F_LO = "#452818"
+    EDGE = "#24130A"
+    CREAM = "#EADCC0"
+    CREAM_HI = "#FFF9EB"
+    BRONZE = "#C98D32"
+    BRONZE_HI = "#F2C166"
+    IVORY = "#FAF4E4"
+    IVORY_LO = "#CFC1A3"
+
+    tex = Image.new("RGBA", (128, 64), (0, 0, 0, 0))
+    tex.alpha_composite(l1, (0, 0))
+    tex.alpha_composite(l2.crop((0, 16, 16, 26)), (0, 16))
+    # Hat overlay (32..64, 0..16): thick cream fleece brow hood edge
+    _tex_rect(tex, 32, 7, 64, 10, CREAM, CREAM_HI, F_LO, pattern="fur")
+
+    # (64,0)..(96,16): Mammoth shaggy crown (64..96, 0..11) + cream ear/cheek fleece trim (64..96, 11..16)
+    _tex_rect(tex, 64, 0, 96, 11, F, F_HI, F_LO, pattern="fur")
+    _tex_rect(tex, 64, 11, 96, 16, CREAM, CREAM_HI, F_LO, pattern="fur")
+
+    # (64,16)..(96,32): Curved ivory tusks (64..84, 16..32) + bronze tusk collars (84..96, 16..32)
+    _tex_rect(tex, 64, 16, 84, 32, IVORY, "#FFFFFF", IVORY_LO)
+    for gy in (19, 24, 29):
+        _fill_rect_rgba(tex, 64, gy, 84, gy + 1, IVORY_LO)
+    _tex_rect(tex, 84, 16, 96, 32, BRONZE, BRONZE_HI, EDGE)
+    _fill_rect_rgba(tex, 86, 18, 88, 20, EDGE)
+    _fill_rect_rgba(tex, 92, 26, 94, 28, EDGE)
+
+    # (96,0)..(128,32): Thick shaggy fur cloak collar (96..128, 0..22) + bone clasps (96..128, 22..32)
+    _tex_rect(tex, 96, 0, 128, 22, F, CREAM_HI, F_LO, pattern="fur")
+    _fill_rect_rgba(tex, 96, 16, 128, 22, CREAM)
+    _tex_rect(tex, 96, 22, 128, 32, BRONZE, IVORY, F_LO)
+
+    # (0,32)..(32,64): Fur pauldrons (0..32, 32..50) + bone-studded bracer cuffs (0..32, 50..64)
+    _tex_rect(tex, 0, 32, 32, 50, F, F_HI, F_LO, pattern="fur")
+    _fill_rect_rgba(tex, 0, 45, 32, 50, CREAM)
+    _tex_rect(tex, 0, 50, 32, 64, CREAM, CREAM_HI, BRONZE)
+
+    # (32,32)..(64,64): Shaggy fur knee greaves (32..64, 32..50) + winter snow-boot soles (32..64, 50..64)
+    _tex_rect(tex, 32, 32, 64, 50, F, CREAM, F_LO, pattern="fur")
+    _tex_rect(tex, 32, 50, 64, 64, F_LO, CREAM, EDGE)
+
+    return tex
+
+
+def _auv(px0: float, py0: float, px1: float, py1: float) -> list[float]:
+    """Convert pixel coordinates in 128x64 sheet to Minecraft [0..16] UV units."""
+    return [round(px0 / 8.0, 4), round(py0 / 4.0, 4), round(px1 / 8.0, 4), round(py1 / 4.0, 4)]
+
+
+def _armor_box(frm, to, face_uvs, rot=None):
+    if isinstance(face_uvs, list):
+        faces = {d: {"texture": "#tex", "uv": face_uvs} for d in ("north", "south", "east", "west", "up", "down")}
+    else:
+        faces = {d: {"texture": "#tex", "uv": uv} for d, uv in face_uvs.items()}
+    return _gelem(frm, to, faces, rot=rot)
+
+
+def _std_biped_uv_faces(u, v, w, h, d):
+    return {
+        "up": _auv(u + d, v, u + d + w, v + d),
+        "down": _auv(u + d + w, v, u + d + 2 * w, v + d),
+        "west": _auv(u, v + d, u + d, v + d + h),
+        "north": _auv(u + d, v + d, u + d + w, v + d + h),
+        "east": _auv(u + d + w, v + d, u + 2 * d + w, v + d + h),
+        "south": _auv(u + 2 * d + w, v + d, u + 2 * d + 2 * w, v + d + h),
+    }
+
+
+def build_dino_hide_armor_3d_model() -> tuple[dict, list]:
+    """Full 3D T-Rex fang & dorsal-spine biped armor mannequin for .bbmodel & preview."""
+    e = []
+    # Base Biped Silhouette (Y=0..32, centered X=8, Z=8, facing North -Z)
+    e.append(_armor_box([3.5, 23.5, 3.5], [12.5, 32.5, 12.5], _std_biped_uv_faces(0, 0, 8, 8, 8)))  # Head
+    e.append(_armor_box([3.8, 12.0, 5.6], [12.2, 24.0, 10.4], _std_biped_uv_faces(16, 16, 8, 12, 4)))  # Body
+    e.append(_armor_box([-0.5, 12.0, 5.8], [3.8, 24.0, 10.2], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # Right Arm
+    e.append(_armor_box([12.2, 12.0, 5.8], [16.5, 24.0, 10.2], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # Left Arm
+    e.append(_armor_box([3.8, 0.0, 5.8], [8.0, 12.0, 10.2], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # Right Leg
+    e.append(_armor_box([8.0, 0.0, 5.8], [12.2, 12.0, 10.2], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # Left Leg
+
+    # T-Rex Helmet Sculpted Snout, Brow Ridges, Cheek Jaw & 6 White Fangs
+    uv_snout = _auv(65, 1, 95, 10)
+    uv_brow = _auv(65, 12, 95, 15)
+    uv_fang = _auv(65, 17, 83, 31)
+    uv_jaw = _auv(85, 17, 95, 31)
+    e.append(_armor_box([5.0, 27.6, -2.0], [11.0, 31.4, 4.2], uv_snout))  # Protruding T-Rex snout
+    e.append(_armor_box([6.0, 31.2, -1.5], [10.0, 32.6, 5.5], uv_snout))  # Nasal ridge crest
+    # Flared golden-amber brow horns
+    e.append(_armor_box([3.2, 31.2, 0.5], [5.4, 33.2, 5.5], uv_brow, rot={"origin": [4.3, 31.5, 3.0], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([10.6, 31.2, 0.5], [12.8, 33.2, 5.5], uv_brow, rot={"origin": [11.7, 31.5, 3.0], "axis": "z", "angle": -22.5}))
+    # Lower jaw cheek frames
+    e.append(_armor_box([3.1, 23.6, 1.0], [4.2, 27.6, 6.5], uv_jaw))
+    e.append(_armor_box([11.8, 23.6, 1.0], [12.9, 27.6, 6.5], uv_jaw))
+    # 6 sharp downward-pointing white T-Rex fangs along upper snout rim
+    for fx, fz in ((5.15, -1.7), (10.0, -1.7), (5.1, 0.2), (10.05, 0.2), (5.15, 2.1), (10.0, 2.1)):
+        e.append(_armor_box([fx, 25.4, fz], [fx + 0.85, 27.7, fz + 0.95], uv_fang))
+    # Front central premaxillary fangs
+    e.append(_armor_box([6.45, 25.7, -2.1], [7.3, 27.7, -1.25], uv_fang))
+    e.append(_armor_box([8.7, 25.7, -2.1], [9.55, 27.7, -1.25], uv_fang))
+
+    # Chestplate Dorsal Osteoderm Spines (4 staggered crests down the back +Z)
+    uv_spine = _auv(97, 1, 127, 21)
+    for idx, sy in enumerate((21.8, 18.8, 15.8, 13.0)):
+        sz_to = 13.2 if idx < 2 else 12.4
+        e.append(_armor_box([7.1, sy, 10.2], [8.9, sy + 2.2, sz_to], uv_spine,
+                            rot={"origin": [8.0, sy + 1.0, 10.4], "axis": "x", "angle": -22.5}))
+
+    # Spiked Shoulder Pauldrons & Claw Bracers
+    uv_pauldron = _auv(1, 33, 31, 49)
+    uv_bracer = _auv(1, 51, 31, 63)
+    e.append(_armor_box([-1.8, 20.8, 5.2], [4.0, 25.0, 10.8], uv_pauldron, rot={"origin": [3.5, 23.5, 8.0], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([12.0, 20.8, 5.2], [17.8, 25.0, 10.8], uv_pauldron, rot={"origin": [12.5, 23.5, 8.0], "axis": "z", "angle": -22.5}))
+    e.append(_armor_box([-1.1, 13.2, 5.4], [4.1, 16.5, 10.6], uv_bracer))
+    e.append(_armor_box([11.9, 13.2, 5.4], [17.1, 16.5, 10.6], uv_bracer))
+
+    # Legging Knee Plates & 3D Reptile Boot Claws
+    uv_knee = _auv(33, 33, 63, 49)
+    uv_claw = _auv(33, 51, 49, 63)
+    e.append(_armor_box([4.2, 5.5, 4.9], [7.6, 8.2, 6.2], uv_knee))
+    e.append(_armor_box([8.4, 5.5, 4.9], [11.8, 8.2, 6.2], uv_knee))
+    for lx in (4.1, 5.4, 6.7, 8.3, 9.6, 10.9):
+        e.append(_armor_box([lx, 0.0, 3.3], [lx + 0.9, 1.6, 5.9], uv_claw))
+
+    model = {
+        "textures": {"tex": rid("models/armor/dino_hide_3d"), "particle": rid("item/dino_hide_helmet")},
+        "elements": e,
+    }
+    groups = [
+        ("helmet_trex_snout_fangs", [0] + list(range(6, 18)), [8, 28, 8]),
+        ("chestplate_spines_pauldrons", [1, 2, 3] + list(range(18, 26)), [8, 18, 8]),
+        ("leggings_and_claw_boots", [4, 5] + list(range(26, len(e))), [8, 6, 8]),
+    ]
+    return model, groups
+
+
+def build_mammoth_fur_armor_3d_model() -> tuple[dict, list]:
+    """Full 3D Mammoth Fur & Dual Curved Ivory Tusk biped armor mannequin for .bbmodel & preview."""
+    e = []
+    # Base Biped Silhouette
+    e.append(_armor_box([3.3, 23.5, 3.3], [12.7, 32.7, 12.7], _std_biped_uv_faces(0, 0, 8, 8, 8)))  # Hood
+    e.append(_armor_box([3.6, 12.0, 5.4], [12.4, 24.0, 10.6], _std_biped_uv_faces(16, 16, 8, 12, 4)))  # Parka
+    e.append(_armor_box([-0.7, 12.0, 5.6], [3.6, 24.0, 10.4], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # R Arm
+    e.append(_armor_box([12.4, 12.0, 5.6], [16.7, 24.0, 10.4], _std_biped_uv_faces(40, 16, 4, 12, 4)))  # L Arm
+    e.append(_armor_box([3.6, 0.0, 5.6], [8.0, 12.0, 10.4], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # R Leg
+    e.append(_armor_box([8.0, 0.0, 5.6], [12.4, 12.0, 10.4], _std_biped_uv_faces(0, 16, 4, 12, 4)))  # L Leg
+
+    # Shaggy Mammoth Hood Crest + Ear Flaps
+    uv_crown = _auv(65, 1, 95, 10)
+    uv_trim = _auv(65, 12, 95, 15)
+    uv_tusk = _auv(65, 17, 83, 31)
+    uv_bronze = _auv(85, 17, 95, 31)
+    e.append(_armor_box([4.5, 32.3, 4.2], [11.5, 34.4, 11.8], uv_crown))
+    e.append(_armor_box([3.8, 30.8, 2.5], [12.2, 32.6, 4.2], uv_trim))  # Plush cream brow ruff
+    e.append(_armor_box([2.3, 24.0, 4.4], [3.5, 29.2, 8.8], uv_crown, rot={"origin": [3.3, 27.5, 6.6], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([12.5, 24.0, 4.4], [13.7, 29.2, 8.8], uv_crown, rot={"origin": [12.7, 27.5, 6.6], "axis": "z", "angle": -22.5}))
+
+    # TWO BOLD MULTI-SEGMENT CURVED IVORY TUSKS protruding in front of helmet!
+    for side in (-1, 1):
+        cx = lambda off: 8.0 + side * off
+        xp = lambda a, b: (min(cx(a), cx(b)), max(cx(a), cx(b)))
+        # 1. Bronze socket collar on cheek
+        x0, x1 = xp(4.3, 6.2)
+        e.append(_armor_box([x0, 24.1, 1.9], [x1, 26.1, 4.6], uv_bronze))
+        # 2. Tusk base extending forward & slightly down
+        x0, x1 = xp(4.5, 6.1)
+        e.append(_armor_box([x0, 22.9, -0.9], [x1, 24.8, 2.3], uv_tusk,
+                            rot={"origin": [cx(5.3), 24.2, 2.0], "axis": "x", "angle": 22.5}))
+        # 3. Tusk mid curve sweeping forward & upward (overlapping base cleanly)
+        x0, x1 = xp(4.7, 6.3)
+        e.append(_armor_box([x0, 22.8, -3.5], [x1, 25.6, -0.3], uv_tusk,
+                            rot={"origin": [cx(5.5), 23.6, -0.7], "axis": "x", "angle": -22.5}))
+        # 4. Tusk upward-inward curved ivory tip (overlapping mid cleanly)
+        x0, x1 = xp(4.3, 5.7)
+        e.append(_armor_box([x0, 24.6, -3.5], [x1, 29.2, -1.7], uv_tusk,
+                            rot={"origin": [cx(5.0), 25.0, -2.6], "axis": "z", "angle": side * 22.5}))
+
+    # Thick Shaggy Fur Cloak Collar + Bone Clasps + Fur Pauldrons & Bracers
+    uv_cloak = _auv(97, 1, 127, 21)
+    uv_clasp = _auv(97, 23, 127, 31)
+    uv_pauldron = _auv(1, 33, 31, 49)
+    uv_cuff = _auv(1, 51, 31, 63)
+    e.append(_armor_box([2.2, 20.5, 4.6], [13.8, 24.4, 11.8], uv_cloak))
+    e.append(_armor_box([3.2, 16.5, 10.4], [12.8, 22.5, 12.2], uv_cloak, rot={"origin": [8, 22, 10.6], "axis": "x", "angle": 22.5}))
+    e.append(_armor_box([6.6, 20.0, 4.4], [9.4, 22.4, 5.6], uv_clasp))
+    e.append(_armor_box([-1.8, 20.8, 5.0], [3.8, 25.0, 11.0], uv_pauldron, rot={"origin": [3.4, 23.5, 8.0], "axis": "z", "angle": 22.5}))
+    e.append(_armor_box([12.2, 20.8, 5.0], [17.8, 25.0, 11.0], uv_pauldron, rot={"origin": [12.6, 23.5, 8.0], "axis": "z", "angle": -22.5}))
+    e.append(_armor_box([-1.2, 13.0, 5.3], [4.0, 16.5, 10.7], uv_cuff))
+    e.append(_armor_box([12.0, 13.0, 5.3], [17.2, 16.5, 10.7], uv_cuff))
+
+    # Fur Greaves & Wide Cream-Trimmed Snow Boots
+    uv_greave = _auv(33, 33, 63, 49)
+    uv_sole = _auv(33, 51, 63, 63)
+    e.append(_armor_box([3.4, 5.0, 5.0], [8.0, 8.4, 10.8], uv_greave))
+    e.append(_armor_box([8.0, 5.0, 5.0], [12.6, 8.4, 10.8], uv_greave))
+    e.append(_armor_box([3.2, 0.0, 4.0], [7.9, 3.6, 10.8], uv_sole))
+    e.append(_armor_box([8.1, 0.0, 4.0], [12.8, 3.6, 10.8], uv_sole))
+
+    model = {
+        "textures": {"tex": rid("models/armor/mammoth_fur_3d"), "particle": rid("item/mammoth_fur_helmet")},
+        "elements": e,
+    }
+    groups = [
+        ("hood_and_curved_tusks", [0] + list(range(6, 18)), [8, 28, 8]),
+        ("fur_cloak_and_pauldrons", [1, 2, 3] + list(range(18, 25)), [8, 19, 8]),
+        ("greaves_and_snow_boots", [4, 5] + list(range(25, len(e))), [8, 6, 8]),
+    ]
+    return model, groups
+
+
+def _armor_model_quads(model_json: dict, tex_arr: np.ndarray):
+    """Build quads supporting non-square 128x64 armor UV textures."""
+    th, tw, _ = tex_arr.shape
+    quads = []
+    for el in model_json["elements"]:
+        x0, y0, z0 = el["from"]
+        x1, y1, z1 = el["to"]
+        rot = json.loads(json.dumps(el["rotation"])) if "rotation" in el else None
+        c000 = np.array([x0, y0, z0], dtype=np.float64)
+        c100 = np.array([x1, y0, z0], dtype=np.float64)
+        c010 = np.array([x0, y1, z0], dtype=np.float64)
+        c110 = np.array([x1, y1, z0], dtype=np.float64)
+        c001 = np.array([x0, y0, z1], dtype=np.float64)
+        c101 = np.array([x1, y0, z1], dtype=np.float64)
+        c011 = np.array([x0, y1, z1], dtype=np.float64)
+        c111 = np.array([x1, y1, z1], dtype=np.float64)
+        face_verts = {
+            "north": [c110, c010, c000, c100],
+            "south": [c011, c111, c101, c001],
+            "east": [c111, c110, c100, c101],
+            "west": [c010, c011, c001, c000],
+            "up": [c111, c011, c010, c110],
+            "down": [c100, c000, c001, c101],
+        }
+        from generate_lab_art import _rot_vec
+        for fname, fdata in el["faces"].items():
+            pts = [_rot_vec(v, rot) for v in face_verts[fname]]
+            p0, p1, p2, p3 = pts
+            n = np.cross(p3 - p0, p1 - p0)
+            nl = np.linalg.norm(n)
+            if nl < 1e-8:
+                continue
+            n /= nl
+            u0 = fdata["uv"][0] * (tw / 16.0)
+            v0 = fdata["uv"][1] * (th / 16.0)
+            u1 = fdata["uv"][2] * (tw / 16.0)
+            v1 = fdata["uv"][3] * (th / 16.0)
+            uvs = [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+            quads.append((pts, uvs, n, True, False))
+    return quads
+
+
+def write_armor_3d_preview(dino_model, dino_tex, mammoth_model, mammoth_tex, out_path: Path):
+    """Render Front, 3/4 Left, 3/4 Right, Back, Helmet Closeup, and 128x64 UV sheets for both 3D armor sets."""
+    W, H = 1284, 930
+    sheet = Image.new("RGBA", (W, H), (14, 18, 26, 255))
+    d = ImageDraw.Draw(sheet)
+
+    ft = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 22) if Path("C:/Windows/Fonts/segoeuib.ttf").exists() else ImageFont.load_default()
+    fh = ImageFont.truetype("C:/Windows/Fonts/segoeuib.ttf", 15) if Path("C:/Windows/Fonts/segoeuib.ttf").exists() else ImageFont.load_default()
+    fs = ImageFont.truetype("C:/Windows/Fonts/segoeui.ttf", 11) if Path("C:/Windows/Fonts/segoeui.ttf").exists() else ImageFont.load_default()
+
+    d.text((22, 18), "DINOWORLD — 3D SCULPTED SPECIES ARMOR SHOWCASE (128×64 UV MANNEQUINS)", font=ft, fill=(242, 246, 255, 255))
+    d.text((22, 46), "T-Rex Fang & Osteoderm Armor (dino_hide_3d.png)  •  Woolly Mammoth Dual-Tusk Fur Armor (mammoth_fur_3d.png)", font=fs, fill=(154, 174, 198, 255))
+
+    sets = [
+        ("1. DINO HIDE EXPEDITION ARMOR — T-Rex Snout, White Fangs, Dorsal Spines & Boot Claws", dino_model, dino_tex, 78),
+        ("2. MAMMOTH FUR WINTER ARMOR — Shaggy Hood, Curved Twin Ivory Tusks & Fur Cloak", mammoth_model, mammoth_tex, 496),
+    ]
+    angles = [
+        ((0.0, 0.16, -0.98), "Front"),
+        ((-0.62, 0.30, -0.78), "3/4 Front-Left"),
+        ((0.62, 0.30, -0.78), "3/4 Front-Right"),
+        ((0.55, 0.25, 0.80), "3/4 Back-Spines/Cloak"),
+    ]
+
+    for title, mjson, tex_im, y0 in sets:
+        d.rounded_rectangle((22, y0, W - 22, y0 + 398), radius=12, fill=(24, 30, 41, 255), outline=(66, 82, 104, 255), width=2)
+        d.text((38, y0 + 12), title, font=fh, fill=(135, 232, 224, 255))
+
+        tex_arr = np.array(tex_im.convert("RGBA"), dtype=np.uint8)
+        quads = _armor_model_quads(mjson, tex_arr)
+        # Head-only closeup quads (helmet + snout/tusks)
+        head_only = {"elements": [el for el in mjson["elements"] if el["from"][1] >= 22.5 and el["from"][0] >= 1.5 and el["to"][0] <= 14.5]}
+        head_quads = _armor_model_quads(head_only, tex_arr)
+
+        for idx, (cam, lbl) in enumerate(angles):
+            bx = 38 + idx * 194
+            by = y0 + 42
+            d.rounded_rectangle((bx, by, bx + 184, by + 236), radius=8, fill=(17, 22, 30, 255), outline=(48, 60, 76, 255))
+            ren = render_mc_block_model(quads, tex_arr, cam, out_size=172, ss=2)
+            sheet.alpha_composite(ren, (bx + 6, by + 18))
+            d.text((bx + 92, by + 220), lbl, font=fs, fill=(145, 162, 184, 255), anchor="mm")
+
+        # Helmet Closeup + 128x64 UV Sheet on the right
+        hx, hy = 814, y0 + 42
+        d.rounded_rectangle((hx, hy, hx + 190, hy + 236), radius=8, fill=(17, 22, 30, 255), outline=(72, 92, 116, 255))
+        hren = render_mc_block_model(head_quads, tex_arr, (-0.48, 0.22, -0.85), out_size=172, ss=2)
+        sheet.alpha_composite(hren, (hx + 9, hy + 18))
+        d.text((hx + 95, hy + 220), "Helmet Closeup", font=fs, fill=(245, 200, 110, 255), anchor="mm")
+
+        ux, uy = 1018, y0 + 42
+        d.rounded_rectangle((ux, uy, ux + 230, uy + 236), radius=8, fill=(17, 22, 30, 255), outline=(48, 60, 76, 255))
+        d.text((ux + 115, uy + 18), "128×64 3D UV Sheet", font=fs, fill=(145, 162, 184, 255), anchor="mm")
+        # 128x64 scaled to 208x104 inside box
+        sheet.alpha_composite(tex_im.resize((208, 104), Image.NEAREST), (ux + 11, uy + 58))
+        d.rectangle((ux + 10, uy + 57, ux + 219, uy + 162), outline=(64, 78, 98, 255))
+
+        # Bottom caption bar inside card
+        d.text((38, y0 + 292), "Regions: (0,0)..(64,32) Biped Base  |  (64,0)..(96,16) Snout/Crown  |  (64,16)..(96,32) Fangs/Tusks  |  (96,0)..(128,32) Spines/Cloak  |  (0..64,32..64) Pauldrons/Claws/Boots", font=fs, fill=(165, 182, 204, 255))
+
+        # Also show the 4 redesigned 16x16 icons for this set cleanly below
+        prefix = "dino_hide" if "DINO" in title else "mammoth_fur"
+        for slot_i, slot in enumerate(("helmet", "chestplate", "leggings", "boots")):
+            ix = 38 + slot_i * 156
+            iy = y0 + 318
+            d.rounded_rectangle((ix, iy, ix + 146, iy + 64), radius=6, fill=(19, 25, 34, 255), outline=(52, 66, 84, 255))
+            icon_im = Image.open(ASSET / f"textures/item/{prefix}_{slot}.png").convert("RGBA")
+            sheet.alpha_composite(icon_im.resize((48, 48), Image.NEAREST), (ix + 8, iy + 8))
+            d.text((ix + 64, iy + 26), slot.title(), font=fs, fill=(210, 224, 240, 255))
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(out_path)
+    print(f"Saved 3D armor showcase to {out_path} ({sheet.size[0]}x{sheet.size[1]})")
 
 
 # ==============================================================================
@@ -1804,10 +2626,12 @@ def generate(preview_path: str | None = None):
             "textures": {"layer0": rid(f"item/{iid}")},
         })
 
-    # Armor Layer Sheets (64x32)
+    # Armor Layer Sheets (64x32 fallback + 128x64 3D Armor Textures + .bbmodel + armor_3d_preview.png)
     armor_layers = {}
     d_l1, d_l2 = build_dino_hide_armor_layers()
     m_l1, m_l2 = build_mammoth_fur_armor_layers()
+    d_3d_tex = build_dino_hide_3d_texture(d_l1, d_l2)
+    m_3d_tex = build_mammoth_fur_3d_texture(m_l1, m_l2)
     armor_dir = ASSET / "textures/models/armor"
     armor_dir.mkdir(parents=True, exist_ok=True)
     for key, im in (
@@ -1820,9 +2644,20 @@ def generate(preview_path: str | None = None):
         im.save(armor_dir / f"{key}.png")
         armor_layers[key] = im
 
+    assert d_3d_tex.size == (128, 64) and m_3d_tex.size == (128, 64)
+    d_3d_tex.save(armor_dir / "dino_hide_3d.png")
+    m_3d_tex.save(armor_dir / "mammoth_fur_3d.png")
+
+    d_armor_m, d_armor_g = build_dino_hide_armor_3d_model()
+    m_armor_m, m_armor_g = build_mammoth_fur_armor_3d_model()
+    save_bbmodel("dino_hide_armor", d_armor_m, d_3d_tex, "dino_hide_3d", folder="models/armor", groups_map=d_armor_g)
+    save_bbmodel("mammoth_fur_armor", m_armor_m, m_3d_tex, "mammoth_fur_3d", folder="models/armor", groups_map=m_armor_g)
+
+    write_armor_3d_preview(d_armor_m, d_3d_tex, m_armor_m, m_3d_tex, BB_DIR / "armor_3d_preview.png")
+
     out_preview = Path(preview_path) if preview_path else (BB_DIR / "exploration_assets_preview.png")
     write_exploration_preview(block_models, item_3d_models, item_icons, armor_layers, out_preview)
-    print(f"Generated 6 exploration 3D blocks (+variants), 13 items (2 with 3D handheld models), 4 armor layers, and {len(list(BB_DIR.glob('*.bbmodel')))} .bbmodel sources.")
+    print(f"Generated 6 exploration 3D blocks (+variants), 13 items (2 with 3D handheld models), 4x 64x32 + 2x 128x64 armor textures, and {len(list(BB_DIR.glob('*.bbmodel')))} .bbmodel sources.")
 
 
 if __name__ == "__main__":

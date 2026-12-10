@@ -1,0 +1,3369 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "dino_hide_armor",
+  "parent": "",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "dino_hide_armor_part_0",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.5,
+        23.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        32.5,
+        12.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            1.0,
+            0.0,
+            2.0,
+            2.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            2.0,
+            0.0,
+            3.0,
+            2.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            2.0,
+            1.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            1.0,
+            2.0,
+            2.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            2.0,
+            2.0,
+            3.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            3.0,
+            2.0,
+            4.0,
+            4.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7db164a3-a7ee-50c2-ac82-71a3f6869fbe"
+    },
+    {
+      "name": "dino_hide_armor_part_1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.8,
+        12.0,
+        5.6
+      ],
+      "to": [
+        12.2,
+        24.0,
+        10.4
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            2.5,
+            4.0,
+            3.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            3.5,
+            4.0,
+            4.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            2.0,
+            5.0,
+            2.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            2.5,
+            5.0,
+            3.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            3.5,
+            5.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.0,
+            5.0,
+            5.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d980e2b2-5104-5291-add3-0359cef6e8ed"
+    },
+    {
+      "name": "dino_hide_armor_part_2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -0.5,
+        12.0,
+        5.8
+      ],
+      "to": [
+        3.8,
+        24.0,
+        10.2
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            4.0,
+            6.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.0,
+            4.0,
+            6.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.0,
+            5.0,
+            5.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            5.5,
+            5.0,
+            6.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.0,
+            5.0,
+            6.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.5,
+            5.0,
+            7.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5123dbad-9ded-574f-8af7-3e2597372578"
+    },
+    {
+      "name": "dino_hide_armor_part_3",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.2,
+        12.0,
+        5.8
+      ],
+      "to": [
+        16.5,
+        24.0,
+        10.2
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            5.5,
+            4.0,
+            6.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            6.0,
+            4.0,
+            6.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            5.0,
+            5.0,
+            5.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            5.5,
+            5.0,
+            6.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            6.0,
+            5.0,
+            6.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            6.5,
+            5.0,
+            7.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7f9c1788-e441-5388-a224-8e52c3ba2b60"
+    },
+    {
+      "name": "dino_hide_armor_part_4",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.8,
+        0.0,
+        5.8
+      ],
+      "to": [
+        8.0,
+        12.0,
+        10.2
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            4.0,
+            1.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1.0,
+            4.0,
+            1.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            0.5,
+            5.0,
+            1.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.0,
+            5.0,
+            1.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1.5,
+            5.0,
+            2.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "62571a11-9373-528a-8949-353b04936a15"
+    },
+    {
+      "name": "dino_hide_armor_part_5",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.0,
+        0.0,
+        5.8
+      ],
+      "to": [
+        12.2,
+        12.0,
+        10.2
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            0.5,
+            4.0,
+            1.0,
+            5.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            1.0,
+            4.0,
+            1.5,
+            5.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            5.0,
+            0.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "north": {
+          "uv": [
+            0.5,
+            5.0,
+            1.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            1.0,
+            5.0,
+            1.5,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            1.5,
+            5.0,
+            2.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7793a477-f500-503b-9c1f-8b7bf5efcc4a"
+    },
+    {
+      "name": "dino_hide_armor_part_6",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.0,
+        27.6,
+        -2.0
+      ],
+      "to": [
+        11.0,
+        31.4,
+        4.2
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "7ea9a5f4-22f6-5c2c-b954-df7768e1dc3f"
+    },
+    {
+      "name": "dino_hide_armor_part_7",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.0,
+        31.2,
+        -1.5
+      ],
+      "to": [
+        10.0,
+        32.6,
+        5.5
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            0.25,
+            11.875,
+            2.5
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "70b600ff-bf21-535d-b00e-41821056553e"
+    },
+    {
+      "name": "dino_hide_armor_part_8",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.2,
+        31.2,
+        0.5
+      ],
+      "to": [
+        5.4,
+        33.2,
+        5.5
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        4.3,
+        31.5,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "5c3ee4e3-85c8-5149-97eb-5412489ea7ae",
+      "rotation": [
+        0,
+        0,
+        22.5
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_9",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.6,
+        31.2,
+        0.5
+      ],
+      "to": [
+        12.8,
+        33.2,
+        5.5
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        11.7,
+        31.5,
+        3.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            3.0,
+            11.875,
+            3.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "b8f1126d-3a77-5836-b112-5047e891f8ca",
+      "rotation": [
+        0,
+        0,
+        -22.5
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_10",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3.1,
+        23.6,
+        1.0
+      ],
+      "to": [
+        4.2,
+        27.6,
+        6.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "013a5201-af7b-5ffe-8dd7-ba5b9406e6a3"
+    },
+    {
+      "name": "dino_hide_armor_part_11",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11.8,
+        23.6,
+        1.0
+      ],
+      "to": [
+        12.9,
+        27.6,
+        6.5
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            10.625,
+            4.25,
+            11.875,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "40fc4e1e-3aa0-5cbc-b410-02f85517a0ad"
+    },
+    {
+      "name": "dino_hide_armor_part_12",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.15,
+        25.4,
+        -1.7
+      ],
+      "to": [
+        6.0,
+        27.7,
+        -0.75
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "01868aa4-58f2-537b-ba8e-98278266ab3d"
+    },
+    {
+      "name": "dino_hide_armor_part_13",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.0,
+        25.4,
+        -1.7
+      ],
+      "to": [
+        10.85,
+        27.7,
+        -0.75
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "696cced2-7b25-5325-a989-c134bee325b4"
+    },
+    {
+      "name": "dino_hide_armor_part_14",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.1,
+        25.4,
+        0.2
+      ],
+      "to": [
+        5.95,
+        27.7,
+        1.15
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a739158b-9aa1-5c06-af11-5657494c46e1"
+    },
+    {
+      "name": "dino_hide_armor_part_15",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.05,
+        25.4,
+        0.2
+      ],
+      "to": [
+        10.9,
+        27.7,
+        1.15
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "9ed5c556-99e4-59bd-b6cf-d3a391406023"
+    },
+    {
+      "name": "dino_hide_armor_part_16",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.15,
+        25.4,
+        2.1
+      ],
+      "to": [
+        6.0,
+        27.7,
+        3.05
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "90bf5885-18b7-5570-8d88-cfa3077587d8"
+    },
+    {
+      "name": "dino_hide_armor_part_17",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.0,
+        25.4,
+        2.1
+      ],
+      "to": [
+        10.85,
+        27.7,
+        3.05
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "596789f6-606b-57b7-9ce0-77efdd076949"
+    },
+    {
+      "name": "dino_hide_armor_part_18",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.45,
+        25.7,
+        -2.1
+      ],
+      "to": [
+        7.3,
+        27.7,
+        -1.25
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a032f19c-cbc2-557a-90cc-835b296c02d8"
+    },
+    {
+      "name": "dino_hide_armor_part_19",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.7,
+        25.7,
+        -2.1
+      ],
+      "to": [
+        9.55,
+        27.7,
+        -1.25
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.125,
+            4.25,
+            10.375,
+            7.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "001194ae-42e4-5f70-976d-5fe6bd93c720"
+    },
+    {
+      "name": "dino_hide_armor_part_20",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.1,
+        21.8,
+        10.2
+      ],
+      "to": [
+        8.9,
+        24.0,
+        13.2
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8.0,
+        22.8,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1ef95d40-084f-5856-ae33-ded93166de28",
+      "rotation": [
+        -22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_21",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.1,
+        18.8,
+        10.2
+      ],
+      "to": [
+        8.9,
+        21.0,
+        13.2
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        8.0,
+        19.8,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1635b115-06c1-5fed-a2a6-aedb82751417",
+      "rotation": [
+        -22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_22",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.1,
+        15.8,
+        10.2
+      ],
+      "to": [
+        8.9,
+        18.0,
+        12.4
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        8.0,
+        16.8,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "a4ff0172-54a2-54c8-a727-6cf42068bb8f",
+      "rotation": [
+        -22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_23",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        7.1,
+        13.0,
+        10.2
+      ],
+      "to": [
+        8.9,
+        15.2,
+        12.4
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        8.0,
+        14.0,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.125,
+            0.25,
+            15.875,
+            5.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8a0c548d-e6cd-5254-86a8-f87dee423380",
+      "rotation": [
+        -22.5,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_24",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.8,
+        20.8,
+        5.2
+      ],
+      "to": [
+        4.0,
+        25.0,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        3.5,
+        23.5,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "347c243b-bb6d-5ae2-96d9-a2b2e4186119",
+      "rotation": [
+        0,
+        0,
+        22.5
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_25",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        12.0,
+        20.8,
+        5.2
+      ],
+      "to": [
+        17.8,
+        25.0,
+        10.8
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        12.5,
+        23.5,
+        8.0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            8.25,
+            3.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8d1a4206-cba6-5b40-b9f7-9e5616332e3f",
+      "rotation": [
+        0,
+        0,
+        -22.5
+      ]
+    },
+    {
+      "name": "dino_hide_armor_part_26",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        -1.1,
+        13.2,
+        5.4
+      ],
+      "to": [
+        4.1,
+        16.5,
+        10.6
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "01f16df3-0559-5462-8028-79788118dc9f"
+    },
+    {
+      "name": "dino_hide_armor_part_27",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11.9,
+        13.2,
+        5.4
+      ],
+      "to": [
+        17.1,
+        16.5,
+        10.6
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.125,
+            12.75,
+            3.875,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "50d13461-0333-5459-9e94-c05e13984c5e"
+    },
+    {
+      "name": "dino_hide_armor_part_28",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.2,
+        5.5,
+        4.9
+      ],
+      "to": [
+        7.6,
+        8.2,
+        6.2
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "93cb4ca1-bafe-578b-afed-2e4ddd6e8338"
+    },
+    {
+      "name": "dino_hide_armor_part_29",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.4,
+        5.5,
+        4.9
+      ],
+      "to": [
+        11.8,
+        8.2,
+        6.2
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            8.25,
+            7.875,
+            12.25
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d69bd618-f469-553e-9587-b9000d410fb5"
+    },
+    {
+      "name": "dino_hide_armor_part_30",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        4.1,
+        0.0,
+        3.3
+      ],
+      "to": [
+        5.0,
+        1.6,
+        5.9
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "840be626-cb31-5e79-9f9c-ac01b54d0ca3"
+    },
+    {
+      "name": "dino_hide_armor_part_31",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.4,
+        0.0,
+        3.3
+      ],
+      "to": [
+        6.3,
+        1.6,
+        5.9
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "12e4bcf0-b84e-53f4-882e-d627b4856ff6"
+    },
+    {
+      "name": "dino_hide_armor_part_32",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.7,
+        0.0,
+        3.3
+      ],
+      "to": [
+        7.6,
+        1.6,
+        5.9
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "127e3fb1-5f2a-537d-94ee-8530abf7b14c"
+    },
+    {
+      "name": "dino_hide_armor_part_33",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        8.3,
+        0.0,
+        3.3
+      ],
+      "to": [
+        9.2,
+        1.6,
+        5.9
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "36e8b28e-c60c-55fd-9cf1-f0fd97330bfe"
+    },
+    {
+      "name": "dino_hide_armor_part_34",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        9.6,
+        0.0,
+        3.3
+      ],
+      "to": [
+        10.5,
+        1.6,
+        5.9
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "e2b6d2b2-159e-5d1b-8339-c9e0a28c9f30"
+    },
+    {
+      "name": "dino_hide_armor_part_35",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        10.9,
+        0.0,
+        3.3
+      ],
+      "to": [
+        11.8,
+        1.6,
+        5.9
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            4.125,
+            12.75,
+            6.125,
+            15.75
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "973fc10c-13ca-57b1-ac20-6daf55e245a6"
+    }
+  ],
+  "groups": [
+    {
+      "name": "helmet_trex_snout_fangs",
+      "uuid": "134a3645-ff31-557a-af71-4dd62e295c9c",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        28,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "chestplate_spines_pauldrons",
+      "uuid": "415afbcf-89aa-52c1-b01d-86767e13b5d7",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        18,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "leggings_and_claw_boots",
+      "uuid": "be5151e4-bdf9-5a11-9b80-2aaa7c8ce7de",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        6,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "134a3645-ff31-557a-af71-4dd62e295c9c",
+      "isOpen": true,
+      "children": [
+        "7db164a3-a7ee-50c2-ac82-71a3f6869fbe",
+        "7ea9a5f4-22f6-5c2c-b954-df7768e1dc3f",
+        "70b600ff-bf21-535d-b00e-41821056553e",
+        "5c3ee4e3-85c8-5149-97eb-5412489ea7ae",
+        "b8f1126d-3a77-5836-b112-5047e891f8ca",
+        "013a5201-af7b-5ffe-8dd7-ba5b9406e6a3",
+        "40fc4e1e-3aa0-5cbc-b410-02f85517a0ad",
+        "01868aa4-58f2-537b-ba8e-98278266ab3d",
+        "696cced2-7b25-5325-a989-c134bee325b4",
+        "a739158b-9aa1-5c06-af11-5657494c46e1",
+        "9ed5c556-99e4-59bd-b6cf-d3a391406023",
+        "90bf5885-18b7-5570-8d88-cfa3077587d8",
+        "596789f6-606b-57b7-9ce0-77efdd076949"
+      ]
+    },
+    {
+      "uuid": "415afbcf-89aa-52c1-b01d-86767e13b5d7",
+      "isOpen": true,
+      "children": [
+        "d980e2b2-5104-5291-add3-0359cef6e8ed",
+        "5123dbad-9ded-574f-8af7-3e2597372578",
+        "7f9c1788-e441-5388-a224-8e52c3ba2b60",
+        "a032f19c-cbc2-557a-90cc-835b296c02d8",
+        "001194ae-42e4-5f70-976d-5fe6bd93c720",
+        "1ef95d40-084f-5856-ae33-ded93166de28",
+        "1635b115-06c1-5fed-a2a6-aedb82751417",
+        "a4ff0172-54a2-54c8-a727-6cf42068bb8f",
+        "8a0c548d-e6cd-5254-86a8-f87dee423380",
+        "347c243b-bb6d-5ae2-96d9-a2b2e4186119",
+        "8d1a4206-cba6-5b40-b9f7-9e5616332e3f"
+      ]
+    },
+    {
+      "uuid": "be5151e4-bdf9-5a11-9b80-2aaa7c8ce7de",
+      "isOpen": true,
+      "children": [
+        "62571a11-9373-528a-8949-353b04936a15",
+        "7793a477-f500-503b-9c1f-8b7bf5efcc4a",
+        "01f16df3-0559-5462-8028-79788118dc9f",
+        "50d13461-0333-5459-9e94-c05e13984c5e",
+        "93cb4ca1-bafe-578b-afed-2e4ddd6e8338",
+        "d69bd618-f469-553e-9587-b9000d410fb5",
+        "840be626-cb31-5e79-9f9c-ac01b54d0ca3",
+        "12e4bcf0-b84e-53f4-882e-d627b4856ff6",
+        "127e3fb1-5f2a-537d-94ee-8530abf7b14c",
+        "36e8b28e-c60c-55fd-9cf1-f0fd97330bfe",
+        "e2b6d2b2-159e-5d1b-8339-c9e0a28c9f30",
+        "973fc10c-13ca-57b1-ac20-6daf55e245a6"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "dino_hide_3d",
+      "path": "",
+      "folder": "models/armor",
+      "namespace": "dinoworld",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 128,
+      "height": 64,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "use_as_default": true,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": false,
+      "uuid": "dc27e6bc-26da-5f38-ad76-264acbfbfa14",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABACAYAAADS1n9/AAAFA0lEQVR4nO2cT2gVRxzHZ+MrCmpR0EDAhoYUQ/Bf1JIUwivFQyMpKrRaD1UCSgse4kFESiQ9+IiHEnrJTaHgn3owsRBFMB5EzKURtfEVlURF+xoofQYSjAdF6spv4iyb9b2dmbfz3m838/vAZn77b3bzfr/5zuzM7DpMQnP3dlfYFxoe8/SbsXpv/83MRYclmL2XD3n/Hwan1y3WOn7ixu+h+1d9/rVWflUqBzV89glfiq0nmeET11DtFW2/ettUbBV08nRUFEA4+/jUEE+7lrfxdOyPR4lXgGafwmGQz+a0jh/e9Tp0f7r/A/MKMJ/JZ3OemoXZjwdu86XYMWK/Tp5gz4w/Y0/6tvFtKrYKOnmSAnSrKYBwbv3OzSXtLwYpADJ5xdLa3rubO7fYMUtXr+TH6ORJChADmqkNIAcae7AUW08yeY3SWg4bvQ2QtOdg07ScvIt6few2QApKMtxE9fpa74YqZQN1J3I8Eus6L/H1Stv5bI6lf9jiPZdX2obG4+TQPn5PUCpltgoq+QjbkfX0+Rn5fkNoqZGdX2oJELLld5x/3SaGTSsA/IG6CJTA60Ycm3Ww2C46e1oYc8X2M1/9Mid4RAcRl/R35wtEPoV4OjgqfRR1BkdD16Pg5rpRq0DokUNVgI93NEl/AOEkcWxwPQoqAVBO3Fy3u3XXKXalv4OvV9IuRcVMK0DZf3xZkGAHwD9n16AqQFPPtJYCqASAlgIwy2lrqXWhRELJBCptz3sFSEIAMERuPf8/Xgog+0GGRnKhQdP57SZ+ft/5O47Kdl2C/RbQGI2S3/07V9zGjW3swZ9DzEQ68dtarevrllgaDYw5TT3TWjZ2TyB/DLSdly/+NZbCoFC6fzZfVVu0A1RsFXTytH4+gGmgZAmZVrVRxwJMj4a1jE2w6Y4vCu5bduo6G2lYpdUT6O82LgXZjCXXdV0ouYuW1DATaeOedq37A0foMHp0Weh+f/WiwnsKIOb7lTLvD5wJzgdHB+fAwbZLr968d3zQ2VEdnjQFwMZoG0A4TwQBDHYAYMO29LuhZP/xuqNhcWepZhtATCJRpUuyv71X736NtAGCToSSDw6HcQGYSCor+fOJGU0FyB8b8M7FsB3xfO7nyPZXPP354kLpPxys0/3VRnAWMRAcFPIHg3/IWBBVKj/acy/WbYBq5CrP6FNAsGRDJ4ff+f42QaHjizkwysJirgDLr456hQbDjjwjKFiiZQ1HXQXYtjBajMp6Hl1SALNA3RK2hJ6bzSW+fTCTNAUo1AbQIdgGgIzDmPqyac66zOGkAAiPgTqNwEIdLcXmAPCx/xG9Et7HksXM+DPeWSNG5WQ2FJjqn3byqhHDjqwAherY0ACIGa7ruqZGAiFNf7df6/qffriAYZI699d/xjONo6OJwqR0e6IKgDqhIiqO46AG62xPCR5V2O/HY1/fdoyPBiaNmwn/vkFUqrDfjcO+vu2QAmRIAUgBLIYUIEMKQApgMaQAGVIAUgCLIQXIkAKQAlgMKUCGFIAUwGIc7A8kqEw6KSd9Ed9WTjr0bqDlUABYTkr3AwXmmfvWEFFZUjqvHZeDB5OtRubjHdyt95XupE46NQ1VAZaTOnj4MuoNHPix1ciXOcb/nkS4++RDCmA56AEA9beJlEhoABC4UABYDgWA5VAAWA4FgOVQAFgOBYDlpOLQg/bkYZY1bqyJlMJn1wl9SAGY3bwFl/drzAckIn8AAAAASUVORK5CYII="
+    }
+  ]
+}
