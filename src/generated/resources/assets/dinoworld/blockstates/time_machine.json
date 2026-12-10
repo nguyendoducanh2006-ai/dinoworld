@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "dinoworld:block/time_machine"
+    },
+    "facing=east": {
+      "model": "dinoworld:block/time_machine",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dinoworld:block/time_machine",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dinoworld:block/time_machine",
+      "y": 270
     }
   }
 }

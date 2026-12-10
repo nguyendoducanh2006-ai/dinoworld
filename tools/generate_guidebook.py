@@ -576,12 +576,78 @@ def build_gear(gp):
             "Dimensional igniter for the Ice Age Era (`dinoworld:ice_age_era`). Right-click onto a placed Time Machine with 2 open air blocks next to/above it to open the cyan Glacial Gate leading to the Alpha Mammoth boss.",
             "Lõi kích hoạt chiều không gian Kỷ Băng Hà (`dinoworld:ice_age_era`). Chuột phải vào Cỗ máy thời gian để mở Cổng Kỷ Băng Hà tới thảo nguyên băng & boss Ma Mút Đầu Đàn.",
         ),
+        "paleo_binoculars": (
+            "48-block long-range optical wildlife scanner! Right-click any dinosaur or Era Boss from afar to inspect stats, variant (Normal / Alpha / Albino / Melanistic), and unlock species in your Field Discovery Log — earning milestone rewards at 5, 15, 35, and 70 species!",
+            "Ống nhòm khảo sát tầm xa 48 block! Chuột phải sinh vật hoặc Boss từ xa để xem chỉ số, biến thể hiếm (Thường / Alpha / Bạch tạng / Hắc hóa) và ghi nhận loài mới — nhận thưởng cột mốc tại 5, 15, 35 và 70 loài!",
+            ["minecraft:gold_ingot*4", "minecraft:copper_ingot*2", "minecraft:emerald*2"],
+            "paleo_binoculars",
+            "Crafting Table (3×3)",
+            "Bàn chế tạo (3×3)",
+        ),
+        "dino_cryo_pod": (
+            "Portable cryogenic containment capsule! Right-click your own tamed dinosaur to store it safely (preserving health, growth, saddle, and variant), then right-click any block in any dimension to release it.",
+            "Hộp đông lạnh di động! Chuột phải lên khủng long đã thuần của bạn để thu gọn an toàn (giữ nguyên máu, kích thước, yên & biến thể), rồi chuột phải xuống đất ở bất kỳ chiều không gian nào để thả ra.",
+            ["minecraft:iron_ingot*4", "minecraft:blue_ice", "minecraft:glass*2", "mutagen_dna", "minecraft:diamond"],
+            "dino_cryo_pod",
+            "Crafting Table (3×3)",
+            "Bàn chế tạo (3×3)",
+        ),
+        "dino_tracker_collar": (
+            "Beacon collar for tamed companions! Right-click your tamed dinosaur to attach a tracker tag, then right-click in the air anytime to ping exact (X, Y, Z) coordinates, distance, and 6s Glowing outline on all tracked pets.",
+            "Vòng cổ định vị thú cưng! Chuột phải lên khủng long đã thuần để gắn chip, sau đó chuột phải lên không trung bất kỳ lúc nào để quét tọa độ (X, Y, Z), khoảng cách và làm phát sáng thú cưng.",
+            ["minecraft:leather*4", "minecraft:copper_ingot*2", "minecraft:redstone*2", "minecraft:diamond"],
+            "dino_tracker_collar",
+            "Crafting Table (3×3)",
+            "Bàn chế tạo (3×3)",
+        ),
+        "archaeology_brush": (
+            "Precision camel-hair excavation brush. Mine fossil ores for bonus relics/DNA, or right-click sand, gravel, mud, and clay in ancient ruins to brush up hidden fossils and fragments!",
+            "Chổi khảo cổ đầu lông mềm. Đào quặng hóa thạch tăng tỷ lệ rơi thêm mẫu vật, hoặc chuột phải lên cát, sỏi, bùn trong di tích để quét tìm hóa thạch ẩn!",
+            ["minecraft:feather*3", "minecraft:copper_ingot*2", "minecraft:gold_ingot", "minecraft:stick"],
+            "archaeology_brush",
+            "Crafting Table (3×3)",
+            "Bàn chế tạo (3×3)",
+        ),
+        "fossil_pickaxe": (
+            "Reinforced diamond-and-brass geological pickaxe engineered for mining Mesozoic & Ice Age fossil ores with a bonus fossil/amber/DNA drop chance.",
+            "Cuốc địa chất mũi kim cương viền đồng chuyên khai thác quặng hóa thạch Kỷ Khủng Long & Kỷ Băng Hà với tỷ lệ rơi thêm hóa thạch/DNA.",
+            ["minecraft:diamond*2", "mesozoic_fossil", "minecraft:stick*2", "minecraft:copper_ingot*2"],
+            "fossil_pickaxe",
+            "Crafting Table (3×3)",
+            "Bàn chế tạo (3×3)",
+        ),
     }
     out = []
     for gid, (en_b, vi_b, *fargs) in specs.items():
         r = items[gid]
         fi, fo, fle, flv = (fargs if len(fargs) == 4 else ([], "", "", ""))
         out.append(entry(f"gear_{gid}", "gear", r["en"], r["vi"], [gid], en_b, vi_b, fi, fo, fle, flv))
+    out.append(entry(
+        "gear_dino_hide_armor",
+        "gear",
+        "Dino-Hide Expedition Armor",
+        "Bộ giáp da khủng long",
+        ["dino_hide_helmet", "dino_hide_chestplate", "dino_hide_leggings", "dino_hide_boots"],
+        "Rugged emerald scaly expedition armor crafted from Leather, Copper & Mesozoic Relics.\nWearing 2+ pieces cushions fall damage by 50%, adds knockback resistance, and grants a swiftness pulse in prehistoric terrain!",
+        "Bộ giáp thám hiểm vảy da khủng long chế từ Da, Đồng và Di vật hổ phách.\nMặc từ 2 món trở lên giúp giảm 50% sát thương rơi, kháng đẩy lùi và tăng tốc độ di chuyển!",
+        ["minecraft:leather*6", "mesozoic_relic", "minecraft:copper_ingot*2"],
+        "dino_hide_chestplate",
+        "Crafting Table (3×3)",
+        "Bàn chế tạo (3×3)",
+    ))
+    out.append(entry(
+        "gear_mammoth_fur_armor",
+        "gear",
+        "Mammoth Fur Winter Armor",
+        "Bộ giáp lông Ma Mút",
+        ["mammoth_fur_helmet", "mammoth_fur_chestplate", "mammoth_fur_leggings", "mammoth_fur_boots"],
+        "Heavy insulated woolly mammoth fur expedition armor crafted from Brown Wool & Glacial Relics.\nWearing 2+ pieces grants full immunity to Ice Age Era extreme blizzards and powder snow freezing!",
+        "Bộ giáp lông Ma Mút giữ ấm cực tốt chế từ Len nâu và Di vật băng cổ.\nMặc từ 2 món trở lên giúp miễn nhiễm hoàn toàn bão tuyết cực hạn ở Kỷ Băng Hà và đóng băng tuyết bột!",
+        ["minecraft:brown_wool*6", "glacial_relic", "minecraft:iron_ingot*2"],
+        "mammoth_fur_chestplate",
+        "Crafting Table (3×3)",
+        "Bàn chế tạo (3×3)",
+    ))
     return out
 
 
@@ -768,6 +834,12 @@ def build_building(gp):
         ("modern_glass_door", "Sleek minimal dark-aluminum swinging Modern Glass Door with crystal-clear glazing and vertical stainless pull bar.", "Cửa kính hiện đại viền nhôm đen siêu mảnh, kính trong suốt kèm tay nắm ống thép dọc sang trọng.", ["minecraft:iron_ingot*3", "minecraft:glass_pane*3", "minecraft:quartz"], "modern_glass_door*2", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
         ("containment_blast_door", "Armored heavy sliding Containment Blast Door (resistance 120.0) with hydraulic ribs, caution kickplate, and red/cyan lock LED.", "Cửa hầm chống nổ siêu bền (kháng nổ 120.0) trượt nặng có sọc cảnh báo & đèn LED trạng thái khóa.", ["minecraft:iron_block*2", "minecraft:iron_ingot*3", "containment_concrete", "hazard_warning_block*2", "minecraft:redstone_block"], "containment_blast_door", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
         ("quarantine_lab_door", "Biohazard quarantine cleanroom swinging steel door featuring a dark-gasketed cyan viewport and horizontal crash bar.", "Cửa phòng cách ly thép trắng sinh học có ô kính quan sát viền cao su và thanh đẩy ngang hiện đại.", ["lab_wall_panel*6", "reinforced_observation_glass", "minecraft:iron_ingot", "minecraft:copper_ingot"], "quarantine_lab_door*2", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
+        ("wild_dino_nest", "Natural woven stick-and-leaf dinosaur nest found in Prehistoric Refuges, Era biomes, and sanctuary islands. Right-click to harvest a matching era natural egg — beware of nearby wild adult dinosaurs!", "Ổ trứng khủng long tự nhiên mọc tại vùng Bảo tồn, hai chiều Kỷ nguyên và đảo bảo tồn. Chuột phải để thu hoạch trứng tự nhiên — coi chừng khủng long trưởng thành nổi giận!", [], "", "", ""),
+        ("ancient_trap_plate", "Recessed ancient rune pressure plate hidden in temple crypts & DNA vaults. Stepping on it triggers a dart burst (damage + Slowness II + Poison I).", "Phiến đá bẫy khắc cổ ngữ ẩn trong hầm đền & kho DNA. Giẫm lên sẽ kích hoạt bẫy phi tiêu (gây sát thương + Chậm II + Độc I).", [], "", "", ""),
+        ("tyrant_skull_trophy", "Sculpted T. rex skull trophy dropped by the Tyrant T. rex Boss! Emits a 16-block aura that heals & calms tamed pets while granting nearby Egg Incubators +6°C warmth, +25% speed, and 50% reduced fail risk.", "Chiến tích sọ T. rex Bạo Chúa rơi khi hạ Boss! Tỏa hào quang bán kính 16 block giúp hồi máu thú thuần và tăng +6°C, +25% tốc độ, giảm 50% tỷ lệ hỏng cho Máy ấp trứng.", [], "", "", ""),
+        ("mammoth_tusk_trophy", "Twin ivory tusk trophy dropped by the Alpha Mammoth Boss! Emits a 16-block aura that heals & calms tamed pets while boosting nearby Egg Incubators.", "Chiến tích cặp ngà Ma Mút rơi khi hạ Boss! Tỏa hào quang bán kính 16 block giúp hồi máu thú thuần và tăng hiệu suất Máy ấp trứng lân cận.", [], "", "", ""),
+        ("fossil_display_pedestal", "Ornate museum showcase pedestal! Right-click while holding any fossil, DNA sample, relic, or boss trophy to mount and display it on the velvet cushion.", "Bệ trưng bày bảo tàng! Chuột phải khi cầm hóa thạch, DNA, di vật hoặc chiến tích Boss để trưng bày lên mặt nhung.", ["minecraft:glass*3", "minecraft:red_wool", "minecraft:polished_andesite*5"], "fossil_display_pedestal", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
+        ("paleontologist_desk", "Field research barter workstation found in Abandoned Research Stations & Excavation Ruins (or crafted). Right-click holding 4/6/8 fossils or inscribed stones to trade for Boss Locator Maps, Apex Darts, Mutagen DNA, or Cryo-Pods!", "Bàn nghiên cứu trao đổi thực địa tìm thấy tại Trạm nghiên cứu & Khu khai quật (hoặc tự chế). Cầm 4/6/8 hóa thạch hoặc đá khắc cổ chuột phải để đổi Bản đồ Boss, Phi tiêu tối thượng, DNA Tím hoặc Hộp đông lạnh!", ["minecraft:map", "minecraft:brush*2", "minecraft:oak_planks*5"], "paleontologist_desk", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
     ]
     out = []
     for bid, en_b, vi_b, fi, fo, fle, flv in specs:

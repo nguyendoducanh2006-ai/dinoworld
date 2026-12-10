@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dinoworld:block/paleontologist_desk"
+    },
+    "facing=east": {
+      "model": "dinoworld:block/paleontologist_desk",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dinoworld:block/paleontologist_desk",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dinoworld:block/paleontologist_desk",
+      "y": 270
+    }
+  }
+}

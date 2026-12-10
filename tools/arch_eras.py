@@ -183,6 +183,8 @@ def build_mesozoic_vault(r):
             r.put(cx + sx * 2, 5, cz + sz * 2, "yellow_stained_glass")
             ch_x, ch_z = cx + sx * 6, cz + sz * 6
             r.chest(ch_x, 4, ch_z)
+    for tx, tz in ((cx, cz + 4), (cx, cz - 4), (cx + 4, cz), (cx - 4, cz)):
+        r.put(tx, 4, tz, "dinoworld:ancient_trap_plate")
 
 
 # ---------------------------------------------------------------------------
@@ -282,6 +284,8 @@ def build_glacial_outpost(r):
         r.put(bx, 6, 15, "bookshelf")
     for cx_ch, cz_ch in ((12, 16), (24, 16), (11, 35), (25, 35)):
         r.chest(cx_ch, 6, cz_ch)
+    r.put(lcx, 6, lz1 - 3, "dinoworld:ancient_trap_plate")
+    r.put(lcx - 4, 6, 20, "dinoworld:ancient_trap_plate")
     r.lantern(lcx - 3, 9, 43)
     r.lantern(lcx + 3, 9, 43)
 
@@ -475,6 +479,8 @@ def build_sanctuary_island(r):
     _treehouse_deck(r, 26, 17, 20, rad=7, chest_offset=(-4, 0))
     _treehouse_deck(r, 54, 18, 19, rad=7, chest_offset=(4, 0))
     _treehouse_deck(r, 63, 45, 16, rad=6)
+    r.put(12, 17, 44, "dinoworld:wild_dino_nest", {"harvested": "false"})
+    r.put(67, 17, 45, "dinoworld:wild_dino_nest", {"harvested": "false"})
 
     # Re-clear landing gaps where spiral staircases meet Tree A and Tree D decks
     for tx, tz in ((16, 44), (63, 45)):
@@ -638,6 +644,8 @@ def build_lost_valley(r):
     r.box(56, 29, 47, 63, 29, 54, "oak_planks")
     r.box(56, 30, 47, 56, 30, 54, "spruce_fence")
     r.lantern(57, 31, 50)
+    r.put(59, 30, 50, "dinoworld:wild_dino_nest", {"harvested": "false"})
+    r.put(21, 12, 43, "dinoworld:wild_dino_nest", {"harvested": "false"})
 
 
 # ---------------------------------------------------------------------------
@@ -790,6 +798,7 @@ def build_glacial_island(r):
     # Expedition camp lantern & crates beside the hull + 2 reachable chests
     r.put(37, 4, 51, "soul_lantern", {"hanging": "false", "waterlogged": "false"})
     r.put(41, 4, 51, "soul_lantern", {"hanging": "false", "waterlogged": "false"})
+    r.put(36, 9, 41, "dinoworld:wild_dino_nest", {"harvested": "false"})
     r.chest(29, 11, 39)  # Stern captain's cabin chest
     r.chest(39, 6, 39)   # Cargo hold chest
 

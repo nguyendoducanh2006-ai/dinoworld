@@ -9,6 +9,15 @@
           "name": "dinoworld:quarantine_lab_door",
           "weight": 1
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "dinoworld:quarantine_lab_door",
+          "properties": {
+            "half": "lower"
+          }
+        }
       ]
     }
   ]

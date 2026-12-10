@@ -40,6 +40,60 @@ def generate():
     assign={s['id']:homes(s) for s in ROWS}
     assert sum(bool(v) for v in assign.values())==109-len(MODERN_EXTANT)
     write(OUT/'dinoworld/era_spawns.json',assign)
+    nest_feat = {
+        'type': 'minecraft:random_patch',
+        'config': {
+            'tries': 1,
+            'xz_spread': 3,
+            'y_spread': 2,
+            'feature': {
+                'feature': {
+                    'type': 'minecraft:simple_block',
+                    'config': {
+                        'to_place': {
+                            'type': 'minecraft:simple_state_provider',
+                            'state': {'Name': rid('wild_dino_nest'), 'Properties': {'harvested': 'false'}},
+                        }
+                    },
+                },
+                'placement': [
+                    {
+                        'type': 'minecraft:block_predicate_filter',
+                        'predicate': {
+                            'type': 'minecraft:all_of',
+                            'predicates': [
+                                {'type': 'minecraft:matching_blocks', 'blocks': 'minecraft:air'},
+                                {
+                                    'type': 'minecraft:matching_blocks',
+                                    'offset': [0, -1, 0],
+                                    'blocks': [
+                                        'minecraft:grass_block', 'minecraft:dirt', 'minecraft:coarse_dirt',
+                                        'minecraft:podzol', 'minecraft:snow_block', 'dinoworld:prehistoric_mud',
+                                    ],
+                                },
+                            ],
+                        },
+                    }
+                ],
+            },
+        },
+    }
+    write(DATA/'worldgen/configured_feature/wild_dino_nest_patch.json', nest_feat)
+    write(DATA/'worldgen/placed_feature/wild_dino_nest_patch.json', {
+        'feature': rid('wild_dino_nest_patch'),
+        'placement': [
+            {'type': 'minecraft:rarity_filter', 'chance': 8},
+            {'type': 'minecraft:in_square'},
+            {'type': 'minecraft:heightmap', 'heightmap': 'WORLD_SURFACE_WG'},
+            {'type': 'minecraft:biome'},
+        ],
+    })
+    write(DATA/'neoforge/biome_modifier/wild_dino_nest_refuge.json', {
+        'type': 'neoforge:add_features',
+        'biomes': ['minecraft:mushroom_fields', 'minecraft:bamboo_jungle', 'minecraft:sparse_jungle', 'minecraft:old_growth_pine_taiga', 'minecraft:old_growth_spruce_taiga'],
+        'features': rid('wild_dino_nest_patch'),
+        'step': 'vegetal_decoration',
+    })
     for era,biomes in BIOMES.items():
         coldEra=era=='ice_age_era';params=[]
         for i,(name,base) in enumerate(biomes.items()):
@@ -64,6 +118,8 @@ def generate():
             sea='sea' in name;river='river' in name
             veg=[f for f in b['features'][9] if not any(tok in f for tok in VANILLA_VEG_STRIP)]
             veg.extend(rid(feat) for feat in sorted(ERA_FLORA[name]))
+            if not sea and not river:
+                veg.append(rid('wild_dino_nest_patch'))
             b['features'][9]=veg
             b['features'][6].append(rid('ice_age_fossil_ore' if coldEra else 'mesozoic_fossil_ore'))
             write(DATA/f'worldgen/biome/{name}.json',b)

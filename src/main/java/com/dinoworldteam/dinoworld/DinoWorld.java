@@ -14,6 +14,9 @@ public final class DinoWorld {
     public DinoWorld(IEventBus bus) {
         DinoRegistry.register(bus);
         com.dinoworldteam.dinoworld.gameplay.Expansion.register(bus);
+        com.dinoworldteam.dinoworld.gameplay.ExplorationSites.register(bus);
+        com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.register(bus);
+        com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.register(bus);
         DinosaurSounds.register(bus);
         bus.addListener(SpeciesData::gather);
         bus.addListener(com.dinoworldteam.dinoworld.gameplay.GunNetwork::register);

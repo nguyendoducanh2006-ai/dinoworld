@@ -1,7 +1,34 @@
 {
   "variants": {
-    "": {
+    "facing=north,half=lower": {
       "model": "dinoworld:block/mesozoic_gate"
+    },
+    "facing=east,half=lower": {
+      "model": "dinoworld:block/mesozoic_gate",
+      "y": 90
+    },
+    "facing=south,half=lower": {
+      "model": "dinoworld:block/mesozoic_gate",
+      "y": 180
+    },
+    "facing=west,half=lower": {
+      "model": "dinoworld:block/mesozoic_gate",
+      "y": 270
+    },
+    "facing=north,half=upper": {
+      "model": "dinoworld:block/mesozoic_gate_upper"
+    },
+    "facing=east,half=upper": {
+      "model": "dinoworld:block/mesozoic_gate_upper",
+      "y": 90
+    },
+    "facing=south,half=upper": {
+      "model": "dinoworld:block/mesozoic_gate_upper",
+      "y": 180
+    },
+    "facing=west,half=upper": {
+      "model": "dinoworld:block/mesozoic_gate_upper",
+      "y": 270
     }
   }
 }

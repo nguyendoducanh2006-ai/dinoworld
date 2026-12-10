@@ -149,7 +149,7 @@ public class SpeciesGameTests {
             test.assertTrue(itemCount>=6 && itemCount<=9,
                     "Expected 6..9 ingredients in "+path+", got "+itemCount);
         }
-        test.assertTrue(harderRecipes==39,"Expected 39 harder crafting recipes, got "+harderRecipes);
+        test.assertTrue(harderRecipes==54,"Expected 54 harder crafting recipes, got "+harderRecipes);
         test.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("dinosaur_bone"))
                 && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("ice_age_bone")),
                 "dinosaur_bone and ice_age_bone must be removed");
@@ -684,5 +684,191 @@ public class SpeciesGameTests {
             }
             world.removeBlock(dPos, false);
         }
+    }
+
+    @GameTest(template="empty")
+    public static void verifyExplorationSystems(GameTestHelper test) {
+        var world = test.getLevel();
+        var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
+        var player = test.makeMockServerPlayerInLevel();
+        player.setPos(test.absolutePos(new BlockPos(2, 2, 2)).getCenter());
+        var survivalPlayer = test.makeMockPlayer(GameType.SURVIVAL);
+        survivalPlayer.setPos(test.absolutePos(new BlockPos(2, 2, 2)).getCenter());
+
+        // 0) Verify all 6 exploration blocks and 13 exploration items are registered
+        for (String id : java.util.List.of(
+                "wild_dino_nest", "ancient_trap_plate", "tyrant_skull_trophy", "mammoth_tusk_trophy",
+                "fossil_display_pedestal", "paleontologist_desk",
+                "paleo_binoculars", "dino_cryo_pod", "dino_tracker_collar", "archaeology_brush", "fossil_pickaxe",
+                "dino_hide_helmet", "dino_hide_chestplate", "dino_hide_leggings", "dino_hide_boots",
+                "mammoth_fur_helmet", "mammoth_fur_chestplate", "mammoth_fur_leggings", "mammoth_fur_boots")) {
+            test.assertTrue(com.dinoworldteam.dinoworld.gameplay.Expansion.item(id) != net.minecraft.world.item.Items.AIR,
+                    "Missing exploration registration: " + id);
+        }
+
+        // 1) Wild Dino Nest harvest + nearby adult aggro
+        var nestPos = test.absolutePos(new BlockPos(4, 2, 2));
+        var nestBlk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("wild_dino_nest"));
+        world.setBlockAndUpdate(nestPos, nestBlk.defaultBlockState());
+        var wildAdult = byId.get("t_rex").type().get().create(world);
+        test.assertTrue(wildAdult != null, "Expected adult t_rex");
+        wildAdult.setPos(nestPos.getX() + 3.5, nestPos.getY(), nestPos.getZ() + 0.5);
+        world.addFreshEntity(wildAdult);
+        world.getBlockState(nestPos).useWithoutItem(world, survivalPlayer, new BlockHitResult(Vec3.atCenterOf(nestPos), Direction.UP, nestPos, false));
+        test.assertTrue(world.getBlockState(nestPos).getValue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.HARVESTED),
+                "Wild dino nest must mark HARVESTED=true after harvest");
+        test.assertTrue(wildAdult.getTarget() == survivalPlayer, "Harvesting wild nest must aggro nearby wild adult dinosaur");
+        wildAdult.discard();
+        world.removeBlock(nestPos, false);
+
+        // 2) Ancient Trap Plate trigger
+        var trapPos = test.absolutePos(new BlockPos(5, 2, 2));
+        float hpBefore = survivalPlayer.getHealth();
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.triggerAncientTrap(world, trapPos, survivalPlayer),
+                "Ancient trap plate must trigger on survival player");
+        test.assertTrue(survivalPlayer.getHealth() < hpBefore
+                        && survivalPlayer.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)
+                        && survivalPlayer.hasEffect(net.minecraft.world.effect.MobEffects.POISON),
+                "Ancient trap plate must deal damage and inflict Slowness + Poison");
+
+        // 3) Boss Trophy drops, Trophy Aura + Incubator Bonus, Pedestal & Paleontologist Barter
+        var tyrantBoss = com.dinoworldteam.dinoworld.gameplay.TimeTravel.TYRANT.get().create(world);
+        var mammothBoss = com.dinoworldteam.dinoworld.gameplay.TimeTravel.ALPHA.get().create(world);
+        test.assertTrue(tyrantBoss != null && mammothBoss != null, "Expected EraBoss instances");
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.bossTrophyDrop(tyrantBoss)
+                        .is(com.dinoworldteam.dinoworld.gameplay.Expansion.item("tyrant_skull_trophy")),
+                "Tyrant boss must drop tyrant_skull_trophy");
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.bossTrophyDrop(mammothBoss)
+                        .is(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mammoth_tusk_trophy")),
+                "Alpha Mammoth boss must drop mammoth_tusk_trophy");
+        tyrantBoss.discard();
+        mammothBoss.discard();
+
+        var trophyPos = test.absolutePos(new BlockPos(2, 2, 5));
+        var incPos = test.absolutePos(new BlockPos(4, 2, 5));
+        world.setBlockAndUpdate(trophyPos, net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .get(com.dinoworldteam.dinoworld.DinoWorld.id("tyrant_skull_trophy")).defaultBlockState());
+        world.setBlockAndUpdate(incPos, net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .get(com.dinoworldteam.dinoworld.DinoWorld.id("egg_incubator")).defaultBlockState());
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.hasTrophyAura(world, incPos)
+                        && com.dinoworldteam.dinoworld.gameplay.ExplorationSites.incubatorBonusTemp(world, incPos) == 6
+                        && com.dinoworldteam.dinoworld.gameplay.ExplorationSites.incubatorFailMultiplier(world, incPos) == 0.5,
+                "Trophy aura must warm incubator and halve failure risk");
+
+        var tamedPet = byId.get("triceratops").type().get().create(world);
+        test.assertTrue(tamedPet != null, "Expected triceratops");
+        tamedPet.bond(player);
+        tamedPet.setHealth(Math.max(1.0f, tamedPet.getMaxHealth() - 5.0f));
+        tamedPet.setPos(trophyPos.getX() + 2.0, trophyPos.getY(), trophyPos.getZ() + 0.5);
+        world.addFreshEntity(tamedPet);
+        float petHpBefore = tamedPet.getHealth();
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.applyTrophyAuraTick(world, trophyPos, 16) >= 1
+                        && tamedPet.getHealth() > petHpBefore,
+                "Trophy aura tick must heal nearby tamed dinosaurs");
+        world.removeBlock(incPos, false);
+        world.removeBlock(trophyPos, false);
+
+        var pedPos = test.absolutePos(new BlockPos(3, 2, 5));
+        world.setBlockAndUpdate(pedPos, net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .get(com.dinoworldteam.dinoworld.DinoWorld.id("fossil_display_pedestal")).defaultBlockState());
+        player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil")));
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.placeOrTakePedestal(world, pedPos, player, InteractionHand.MAIN_HAND),
+                "Pedestal must accept fossil display specimen");
+        test.assertTrue(world.getBlockState(pedPos).getValue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.SPECIMEN) > 0
+                        && com.dinoworldteam.dinoworld.gameplay.ExplorationSites.getPedestalItem(world, pedPos)
+                        .is(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil")),
+                "Pedestal must store and show specimen state");
+        player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationSites.placeOrTakePedestal(world, pedPos, player, InteractionHand.MAIN_HAND),
+                "Pedestal must return displayed specimen on empty-hand click");
+        world.removeBlock(pedPos, false);
+
+        var barterReward = com.dinoworldteam.dinoworld.gameplay.ExplorationSites.barterFossils(
+                player, new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil"), 8));
+        test.assertTrue(barterReward.is(com.dinoworldteam.dinoworld.gameplay.Expansion.item("dino_cryo_pod")),
+                "Paleontologist barter for 8 fossils must yield dino_cryo_pod");
+
+        // 4) Rare Wild Variants (Alpha / Albino) + Paleo Binoculars Milestones
+        var variantDino = byId.get("velociraptor").type().get().create(world);
+        test.assertTrue(variantDino != null, "Expected velociraptor");
+        double baseHp = variantDino.getMaxHealth();
+        com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.assignVariant(variantDino, "alpha");
+        test.assertTrue("alpha".equals(com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.getVariant(variantDino))
+                        && variantDino.getMaxHealth() > baseHp,
+                "Alpha variant must boost max health");
+        com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.assignVariant(variantDino, "albino");
+        test.assertTrue("albino".equals(com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.getVariant(variantDino)),
+                "Albino variant assignment must persist");
+        variantDino.discard();
+
+        player.getInventory().clearContent();
+        for (String spId : java.util.List.of("dodo", "stegosaurus", "parasauralophus", "ankylosaurus", "pteranodon")) {
+            var e = byId.get(spId);
+            if (e == null) continue;
+            var target = e.type().get().create(world);
+            test.assertTrue(target != null, "Expected scan species " + spId);
+            var res = com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.scanTarget(player, target);
+            test.assertTrue(res.hit() && res.newlyDiscovered(), "Scan must record " + spId);
+            target.discard();
+        }
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.discoveredCount(player) == 5,
+                "Expected 5 discovered species after scanning 5");
+        test.assertTrue(player.getInventory().contains(new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("apex_tranq_dart"))),
+                "5-species discovery milestone must award apex_tranq_dart");
+
+        // 5) Cryo-Pod, Tracker Collar, Archaeology Brush, Blizzard Armor & Micro-Meteor Hazard
+        var podStack = new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("dino_cryo_pod"));
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.captureEntity(podStack, player, tamedPet)
+                        && com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.hasStoredEntity(podStack),
+                "Cryo-Pod must capture tamed dinosaur");
+        var releasePos = test.absolutePos(new BlockPos(4, 2, 4));
+        var released = com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.releaseEntity(podStack, world, releasePos);
+        test.assertTrue(released != null
+                        && !com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.hasStoredEntity(podStack),
+                "Cryo-Pod must release stored dinosaur and clear pod");
+
+        var collarStack = new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("dino_tracker_collar"));
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.tagTrackedDino(collarStack, player, released)
+                        && com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.isTrackedDino(released),
+                "Tracker collar must mark tamed dinosaur");
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.locateTrackedDinos(world, player).contains(released),
+                "locateTrackedDinos must find tagged pet");
+        released.discard();
+
+        var sandPos = test.absolutePos(new BlockPos(5, 2, 5));
+        world.setBlockAndUpdate(sandPos, net.minecraft.world.level.block.Blocks.SAND.defaultBlockState());
+        com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.forceBonusDropForTest = true;
+        try {
+            var brushed = com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.brushBlock(
+                    new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("archaeology_brush")),
+                    world, player, sandPos);
+            test.assertTrue(!brushed.isEmpty(), "Archaeology brush must recover fossil drop from sand");
+        } finally {
+            com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.forceBonusDropForTest = false;
+            world.removeBlock(sandPos, false);
+        }
+
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,
+                new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mammoth_fur_helmet")));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,
+                new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mammoth_fur_chestplate")));
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.countMammothFurPieces(player) == 2
+                        && com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.isProtectedFromBlizzard(player),
+                "2+ Mammoth Fur armor pieces must protect from Ice Age blizzard");
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,
+                new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("dino_hide_leggings")));
+        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,
+                new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("dino_hide_boots")));
+        test.assertTrue(com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.countDinoHidePieces(player) == 2,
+                "Expected 2 Dino-Hide armor pieces equipped");
+
+        var meteorNear = test.absolutePos(new BlockPos(6, 2, 6));
+        var impactPos = com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.triggerDinosaurEraHazard(world, player, meteorNear);
+        test.assertTrue(impactPos != null && world.getBlockState(impactPos).is(
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("meteorite_rock"))),
+                "Dinosaur Era micro-meteor hazard must deposit meteorite_rock");
+        if (impactPos != null) world.removeBlock(impactPos, false);
+
+        test.succeed();
     }
 }

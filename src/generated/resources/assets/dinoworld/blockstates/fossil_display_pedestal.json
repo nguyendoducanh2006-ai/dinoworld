@@ -1,0 +1,109 @@
+{
+  "variants": {
+    "facing=north,specimen=0": {
+      "model": "dinoworld:block/fossil_display_pedestal"
+    },
+    "facing=east,specimen=0": {
+      "model": "dinoworld:block/fossil_display_pedestal",
+      "y": 90
+    },
+    "facing=south,specimen=0": {
+      "model": "dinoworld:block/fossil_display_pedestal",
+      "y": 180
+    },
+    "facing=west,specimen=0": {
+      "model": "dinoworld:block/fossil_display_pedestal",
+      "y": 270
+    },
+    "facing=north,specimen=1": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_1"
+    },
+    "facing=east,specimen=1": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_1",
+      "y": 90
+    },
+    "facing=south,specimen=1": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_1",
+      "y": 180
+    },
+    "facing=west,specimen=1": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_1",
+      "y": 270
+    },
+    "facing=north,specimen=2": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_2"
+    },
+    "facing=east,specimen=2": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_2",
+      "y": 90
+    },
+    "facing=south,specimen=2": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_2",
+      "y": 180
+    },
+    "facing=west,specimen=2": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_2",
+      "y": 270
+    },
+    "facing=north,specimen=3": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_3"
+    },
+    "facing=east,specimen=3": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_3",
+      "y": 90
+    },
+    "facing=south,specimen=3": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_3",
+      "y": 180
+    },
+    "facing=west,specimen=3": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_3",
+      "y": 270
+    },
+    "facing=north,specimen=4": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_4"
+    },
+    "facing=east,specimen=4": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_4",
+      "y": 90
+    },
+    "facing=south,specimen=4": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_4",
+      "y": 180
+    },
+    "facing=west,specimen=4": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_4",
+      "y": 270
+    },
+    "facing=north,specimen=5": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_5"
+    },
+    "facing=east,specimen=5": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_5",
+      "y": 90
+    },
+    "facing=south,specimen=5": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_5",
+      "y": 180
+    },
+    "facing=west,specimen=5": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_5",
+      "y": 270
+    },
+    "facing=north,specimen=6": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_6"
+    },
+    "facing=east,specimen=6": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_6",
+      "y": 90
+    },
+    "facing=south,specimen=6": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_6",
+      "y": 180
+    },
+    "facing=west,specimen=6": {
+      "model": "dinoworld:block/fossil_display_pedestal_specimen_6",
+      "y": 270
+    }
+  }
+}

@@ -94,7 +94,8 @@
       "dinoworld:osmunda_patch_era",
       "dinoworld:pecopteris_patch_era",
       "dinoworld:sigillaria_giant_tree_era",
-      "dinoworld:tempskya_patch_era"
+      "dinoworld:tempskya_patch_era",
+      "dinoworld:wild_dino_nest_patch"
     ],
     [
       "minecraft:freeze_top_layer"

@@ -19,7 +19,7 @@ def shaped(name,pattern,key,amount=1):
     write(DATA/f'recipe/{name}.json',{'type':'minecraft:crafting_shaped','pattern':pattern,'key':{k:{'item':rid(v)} for k,v in key.items()},'result':{'id':rid(name),'count':amount}})
 def loot(entries,rolls=1,kind='block'):
     return {'type':'minecraft:'+kind,'pools':[{'rolls':rolls,'entries':[{'type':'minecraft:item','name':rid(i),'weight':w} for i,w in entries]}]}
-CUSTOM_ITEM_ICONS={'guidebook','ancient_explorer_map','ancient_map_fragment','boss_locator_map','mutagen_dna','field_scanner_book','basic_tranq_rifle','apex_tranq_rifle','tranq_dart','apex_tranq_dart','basic_taming_treat','amber_taming_treat','glacial_taming_treat','apex_taming_treat','growth_serum','stunt_elixir','dino_saddle','mesozoic_portal_key','ice_age_portal_key','mesozoic_fossil','ice_age_fossil','prehistoric_plant_fossil','frozen_meat','mesozoic_relic','glacial_relic','carnivore_ration','herbivore_ration','fish_ration','insect_ration','ancient_inscribed_stone'}
+CUSTOM_ITEM_ICONS={'guidebook','ancient_explorer_map','ancient_map_fragment','boss_locator_map','mutagen_dna','field_scanner_book','basic_tranq_rifle','apex_tranq_rifle','tranq_dart','apex_tranq_dart','basic_taming_treat','amber_taming_treat','glacial_taming_treat','apex_taming_treat','growth_serum','stunt_elixir','dino_saddle','mesozoic_portal_key','ice_age_portal_key','mesozoic_fossil','ice_age_fossil','prehistoric_plant_fossil','frozen_meat','mesozoic_relic','glacial_relic','carnivore_ration','herbivore_ration','fish_ration','insect_ration','ancient_inscribed_stone','paleo_binoculars','dino_cryo_pod','dino_tracker_collar','archaeology_brush','fossil_pickaxe','dino_hide_helmet','dino_hide_chestplate','dino_hide_leggings','dino_hide_boots','mammoth_fur_helmet','mammoth_fur_chestplate','mammoth_fur_leggings','mammoth_fur_boots'}
 CUSTOM_BLOCK_TEX={'mesozoic_fossil_ore','deepslate_mesozoic_fossil_ore','ice_age_fossil_ore','deepslate_ice_age_fossil_ore','permafrost_ice_age_fossil_ore','electric_fence_post','electric_fence','reinforced_observation_glass','reinforced_glass_pane','containment_concrete','hazard_warning_block','lab_wall_panel','lab_floor_tile','lab_light_panel','steel_catwalk_grate','auto_sliding_door','modern_glass_door','containment_blast_door','quarantine_lab_door'}
 def common():
     langs={k:json.loads((ASSET/f'lang/{k}.json').read_bytes()) for k in ['en_us','vi_vn']}
@@ -45,7 +45,23 @@ def common():
       'boss_located':('Nearest Era Boss marked at X=%s, Z=%s.','Đã định vị Boss Kỷ nguyên gần nhất tại X=%s, Z=%s.'),
       'catalyst':('Requires 30–100 Purple Mutagen DNA to splice.','Cần 30–100 DNA Đột Biến Tím để lai tạo.'),
       'mutagen_short':('Splice requires %s Purple Mutagen DNA (only have %s).','Cần %s DNA Đột Biến Tím cho lần lai này (chỉ có %s).'),
-      'machine_failed':('Process failed! Sample lost during operation.','Quá trình thất bại! Mẫu vật đã bị hỏng.')}.items():
+      'machine_failed':('Process failed! Sample lost during operation.','Quá trình thất bại! Mẫu vật đã bị hỏng.'),
+      'trap_triggered':('Ancient dart trap triggered!','Đã kích hoạt bẫy phi tiêu cổ đại!'),
+      'pedestal_removed':('Retrieved %s from display pedestal.','Đã lấy %s khỏi bệ trưng bày.'),
+      'pedestal_invalid':('Hold a fossil, DNA sample, relic, or boss trophy to display.','Hãy cầm hóa thạch, DNA, di vật hoặc chiến tích Boss để trưng bày.'),
+      'pedestal_placed':('Displayed %s on the pedestal!','Đã đặt %s lên bệ trưng bày!'),
+      'desk_guide_header':('=== Paleontologist Field Barter ===','=== Trao đổi Bàn Nghiên Cứu ==='),
+      'desk_guide_t1':('Hold 4 fossils/stones -> Era Boss Locator Map / Apex Darts (x4)','Cầm 4 hóa thạch/đá cổ -> Bản đồ Boss / Phi tiêu tối thượng (x4)'),
+      'desk_guide_t2':('Hold 6 fossils/stones -> Purple Mutagen DNA (x6)','Cầm 6 hóa thạch/đá cổ -> DNA Đột Biến Tím (x6)'),
+      'desk_guide_t3':('Hold 8 fossils/stones -> Dino Cryo-Pod','Cầm 8 hóa thạch/đá cổ -> Hộp đông lạnh khủng long'),
+      'nest_empty':('This wild nest has already been harvested. Wait for eggs to regrow.','Ổ trứng này đã bị thu hoạch. Hãy chờ trứng mới.'),
+      'nest_alert':('Harvested egg! %s nearby adult dinosaur(s) are furious!','Đã lấy trứng! %s khủng long trưởng thành gần đó đang nổi giận!'),
+      'nest_harvested':('Recovered wild egg: %s','Đã thu hoạch trứng hoang: %s'),
+      'trophy_mammoth_aura':('Mammoth Tusk Trophy Aura active (%s-block radius): heals pets & boosts incubators!','Hào quang Ngà Ma Mút (bán kính %s block): hồi máu thú thuần & tăng tốc máy ấp!'),
+      'trophy_tyrant_aura':('Tyrant Skull Trophy Aura active (%s-block radius): heals pets & boosts incubators!','Hào quang Sọ Bạo Chúa (bán kính %s block): hồi máu thú thuần & tăng tốc máy ấp!'),
+      'desk_need_four':('Need at least 4 fossils or inscribed stones to trade.','Cần ít nhất 4 hóa thạch hoặc đá khắc cổ để trao đổi.'),
+      'desk_trade_unavailable':('Trade unavailable for this item.','Không thể trao đổi vật phẩm này.'),
+      'desk_traded':('Traded fossils for %s x%s!','Đã đổi hóa thạch lấy %s ×%s!')}.items():
         langs['en_us']['msg.dinoworld.'+key]=en;langs['vi_vn']['msg.dinoworld.'+key]=vi
     for key,(en,vi) in {
       'key.categories.dinoworld':('DinoWorld','DinoWorld'),
@@ -78,9 +94,24 @@ def common():
         'hybrid_splicing_chamber':(['DAD','BSB','TAT'],{'D':'minecraft:diamond','A':'minecraft:amethyst_block','B':'minecraft:iron_block','S':'dna_splicer','T':'minecraft:tinted_glass'}),
         'food_synthesizer':(['IHI','CSC','IRI'],{'I':'minecraft:iron_ingot','H':'minecraft:hopper','C':'minecraft:copper_ingot','S':'minecraft:smoker','R':'minecraft:redstone'}),
         'feeder':(['IHI','YBY','ICI'],{'I':'minecraft:iron_ingot','H':'minecraft:hopper','Y':'minecraft:hay_block','B':'minecraft:barrel','C':'minecraft:copper_ingot'}),
-        'ancient_explorer_map':(['FFF','FMF','FFF'],{'F':'ancient_map_fragment','M':'minecraft:map'})
+        'ancient_explorer_map':(['FFF','FMF','FFF'],{'F':'ancient_map_fragment','M':'minecraft:map'}),
+        'paleo_binoculars':(['GCG','E E','CGC'],{'G':'minecraft:gold_ingot','C':'minecraft:copper_ingot','E':'minecraft:emerald'}),
+        'dino_cryo_pod':(['IBI','GMG','IDI'],{'I':'minecraft:iron_ingot','B':'minecraft:blue_ice','G':'minecraft:glass','M':'mutagen_dna','D':'minecraft:diamond'}),
+        'dino_tracker_collar':(['LCL','RDR','LCL'],{'L':'minecraft:leather','C':'minecraft:copper_ingot','R':'minecraft:redstone','D':'minecraft:diamond'}),
+        'archaeology_brush':(['FFF','CGC',' S '],{'F':'minecraft:feather','C':'minecraft:copper_ingot','G':'minecraft:gold_ingot','S':'minecraft:stick'}),
+        'fossil_pickaxe':(['DFD',' S ','CSC'],{'D':'minecraft:diamond','F':'mesozoic_fossil','S':'minecraft:stick','C':'minecraft:copper_ingot'}),
+        'dino_hide_helmet':(['LLL','LRL','C C'],{'L':'minecraft:leather','R':'mesozoic_relic','C':'minecraft:copper_ingot'}),
+        'dino_hide_chestplate':(['L L','LRL','LLL'],{'L':'minecraft:leather','R':'mesozoic_relic'}),
+        'dino_hide_leggings':(['LLL','LRL','L L'],{'L':'minecraft:leather','R':'mesozoic_relic'}),
+        'dino_hide_boots':(['L L','LRL','C C'],{'L':'minecraft:leather','R':'mesozoic_relic','C':'minecraft:copper_ingot'}),
+        'mammoth_fur_helmet':(['WWW','WRW','I I'],{'W':'minecraft:brown_wool','R':'glacial_relic','I':'minecraft:iron_ingot'}),
+        'mammoth_fur_chestplate':(['W W','WRW','WWW'],{'W':'minecraft:brown_wool','R':'glacial_relic'}),
+        'mammoth_fur_leggings':(['WWW','WRW','W W'],{'W':'minecraft:brown_wool','R':'glacial_relic'}),
+        'mammoth_fur_boots':(['W W','WRW','L L'],{'W':'minecraft:brown_wool','R':'glacial_relic','L':'minecraft:leather'}),
+        'fossil_display_pedestal':(['GGG','RSR','SSS'],{'G':'minecraft:glass','R':'minecraft:red_wool','S':'minecraft:polished_andesite'}),
+        'paleontologist_desk':(['MBB','PPP','P P'],{'M':'minecraft:map','B':'minecraft:brush','P':'minecraft:oak_planks'})
     }.items():shaped(k,pattern,key)
-    write(OUT/'data/minecraft/tags/block/mineable/pickaxe.json',{'replace':False,'values':[rid(k) for k,v in CONFIG['blocks'].items() if v['kind'] in ('ore','machine','chamber','device','rock','fence_post','electric_fence','reinforced_glass','reinforced_pane','building','light','grate','auto_door','modern_door','blast_door','lab_door')]})
+    write(OUT/'data/minecraft/tags/block/mineable/pickaxe.json',{'replace':False,'values':[rid(k) for k,v in CONFIG['blocks'].items() if v['kind'] in ('ore','machine','chamber','device','rock','fence_post','electric_fence','reinforced_glass','reinforced_pane','building','light','grate','auto_door','modern_door','blast_door','lab_door','exploration_site')]})
 
 if __name__=='__main__':common()
 

@@ -518,6 +518,104 @@
       "formulaLabelVi": "Bàn chế tạo (3×3)"
     },
     {
+      "id": "build_wild_dino_nest",
+      "category": "building",
+      "enTitle": "Wild Dinosaur Nest",
+      "viTitle": "Ổ trứng khủng long hoang dã",
+      "items": [
+        "wild_dino_nest"
+      ],
+      "enBody": "Natural woven stick-and-leaf dinosaur nest found in Prehistoric Refuges, Era biomes, and sanctuary islands. Right-click to harvest a matching era natural egg — beware of nearby wild adult dinosaurs!",
+      "viBody": "Ổ trứng khủng long tự nhiên mọc tại vùng Bảo tồn, hai chiều Kỷ nguyên và đảo bảo tồn. Chuột phải để thu hoạch trứng tự nhiên — coi chừng khủng long trưởng thành nổi giận!",
+      "formulaInputs": [],
+      "formulaOutput": "",
+      "formulaLabelEn": "",
+      "formulaLabelVi": ""
+    },
+    {
+      "id": "build_ancient_trap_plate",
+      "category": "building",
+      "enTitle": "Ancient Trap Plate",
+      "viTitle": "Phiến đá bẫy cổ đại",
+      "items": [
+        "ancient_trap_plate"
+      ],
+      "enBody": "Recessed ancient rune pressure plate hidden in temple crypts & DNA vaults. Stepping on it triggers a dart burst (damage + Slowness II + Poison I).",
+      "viBody": "Phiến đá bẫy khắc cổ ngữ ẩn trong hầm đền & kho DNA. Giẫm lên sẽ kích hoạt bẫy phi tiêu (gây sát thương + Chậm II + Độc I).",
+      "formulaInputs": [],
+      "formulaOutput": "",
+      "formulaLabelEn": "",
+      "formulaLabelVi": ""
+    },
+    {
+      "id": "build_tyrant_skull_trophy",
+      "category": "building",
+      "enTitle": "Tyrant Skull Trophy",
+      "viTitle": "Chiến tích sọ T. rex Bạo Chúa",
+      "items": [
+        "tyrant_skull_trophy"
+      ],
+      "enBody": "Sculpted T. rex skull trophy dropped by the Tyrant T. rex Boss! Emits a 16-block aura that heals & calms tamed pets while granting nearby Egg Incubators +6°C warmth, +25% speed, and 50% reduced fail risk.",
+      "viBody": "Chiến tích sọ T. rex Bạo Chúa rơi khi hạ Boss! Tỏa hào quang bán kính 16 block giúp hồi máu thú thuần và tăng +6°C, +25% tốc độ, giảm 50% tỷ lệ hỏng cho Máy ấp trứng.",
+      "formulaInputs": [],
+      "formulaOutput": "",
+      "formulaLabelEn": "",
+      "formulaLabelVi": ""
+    },
+    {
+      "id": "build_mammoth_tusk_trophy",
+      "category": "building",
+      "enTitle": "Mammoth Tusk Trophy",
+      "viTitle": "Chiến tích cặp ngà Ma Mút",
+      "items": [
+        "mammoth_tusk_trophy"
+      ],
+      "enBody": "Twin ivory tusk trophy dropped by the Alpha Mammoth Boss! Emits a 16-block aura that heals & calms tamed pets while boosting nearby Egg Incubators.",
+      "viBody": "Chiến tích cặp ngà Ma Mút rơi khi hạ Boss! Tỏa hào quang bán kính 16 block giúp hồi máu thú thuần và tăng hiệu suất Máy ấp trứng lân cận.",
+      "formulaInputs": [],
+      "formulaOutput": "",
+      "formulaLabelEn": "",
+      "formulaLabelVi": ""
+    },
+    {
+      "id": "build_fossil_display_pedestal",
+      "category": "building",
+      "enTitle": "Fossil Display Pedestal",
+      "viTitle": "Bệ trưng bày hóa thạch",
+      "items": [
+        "fossil_display_pedestal"
+      ],
+      "enBody": "Ornate museum showcase pedestal! Right-click while holding any fossil, DNA sample, relic, or boss trophy to mount and display it on the velvet cushion.",
+      "viBody": "Bệ trưng bày bảo tàng! Chuột phải khi cầm hóa thạch, DNA, di vật hoặc chiến tích Boss để trưng bày lên mặt nhung.",
+      "formulaInputs": [
+        "minecraft:glass*3",
+        "minecraft:red_wool",
+        "minecraft:polished_andesite*5"
+      ],
+      "formulaOutput": "fossil_display_pedestal",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "build_paleontologist_desk",
+      "category": "building",
+      "enTitle": "Paleontologist Field Desk",
+      "viTitle": "Bàn nghiên cứu thực địa",
+      "items": [
+        "paleontologist_desk"
+      ],
+      "enBody": "Field research barter workstation found in Abandoned Research Stations & Excavation Ruins (or crafted). Right-click holding 4/6/8 fossils or inscribed stones to trade for Boss Locator Maps, Apex Darts, Mutagen DNA, or Cryo-Pods!",
+      "viBody": "Bàn nghiên cứu trao đổi thực địa tìm thấy tại Trạm nghiên cứu & Khu khai quật (hoặc tự chế). Cầm 4/6/8 hóa thạch hoặc đá khắc cổ chuột phải để đổi Bản đồ Boss, Phi tiêu tối thượng, DNA Tím hoặc Hộp đông lạnh!",
+      "formulaInputs": [
+        "minecraft:map",
+        "minecraft:brush*2",
+        "minecraft:oak_planks*5"
+      ],
+      "formulaOutput": "paleontologist_desk",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
       "id": "fossil_mesozoic_fossil_ore",
       "category": "fossils",
       "enTitle": "Mesozoic Fossil Ore",
@@ -1073,6 +1171,150 @@
       "formulaOutput": "",
       "formulaLabelEn": "",
       "formulaLabelVi": ""
+    },
+    {
+      "id": "gear_paleo_binoculars",
+      "category": "gear",
+      "enTitle": "Paleo Binoculars",
+      "viTitle": "Ống nhòm khảo sát cổ sinh",
+      "items": [
+        "paleo_binoculars"
+      ],
+      "enBody": "48-block long-range optical wildlife scanner! Right-click any dinosaur or Era Boss from afar to inspect stats, variant (Normal / Alpha / Albino / Melanistic), and unlock species in your Field Discovery Log — earning milestone rewards at 5, 15, 35, and 70 species!",
+      "viBody": "Ống nhòm khảo sát tầm xa 48 block! Chuột phải sinh vật hoặc Boss từ xa để xem chỉ số, biến thể hiếm (Thường / Alpha / Bạch tạng / Hắc hóa) và ghi nhận loài mới — nhận thưởng cột mốc tại 5, 15, 35 và 70 loài!",
+      "formulaInputs": [
+        "minecraft:gold_ingot*4",
+        "minecraft:copper_ingot*2",
+        "minecraft:emerald*2"
+      ],
+      "formulaOutput": "paleo_binoculars",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_dino_cryo_pod",
+      "category": "gear",
+      "enTitle": "Dino Cryo-Pod",
+      "viTitle": "Hộp đông lạnh khủng long",
+      "items": [
+        "dino_cryo_pod"
+      ],
+      "enBody": "Portable cryogenic containment capsule! Right-click your own tamed dinosaur to store it safely (preserving health, growth, saddle, and variant), then right-click any block in any dimension to release it.",
+      "viBody": "Hộp đông lạnh di động! Chuột phải lên khủng long đã thuần của bạn để thu gọn an toàn (giữ nguyên máu, kích thước, yên & biến thể), rồi chuột phải xuống đất ở bất kỳ chiều không gian nào để thả ra.",
+      "formulaInputs": [
+        "minecraft:iron_ingot*4",
+        "minecraft:blue_ice",
+        "minecraft:glass*2",
+        "mutagen_dna",
+        "minecraft:diamond"
+      ],
+      "formulaOutput": "dino_cryo_pod",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_dino_tracker_collar",
+      "category": "gear",
+      "enTitle": "Dino Tracker Collar",
+      "viTitle": "Vòng cổ định vị",
+      "items": [
+        "dino_tracker_collar"
+      ],
+      "enBody": "Beacon collar for tamed companions! Right-click your tamed dinosaur to attach a tracker tag, then right-click in the air anytime to ping exact (X, Y, Z) coordinates, distance, and 6s Glowing outline on all tracked pets.",
+      "viBody": "Vòng cổ định vị thú cưng! Chuột phải lên khủng long đã thuần để gắn chip, sau đó chuột phải lên không trung bất kỳ lúc nào để quét tọa độ (X, Y, Z), khoảng cách và làm phát sáng thú cưng.",
+      "formulaInputs": [
+        "minecraft:leather*4",
+        "minecraft:copper_ingot*2",
+        "minecraft:redstone*2",
+        "minecraft:diamond"
+      ],
+      "formulaOutput": "dino_tracker_collar",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_archaeology_brush",
+      "category": "gear",
+      "enTitle": "Archaeology Brush",
+      "viTitle": "Chổi khảo cổ chuyên dụng",
+      "items": [
+        "archaeology_brush"
+      ],
+      "enBody": "Precision camel-hair excavation brush. Mine fossil ores for bonus relics/DNA, or right-click sand, gravel, mud, and clay in ancient ruins to brush up hidden fossils and fragments!",
+      "viBody": "Chổi khảo cổ đầu lông mềm. Đào quặng hóa thạch tăng tỷ lệ rơi thêm mẫu vật, hoặc chuột phải lên cát, sỏi, bùn trong di tích để quét tìm hóa thạch ẩn!",
+      "formulaInputs": [
+        "minecraft:feather*3",
+        "minecraft:copper_ingot*2",
+        "minecraft:gold_ingot",
+        "minecraft:stick"
+      ],
+      "formulaOutput": "archaeology_brush",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_fossil_pickaxe",
+      "category": "gear",
+      "enTitle": "Fossil Extraction Pickaxe",
+      "viTitle": "Cuốc khai quật hóa thạch",
+      "items": [
+        "fossil_pickaxe"
+      ],
+      "enBody": "Reinforced diamond-and-brass geological pickaxe engineered for mining Mesozoic & Ice Age fossil ores with a bonus fossil/amber/DNA drop chance.",
+      "viBody": "Cuốc địa chất mũi kim cương viền đồng chuyên khai thác quặng hóa thạch Kỷ Khủng Long & Kỷ Băng Hà với tỷ lệ rơi thêm hóa thạch/DNA.",
+      "formulaInputs": [
+        "minecraft:diamond*2",
+        "mesozoic_fossil",
+        "minecraft:stick*2",
+        "minecraft:copper_ingot*2"
+      ],
+      "formulaOutput": "fossil_pickaxe",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_dino_hide_armor",
+      "category": "gear",
+      "enTitle": "Dino-Hide Expedition Armor",
+      "viTitle": "Bộ giáp da khủng long",
+      "items": [
+        "dino_hide_helmet",
+        "dino_hide_chestplate",
+        "dino_hide_leggings",
+        "dino_hide_boots"
+      ],
+      "enBody": "Rugged emerald scaly expedition armor crafted from Leather, Copper & Mesozoic Relics.\nWearing 2+ pieces cushions fall damage by 50%, adds knockback resistance, and grants a swiftness pulse in prehistoric terrain!",
+      "viBody": "Bộ giáp thám hiểm vảy da khủng long chế từ Da, Đồng và Di vật hổ phách.\nMặc từ 2 món trở lên giúp giảm 50% sát thương rơi, kháng đẩy lùi và tăng tốc độ di chuyển!",
+      "formulaInputs": [
+        "minecraft:leather*6",
+        "mesozoic_relic",
+        "minecraft:copper_ingot*2"
+      ],
+      "formulaOutput": "dino_hide_chestplate",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_mammoth_fur_armor",
+      "category": "gear",
+      "enTitle": "Mammoth Fur Winter Armor",
+      "viTitle": "Bộ giáp lông Ma Mút",
+      "items": [
+        "mammoth_fur_helmet",
+        "mammoth_fur_chestplate",
+        "mammoth_fur_leggings",
+        "mammoth_fur_boots"
+      ],
+      "enBody": "Heavy insulated woolly mammoth fur expedition armor crafted from Brown Wool & Glacial Relics.\nWearing 2+ pieces grants full immunity to Ice Age Era extreme blizzards and powder snow freezing!",
+      "viBody": "Bộ giáp lông Ma Mút giữ ấm cực tốt chế từ Len nâu và Di vật băng cổ.\nMặc từ 2 món trở lên giúp miễn nhiễm hoàn toàn bão tuyết cực hạn ở Kỷ Băng Hà và đóng băng tuyết bột!",
+      "formulaInputs": [
+        "minecraft:brown_wool*6",
+        "glacial_relic",
+        "minecraft:iron_ingot*2"
+      ],
+      "formulaOutput": "mammoth_fur_chestplate",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
     },
     {
       "id": "flora_tree_lepidodendron",

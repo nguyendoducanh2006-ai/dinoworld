@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dinoworld:fossil_display_pedestal",
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}

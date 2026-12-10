@@ -47,6 +47,8 @@ public final class Expansion {
     private static Item makeItem(String name,Definition def){
         if(def.kind.equals("guide"))return new GuidebookItem();
         if(name.equals("field_scanner_book"))return new FieldScannerItem();
+        if(name.equals("paleo_binoculars"))return WildVariantsAndScanner.makeScannerItem();
+        if(ExplorationGearAndHazards.handlesItem(name))return ExplorationGearAndHazards.makeItem(name);
         if(name.equals("dino_saddle"))return new Item(new Item.Properties().stacksTo(1));
         if(def.kind.equals("tranq"))return new TranqItem(name.startsWith("apex"));
         return def.kind.equals("map")?new ExpeditionMap():new Item(new Item.Properties());
@@ -61,6 +63,7 @@ public final class Expansion {
         return switch(def.kind){
             case "log","leaves","planks","sapling","plant","aquatic_plant","rock"->Paleoflora.block(name,def.kind);
             case "fence_post","electric_fence","reinforced_glass","reinforced_pane","building","light","grate","auto_door","modern_door","blast_door","lab_door"->ModernArchitecture.block(name,def.kind);
+            case "exploration_site"->ExplorationSites.block(name,properties);
             case "device","gate","spike"->TimeTravel.block(name,properties);
             case "ore"->new Block(properties.requiresCorrectToolForDrops()){
                 @Override public void playerDestroy(net.minecraft.world.level.Level world,net.minecraft.world.entity.player.Player p,net.minecraft.core.BlockPos pos,net.minecraft.world.level.block.state.BlockState state,BlockEntity be,ItemStack tool){

@@ -80,7 +80,8 @@
       "minecraft:glow_lichen",
       "minecraft:brown_mushroom_normal",
       "minecraft:red_mushroom_normal",
-      "dinoworld:ancient_moss_patch_era"
+      "dinoworld:ancient_moss_patch_era",
+      "dinoworld:wild_dino_nest_patch"
     ],
     [
       "minecraft:freeze_top_layer"

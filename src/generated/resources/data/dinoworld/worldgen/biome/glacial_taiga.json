@@ -79,7 +79,8 @@
       "dinoworld:ancient_moss_patch_era",
       "dinoworld:metasequoia_sparse_tree_era",
       "dinoworld:podocarpus_sparse_tree_era",
-      "dinoworld:wollemia_sparse_tree_era"
+      "dinoworld:wollemia_sparse_tree_era",
+      "dinoworld:wild_dino_nest_patch"
     ],
     [
       "minecraft:freeze_top_layer"

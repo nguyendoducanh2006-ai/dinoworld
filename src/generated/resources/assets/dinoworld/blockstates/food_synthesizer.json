@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "dinoworld:block/food_synthesizer"
+    },
+    "facing=east": {
+      "model": "dinoworld:block/food_synthesizer",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dinoworld:block/food_synthesizer",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dinoworld:block/food_synthesizer",
+      "y": 270
     }
   }
 }

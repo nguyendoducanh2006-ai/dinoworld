@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "dinoworld:block/tyrant_skull_trophy"
+    },
+    "facing=east": {
+      "model": "dinoworld:block/tyrant_skull_trophy",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "dinoworld:block/tyrant_skull_trophy",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "dinoworld:block/tyrant_skull_trophy",
+      "y": 270
+    }
+  }
+}

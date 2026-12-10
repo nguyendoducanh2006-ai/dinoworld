@@ -1,6 +1,115 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/block",
+  "loader": "neoforge:composite",
   "textures": {
-    "all": "minecraft:block/amethyst_block"
-  }
+    "particle": "dinoworld:block/mesozoic_gate_vortex",
+    "vortex": "dinoworld:block/mesozoic_gate_vortex"
+  },
+  "children": {
+    "vortex": {
+      "parent": "minecraft:block/block",
+      "render_type": "minecraft:translucent",
+      "textures": {
+        "vortex": "dinoworld:block/mesozoic_gate_vortex"
+      },
+      "elements": [
+        {
+          "from": [
+            0.0,
+            0.0,
+            6.4
+          ],
+          "to": [
+            16.0,
+            16.0,
+            6.55
+          ],
+          "faces": {
+            "north": {
+              "texture": "#vortex",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                16.0
+              ]
+            }
+          },
+          "shade": false,
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        {
+          "from": [
+            0.0,
+            0.0,
+            7.7
+          ],
+          "to": [
+            16.0,
+            16.0,
+            8.3
+          ],
+          "faces": {
+            "north": {
+              "texture": "#vortex",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                16.0
+              ]
+            },
+            "south": {
+              "texture": "#vortex",
+              "uv": [
+                0.0,
+                0.0,
+                16.0,
+                16.0
+              ]
+            }
+          },
+          "shade": false,
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        },
+        {
+          "from": [
+            0.0,
+            0.0,
+            9.45
+          ],
+          "to": [
+            16.0,
+            16.0,
+            9.6
+          ],
+          "faces": {
+            "south": {
+              "texture": "#vortex",
+              "uv": [
+                16.0,
+                0.0,
+                0.0,
+                16.0
+              ]
+            }
+          },
+          "shade": false,
+          "neoforge_data": {
+            "block_light": 15,
+            "sky_light": 15
+          }
+        }
+      ]
+    }
+  },
+  "item_render_order": [
+    "vortex"
+  ]
 }

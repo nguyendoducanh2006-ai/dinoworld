@@ -9,6 +9,15 @@
           "name": "dinoworld:modern_glass_door",
           "weight": 1
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "dinoworld:modern_glass_door",
+          "properties": {
+            "half": "lower"
+          }
+        }
       ]
     }
   ]

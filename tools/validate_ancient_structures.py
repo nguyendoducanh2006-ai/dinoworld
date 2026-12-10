@@ -5,7 +5,7 @@ from ancient_architecture import PROFILES, build, AIR
 
 ROOT=Path(__file__).resolve().parents[1]
 PASS={AIR,"minecraft:vine","minecraft:moss_carpet","minecraft:snow","minecraft:stone_pressure_plate",
-      "minecraft:iron_door","minecraft:water","minecraft:lantern","minecraft:soul_lantern"}
+      "dinoworld:ancient_trap_plate","minecraft:iron_door","minecraft:water","minecraft:lantern","minecraft:soul_lantern"}
 def verify():
     assert {"mesozoic_arrival_shrine","glacial_arrival_shrine"}.issubset(PROFILES), "Both portal arrival shrines need authored templates"
     total=0

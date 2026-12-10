@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MBB",
+    "PPP",
+    "P P"
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:map"
+    },
+    "B": {
+      "item": "minecraft:brush"
+    },
+    "P": {
+      "item": "minecraft:oak_planks"
+    }
+  },
+  "result": {
+    "id": "dinoworld:paleontologist_desk",
+    "count": 1
+  }
+}

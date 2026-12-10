@@ -183,7 +183,7 @@ def build_research_station(r):
     r.put(16, 4, 38, "azalea_leaves", {"distance": "1", "persistent": "true", "waterlogged": "false"})
     r.put(16, 4, 41, "oak_leaves", {"distance": "1", "persistent": "true", "waterlogged": "false"})
 
-    # All 4 required DinoWorld lab machines on stone lab plinths in Wing A
+    # All 4 required DinoWorld lab machines on stone lab plinths in Wing A + Paleontologist Field Desk
     machines = [
         (20, 3, 16, "dinoworld:dna_analyzer"),
         (25, 3, 16, "dinoworld:archaeology_analyzer"),
@@ -194,6 +194,7 @@ def build_research_station(r):
         r.put(mx, my, mz - 1, "polished_andesite")
         r.put(mx, my, mz, mb, {"facing": "south"})
         r.lantern(mx, my + 1, mz - 1)
+    r.put(22, 3, 16, "dinoworld:paleontologist_desk", {"facing": "south"})
 
     # 4. ONE Tall Round Victorian Clock & Chimney Tower (at East wing end: center x=50, z=15)
     tcx, tcz = 50, 15
@@ -469,14 +470,16 @@ def build_fossil_excavation(r):
         stripe = "orange_wool" if (z // 2) % 2 == 0 else "white_wool"
         for y in range(12, 14):
             r.put(tx0, y, z, stripe)
-    # Tent interior camp gear + outside campfire
+    # Tent interior camp gear + outside campfire + paleontologist desk & wild nest
     r.put(8, 12, 7, "crafting_table")
     r.put(9, 12, 7, "bookshelf")
+    r.put(10, 12, 7, "dinoworld:paleontologist_desk", {"facing": "south"})
     r.put(11, 12, 7, "lectern", {"facing": "south", "has_book": "false", "powered": "false"})
     r.put(15, 12, 7, "barrel", {"facing": "up", "open": "false"})
     r.put(17, 12, 13, "lantern", {"hanging": "false", "waterlogged": "false"})
     r.put(22, 12, 11, "campfire", {"lit": "true", "signal_fire": "false", "waterlogged": "false", "facing": "north"})
     r.box(24, 12, 10, 25, 12, 11, "hay_block")
+    r.put(26, 12, 10, "dinoworld:wild_dino_nest", {"harvested": "false"})
 
     # 5. 2 Reachable Loot Chests (one in field tent on upper rim, one beside skull in deep pit)
     r.chest(13, 12, 7)
@@ -641,6 +644,9 @@ def build_amber_ziggurat(r):
     r.chest(19, 3, 20)    # West crypt
     r.chest(52, 3, 20)    # East crypt
     r.chest(cx - 4, 27, cz)  # Sunlit summit altar colonnade
+    r.put(cx - 3, 27, cz + 2, "dinoworld:ancient_trap_plate")
+    r.put(cx + 3, 27, cz - 2, "dinoworld:ancient_trap_plate")
+    r.put(22, 3, 22, "dinoworld:ancient_trap_plate")
 
 
 # ---------------------------------------------------------------------------
@@ -809,6 +815,8 @@ def build_aviary_biodome(r):
     r.chest(cx + 8, 3, cz + 15)   # Ground East alcove
     r.chest(cx - 13, 15, cz)      # Perch Ring 1 (y=15 on y=14 deck)
     r.chest(cx + 8, 24, cz)       # Perch Ring 2 (y=24 on y=23 deck)
+    r.put(cx - 14, 15, cz + 3, "dinoworld:wild_dino_nest", {"harvested": "false"})
+    r.put(cx - 8, 24, cz, "dinoworld:wild_dino_nest", {"harvested": "false"})
 
 
 # ---------------------------------------------------------------------------

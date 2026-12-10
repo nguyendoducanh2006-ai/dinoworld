@@ -85,7 +85,18 @@ def _save_template(name: str, cells: dict):
     }
     path = DATA / f"structure/{name}.nbt"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(gzip.compress(b"\x0a\x00\x00" + encode(obj), mtime=0))
+    payload = gzip.compress(b"\x0a\x00\x00" + encode(obj), mtime=0)
+    tmp = path.with_suffix(".nbt.tmp")
+    tmp.write_bytes(payload)
+    for attempt in range(5):
+        try:
+            tmp.replace(path)
+            break
+        except OSError:
+            if attempt == 4:
+                raise
+            import time
+            time.sleep(0.1)
     return obj
 
 

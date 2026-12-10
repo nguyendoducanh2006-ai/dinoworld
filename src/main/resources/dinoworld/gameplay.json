@@ -179,6 +179,84 @@
       "texture": "heart_of_the_sea",
       "en": "Ice Age portal core",
       "vi": "Lõi cổng Kỷ Băng Hà"
+    },
+    "paleo_binoculars": {
+      "kind": "scanner",
+      "texture": "spyglass",
+      "en": "Paleo Binoculars",
+      "vi": "Ống nhòm khảo sát cổ sinh"
+    },
+    "dino_cryo_pod": {
+      "kind": "exploration",
+      "texture": "amethyst_shard",
+      "en": "Dino Cryo-Pod",
+      "vi": "Hộp đông lạnh khủng long"
+    },
+    "dino_tracker_collar": {
+      "kind": "exploration",
+      "texture": "lead",
+      "en": "Dino Tracker Collar",
+      "vi": "Vòng cổ định vị"
+    },
+    "archaeology_brush": {
+      "kind": "exploration",
+      "texture": "brush",
+      "en": "Archaeology Brush",
+      "vi": "Chổi khảo cổ chuyên dụng"
+    },
+    "fossil_pickaxe": {
+      "kind": "exploration",
+      "texture": "diamond_pickaxe",
+      "en": "Fossil Extraction Pickaxe",
+      "vi": "Cuốc khai quật hóa thạch"
+    },
+    "dino_hide_helmet": {
+      "kind": "exploration",
+      "texture": "leather_helmet",
+      "en": "Dino-Hide Helmet",
+      "vi": "Mũ da khủng long"
+    },
+    "dino_hide_chestplate": {
+      "kind": "exploration",
+      "texture": "leather_chestplate",
+      "en": "Dino-Hide Chestplate",
+      "vi": "Áo giáp da khủng long"
+    },
+    "dino_hide_leggings": {
+      "kind": "exploration",
+      "texture": "leather_leggings",
+      "en": "Dino-Hide Leggings",
+      "vi": "Quần da khủng long"
+    },
+    "dino_hide_boots": {
+      "kind": "exploration",
+      "texture": "leather_boots",
+      "en": "Dino-Hide Boots",
+      "vi": "Giày da khủng long"
+    },
+    "mammoth_fur_helmet": {
+      "kind": "exploration",
+      "texture": "leather_helmet",
+      "en": "Mammoth Fur Hood",
+      "vi": "Mũ lông Ma Mút"
+    },
+    "mammoth_fur_chestplate": {
+      "kind": "exploration",
+      "texture": "leather_chestplate",
+      "en": "Mammoth Fur Parka",
+      "vi": "Áo choàng lông Ma Mút"
+    },
+    "mammoth_fur_leggings": {
+      "kind": "exploration",
+      "texture": "leather_leggings",
+      "en": "Mammoth Fur Leggings",
+      "vi": "Quần lông Ma Mút"
+    },
+    "mammoth_fur_boots": {
+      "kind": "exploration",
+      "texture": "leather_boots",
+      "en": "Mammoth Fur Boots",
+      "vi": "Ủng lông Ma Mút"
     }
   },
   "blocks": {
@@ -787,6 +865,42 @@
       "texture": "iron_door",
       "en": "Quarantine Lab Door",
       "vi": "Cửa phòng cách ly"
+    },
+    "wild_dino_nest": {
+      "kind": "exploration_site",
+      "texture": "hay_block_side",
+      "en": "Wild Dinosaur Nest",
+      "vi": "Ổ trứng khủng long hoang dã"
+    },
+    "ancient_trap_plate": {
+      "kind": "exploration_site",
+      "texture": "chiseled_stone_bricks",
+      "en": "Ancient Trap Plate",
+      "vi": "Phiến đá bẫy cổ đại"
+    },
+    "tyrant_skull_trophy": {
+      "kind": "exploration_site",
+      "texture": "bone_block_side",
+      "en": "Tyrant Skull Trophy",
+      "vi": "Chiến tích sọ T. rex Bạo Chúa"
+    },
+    "mammoth_tusk_trophy": {
+      "kind": "exploration_site",
+      "texture": "bone_block_side",
+      "en": "Mammoth Tusk Trophy",
+      "vi": "Chiến tích cặp ngà Ma Mút"
+    },
+    "fossil_display_pedestal": {
+      "kind": "exploration_site",
+      "texture": "polished_andesite",
+      "en": "Fossil Display Pedestal",
+      "vi": "Bệ trưng bày hóa thạch"
+    },
+    "paleontologist_desk": {
+      "kind": "exploration_site",
+      "texture": "oak_planks",
+      "en": "Paleontologist Field Desk",
+      "vi": "Bàn nghiên cứu thực địa"
     }
   },
   "incubationTicks": 2400,

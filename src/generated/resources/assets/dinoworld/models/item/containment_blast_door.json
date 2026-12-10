@@ -1,3 +1,6 @@
 {
-  "parent": "dinoworld:block/containment_blast_door"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dinoworld:item/containment_blast_door"
+  }
 }

@@ -143,7 +143,10 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
         if (level == null) return 30;
         int ambient = level.getBiome(getBlockPos()).value().coldEnoughToSnow(getBlockPos()) ? 24 : 29;
         if (level.getBlockState(getBlockPos().below()).is(Blocks.MAGMA_BLOCK)) ambient += 5;
-        if (machineId().equals("egg_incubator") && isHeater(getItem(1))) ambient += 6;
+        if (machineId().equals("egg_incubator")) {
+            if (isHeater(getItem(1))) ambient += 6;
+            ambient += ExplorationSites.incubatorBonusTemp(level, getBlockPos());
+        }
         return ambient + Math.min(9, progress / 80);
     }
 
@@ -468,7 +471,7 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
         int target = Expansion.CONFIG.incubationTicks();
         if (progress < target) {
             if (temperature() >= 30 || world.getGameTime() % 2 == 0) {
-                progress++;
+                progress = Math.min(target, progress + ExplorationSites.incubatorSpeedStep(world, getBlockPos(), world.getGameTime()));
                 setChanged();
             }
             lastStatus = temperature() < 30 ? 2 : 1;
@@ -483,7 +486,8 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
                     lastStatus = 3;
                     return;
                 }
-                double failChance = temperature() < 30 ? INCUBATOR_COLD_FAIL_CHANCE : INCUBATOR_FAIL_CHANCE;
+                double failChance = (temperature() < 30 ? INCUBATOR_COLD_FAIL_CHANCE : INCUBATOR_FAIL_CHANCE)
+                        * ExplorationSites.incubatorFailMultiplier(world, getBlockPos());
                 if (rollFailure(world, failChance)) {
                     slot = ItemStack.EMPTY;
                     progress = 0;
