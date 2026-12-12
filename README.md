@@ -6,56 +6,56 @@
 
 **Minecraft Java 1.21.1 · NeoForge 21.1.267 · GeckoLib 4.9.3 · Java 21**
 
-Từ một mẩu xương trong lòng đất, bạn có thể khôi phục DNA, ấp con non và xây khu bảo tồn của riêng mình. Khi đã sẵn sàng rời Overworld, hãy tìm Cỗ máy thời gian ở End City. Hai chuyến thám hiểm về quá khứ sẽ giúp bạn mở cánh cổng vẫn im lìm giữa Ancient City.
+DinoWorld lets you build a prehistoric wildlife reserve in Minecraft. Dig up fossils, extract DNA, and hatch your first animal. Once your reserve is running, look for a Time Machine in an End City. Two journeys into the past will give you what you need to open the portal at the heart of an Ancient City.
 
-| Sinh vật | Khám phá | Ngôn ngữ |
+| Wildlife | Exploration | Languages |
 | --- | --- | --- |
-| 109 loài tự nhiên và 18 loài lai | 3 chiều không gian, 28 mẫu công trình, 3 boss riêng | Tiếng Việt và tiếng Anh |
+| 109 naturally occurring species and 18 hybrids | 3 new dimensions, 28 structure templates, and 3 bosses | English and Vietnamese |
 
-[Chơi lần đầu](#chơi-bản-mở-rộng) · [Lai tạo](#lai-tạo) · [Du hành](#du-hành-thời-gian) · [Biên dịch](#biên-dịch-từ-mã-nguồn)
+[Installation](#installation) · [Getting started](#getting-started) · [Hybrid recipes](#hybrid-recipes) · [Time travel](#time-travel) · [Build from source](#build-from-source)
 
-| Kỷ Khủng Long | Kỷ Băng Hà | Vực Sâu Sculk |
+| Dinosaur Era | Ice Age | Sculk Abyss |
 | --- | --- | --- |
-| ![Điểm đến Kỷ Khủng Long](docs/verification/1.2/portals/0_dinosaur_era.png) | ![Điểm đến Kỷ Băng Hà](docs/verification/1.2/portals/2_ice_age_era.png) | ![Lối vào Vực Sâu Sculk](docs/verification/1.2/portals/4_deep_dark_realm.png) |
+| ![Arrival in the Dinosaur Era](docs/verification/1.2/portals/0_dinosaur_era.png) | ![Arrival in the Ice Age](docs/verification/1.2/portals/2_ice_age_era.png) | ![Entrance to the Sculk Abyss](docs/verification/1.2/portals/4_deep_dark_realm.png) |
 
-## Cài đặt
+## Installation
 
-1. Cài Minecraft **Java Edition 1.21.1** với **NeoForge 21.1.267** và chạy bằng Java 21.
-2. Dùng **GeckoLib 4.9.3** bản NeoForge cho Minecraft 1.21.1. Đặt JAR của GeckoLib và `1.2.jar` của DinoWorld vào thư mục `mods` của cùng hồ sơ chơi. Nếu bạn vừa tải mã nguồn từ GitHub, hãy [biên dịch JAR](#biên-dịch-từ-mã-nguồn) trước.
-3. Gỡ bản DinoWorld cũ khỏi thư mục `mods` để tránh nạp trùng. Mở game và tìm **DinoWorld 1.2** trong danh sách Mods. Khi chơi trên máy chủ, cài cùng phiên bản mod và thư viện ở cả hai phía.
-4. Nên tạo thế giới mới để tìm quặng và công trình gần nơi xuất hiện. Nếu tiếp tục thế giới cũ, hãy sao lưu trước và đi tới vùng chưa được tạo.
+1. Set up **Minecraft Java Edition 1.21.1** with **NeoForge 21.1.267** and **Java 21**.
+2. Place DinoWorld's `1.2.jar` and the **GeckoLib 4.9.3** JAR for NeoForge 1.21.1 in your profile's `mods` folder. If you downloaded the source code from GitHub, [build the JAR](#build-from-source) first.
+3. Remove any older DinoWorld JAR from that folder. Launch Minecraft and check the Mods menu for **DinoWorld 1.2**. For multiplayer, install matching versions of DinoWorld and GeckoLib on the server and every client.
+4. Start a new world to find ores and structures near spawn. If you prefer an existing world, back it up first and explore newly generated chunks.
 
-## Chơi bản mở rộng
+## Getting started
 
-**Ghép 1 sách và 1 xương** ở vị trí bất kỳ trên bàn chế tạo để nhận [sách hướng dẫn](src/generated/resources/data/dinoworld/recipe/guidebook.json). Cuốn này giúp tra cứu quy trình trong game. [Sách kiểm tra](src/generated/resources/data/dinoworld/recipe/field_scanner_book.json) là vật phẩm riêng dùng trên từng sinh vật.
+Craft the [DinoWorld Guidebook](src/generated/resources/data/dinoworld/recipe/guidebook.json) with **one book and one bone** anywhere in the crafting grid. Use it to look up recipes and procedures. The [Field Scanner Book](src/generated/resources/data/dinoworld/recipe/field_scanner_book.json) lets you examine individual animals.
 
-### Từ hóa thạch đến con non
+### Hatch your first animal
 
-1. Mang cuốc sắt hoặc tốt hơn đi khai quật. Tìm quặng hóa thạch Kỷ Khủng Long dưới lòng đất và quặng Kỷ Băng Hà ở vùng lạnh. Giữ lại đá khắc, hóa thạch thực vật và di vật của từng thời kỳ.
-2. Dùng **máy giải mã khảo cổ** với đá khắc để mở hồ sơ loài và có cơ hội nhận mảnh bản đồ. Hóa thạch thực vật có thể cho cây hoặc cây giống như dương xỉ, mộc tặc và cây tuế.
-3. Đưa hóa thạch, xương tiền sử hoặc thịt đông lạnh vào **máy phân tích DNA**. Nguồn mẫu quyết định nhóm loài có thể thu được. Hãy chuẩn bị nhiều mẫu vì quá trình chiết xuất có thể thất bại.
-4. Dùng DNA loài tự nhiên cùng trứng gà trong máy phân tích DNA để tạo phôi. Khi thao tác nhanh, cầm DNA ở tay chính và trứng ở tay phụ.
-5. Đưa trứng hoặc phôi vào **máy ấp**. Chừa khoảng trống phía trên cho con non. Theo dõi nhiệt kế và thanh tiến độ. Dưới 30 °C, trứng phát triển chậm hơn. Có thể đặt khối magma bên dưới để tăng nhiệt.
+1. **Collect samples.** Use an iron pickaxe or better to mine Mesozoic Fossil Ore underground. Look for Ice Age Fossil Ore in cold biomes. Keep any inscribed stones, plant fossils, and relics you find.
+2. **Study your finds.** Process inscribed stones in the Archaeology Analyzer to unlock species profiles and occasionally recover map fragments. Plant fossils can yield prehistoric plants or saplings, including ferns, horsetails, and cycads.
+3. **Extract DNA.** Place fossils, prehistoric bones, or frozen meat in the DNA Analyzer. The sample's era determines which species you can recover. Bring several samples because extraction can fail.
+4. **Create an embryo.** Combine DNA from a naturally occurring species with a chicken egg in the DNA Analyzer. For quick interaction, hold the DNA in your main hand and the egg in your offhand, then use the analyzer.
+5. **Incubate the egg or embryo.** Leave room above the Egg Incubator for the hatchling. Watch the temperature and progress bar. Incubation slows below 30 °C. Place a magma block underneath to warm the incubator.
 
-### Xây khu bảo tồn
+### Run a wildlife reserve
 
-Con non cần khoảng **30 ngày Minecraft** để trưởng thành theo tốc độ tự nhiên. Hãy tính cả kích thước khi trưởng thành lúc xây chuồng. Loài sống dưới nước cần bể đủ rộng, còn loài bay cần không gian phía trên.
+Young animals take about **30 Minecraft days** to reach adulthood naturally. Size each enclosure for the adult animal. Give aquatic species room to swim and flying species enough overhead space.
 
-- **Thức ăn.** Dùng hai nguyên liệu cùng nhóm trong máy sản xuất thức ăn. Máng ăn tự động có 6 ngăn và phục vụ trong bán kính 12 block. Chọn khẩu phần theo chế độ ăn của từng loài.
-- **Nước và sức khỏe.** Bố trí nguồn nước dễ tiếp cận. Đói hoặc khát có thể làm sinh vật hung dữ hơn và mất máu khi chỉ số về 0.
-- **Theo dõi.** Dùng sách kiểm tra để xem tuổi, giới tính, máu, độ no, độ khát, chủ sở hữu, hành vi và hồ sơ khảo cổ.
-- **Thuần hóa.** Loài nhỏ và ăn cỏ dùng vật phẩm cơ bản. Thú ăn thịt lớn cần được gây mê và dùng vật phẩm chứa di vật đúng thời kỳ. Loài lai cần cấp cao nhất, đồng thời duy trì cả độ no và nước từ 60 trở lên trong 10 giây, với chủ ở trong phạm vi 12 block.
+- **Food.** Combine two ingredients from the same food group in the Food Synthesizer. Stock the Feeder's six slots with rations suited to your animals' diets. Each Feeder serves animals within 12 blocks.
+- **Water and health.** Give animals easy access to water. Hunger and thirst can increase aggression. Animals lose health if either meter reaches zero.
+- **Monitoring.** Use the Field Scanner Book to check age, sex, health, hunger, thirst, ownership, behavior, and unlocked species profiles.
+- **Taming.** Small animals and herbivores accept basic taming items. Large carnivores require sedation and a taming item made with a relic from their era. Hybrids require the highest taming tier. Stay within 12 blocks and keep both hunger and thirst at 60 or higher for 10 seconds.
 
-## Lai tạo
+## Hybrid recipes
 
-Nâng cấp máy ghép DNA thành **buồng lai cao hai block**. Cả hai nửa mở cùng một kho. Nạp `mutagen_dna` và DNA của hai loài bố mẹ. Bể chứa tối đa 256 đơn vị, mỗi lượt dùng 30–100 đơn vị. Đưa phôi thu được vào máy ấp.
+Upgrade the DNA Splicer to a **Hybrid Splicing Chamber**. The chamber is two blocks tall, and either half opens the same inventory. Load both parents' DNA and `mutagen_dna`. The reservoir holds 256 units, and each attempt consumes 30–100 units. Move the resulting embryo to the Egg Incubator.
 
-18 loài lai không xuất hiện tự nhiên. Một số công thức cần DNA của thế hệ lai trước. Ví dụ, **Indoraptor** cần **Indominus rex** và **Velociraptor**.
+All 18 hybrids come from the lab. Some require DNA from an earlier hybrid. To create **Indoraptor**, for example, you need DNA from **Indominus rex** and **Velociraptor**.
 
 <details>
-<summary>Xem 18 cặp bố mẹ theo ID trong game</summary>
+<summary>Show all 18 parent combinations by species ID</summary>
 
-| Con lai | Bố mẹ thứ nhất | Bố mẹ thứ hai |
+| Hybrid | Parent A | Parent B |
 | --- | --- | --- |
 | `ankylodocus` | `ankylosaurus` | `diplodocus` |
 | `carnoraptor` | `carnotaurus` | `pyroraptor` |
@@ -78,81 +78,89 @@ Nâng cấp máy ghép DNA thành **buồng lai cao hai block**. Cả hai nửa 
 
 </details>
 
-## Du hành thời gian
+## Time travel
 
-Ghép **8 mảnh bản đồ cổ** quanh một bản đồ trống. Dùng bản đồ tại Overworld để tìm di tích hoặc tại The End để tìm End City. Tìm **Cỗ máy thời gian** trong rương kho báu End City, đặt máy ở nơi đủ chỗ cho khung cổng 4×5 và dùng lõi tương ứng.
+Surround an empty map with **eight Ancient Map Fragments** to craft an Ancient Explorer Map. Use it in the Overworld to locate ruins or in the End to find an End City. Search the treasure chests for a **Time Machine**. Leave room beside the machine for a 4×5 portal, then use the portal core for your destination.
 
-| Đích đến | Vật phẩm kích hoạt | Boss | Phần thưởng chính |
+| Destination | Activation item | Boss | Main reward |
 | --- | --- | --- | --- |
-| Kỷ Khủng Long | Lõi Kỷ Khủng Long | T-Rex Bạo Chúa · 400 HP | Tyrant Scarab |
-| Kỷ Băng Hà | Lõi Kỷ Băng Hà | Ma Mút Alpha · 400 HP | Mammoth Scarab |
-| Vực Sâu Sculk | Chìa khóa cổng Ancient City | Sculk Sovereign · 1.000 HP | Vảy Abyssal Scale |
+| Dinosaur Era | Mesozoic Portal Core | Tyrant T. rex · 400 HP | Tyrant Scarab |
+| Ice Age | Ice Age Portal Core | Alpha Mammoth · 400 HP | Mammoth Scarab |
+| Sculk Abyss | Sculk Convergence Key | Sculk Sovereign · 1,000 HP | Abyssal Scale |
 
-**Đường về.** Giữ một khoảng trống cao ít nhất 2 block trên nền chắc cạnh cổng gốc. Khi đến vùng chưa tải, hãy đứng trong cổng để chờ. Nếu toàn bộ khu vực bị lấp, game sẽ từ chối dịch chuyển. Khi đó cần mở lại lối ở phía bên kia, chẳng hạn nhờ một người chơi khác tại Overworld.
+**Before you leave**, keep at least two blocks of air above solid ground beside your original portal. On the return trip, stay inside the portal while the destination loads. If every landing spot is blocked, the portal will wait until someone clears space on the other side. In multiplayer, another player in the Overworld can help.
 
 <details>
-<summary>Tiết lộ nội dung cuối game · Cổng Ancient City và Lõi Vọng Âm</summary>
+<summary>Endgame spoilers — the Ancient City portal and the Echo Core</summary>
 
-Thu thập **2 Tyrant Scarab, 2 Mammoth Scarab, 4 mảnh vọng âm và 1 sao Nether**. Xếp theo [công thức chìa khóa](src/generated/resources/data/dinoworld/recipe/deep_dark_portal_key.json).
+Craft the [Sculk Convergence Key](src/generated/resources/data/dinoworld/recipe/deep_dark_portal_key.json) with **two Tyrant Scarabs, two Mammoth Scarabs, four Echo Shards, and one Nether Star**.
 
-| Trái | Giữa | Phải |
+| Left | Center | Right |
 | --- | --- | --- |
-| Tyrant Scarab | Mảnh vọng âm | Tyrant Scarab |
-| Mảnh vọng âm | Sao Nether | Mảnh vọng âm |
-| Mammoth Scarab | Mảnh vọng âm | Mammoth Scarab |
+| Tyrant Scarab | Echo Shard | Tyrant Scarab |
+| Echo Shard | Nether Star | Echo Shard |
+| Mammoth Scarab | Echo Shard | Mammoth Scarab |
 
-Dùng chìa trên khung đá phiến sâu gia cố ở trung tâm Ancient City. Giữ khung 22×8 nguyên vẹn và dọn sạch phần bên trong. Sang Vực Sâu Sculk, đi theo cầu đá từ sân đón tới đấu trường.
+Find the reinforced deepslate frame at the center of an Ancient City. Make sure the 22×8 frame is intact and the opening is clear, then use the key on the frame. In the Sculk Abyss, follow the stone bridge from the arrival court to the arena.
 
-![Sculk Sovereign trong đấu trường](docs/verification/1.2/return-safety/sovereign.png)
+![Sculk Sovereign in the final arena](docs/verification/1.2/return-safety/sovereign.png)
 
-Quan sát lồng ngực của **Sculk Sovereign**. Khi các xương sườn mở ra, Lõi Vọng Âm lộ diện trong một khoảng thời gian ngắn. Sau khi đánh bại boss, có thể dùng thêm một chìa lên Sculk Catalyst giữa đấu trường để triệu hồi lại. Nếu boss còn sống, chìa được giữ nguyên.
+Watch the **Sculk Sovereign's** rib cage. When the ribs swing open, the Echo Core is vulnerable for a short time. After defeating the boss, use another key on the Sculk Catalyst at the center of the arena to summon it again. If the boss is still alive, you keep the key.
 
-Hai bộ trang bị cuối hành trình là **Primordial Scarab** từ di vật của hai boss thời đại và **Abyssal Scale** từ vảy của Sculk Sovereign. Mỗi bộ có giáp 3D và đại kiếm riêng.
+Craft **Primordial Scarab** gear with scarabs from both era bosses and **Abyssal Scale** gear with scales from the Sculk Sovereign. Each set includes 3D armor and a matching greatsword.
 
 | Primordial Scarab | Abyssal Scale |
 | --- | --- |
-| ![Bộ Primordial Scarab](docs/verification/1.2/dinoworld_1.2_03_scarab_gear.png) | ![Bộ Abyssal Scale](docs/verification/1.2/dinoworld_1.2_04_abyssal_gear.png) |
+| ![Primordial Scarab armor and greatsword](docs/verification/1.2/dinoworld_1.2_03_scarab_gear.png) | ![Abyssal Scale armor and greatsword](docs/verification/1.2/dinoworld_1.2_04_abyssal_gear.png) |
 
 </details>
 
-## Biên dịch từ mã nguồn
+## Build from source
 
-Cần **JDK 21** và kết nối mạng cho lần đầu tải thư viện. Dự án đã có Gradle Wrapper và tài nguyên sinh sẵn. Không cần chạy lại các công cụ tạo model để build.
+Install **JDK 21** and connect to the internet for the first build so Gradle can download dependencies. The repository includes the Gradle Wrapper and generated resources. You can build directly from a fresh clone.
 
 ```sh
 git clone https://github.com/nguyendoducanh2006-ai/dinoworld.git
 cd dinoworld
 ```
 
-| Tác vụ | Windows PowerShell | Linux hoặc macOS |
+| Task | Windows PowerShell | Linux or macOS |
 | --- | --- | --- |
-| Đóng gói | `.\gradlew.bat build` | `./gradlew build` |
-| Mở client phát triển | `.\gradlew.bat runClient` | `./gradlew runClient` |
-| Chạy GameTest | `.\gradlew.bat runGameTestServer` | `./gradlew runGameTestServer` |
+| Build the JAR | `.\gradlew.bat build` | `./gradlew build` |
+| Launch the development client | `.\gradlew.bat runClient` | `./gradlew runClient` |
+| Run GameTests | `.\gradlew.bat runGameTestServer` | `./gradlew runGameTestServer` |
 
-JAR được tạo tại **`build/libs/1.2.jar`**. Lệnh `runClient` dùng mã nguồn trong môi trường phát triển. Để kiểm tra bản phân phối, hãy dùng JAR vừa build trong một hồ sơ NeoForge riêng.
+Gradle writes the mod to **`build/libs/1.2.jar`**. The `runClient` task runs the development build. To test the packaged JAR, install it in a separate NeoForge profile.
 
-### Cấu trúc dự án
+### Project layout
 
-| Thư mục hoặc tệp | Nội dung |
+| Path | Contents |
 | --- | --- |
-| [Manifest sinh vật](docs/all_127_species_manifest.json) | ID, kích thước, hành vi, bố mẹ và tài nguyên của 127 loài |
-| [Mã Java](src/main/java/com/dinoworldteam/dinoworld) | Đăng ký, AI, máy móc, hiển thị và kiểm thử |
-| [Model](models) | Model, animation, texture và tệp chỉnh sửa Blockbench |
-| [Dữ liệu gameplay](src/main/resources/dinoworld) | Cấu hình cân bằng và bố trí Vực Sâu Sculk |
-| [Tài nguyên sinh sẵn](src/generated/resources) | Công thức, ngôn ngữ, công trình, chiều không gian và sách |
-| [Công cụ](tools) | Các script tạo và kiểm tra dữ liệu |
+| [Species manifest](docs/all_127_species_manifest.json) | IDs, hitboxes, behavior, parent combinations, and asset paths for all 127 species |
+| [Java source](src/main/java/com/dinoworldteam/dinoworld) | Registration, AI, machines, rendering, and tests |
+| [Models](models) | Models, animations, textures, and editable Blockbench files |
+| [Gameplay data](src/main/resources/dinoworld) | Balance settings and the Sculk Abyss layout |
+| [Generated resources](src/generated/resources) | Recipes, translations, structures, dimensions, and guidebook entries |
+| [Tools](tools) | Data generators and validators |
 
-Xem [hướng dẫn tài nguyên](ASSETS.md) trước khi thay đổi manifest. Có thể kiểm tra model và công trình với `python tools/validate_models.py`, `python tools/validate_ancient_structures.py` và `python tools/validate_deep_dark.py`.
+Read the [asset guide](ASSETS.md) before editing the manifest. To validate models and structures, run the following commands from the repository root.
 
-## Kiểm tra bản 1.2
+```sh
+python tools/validate_models.py
+python tools/validate_ancient_structures.py
+python tools/validate_deep_dark.py
+```
 
-Bản 1.2 đã vượt qua 20 GameTest. Trong thử nghiệm chơi đơn, cả ba cổng đều tìm được chỗ đáp khi chunk gốc chưa tải và chặn dịch chuyển khi không còn chỗ an toàn. Lần đầu tạo vùng đất mới có thể mất vài giây. Một lượt vào Kỷ Khủng Long ghi nhận máy chủ chậm khoảng 2,1 giây. Chưa kiểm chứng các tình huống này trên máy chủ nhiều người.
+## Version 1.2 testing
 
-## Báo lỗi
+DinoWorld 1.2 passed all 20 GameTests. In single-player tests, all three portals loaded previously unloaded return chunks and refused to teleport the player when every landing spot was blocked. These scenarios still need multiplayer testing.
 
-Khi [mở issue](https://github.com/nguyendoducanh2006-ai/dinoworld/issues), hãy ghi phiên bản mod, NeoForge và GeckoLib, chế độ chơi, các bước tái hiện và đoạn log liên quan. Với lỗi địa hình hoặc dịch chuyển, hãy thêm seed, chiều không gian và tọa độ nếu có thể chia sẻ. Xóa dữ liệu cá nhân trước khi đăng log.
+Generating a new destination can take several seconds. During one trip to the Dinosaur Era, the integrated server fell about 2.1 seconds behind.
 
-## Giấy phép
+## Reporting bugs
 
-DinoWorld sử dụng **All Rights Reserved** theo [khai báo của mod](src/main/resources/META-INF/neoforge.mods.toml).
+When [opening an issue](https://github.com/nguyendoducanh2006-ai/dinoworld/issues), include your DinoWorld, NeoForge, and GeckoLib versions, whether you were playing alone or on a server, steps to reproduce the problem, and relevant log excerpts. For terrain or portal issues, include the seed, dimension, and coordinates if you can share them. Remove personal information from logs before posting.
+
+## License
+
+DinoWorld is **All Rights Reserved**, as declared in the [mod metadata](src/main/resources/META-INF/neoforge.mods.toml).
