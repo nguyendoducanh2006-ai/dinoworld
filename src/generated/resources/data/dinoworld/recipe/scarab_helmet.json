@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GNG",
+    "T M",
+    "O O"
+  ],
+  "key": {
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "T": {
+      "item": "dinoworld:tyrant_scarab"
+    },
+    "M": {
+      "item": "dinoworld:mammoth_scarab"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "dinoworld:scarab_helmet",
+    "count": 1
+  }
+}

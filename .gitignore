@@ -8,3 +8,6 @@
 
 **/__pycache__/
 *.pyc
+
+# Local handover journal and test output
+/README.local.md

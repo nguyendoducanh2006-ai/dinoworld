@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "scarab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinoworld:tyrant_scarab"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "scarab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dinoworld:deep_dark_portal_key"
+    ]
+  }
+}

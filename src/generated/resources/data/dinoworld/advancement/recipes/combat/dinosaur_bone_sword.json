@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_fossil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinoworld:mesozoic_fossil"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_fossil"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dinoworld:dinosaur_bone_sword"
+    ]
+  }
+}

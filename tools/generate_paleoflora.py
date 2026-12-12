@@ -1364,6 +1364,10 @@ def generate(preview_path=None):
     items["values"] = sorted(set(items["values"] + [rid(n) for n in land + water]))
     write(tag, items)
 
+    # Keep the approved cuboid canopies and fiddlehead silhouettes on regeneration.
+    from generate_bone_weapons_and_flora import generate_flora
+    generate_flora()
+
     print(f"Generated redesigned 3D models & textures for {len(trees)} trees and {len(land) + len(water)} 3D land/aquatic plants.")
     if preview_path:
         write_flora_preview(preview_path)

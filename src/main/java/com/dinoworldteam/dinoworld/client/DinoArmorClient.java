@@ -2,7 +2,10 @@ package com.dinoworldteam.dinoworld.client;
 
 import com.dinoworldteam.dinoworld.DinoWorld;
 import com.dinoworldteam.dinoworld.gameplay.Expansion;
+import com.mojang.blaze3d.vertex.PoseStack;
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelLayerLocation;
@@ -24,19 +27,29 @@ import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 /**
- * Custom 3D sculpted humanoid armor models (128x64 UV layout) for the
- * Dino-Hide (T-Rex fang skull & osteoderm spine) and Mammoth-Fur (curved
- * dual-tusk hood & fur mantle) armor sets.
+ * Custom 3D sculpted humanoid armor models (128x64 UV layout) for Dino-Hide,
+ * Mammoth-Fur, Primordial Scarab, and Abyssal Scale armor sets.
  */
 @EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class DinoArmorClient {
+    private enum ArmorStyle {
+        DINO_HIDE,
+        MAMMOTH_FUR,
+        SCARAB,
+        ABYSSAL_SCALE
+    }
+
     public static final ModelLayerLocation DINO_HIDE_LAYER =
             new ModelLayerLocation(DinoWorld.id("dino_hide_armor"), "main");
     public static final ModelLayerLocation MAMMOTH_FUR_LAYER =
             new ModelLayerLocation(DinoWorld.id("mammoth_fur_armor"), "main");
+    public static final ModelLayerLocation SCARAB_LAYER =
+            new ModelLayerLocation(DinoWorld.id("scarab_armor"), "main");
+    public static final ModelLayerLocation ABYSSAL_SCALE_LAYER =
+            new ModelLayerLocation(DinoWorld.id("abyssal_scale_armor"), "main");
 
-    private static SculptedArmorModel dinoHideModel;
-    private static SculptedArmorModel mammothFurModel;
+    private static final java.util.EnumMap<ArmorStyle, SculptedArmorModel> MODELS =
+            new java.util.EnumMap<>(ArmorStyle.class);
 
     private DinoArmorClient() {}
 
@@ -44,41 +57,44 @@ public final class DinoArmorClient {
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(DINO_HIDE_LAYER, DinoArmorClient::createDinoHideLayer);
         event.registerLayerDefinition(MAMMOTH_FUR_LAYER, DinoArmorClient::createMammothFurLayer);
+        event.registerLayerDefinition(SCARAB_LAYER, DinoArmorClient::createScarabLayer);
+        event.registerLayerDefinition(ABYSSAL_SCALE_LAYER, DinoArmorClient::createAbyssalScaleLayer);
     }
 
     @SubscribeEvent
     public static void addLayers(EntityRenderersEvent.AddLayers event) {
-        dinoHideModel = new SculptedArmorModel(event.getEntityModels().bakeLayer(DINO_HIDE_LAYER));
-        mammothFurModel = new SculptedArmorModel(event.getEntityModels().bakeLayer(MAMMOTH_FUR_LAYER));
+        var set = event.getEntityModels();
+        MODELS.put(ArmorStyle.DINO_HIDE, new SculptedArmorModel(set.bakeLayer(DINO_HIDE_LAYER)));
+        MODELS.put(ArmorStyle.MAMMOTH_FUR, new SculptedArmorModel(set.bakeLayer(MAMMOTH_FUR_LAYER)));
+        MODELS.put(ArmorStyle.SCARAB, new SculptedArmorModel(set.bakeLayer(SCARAB_LAYER)));
+        MODELS.put(ArmorStyle.ABYSSAL_SCALE, new SculptedArmorModel(set.bakeLayer(ABYSSAL_SCALE_LAYER)));
     }
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        IClientItemExtensions dinoHideExt = createArmorExtensions(true);
-        event.registerItem(
-                dinoHideExt,
-                Expansion.item("dino_hide_helmet"),
-                Expansion.item("dino_hide_chestplate"),
-                Expansion.item("dino_hide_leggings"),
-                Expansion.item("dino_hide_boots")
-        );
-
-        IClientItemExtensions mammothFurExt = createArmorExtensions(false);
-        event.registerItem(
-                mammothFurExt,
-                Expansion.item("mammoth_fur_helmet"),
-                Expansion.item("mammoth_fur_chestplate"),
-                Expansion.item("mammoth_fur_leggings"),
-                Expansion.item("mammoth_fur_boots")
-        );
+        registerArmorSet(event, ArmorStyle.DINO_HIDE,
+                "dino_hide_helmet", "dino_hide_chestplate", "dino_hide_leggings", "dino_hide_boots");
+        registerArmorSet(event, ArmorStyle.MAMMOTH_FUR,
+                "mammoth_fur_helmet", "mammoth_fur_chestplate", "mammoth_fur_leggings", "mammoth_fur_boots");
+        registerArmorSet(event, ArmorStyle.SCARAB,
+                "scarab_helmet", "scarab_chestplate", "scarab_leggings", "scarab_boots");
+        registerArmorSet(event, ArmorStyle.ABYSSAL_SCALE,
+                "abyssal_scale_helmet", "abyssal_scale_chestplate", "abyssal_scale_leggings", "abyssal_scale_boots");
     }
 
-    private static IClientItemExtensions createArmorExtensions(boolean dinoHide) {
+    private static void registerArmorSet(RegisterClientExtensionsEvent event, ArmorStyle style, String... itemIds) {
+        IClientItemExtensions ext = createArmorExtensions(style);
+        for (String id : itemIds) {
+            event.registerItem(ext, Expansion.item(id));
+        }
+    }
+
+    private static IClientItemExtensions createArmorExtensions(ArmorStyle style) {
         return new IClientItemExtensions() {
             @Override
             public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
                                                           EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                SculptedArmorModel model = getOrBakeModel(dinoHide);
+                SculptedArmorModel model = getOrBakeModel(style);
                 model.applySlotVisibility(equipmentSlot);
                 return model;
             }
@@ -95,17 +111,20 @@ public final class DinoArmorClient {
         };
     }
 
-    private static SculptedArmorModel getOrBakeModel(boolean dinoHide) {
-        if (dinoHide) {
-            if (dinoHideModel == null) {
-                dinoHideModel = new SculptedArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(DINO_HIDE_LAYER));
-            }
-            return dinoHideModel;
+    private static SculptedArmorModel getOrBakeModel(ArmorStyle style) {
+        SculptedArmorModel existing = MODELS.get(style);
+        if (existing != null) {
+            return existing;
         }
-        if (mammothFurModel == null) {
-            mammothFurModel = new SculptedArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(MAMMOTH_FUR_LAYER));
-        }
-        return mammothFurModel;
+        ModelLayerLocation layer = switch (style) {
+            case DINO_HIDE -> DINO_HIDE_LAYER;
+            case MAMMOTH_FUR -> MAMMOTH_FUR_LAYER;
+            case SCARAB -> SCARAB_LAYER;
+            case ABYSSAL_SCALE -> ABYSSAL_SCALE_LAYER;
+        };
+        SculptedArmorModel baked = new SculptedArmorModel(Minecraft.getInstance().getEntityModels().bakeLayer(layer));
+        MODELS.put(style, baked);
+        return baked;
     }
 
     /**
@@ -470,6 +489,27 @@ public final class DinoArmorClient {
                 PartPose.offsetAndRotation(0.0F, 0.0F, -2.4F, -0.45F, -0.18F * yawSign, 0.0F));
     }
 
+    // -------------------------------------------------------------------------
+    // Endgame sets use the same atlas layout as the editable Blockbench models.
+    public static LayerDefinition createScarabLayer() {
+        MeshDefinition mesh = endgameMesh();
+        SovereignArmorGeometry.scarab(mesh.getRoot());
+        return LayerDefinition.create(mesh, 128, 64);
+    }
+
+    public static LayerDefinition createAbyssalScaleLayer() {
+        MeshDefinition mesh = endgameMesh();
+        SovereignArmorGeometry.abyssal(mesh.getRoot());
+        return LayerDefinition.create(mesh, 128, 64);
+    }
+
+    private static MeshDefinition endgameMesh() {
+        MeshDefinition mesh = createBaseArmorMesh(0, 0);
+        mesh.getRoot().addOrReplaceChild("head", CubeListBuilder.create(), PartPose.ZERO);
+        mesh.getRoot().addOrReplaceChild("hat", CubeListBuilder.create(), PartPose.ZERO);
+        return mesh;
+    }
+
     /**
      * Humanoid armor model with per-slot visibility synchronization for chest,
      * waist/greaves, and boot sub-parts.
@@ -490,6 +530,40 @@ public final class DinoArmorClient {
             this.leftGreaves = this.leftLeg.getChild("greaves");
             this.rightBoots = this.rightLeg.getChild("boots");
             this.leftBoots = this.leftLeg.getChild("boots");
+        }
+
+        @Override
+        public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, int color) {
+            // Only the endgame helmet and chestplate have independently lit inlays.
+            ModelPart piece = head.visible ? head : body.visible && chestPlate.visible ? chestPlate : null;
+            if (piece == null || !piece.hasChild("light")) {
+                super.renderToBuffer(pose, buffer, light, overlay, color);
+                return;
+            }
+
+            ModelPart inlay = piece.getChild("light");
+            ModelPart shell = piece.getChild("shell");
+            boolean left = leftArm.visible;
+            boolean right = rightArm.visible;
+            try {
+                inlay.visible = false;
+                super.renderToBuffer(pose, buffer, light, overlay, color);
+                // Reuse the humanoid transforms, including baby scale and crouch,
+                // without drawing opaque surfaces twice or lighting the arms.
+                inlay.visible = true;
+                shell.visible = leftArm.visible = rightArm.visible = false;
+                boolean scarab = this == MODELS.get(ArmorStyle.SCARAB);
+                pose.pushPose();
+                body.translateAndRotate(pose);
+                org.joml.Matrix4f toBody = new org.joml.Matrix4f(pose.last().pose()).invert();
+                pose.popPose();
+                VertexConsumer lit = SovereignBloom.inlay(buffer, scarab, head.visible, toBody);
+                super.renderToBuffer(pose, lit, LightTexture.FULL_BRIGHT, overlay, color);
+            } finally {
+                inlay.visible = shell.visible = true;
+                leftArm.visible = left;
+                rightArm.visible = right;
+            }
         }
 
         void applySlotVisibility(EquipmentSlot slot) {

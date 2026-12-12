@@ -1,0 +1,82 @@
+{
+  "dinosaur_bone_spear": {
+    "elements": 42,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_weapon"
+  },
+  "dinosaur_bone_sword": {
+    "elements": 44,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_weapon"
+  },
+  "osmunda": {
+    "elements": 165,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  },
+  "dicksonia": {
+    "elements": 185,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  },
+  "fern_meadow": {
+    "elements": 165,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  },
+  "equisetum": {
+    "elements": 163,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  },
+  "williamsonia_sapling": {
+    "elements": 13,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  },
+  "cycadeoidea_sapling": {
+    "elements": 11,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  },
+  "williamsonia_leaves": {
+    "elements": 1,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  },
+  "cycadeoidea_leaves": {
+    "elements": 1,
+    "texture": [
+      64,
+      64
+    ],
+    "status": "in_game_visual"
+  }
+}

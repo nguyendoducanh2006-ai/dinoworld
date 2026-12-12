@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TGM",
+    "BNO",
+    " R "
+  ],
+  "key": {
+    "T": {
+      "item": "dinoworld:tyrant_scarab"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "M": {
+      "item": "dinoworld:mammoth_scarab"
+    },
+    "B": {
+      "item": "minecraft:blue_ice"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "R": {
+      "item": "minecraft:blaze_rod"
+    }
+  },
+  "result": {
+    "id": "dinoworld:scarab_greatsword",
+    "count": 1
+  }
+}

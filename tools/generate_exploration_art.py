@@ -73,8 +73,9 @@ def save_bbmodel(
     tex_name: str,
     folder: str = "block",
     groups_map: list[tuple[str, list[int], list[float]]] | None = None,
+    output_dir: Path | None = None,
 ):
-    """Export an editable Blockbench 5.0 java_block .bbmodel file under models/exploration/."""
+    """Export an editable Blockbench 5.0 java_block model; default destination is models/exploration/."""
     elements = []
     elem_uuids = []
     for idx, el in enumerate(model_json["elements"]):
@@ -202,8 +203,9 @@ def save_bbmodel(
     if "display" in model_json:
         bb["display"] = model_json["display"]
 
-    BB_DIR.mkdir(parents=True, exist_ok=True)
-    (BB_DIR / f"{name}.bbmodel").write_text(json.dumps(bb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    destination = output_dir or BB_DIR
+    destination.mkdir(parents=True, exist_ok=True)
+    (destination / f"{name}.bbmodel").write_text(json.dumps(bb, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def _gelem(frm, to, faces, rot=None, emissive=False):

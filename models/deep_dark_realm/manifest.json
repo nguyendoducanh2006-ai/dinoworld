@@ -1,0 +1,47 @@
+{
+  "sculk_arrival_court": {
+    "size": [
+      49,
+      46,
+      49
+    ],
+    "blocks": 79684,
+    "preview_cubes": 4137
+  },
+  "sculk_processional_bridge": {
+    "size": [
+      65,
+      45,
+      80
+    ],
+    "blocks": 201561,
+    "preview_cubes": 16902
+  },
+  "sculk_final_arena": {
+    "size": [
+      77,
+      57,
+      77
+    ],
+    "blocks": 208511,
+    "preview_cubes": 9397
+  },
+  "sculk_ruined_precinct": {
+    "size": [
+      45,
+      44,
+      45
+    ],
+    "blocks": 59734,
+    "preview_cubes": 3167
+  },
+  "sculk_stalactite_canopy": {
+    "size": [
+      75,
+      38,
+      44
+    ],
+    "blocks": 34911,
+    "preview_cubes": 7907
+  }
+}

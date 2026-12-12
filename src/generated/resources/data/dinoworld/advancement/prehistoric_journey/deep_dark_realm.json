@@ -1,0 +1,26 @@
+{
+  "parent": "dinoworld:prehistoric_journey/master",
+  "display": {
+    "icon": {
+      "id": "dinoworld:deep_dark_portal_key"
+    },
+    "title": {
+      "translate": "adv.dinoworld.deep_dark_realm"
+    },
+    "description": {
+      "translate": "adv.dinoworld.deep_dark_realm.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "entered": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "dinoworld:deep_dark_realm"
+      }
+    }
+  }
+}

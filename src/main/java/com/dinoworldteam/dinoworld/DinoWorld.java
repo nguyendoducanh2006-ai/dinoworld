@@ -17,6 +17,7 @@ public final class DinoWorld {
         com.dinoworldteam.dinoworld.gameplay.ExplorationSites.register(bus);
         com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.register(bus);
         com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.register(bus);
+        com.dinoworldteam.dinoworld.gameplay.EndgameBossGear.register(bus);
         DinosaurSounds.register(bus);
         bus.addListener(SpeciesData::gather);
         bus.addListener(com.dinoworldteam.dinoworld.gameplay.GunNetwork::register);
@@ -26,10 +27,14 @@ public final class DinoWorld {
     }
 
     private static void venom(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {
-        if(!event.getProjectile().level().isClientSide && event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult impact
-                && impact.getEntity() instanceof com.dinoworldteam.dinoworld.entity.Dinosaur d){
-            var tags=event.getProjectile().getTags();
-            if(tags.contains("dw_dart")||tags.contains("dw_apex_dart"))com.dinoworldteam.dinoworld.gameplay.Care.dart(d,tags.contains("dw_apex_dart"));
+        if(!event.getProjectile().level().isClientSide && event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult impact) {
+            if (impact.getEntity() instanceof com.dinoworldteam.dinoworld.entity.Dinosaur d) {
+                var tags=event.getProjectile().getTags();
+                if(tags.contains("dw_dart")||tags.contains("dw_apex_dart"))com.dinoworldteam.dinoworld.gameplay.Care.dart(d,tags.contains("dw_apex_dart"));
+            } else if (impact.getEntity() instanceof com.dinoworldteam.dinoworld.gameplay.SculkSovereignBoss boss
+                    && event.getProjectile().getTags().contains("dw_apex_dart")) {
+                boss.exposeCore(100);
+            }
         }
         if(event.getProjectile().getTags().contains("dinoworld_venom") && !event.getProjectile().level().isClientSide
                 && event.getRayTraceResult() instanceof net.minecraft.world.phys.EntityHitResult hit

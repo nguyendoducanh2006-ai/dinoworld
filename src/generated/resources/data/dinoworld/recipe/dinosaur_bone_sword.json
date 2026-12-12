@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " F ",
+    "CBC",
+    "LSL"
+  ],
+  "key": {
+    "F": {
+      "item": "dinoworld:mesozoic_fossil"
+    },
+    "C": {
+      "item": "minecraft:copper_ingot"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "dinoworld:dinosaur_bone_sword",
+    "count": 1
+  }
+}

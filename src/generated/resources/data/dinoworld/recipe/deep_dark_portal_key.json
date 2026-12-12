@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TET",
+    "ENE",
+    "MEM"
+  ],
+  "key": {
+    "T": {
+      "item": "dinoworld:tyrant_scarab"
+    },
+    "M": {
+      "item": "dinoworld:mammoth_scarab"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    },
+    "N": {
+      "item": "minecraft:nether_star"
+    }
+  },
+  "result": {
+    "id": "dinoworld:deep_dark_portal_key",
+    "count": 1
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scarab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinoworld:tyrant_scarab"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_scarab"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dinoworld:scarab_helmet"
+    ]
+  }
+}

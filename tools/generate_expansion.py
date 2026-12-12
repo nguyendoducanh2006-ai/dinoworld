@@ -19,9 +19,29 @@ def shaped(name,pattern,key,amount=1):
     write(DATA/f'recipe/{name}.json',{'type':'minecraft:crafting_shaped','pattern':pattern,'key':{k:{'item':rid(v)} for k,v in key.items()},'result':{'id':rid(name),'count':amount}})
 def loot(entries,rolls=1,kind='block'):
     return {'type':'minecraft:'+kind,'pools':[{'rolls':rolls,'entries':[{'type':'minecraft:item','name':rid(i),'weight':w} for i,w in entries]}]}
-CUSTOM_ITEM_ICONS={'guidebook','ancient_explorer_map','ancient_map_fragment','boss_locator_map','mutagen_dna','field_scanner_book','basic_tranq_rifle','apex_tranq_rifle','tranq_dart','apex_tranq_dart','basic_taming_treat','amber_taming_treat','glacial_taming_treat','apex_taming_treat','growth_serum','stunt_elixir','dino_saddle','mesozoic_portal_key','ice_age_portal_key','mesozoic_fossil','ice_age_fossil','prehistoric_plant_fossil','frozen_meat','mesozoic_relic','glacial_relic','carnivore_ration','herbivore_ration','fish_ration','insect_ration','ancient_inscribed_stone','paleo_binoculars','dino_cryo_pod','dino_tracker_collar','archaeology_brush','fossil_pickaxe','dino_hide_helmet','dino_hide_chestplate','dino_hide_leggings','dino_hide_boots','mammoth_fur_helmet','mammoth_fur_chestplate','mammoth_fur_leggings','mammoth_fur_boots'}
+CUSTOM_ITEM_ICONS={'tyrant_scarab','mammoth_scarab','deep_dark_portal_key','guidebook','ancient_explorer_map','ancient_map_fragment','boss_locator_map','mutagen_dna','field_scanner_book','basic_tranq_rifle','apex_tranq_rifle','tranq_dart','apex_tranq_dart','basic_taming_treat','amber_taming_treat','glacial_taming_treat','apex_taming_treat','growth_serum','stunt_elixir','dino_saddle','mesozoic_portal_key','ice_age_portal_key','mesozoic_fossil','ice_age_fossil','prehistoric_plant_fossil','frozen_meat','mesozoic_relic','glacial_relic','carnivore_ration','herbivore_ration','fish_ration','insect_ration','ancient_inscribed_stone','paleo_binoculars','dino_cryo_pod','dino_tracker_collar','archaeology_brush','fossil_pickaxe','dino_hide_helmet','dino_hide_chestplate','dino_hide_leggings','dino_hide_boots','mammoth_fur_helmet','mammoth_fur_chestplate','mammoth_fur_leggings','mammoth_fur_boots'}
 CUSTOM_BLOCK_TEX={'mesozoic_fossil_ore','deepslate_mesozoic_fossil_ore','ice_age_fossil_ore','deepslate_ice_age_fossil_ore','permafrost_ice_age_fossil_ore','electric_fence_post','electric_fence','reinforced_observation_glass','reinforced_glass_pane','containment_concrete','hazard_warning_block','lab_wall_panel','lab_floor_tile','lab_light_panel','steel_catwalk_grate','auto_sliding_door','modern_glass_door','containment_blast_door','quarantine_lab_door'}
+def bone_weapons():
+    shaped('dinosaur_bone_spear',[' BF',' SC','LSL'],{'B':'minecraft:bone_block','F':'mesozoic_fossil','S':'minecraft:stick','C':'minecraft:copper_ingot','L':'minecraft:leather'})
+    shaped('dinosaur_bone_sword',[' F ','CBC','LSL'],{'F':'mesozoic_fossil','C':'minecraft:copper_ingot','B':'minecraft:bone_block','L':'minecraft:leather','S':'minecraft:stick'})
+    names=['dinosaur_bone_spear','dinosaur_bone_sword']
+    tag_path=OUT/'data/minecraft/tags/item/swords.json'
+    tag=json.loads(tag_path.read_bytes()) if tag_path.exists() else {'replace':False,'values':[]}
+    tag['values']=list(dict.fromkeys(tag['values']+[rid(n) for n in names]))
+    write(tag_path,tag)
+    for name in names:
+        write(DATA/f'advancement/recipes/combat/{name}.json',{
+            'parent':'minecraft:recipes/root',
+            'criteria':{'has_fossil':{'trigger':'minecraft:inventory_changed','conditions':{'items':[{'items':rid('mesozoic_fossil')}]}}},
+            'requirements':[['has_fossil']],'rewards':{'recipes':[rid(name)]}})
+    for loc,field in [('en_us','en'),('vi_vn','vi')]:
+        path=ASSET/f'lang/{loc}.json'
+        lang=json.loads(path.read_bytes())
+        for name in names:lang['item.dinoworld.'+name]=CONFIG['items'][name][field]
+        write(path,lang)
+
 def common():
+    bone_weapons()
     langs={k:json.loads((ASSET/f'lang/{k}.json').read_bytes()) for k in ['en_us','vi_vn']}
     for category in ('blocks','items'):
         for name,row in CONFIG[category].items():
@@ -112,6 +132,9 @@ def common():
         'paleontologist_desk':(['MBB','PPP','P P'],{'M':'minecraft:map','B':'minecraft:brush','P':'minecraft:oak_planks'})
     }.items():shaped(k,pattern,key)
     write(OUT/'data/minecraft/tags/block/mineable/pickaxe.json',{'replace':False,'values':[rid(k) for k,v in CONFIG['blocks'].items() if v['kind'] in ('ore','machine','chamber','device','rock','fence_post','electric_fence','reinforced_glass','reinforced_pane','building','light','grate','auto_door','modern_door','blast_door','lab_door','exploration_site')]})
+
+    from generate_deep_dark import generate_resources, generate_art
+    generate_resources();generate_art()
 
 if __name__=='__main__':common()
 

@@ -69,6 +69,10 @@ public final class EraBoss extends Monster implements GeoEntity{
             else{p.hurt(damageSources().mobAttack(this),frost?10:13);p.knockback(1.2,getX()-p.getX(),getZ()-p.getZ());}
         }
     }
+    @Override public void triggerAnim(String controller,String anim){
+        if(level() instanceof ServerLevel sl && sl.getServer() instanceof net.minecraft.gametest.framework.GameTestServer)return;
+        GeoEntity.super.triggerAnim(controller,anim);
+    }
     @Override public AnimatableInstanceCache getAnimatableInstanceCache(){return cache;}
     @Override public void registerControllers(AnimatableManager.ControllerRegistrar c){
         c.add(new AnimationController<EraBoss>(this,"movement",4,s->s.setAndContinue(clips.get(isInWater()?"swim":s.isMoving()?"walk":"idle"))));

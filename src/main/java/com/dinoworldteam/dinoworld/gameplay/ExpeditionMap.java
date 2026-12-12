@@ -17,7 +17,7 @@ public final class ExpeditionMap extends Item{
         var stack=player.getItemInHand(hand);
         if(level instanceof ServerLevel server){
             if(stack.is(Expansion.item("boss_locator_map"))){
-                if(!level.dimension().location().getNamespace().equals(DinoWorld.ID)){
+                if(!TimeTravel.isEra(level)){
                     player.displayClientMessage(Component.translatable("msg.dinoworld.boss_map_era_only"),true);
                     return InteractionResultHolder.fail(stack);
                 }

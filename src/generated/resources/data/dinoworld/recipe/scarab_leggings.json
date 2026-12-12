@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TNT",
+    "M M",
+    "O O"
+  ],
+  "key": {
+    "T": {
+      "item": "dinoworld:tyrant_scarab"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "M": {
+      "item": "dinoworld:mammoth_scarab"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    }
+  },
+  "result": {
+    "id": "dinoworld:scarab_leggings",
+    "count": 1
+  }
+}

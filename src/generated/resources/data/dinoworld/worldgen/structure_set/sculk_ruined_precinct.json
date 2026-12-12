@@ -1,0 +1,14 @@
+{
+  "structures": [
+    {
+      "structure": "dinoworld:sculk_ruined_precinct",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 9,
+    "separation": 4,
+    "salt": 731884
+  }
+}

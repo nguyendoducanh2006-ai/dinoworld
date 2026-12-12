@@ -111,7 +111,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     public boolean museum(){return (entityData.get(APPEARANCE)&8)!=0;}
     public boolean sitting(){return sitting;}
     public void restPose(String pose){entityData.set(REST,pose);}
-    public void bond(Player p){entityData.set(OWNER,Optional.of(p.getUUID())); if(friendliness()<65) setFriendliness(65);}
+    public void bond(Player p){entityData.set(OWNER,Optional.of(p.getUUID())); if(friendliness()<65) setFriendliness(65); setPersistenceRequired();}
     public int growth(){return entityData.get(GROWTH);}
     public boolean stunted(){return entityData.get(STUNTED);}
     public int hunger(){return entityData.get(HUNGER);}
@@ -157,6 +157,10 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         sp.displayClientMessage(Component.translatable("msg.dinoworld.stunt_used",getName(),next),true);
     }
     public void perform(String... clips){triggerAnim("action",species.firstClip(clips));}
+    @Override public void triggerAnim(String controller, String anim){
+        if(level() instanceof net.minecraft.server.level.ServerLevel sl && sl.getServer() instanceof net.minecraft.gametest.framework.GameTestServer) return;
+        GeoEntity.super.triggerAnim(controller, anim);
+    }
     public Species species() { return species; }
 
     public static AttributeSupplier attributes(Species species) {
@@ -202,6 +206,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         } else if (!saddled) {
             saddleItemId = "dinoworld:dino_saddle";
         }
+        if (saddled) setPersistenceRequired();
     }
     public boolean isRideableAdult() { return species.canRide() && !isBaby() && growth() >= 80; }
     public boolean canMountBy(Player p) {
@@ -222,6 +227,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         entityData.set(STUNTED,false);
         entityData.set(APPEARANCE,entityData.get(APPEARANCE)|4);
         setFriendliness(75);
+        setPersistenceRequired();
         refreshDimensions();
     }
 
@@ -258,7 +264,13 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         sitting=tag.getBoolean("Sitting");
         entityData.set(SADDLED,tag.getBoolean("Saddled"));
         if(tag.contains("SaddleItem")) saddleItemId=tag.getString("SaddleItem");
+        if(owner()!=null || museum() || saddled() || growth()<100) setPersistenceRequired();
         refreshDimensions();
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distanceToClosestPlayer) {
+        return owner()==null && !museum() && !saddled() && growth()>=100 && !isPersistenceRequired();
     }
 
     @Override public boolean isAlliedTo(Entity entity) {

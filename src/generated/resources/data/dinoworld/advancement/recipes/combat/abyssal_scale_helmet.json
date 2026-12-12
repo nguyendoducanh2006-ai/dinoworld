@@ -1,0 +1,25 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_scale": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinoworld:abyssal_boss_scale"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_scale"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "dinoworld:abyssal_scale_helmet"
+    ]
+  }
+}

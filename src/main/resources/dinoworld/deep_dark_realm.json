@@ -1,0 +1,83 @@
+{
+  "entry": [
+    0,
+    65,
+    0
+  ],
+  "returnGate": [
+    0,
+    65,
+    -16
+  ],
+  "arenaCenter": [
+    0,
+    75,
+    143
+  ],
+  "structures": [
+    {
+      "template": "sculk_arrival_court",
+      "origin": [
+        -24,
+        48,
+        -24
+      ]
+    },
+    {
+      "template": "sculk_processional_bridge",
+      "origin": [
+        -32,
+        48,
+        25
+      ]
+    },
+    {
+      "template": "sculk_final_arena",
+      "origin": [
+        -38,
+        58,
+        105
+      ]
+    },
+    {
+      "template": "sculk_ruined_precinct",
+      "origin": [
+        -69,
+        48,
+        -21
+      ]
+    },
+    {
+      "template": "sculk_ruined_precinct",
+      "origin": [
+        25,
+        48,
+        -21
+      ]
+    },
+    {
+      "template": "sculk_stalactite_canopy",
+      "origin": [
+        -37,
+        95,
+        -18
+      ]
+    },
+    {
+      "template": "sculk_stalactite_canopy",
+      "origin": [
+        -37,
+        95,
+        26
+      ]
+    },
+    {
+      "template": "sculk_stalactite_canopy",
+      "origin": [
+        -37,
+        95,
+        70
+      ]
+    }
+  ]
+}

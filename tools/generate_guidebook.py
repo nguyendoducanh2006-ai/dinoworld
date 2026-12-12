@@ -608,6 +608,48 @@ def build_gear(gp):
             "Crafting Table (3×3)",
             "Bàn chế tạo (3×3)",
         ),
+        "tyrant_scarab": (
+            "Guaranteed drop: 1 from each defeated Tyrant T. rex boss, unaffected by Looting. Collect 2 and 2 Mammoth Scarabs for the Sculk Convergence Key. Regular T. rex do not drop this relic.",
+            "Boss T. rex Bạo Chúa rơi chắc chắn 1 bọ hung mỗi lần bị đánh bại, không tăng bởi Looting. Cần 2 bọ hung này và 2 bọ hung Ma Mút để chế tạo Ấn Hội Tụ Sculk. T. rex thường không rơi vật phẩm này.",
+        ),
+        "mammoth_scarab": (
+            "Guaranteed drop: 1 from each defeated Alpha Mammoth boss, unaffected by Looting. Collect 2 plus 2 Tyrant Scarabs. Existing boss trophies still drop normally.",
+            "Boss Ma Mút Đầu Đàn rơi chắc chắn 1 bọ hung mỗi lần bị đánh bại, không tăng bởi Looting. Thu thập 2 cùng 2 bọ hung Bạo Chúa. Chiến tích boss cũ vẫn rơi bình thường.",
+        ),
+        "deep_dark_portal_key": (
+            "Craft from 2 Tyrant Scarabs, 2 Mammoth Scarabs, 4 Echo Shards and 1 Nether Star. Right-click the intact 22x8 reinforced-deepslate frame in an Overworld Ancient City; its 20x6 interior must be empty. One key activates the whole reusable gate. Dismount to enter Sculk Abyss and follow the soul-lit bridge to challenge Sculk Sovereign in the final arena. Right-click the center Sculk Catalyst with another key to re-summon the boss.",
+            "Ghép 2 bọ hung Bạo Chúa, 2 bọ hung Ma Mút, 4 Mảnh vọng âm và 1 Sao địa ngục. Chuột phải khung deepslate gia cố 22×8 nguyên vẹn tại Ancient City ở Overworld; lòng cổng 20×6 phải trống. Một ấn mở cả cổng, dùng lại không tốn thêm ấn. Xuống thú cưỡi để vào Vực Sâu Sculk, theo cầu đèn xanh tới đấu trường cuối gặp Chúa Tể Hư Vô Sculk. Dùng thêm Ấn lên Sculk Catalyst giữa sân để triệu hồi lại boss.",
+            ["tyrant_scarab*2","mammoth_scarab*2","minecraft:echo_shard*4","minecraft:nether_star"],
+            "deep_dark_portal_key","Crafting Table (3×3)","Bàn chế tạo (3×3)",
+        ),
+        "abyssal_boss_scale": (
+            "Guaranteed drop (4–6 scales per defeat) from Sculk Sovereign, the final boss of the Sculk Abyss! Expose its Resonant Echo Core chest weak point (after big skills or by hitting it with an Apex Tranq Rifle dart) for 2.5× front damage, stagger, and self-healing, bypassing its 65% closed-shell reduction.",
+            "Vật phẩm rơi chắc chắn (4–6 mảnh/lần hạ) từ Chúa Tể Hư Vô Sculk — Boss cuối Vực Sâu! Chờ lồng xương ngực mở sau đại chiêu (hoặc bắn bằng Súng gây mê tối thượng) để lộ Lõi Vọng Âm: đánh trực diện gây 2.5× sát thương, làm choáng Boss và tự hồi máu, bỏ qua lớp giảm 65% sát thương ngoài.",
+        ),
+        "scarab_greatsword": (
+            "Twin-Scarab Greatsword forged from both Era Boss Scarabs: 20 Attack Damage, 1.6 Speed, +0.5 Reach, 4,200 Durability. Strikes simultaneously ignite enemies and inflict Frost Slowness II.",
+            "Đại Kiếm Bọ Hung Song Sinh chế từ 2 Bọ hung Boss thời đại: 20 Sát thương, tốc độ 1,6, +0,5 tầm đánh, 4.200 độ bền. Đòn chém vừa Thiêu đốt vừa Đóng băng (Làm chậm II) mục tiêu.",
+            ["tyrant_scarab", "mammoth_scarab", "minecraft:netherite_ingot", "minecraft:gold_block", "minecraft:blue_ice", "minecraft:obsidian", "minecraft:blaze_rod"],
+            "scarab_greatsword", "Crafting Table (3×3)", "Bàn chế tạo (3×3)",
+        ),
+        "abyssal_echo_greatsword": (
+            "Strongest blade in DinoWorld: 32 Attack Damage, 1.6 Speed, +1.0 Reach, 6,500 Durability! Right-click (4 s cooldown) launches a piercing 14-block Sonic Slash (22 sonic DMG) that counts as a weak-point strike against Sculk Sovereign's exposed Echo Core.",
+            "Vũ khí mạnh nhất DinoWorld: 32 Sát thương, tốc độ 1,6, +1,0 tầm đánh, 6.500 độ bền! Chuột phải (hồi 4 giây) phóng Sóng Xung Âm xuyên thấu 14 block (22 DMG) tính luôn là đòn trúng Điểm yếu khi Boss đang mở Lõi.",
+            ["abyssal_boss_scale*4", "scarab_greatsword", "minecraft:echo_shard*3", "minecraft:bone_block"],
+            "abyssal_echo_greatsword", "Crafting Table (3×3)", "Bàn chế tạo (3×3)",
+        ),
+        "dinosaur_bone_spear": (
+            "Melee spear: 8 attack damage (4 hearts), 1.1 attack speed, +0.5 block entity reach in the main hand. No sweep attack. Durability 384; repair with a Bone Block. Enchantable. A stronger but slower alternative to the bone sword.",
+            "Giáo cận chiến: 8 sát thương (4 tim), tốc độ đánh 1,1, tăng 0,5 block tầm đánh khi cầm tay chính. Không đánh quét. Độ bền 384; sửa bằng Khối xương, có thể phù phép. Đánh mạnh nhưng chậm hơn kiếm xương.",
+            ["minecraft:bone_block", "mesozoic_fossil", "minecraft:stick*2", "minecraft:copper_ingot", "minecraft:leather*2"],
+            "dinosaur_bone_spear", "Crafting Table (3×3)", "Bàn chế tạo (3×3)",
+        ),
+        "dinosaur_bone_sword": (
+            "Bone sword: 6 attack damage (3 hearts), 1.6 attack speed, standard reach and sword sweep attack. Durability 384; repair with a Bone Block. Enchantable. Faster sustained attacks than the spear.",
+            "Kiếm xương: 6 sát thương (3 tim), tốc độ đánh 1,6, tầm đánh tiêu chuẩn và có đòn quét. Độ bền 384; sửa bằng Khối xương, có thể phù phép. Đánh liên tục nhanh hơn giáo.",
+            ["mesozoic_fossil", "minecraft:copper_ingot*2", "minecraft:bone_block", "minecraft:leather*2", "minecraft:stick"],
+            "dinosaur_bone_sword", "Crafting Table (3×3)", "Bàn chế tạo (3×3)",
+        ),
         "fossil_pickaxe": (
             "Reinforced diamond-and-brass geological pickaxe engineered for mining Mesozoic & Ice Age fossil ores with a bonus fossil/amber/DNA drop chance.",
             "Cuốc địa chất mũi kim cương viền đồng chuyên khai thác quặng hóa thạch Kỷ Khủng Long & Kỷ Băng Hà với tỷ lệ rơi thêm hóa thạch/DNA.",
@@ -645,6 +687,32 @@ def build_gear(gp):
         "Bộ giáp lông Ma Mút giữ ấm cực tốt chế từ Len nâu và Di vật băng cổ.\nMặc từ 2 món trở lên giúp miễn nhiễm hoàn toàn bão tuyết cực hạn ở Kỷ Băng Hà và đóng băng tuyết bột!",
         ["minecraft:brown_wool*6", "glacial_relic", "minecraft:iron_ingot*2"],
         "mammoth_fur_chestplate",
+        "Crafting Table (3×3)",
+        "Bàn chế tạo (3×3)",
+    ))
+    out.append(entry(
+        "gear_scarab_armor",
+        "gear",
+        "Primordial Scarab Armor Set",
+        "Bộ Giáp Bọ Hung Nguyên Thủy",
+        ["scarab_helmet", "scarab_chestplate", "scarab_leggings", "scarab_boots"],
+        "Endgame 3D sculpted armor forged from Boss Tyrant & Mammoth Scarabs + Netherite: 44 Total Armor (Chestplate 15 Armor), Toughness 6, Knockback Res 80%, >3× Netherite Durability (1,920 chestplate).\nGrants +5% flat damage reduction per piece (20% full set), plus full Fire & Blizzard/Freeze immunity at 4 pieces!",
+        "Giáp 3D tối tân ghép từ 2 Bọ hung Boss & Netherite: Tổng 44 Giáp (Áo 15 Giáp), Độ cứng 6, Kháng đẩy lùi 80%, Độ bền >3× Netherite (Áo 1.920).\nGiảm thẳng +5% sát thương/món (20% đủ 4 món), miễn nhiễm hoàn toàn Lửa & Bão tuyết/Đóng băng!",
+        ["tyrant_scarab*2", "mammoth_scarab*2", "minecraft:gold_block*2", "minecraft:netherite_ingot", "minecraft:obsidian*2"],
+        "scarab_chestplate",
+        "Crafting Table (3×3)",
+        "Bàn chế tạo (3×3)",
+    ))
+    out.append(entry(
+        "gear_abyssal_scale_armor",
+        "gear",
+        "Abyssal Scale Armor Set (Ultimate)",
+        "Bộ Giáp Vảy Vực Sâu (Mạnh Nhất Game)",
+        ["abyssal_scale_helmet", "abyssal_scale_chestplate", "abyssal_scale_leggings", "abyssal_scale_boots"],
+        "Strongest armor set in DinoWorld, crafted by infusing Primordial Scarab Armor with Sculk Sovereign's Abyssal Boss Scales: 58 Total Armor (Chestplate 20 Armor), Toughness 10, 100% Knockback Res, 4,480 Chestplate Durability.\nGrants +8.75% flat damage reduction per piece (35% full set), immunity to Darkness, Wither, Fire & Freeze, and triggers an automatic Echo Repulse shockwave when hit below 30% HP!",
+        "Bộ giáp mạnh nhất DinoWorld, tôi luyện từ Giáp Bọ Hung và Vảy Chúa Tể Vực Sâu Sculk: Tổng 58 Giáp (Áo 20 Giáp), Độ cứng 10, Kháng đẩy lùi 100%, Bền áo 4.480.\nGiảm thẳng +8.75% sát thương/món (35% đủ bộ), miễn Darkness/Wither/Lửa/Băng và tự phát Sóng đẩy lùi khi máu dưới 30%!",
+        ["abyssal_boss_scale*4", "scarab_chestplate", "minecraft:echo_shard*3", "minecraft:bone_block"],
+        "abyssal_scale_chestplate",
         "Crafting Table (3×3)",
         "Bàn chế tạo (3×3)",
     ))

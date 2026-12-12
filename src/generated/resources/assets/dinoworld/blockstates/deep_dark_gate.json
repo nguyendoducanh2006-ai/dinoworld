@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "dinoworld:block/deep_dark_gate"
+    },
+    "axis=z": {
+      "model": "dinoworld:block/deep_dark_gate",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "parent": "dinoworld:prehistoric_journey/slay_sculk_sovereign",
+  "display": {
+    "icon": {
+      "id": "dinoworld:abyssal_echo_greatsword"
+    },
+    "title": {
+      "translate": "adv.dinoworld.forge_abyssal_gear"
+    },
+    "description": {
+      "translate": "adv.dinoworld.forge_abyssal_gear.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sword": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "dinoworld:abyssal_echo_greatsword"
+          }
+        ]
+      }
+    }
+  }
+}

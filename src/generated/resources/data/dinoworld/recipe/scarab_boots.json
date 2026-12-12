@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T M",
+    "NON",
+    "G B"
+  ],
+  "key": {
+    "T": {
+      "item": "dinoworld:tyrant_scarab"
+    },
+    "M": {
+      "item": "dinoworld:mammoth_scarab"
+    },
+    "N": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "G": {
+      "item": "minecraft:gold_block"
+    },
+    "B": {
+      "item": "minecraft:blue_ice"
+    }
+  },
+  "result": {
+    "id": "dinoworld:scarab_boots",
+    "count": 1
+  }
+}

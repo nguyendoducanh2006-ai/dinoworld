@@ -45,15 +45,19 @@ public final class Expansion {
         }catch(IOException ex){throw new UncheckedIOException(ex);}
     }
     private static Item makeItem(String name,Definition def){
+        if(def.kind.equals("bone_spear")||def.kind.equals("bone_sword"))return new BoneWeaponItem(def.kind.equals("bone_spear"));
+        if(def.kind.equals("deep_dark_key"))return new AncientCityPortal.KeyItem();
         if(def.kind.equals("guide"))return new GuidebookItem();
         if(name.equals("field_scanner_book"))return new FieldScannerItem();
         if(name.equals("paleo_binoculars"))return WildVariantsAndScanner.makeScannerItem();
+        if(EndgameBossGear.handlesItem(name))return EndgameBossGear.makeItem(name);
         if(ExplorationGearAndHazards.handlesItem(name))return ExplorationGearAndHazards.makeItem(name);
         if(name.equals("dino_saddle"))return new Item(new Item.Properties().stacksTo(1));
         if(def.kind.equals("tranq"))return new TranqItem(name.startsWith("apex"));
         return def.kind.equals("map")?new ExpeditionMap():new Item(new Item.Properties());
     }
     private static Block makeBlock(String name,Definition def){
+        if(name.equals("deep_dark_gate"))return new AncientCityPortal.GateBlock();
         var properties=BlockBehaviour.Properties.ofFullCopy(def.kind.equals("ore")?Blocks.IRON_ORE:Blocks.IRON_BLOCK);
         if(Set.of("machine","chamber","device").contains(def.kind))properties=properties.noOcclusion();
         if(name.equals("hybrid_splicing_chamber"))properties=properties.lightLevel(s->9);
@@ -76,7 +80,7 @@ public final class Expansion {
         };
     }
     public static void register(IEventBus bus){
-        TimeTravel.register(bus);BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);
+        DeepDarkRealm.register();TimeTravel.register(bus);BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e)->{
             if(e.getEntity() instanceof ServerPlayer sp && !(sp instanceof net.neoforged.neoforge.common.util.FakePlayer)){
                 var data=sp.getPersistentData();var saved=data.getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);

@@ -257,6 +257,102 @@
       "texture": "leather_boots",
       "en": "Mammoth Fur Boots",
       "vi": "Ủng lông Ma Mút"
+    },
+    "dinosaur_bone_spear": {
+      "kind": "bone_spear",
+      "texture": "bone",
+      "en": "Dinosaur Bone Spear",
+      "vi": "Giáo nanh khủng long"
+    },
+    "dinosaur_bone_sword": {
+      "kind": "bone_sword",
+      "texture": "bone",
+      "en": "Dinosaur Bone Sword",
+      "vi": "Kiếm sống lưng khủng long"
+    },
+    "tyrant_scarab": {
+      "kind": "relic",
+      "texture": "echo_shard",
+      "en": "Tyrant Scarab",
+      "vi": "Bọ hung Bạo Chúa"
+    },
+    "mammoth_scarab": {
+      "kind": "relic",
+      "texture": "echo_shard",
+      "en": "Mammoth Scarab",
+      "vi": "Bọ hung Ma Mút"
+    },
+    "deep_dark_portal_key": {
+      "kind": "deep_dark_key",
+      "texture": "echo_shard",
+      "en": "Sculk Convergence Key",
+      "vi": "Ấn Hội Tụ Sculk"
+    },
+    "abyssal_boss_scale": {
+      "kind": "relic",
+      "texture": "echo_shard",
+      "en": "Abyssal Boss Scale",
+      "vi": "Vảy Chúa Tể Vực Sâu"
+    },
+    "scarab_helmet": {
+      "kind": "endgame_gear",
+      "texture": "netherite_helmet",
+      "en": "Primordial Scarab Crown",
+      "vi": "Mũ Bọ Hung Nguyên Thủy"
+    },
+    "scarab_chestplate": {
+      "kind": "endgame_gear",
+      "texture": "netherite_chestplate",
+      "en": "Primordial Scarab Carapace",
+      "vi": "Áo Giáp Bọ Hung Nguyên Thủy"
+    },
+    "scarab_leggings": {
+      "kind": "endgame_gear",
+      "texture": "netherite_leggings",
+      "en": "Primordial Scarab Greaves",
+      "vi": "Quần Giáp Bọ Hung Nguyên Thủy"
+    },
+    "scarab_boots": {
+      "kind": "endgame_gear",
+      "texture": "netherite_boots",
+      "en": "Primordial Scarab Sabatons",
+      "vi": "Ủng Vuốt Bọ Hung Nguyên Thủy"
+    },
+    "scarab_greatsword": {
+      "kind": "endgame_gear",
+      "texture": "netherite_sword",
+      "en": "Twin-Scarab Greatsword",
+      "vi": "Đại Kiếm Bọ Hung Song Sinh"
+    },
+    "abyssal_scale_helmet": {
+      "kind": "endgame_gear",
+      "texture": "netherite_helmet",
+      "en": "Abyssal Scale Helm",
+      "vi": "Mũ Vảy Vực Sâu"
+    },
+    "abyssal_scale_chestplate": {
+      "kind": "endgame_gear",
+      "texture": "netherite_chestplate",
+      "en": "Abyssal Scale Breastplate",
+      "vi": "Áo Giáp Vảy Vực Sâu"
+    },
+    "abyssal_scale_leggings": {
+      "kind": "endgame_gear",
+      "texture": "netherite_leggings",
+      "en": "Abyssal Scale Leggings",
+      "vi": "Quần Giáp Vảy Vực Sâu"
+    },
+    "abyssal_scale_boots": {
+      "kind": "endgame_gear",
+      "texture": "netherite_boots",
+      "en": "Abyssal Scale Clawed Boots",
+      "vi": "Ủng Vuốt Vảy Vực Sâu"
+    },
+    "abyssal_echo_greatsword": {
+      "kind": "endgame_gear",
+      "texture": "netherite_sword",
+      "en": "Abyssal Echo Greatsword",
+      "vi": "Đại Kiếm Vọng Âm Vực Sâu"
     }
   },
   "blocks": {
@@ -901,6 +997,12 @@
       "texture": "oak_planks",
       "en": "Paleontologist Field Desk",
       "vi": "Bàn nghiên cứu thực địa"
+    },
+    "deep_dark_gate": {
+      "kind": "gate",
+      "texture": "sculk",
+      "en": "Deep Dark Gate",
+      "vi": "Cổng Vực Sâu Sculk"
     }
   },
   "incubationTicks": 2400,

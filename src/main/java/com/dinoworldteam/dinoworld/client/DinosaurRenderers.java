@@ -3,8 +3,10 @@ package com.dinoworldteam.dinoworld.client;
 import com.dinoworldteam.dinoworld.DinoWorld;
 import com.dinoworldteam.dinoworld.data.Species;
 import com.dinoworldteam.dinoworld.entity.Dinosaur;
+import com.dinoworldteam.dinoworld.gameplay.EndgameBossGear;
 import com.dinoworldteam.dinoworld.gameplay.EraBoss;
 import com.dinoworldteam.dinoworld.gameplay.Expansion;
+import com.dinoworldteam.dinoworld.gameplay.SculkSovereignBoss;
 import com.dinoworldteam.dinoworld.registry.DinoRegistry;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
@@ -35,6 +37,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
+import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
 @EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
 public final class DinosaurRenderers {
@@ -43,6 +46,8 @@ public final class DinosaurRenderers {
         for (var boss : List.of(com.dinoworldteam.dinoworld.gameplay.TimeTravel.TYRANT, com.dinoworldteam.dinoworld.gameplay.TimeTravel.ALPHA)) {
             event.registerEntityRenderer(boss.get(), ctx -> new GeoEntityRenderer<EraBoss>(ctx, new BossModel()).withScale(1.65f));
         }
+        event.registerEntityRenderer(EndgameBossGear.SCULK_SOVEREIGN.get(), ctx ->
+                new SculkSovereignRenderer(ctx).withScale(1.56f));
         for (var entry : DinoRegistry.ENTRIES) {
             Species species = entry.species();
             event.registerEntityRenderer(entry.type().get(), context -> new DinosaurRenderer(context, species));
@@ -198,6 +203,37 @@ public final class DinosaurRenderers {
         public ResourceLocation getModelResource(EraBoss boss) { return DinoWorld.id("geo/bosses/" + boss.id() + ".geo.json"); }
         public ResourceLocation getAnimationResource(EraBoss boss) { return DinoWorld.id("animations/bosses/" + boss.id() + ".animation.json"); }
         public ResourceLocation getTextureResource(EraBoss boss) { return DinoWorld.id("textures/entity/bosses/" + boss.id() + (boss.getHealth() <= 200 ? "_enraged" : "") + ".png"); }
+    }
+
+    @SubscribeEvent
+    public static void registerBloomShader(net.neoforged.neoforge.client.event.RegisterShadersEvent event) throws java.io.IOException {
+        SovereignBloom.registerShader(event);
+    }
+
+    @SubscribeEvent
+    public static void bakeBlades(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
+        SovereignBloom.wrapSwords(event);
+    }
+
+    private static final class SculkSovereignRenderer extends GeoEntityRenderer<SculkSovereignBoss> {
+        SculkSovereignRenderer(EntityRendererProvider.Context ctx) {
+            super(ctx, new SculkSovereignModel());
+            addRenderLayer(new AutoGlowingGeoLayer<>(this));
+            addRenderLayer(new SovereignBloom.CoreLayer(this));
+        }
+    }
+
+    private static final class SculkSovereignModel extends GeoModel<SculkSovereignBoss> {
+        private static final ResourceLocation GEO = DinoWorld.id("geo/bosses/boss_sculk_sovereign.geo.json");
+        private static final ResourceLocation ANIM = DinoWorld.id("animations/bosses/boss_sculk_sovereign.animation.json");
+        private static final ResourceLocation TEX_NORMAL = DinoWorld.id("textures/entity/bosses/boss_sculk_sovereign.png");
+        private static final ResourceLocation TEX_EXPOSED = DinoWorld.id("textures/entity/bosses/boss_sculk_sovereign_exposed.png");
+
+        @Override public ResourceLocation getModelResource(SculkSovereignBoss boss) { return GEO; }
+        @Override public ResourceLocation getAnimationResource(SculkSovereignBoss boss) { return ANIM; }
+        @Override public ResourceLocation getTextureResource(SculkSovereignBoss boss) {
+            return boss.isCoreExposed() ? TEX_EXPOSED : TEX_NORMAL;
+        }
     }
 
     private static final class Model extends GeoModel<Dinosaur> {

@@ -1,0 +1,1249 @@
+{
+  "meta": {
+    "format_version": "5.0",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "cycadeoidea_sapling",
+  "parent": "",
+  "java_block_version": "26.3",
+  "ambientocclusion": true,
+  "front_gui_light": false,
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "cycadeoidea_sapling_part_0",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.6,
+        0,
+        5.6
+      ],
+      "to": [
+        10.4,
+        7,
+        10.4
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            4.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            4.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "8b8d33ac-2fd3-5a57-8339-18c0dce1fc3b"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_1",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.38,
+        1,
+        5.38
+      ],
+      "to": [
+        10.62,
+        1.45,
+        10.62
+      ],
+      "autouv": 0,
+      "color": 1,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "c62d02d9-3953-5132-a872-202340ca0c64"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_2",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.38,
+        3,
+        5.38
+      ],
+      "to": [
+        10.62,
+        3.45,
+        10.62
+      ],
+      "autouv": 0,
+      "color": 2,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "84022fad-79c8-5edb-979e-757b953bf1bf"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_3",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5.38,
+        5,
+        5.38
+      ],
+      "to": [
+        10.62,
+        5.45,
+        10.62
+      ],
+      "autouv": 0,
+      "color": 3,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0.0,
+            4.0,
+            4.0,
+            8.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "2205f2e8-d5ed-5bc3-8f49-01bb658d8c85"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_4",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        3,
+        6,
+        3
+      ],
+      "to": [
+        13,
+        10,
+        13
+      ],
+      "autouv": 0,
+      "color": 4,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "194f060a-411a-5e0f-b2ef-137f62cc80ab"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_5",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        5,
+        5
+      ],
+      "to": [
+        5,
+        8,
+        11
+      ],
+      "autouv": 0,
+      "color": 5,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "1dddb2fb-82df-528a-84f8-3147ab30ad58"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_6",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        11,
+        5,
+        5
+      ],
+      "to": [
+        16,
+        8,
+        11
+      ],
+      "autouv": 0,
+      "color": 6,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "d4179f97-90a1-5f1a-b338-c6508b8264e1"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_7",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5,
+        5,
+        0
+      ],
+      "to": [
+        11,
+        8,
+        5
+      ],
+      "autouv": 0,
+      "color": 7,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bb533c4f-2762-5194-a9eb-50e243f282bb"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_8",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5,
+        5,
+        11
+      ],
+      "to": [
+        11,
+        8,
+        16
+      ],
+      "autouv": 0,
+      "color": 8,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "21223b72-afbf-5304-b323-197a04a94c3e"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_9",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        5,
+        10,
+        5
+      ],
+      "to": [
+        11,
+        12,
+        11
+      ],
+      "autouv": 0,
+      "color": 9,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.0,
+            8.0,
+            12.0,
+            12.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "3e2d79f0-b175-5a49-9c74-6b70315ded8f"
+    },
+    {
+      "name": "cycadeoidea_sapling_part_10",
+      "box_uv": false,
+      "render_order": "default",
+      "rescale": false,
+      "locked": false,
+      "shade_direction_override": "",
+      "light_emission": 0,
+      "export": true,
+      "scope": 0,
+      "allow_mirror_modeling": true,
+      "from": [
+        6.7,
+        11,
+        6.7
+      ],
+      "to": [
+        9.3,
+        13,
+        9.3
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            8.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            8.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            8.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            8.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            8.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            8.0,
+            12.0,
+            12.0,
+            16.0
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "20d288ad-a203-5e1c-aa55-01b9c184507a"
+    }
+  ],
+  "groups": [
+    {
+      "name": "Thân có sẹo lá",
+      "uuid": "b65d6e38-e4d6-5795-9b32-4d29a895972f",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Sẹo cuống lá",
+      "uuid": "04215248-ad3e-52f5-aec0-2b334f7ec128",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Khối tán lá Minecraft",
+      "uuid": "99aa3865-f5e2-5ea6-9599-4f08c3a08b54",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    },
+    {
+      "name": "Nón sinh sản",
+      "uuid": "5512f7ae-49c0-5b05-8b47-a0203e92f63a",
+      "export": true,
+      "locked": false,
+      "scope": 0,
+      "selected": false,
+      "visibility": true,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": 0,
+      "children": [],
+      "reset": false,
+      "shade": true,
+      "mirror_uv": false,
+      "autouv": 0,
+      "isOpen": true,
+      "primary_selected": false
+    }
+  ],
+  "outliner": [
+    {
+      "uuid": "b65d6e38-e4d6-5795-9b32-4d29a895972f",
+      "isOpen": true,
+      "children": [
+        "8b8d33ac-2fd3-5a57-8339-18c0dce1fc3b"
+      ]
+    },
+    {
+      "uuid": "04215248-ad3e-52f5-aec0-2b334f7ec128",
+      "isOpen": true,
+      "children": [
+        "c62d02d9-3953-5132-a872-202340ca0c64",
+        "84022fad-79c8-5edb-979e-757b953bf1bf",
+        "2205f2e8-d5ed-5bc3-8f49-01bb658d8c85"
+      ]
+    },
+    {
+      "uuid": "99aa3865-f5e2-5ea6-9599-4f08c3a08b54",
+      "isOpen": true,
+      "children": [
+        "194f060a-411a-5e0f-b2ef-137f62cc80ab",
+        "1dddb2fb-82df-528a-84f8-3147ab30ad58",
+        "d4179f97-90a1-5f1a-b338-c6508b8264e1",
+        "bb533c4f-2762-5194-a9eb-50e243f282bb",
+        "21223b72-afbf-5304-b323-197a04a94c3e",
+        "3e2d79f0-b175-5a49-9c74-6b70315ded8f"
+      ]
+    },
+    {
+      "uuid": "5512f7ae-49c0-5b05-8b47-a0203e92f63a",
+      "isOpen": true,
+      "children": [
+        "20d288ad-a203-5e1c-aa55-01b9c184507a"
+      ]
+    }
+  ],
+  "textures": [
+    {
+      "name": "cycadeoidea_sapling",
+      "path": "",
+      "folder": "block",
+      "namespace": "dinoworld",
+      "id": "0",
+      "group": "",
+      "scope": 0,
+      "width": 64,
+      "height": 64,
+      "uv_width": 16,
+      "uv_height": 16,
+      "particle": true,
+      "use_as_default": true,
+      "layers_enabled": false,
+      "sync_to_project": "",
+      "file_format": "png",
+      "render_mode": "default",
+      "render_sides": "auto",
+      "wrap_mode": "limited",
+      "pbr_channel": "color",
+      "fps": 7,
+      "force_translucent": false,
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "internal": true,
+      "saved": false,
+      "uuid": "f16a1676-dcf5-56d5-ae30-c08e6c25bc3d",
+      "source": "data:image/png;base64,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"
+    }
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        28,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        1.5,
+        0
+      ],
+      "scale": [
+        0.76,
+        0.76,
+        0.76
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.46,
+        0.46,
+        0.46
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.68,
+        0.68,
+        0.68
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        65,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.56,
+        0.56,
+        0.56
+      ]
+    }
+  }
+}

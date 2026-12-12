@@ -137,7 +137,7 @@ public class SpeciesGameTests {
         var player=test.makeMockServerPlayerInLevel();
         test.assertTrue(com.dinoworldteam.dinoworld.gameplay.Expansion.LAB_MENU.get()!=null,"Missing LAB_MENU registration");
 
-        // Verify all 20 non-plank, non-guidebook crafting recipes are 3x3 ShapedRecipe with 6..9 non-empty ingredients
+        // Verify all non-plank, non-guidebook crafting recipes are 3x3 ShapedRecipe with 6..9 non-empty ingredients
         int harderRecipes=0;
         for(var holder:world.getRecipeManager().getAllRecipesFor(net.minecraft.world.item.crafting.RecipeType.CRAFTING)){
             if(!holder.id().getNamespace().equals(com.dinoworldteam.dinoworld.DinoWorld.ID))continue;
@@ -150,7 +150,7 @@ public class SpeciesGameTests {
             test.assertTrue(itemCount>=6 && itemCount<=9,
                     "Expected 6..9 ingredients in "+path+", got "+itemCount);
         }
-        test.assertTrue(harderRecipes==54,"Expected 54 harder crafting recipes, got "+harderRecipes);
+        test.assertTrue(harderRecipes==67,"Expected 67 harder crafting recipes, got "+harderRecipes);
         test.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("dinosaur_bone"))
                 && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("ice_age_bone")),
                 "dinosaur_bone and ice_age_bone must be removed");
@@ -313,8 +313,26 @@ public class SpeciesGameTests {
         test.assertTrue(Dinosaur.MAX_JUVENILE_DAYS >= 30 && Dinosaur.MAX_JUVENILE_TICKS >= 30 * 24_000,
                 "Natural dinosaur maturation must take at least 30 Minecraft days");
 
-        // 1) Hatching -> starts tiny (0% growth, 0.35x scale, 75 friendliness)
+        // 0) Wild adult despawns normally; hatching, bonding, or loading with TameOwner forces persistence
+        test.assertTrue(dino.removeWhenFarAway(200.0) && !dino.isPersistenceRequired(),
+                "Wild adult dinosaur should still despawn when far away");
+        var wildBond = byId.get("triceratops").type().get().create(world);
+        wildBond.bond(player);
+        test.assertTrue(wildBond.isPersistenceRequired() && !wildBond.removeWhenFarAway(200.0),
+                "Taming/bonding a dinosaur must prevent far-away despawn");
+        var savedTag = new net.minecraft.nbt.CompoundTag();
+        wildBond.addAdditionalSaveData(savedTag);
+        var loadedDino = byId.get("triceratops").type().get().create(world);
+        loadedDino.readAdditionalSaveData(savedTag);
+        test.assertTrue(loadedDino.isPersistenceRequired() && !loadedDino.removeWhenFarAway(200.0),
+                "Loading a saved tamed dinosaur must preserve persistence");
+        wildBond.discard();
+        loadedDino.discard();
+
+        // 1) Hatching -> starts tiny (0% growth, 0.35x scale, 75 friendliness) and persists
         dino.hatch();
+        test.assertTrue(dino.isPersistenceRequired() && !dino.removeWhenFarAway(200.0),
+                "Hatched baby dinosaur must not despawn when far away");
         dino.bond(player);
         test.assertTrue(dino.growth() == 0 && Math.abs(dino.growthScale() - 0.35f) < 0.01f
                 && dino.friendliness() == 75 && dino.isBaby() && dino.skin().equals("juvenile"),
@@ -542,39 +560,44 @@ public class SpeciesGameTests {
                 java.util.Map.entry("end_chrono_observatory", java.util.List.of(63, 39, 63, "minecraft:end_stone_bricks", "minecraft:purpur_block", "dinoworld:hybrid_splicing_chamber", "minecraft:chest"))
         );
 
+        // Inflate and check one NBT template per tick instead of all 23 at once.
+        var sequence = test.startSequence();
         for (var e : expected.entrySet()) {
-            String site = e.getKey();
-            var vals = e.getValue();
-            var opt = mgr.get(com.dinoworldteam.dinoworld.DinoWorld.id(site));
-            test.assertTrue(opt.isPresent(), "Missing redesigned structure template: " + site);
-            var tpl = opt.get();
-            var sz = tpl.getSize();
-            int ex = (int) vals.get(0), ey = (int) vals.get(1), ez = (int) vals.get(2);
-            test.assertTrue(sz.getX() == ex && sz.getY() == ey && sz.getZ() == ez,
-                    site + " expected size " + ex + "x" + ey + "x" + ez + ", got " + sz);
-            for (int i = 3; i < vals.size(); i++) {
-                String blockId = (String) vals.get(i);
-                var blk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(blockId));
-                test.assertTrue(blk != net.minecraft.world.level.block.Blocks.AIR, "Unknown block " + blockId);
-                test.assertTrue(!tpl.filterBlocks(BlockPos.ZERO, settings, blk).isEmpty(),
-                        site + " template missing signature block " + blockId);
-            }
-            var chestInfos = tpl.filterBlocks(BlockPos.ZERO, settings, net.minecraft.world.level.block.Blocks.CHEST);
-            if (site.endsWith("_arena") || site.endsWith("_shrine")) {
-                test.assertTrue(chestInfos.isEmpty(), "Runtime sanctuaries must not reference unregistered loot");
-                continue;
-            }
-            for (var chest : chestInfos) {
-                test.assertTrue(chest.nbt() != null && chest.nbt().getString("LootTable").equals("dinoworld:chests/" + site),
-                        "Wrong chest loot inside " + site);
-            }
-            var ltKey = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE, com.dinoworldteam.dinoworld.DinoWorld.id("chests/" + site));
-            test.assertTrue(world.getServer().reloadableRegistries().getLootTable(ltKey) != net.minecraft.world.level.storage.loot.LootTable.EMPTY,
-                    "Missing chest loot table chests/" + site);
+            sequence.thenExecuteAfter(1, () -> {
+                String site = e.getKey();
+                var vals = e.getValue();
+                var opt = mgr.get(com.dinoworldteam.dinoworld.DinoWorld.id(site));
+                test.assertTrue(opt.isPresent(), "Missing redesigned structure template: " + site);
+                var tpl = opt.get();
+                var sz = tpl.getSize();
+                int ex = (int) vals.get(0), ey = (int) vals.get(1), ez = (int) vals.get(2);
+                test.assertTrue(sz.getX() == ex && sz.getY() == ey && sz.getZ() == ez,
+                        site + " expected size " + ex + "x" + ey + "x" + ez + ", got " + sz);
+                for (int i = 3; i < vals.size(); i++) {
+                    String blockId = (String) vals.get(i);
+                    var blk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.parse(blockId));
+                    test.assertTrue(blk != net.minecraft.world.level.block.Blocks.AIR, "Unknown block " + blockId);
+                    test.assertTrue(!tpl.filterBlocks(BlockPos.ZERO, settings, blk).isEmpty(),
+                            site + " template missing signature block " + blockId);
+                }
+                var chestInfos = tpl.filterBlocks(BlockPos.ZERO, settings, net.minecraft.world.level.block.Blocks.CHEST);
+                if (site.endsWith("_arena") || site.endsWith("_shrine")) {
+                    test.assertTrue(chestInfos.isEmpty(), "Runtime sanctuaries must not reference unregistered loot");
+                    return;
+                }
+                for (var chest : chestInfos) {
+                    test.assertTrue(chest.nbt() != null && chest.nbt().getString("LootTable").equals("dinoworld:chests/" + site),
+                            "Wrong chest loot inside " + site);
+                }
+                var ltKey = net.minecraft.resources.ResourceKey.create(Registries.LOOT_TABLE, com.dinoworldteam.dinoworld.DinoWorld.id("chests/" + site));
+                test.assertTrue(world.getServer().reloadableRegistries().getLootTable(ltKey) != net.minecraft.world.level.storage.loot.LootTable.EMPTY,
+                        "Missing chest loot table chests/" + site);
+            });
         }
-        verifyModernBuildingAndDoors(test);
-        verifyMutagenFailuresAndBossSpacing(test);
-        test.succeed();
+        sequence.thenExecute(() -> {
+            verifyModernBuildingAndDoors(test);
+            verifyMutagenFailuresAndBossSpacing(test);
+        }).thenSucceed();
     }
 
     private static void verifyMutagenFailuresAndBossSpacing(GameTestHelper test) {
@@ -706,8 +729,6 @@ public class SpeciesGameTests {
     public static void verifyExplorationSystems(GameTestHelper test) {
         var world = test.getLevel();
         var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
-        var player = test.makeMockServerPlayerInLevel();
-        player.setPos(test.absolutePos(new BlockPos(2, 2, 2)).getCenter());
         var survivalPlayer = test.makeMockPlayer(GameType.SURVIVAL);
         survivalPlayer.setPos(test.absolutePos(new BlockPos(2, 2, 2)).getCenter());
 
@@ -722,7 +743,7 @@ public class SpeciesGameTests {
                     "Missing exploration registration: " + id);
         }
 
-        // 1) Wild Dino Nest harvest + nearby adult aggro
+        // 1) Wild Dino Nest harvest + nearby adult aggro (run before creating MockServerPlayer so GeckoLib anim packet isn't sent to mock client)
         var nestPos = test.absolutePos(new BlockPos(4, 2, 2));
         var nestBlk = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("wild_dino_nest"));
         world.setBlockAndUpdate(nestPos, nestBlk.defaultBlockState());
@@ -736,6 +757,9 @@ public class SpeciesGameTests {
         test.assertTrue(wildAdult.getTarget() == survivalPlayer, "Harvesting wild nest must aggro nearby wild adult dinosaur");
         wildAdult.discard();
         world.removeBlock(nestPos, false);
+
+        var player = test.makeMockServerPlayerInLevel();
+        player.setPos(test.absolutePos(new BlockPos(2, 2, 2)).getCenter());
 
         // 2) Ancient Trap Plate trigger
         var trapPos = test.absolutePos(new BlockPos(5, 2, 2));

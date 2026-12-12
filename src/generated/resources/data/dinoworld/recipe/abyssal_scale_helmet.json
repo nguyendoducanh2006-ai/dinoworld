@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "BHB",
+    "E E"
+  ],
+  "key": {
+    "A": {
+      "item": "dinoworld:abyssal_boss_scale"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "H": {
+      "item": "dinoworld:scarab_helmet"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "result": {
+    "id": "dinoworld:abyssal_scale_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "A A",
+    "BFB",
+    "E E"
+  ],
+  "key": {
+    "A": {
+      "item": "dinoworld:abyssal_boss_scale"
+    },
+    "B": {
+      "item": "minecraft:bone_block"
+    },
+    "F": {
+      "item": "dinoworld:scarab_boots"
+    },
+    "E": {
+      "item": "minecraft:echo_shard"
+    }
+  },
+  "result": {
+    "id": "dinoworld:abyssal_scale_boots",
+    "count": 1
+  }
+}

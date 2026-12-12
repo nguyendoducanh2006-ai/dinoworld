@@ -66,7 +66,8 @@ public class ExpansionGameTests {
         for(int i=0;i<4;i++)Care.dart(predator,false);
         t.assertTrue(Care.asleep(predator)&&Care.tier(predator)==2,"Large predator sedation");t.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=1800)
+    // GameTestServer runs unpaced ticks while chunk workers generate the destinations.
+    @GameTest(template="empty",timeoutTicks=60000)
     public static void portalsBossesAndReturn(GameTestHelper t){
         var p=t.makeMockServerPlayerInLevel();var origin=t.getLevel();var pos=t.absolutePos(new BlockPos(5,3,2));
         var machine=block("time_machine").defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
@@ -89,10 +90,16 @@ public class ExpansionGameTests {
                         && !frame.isAir(),
                         "Expected active 4x5 portal to the right of time_machine");
                 p.setPos(gatePos.getX()+.5,gatePos.getY(),gatePos.getZ()+.5);p.setPortalCooldown(0);
-                gate.entityInside(origin,gatePos,p);
+            });
+            sequence.thenWaitUntil(()->{
+                BlockPos gatePos=pos.relative(right,2).above();
+                origin.getBlockState(gatePos).entityInside(origin,gatePos,p);
                 var era=p.serverLevel();
                 t.assertTrue(era.dimension().location().equals(DinoWorld.id(ice?"ice_age_era":"dinosaur_era")),
                         "Travel into era (ice="+ice+", got="+era.dimension().location()+")");
+            });
+            sequence.thenExecute(()->{
+                var era=p.serverLevel();
                 // Safe arrival: no boss directly at spawn
                 var nearBosses=era.getEntitiesOfClass(EraBoss.class,p.getBoundingBox().inflate(100));
                 t.assertTrue(nearBosses.isEmpty(),"Arriving through portal must land safely without an immediate boss");
@@ -103,7 +110,10 @@ public class ExpansionGameTests {
                 BlockPos c1=TimeTravel.bossCenterForSector(1,0);
                 BlockPos c2=TimeTravel.bossCenterForSector(0,1);
                 t.assertTrue(Math.hypot(c1.getX()-c2.getX(),c1.getZ()-c2.getZ())>=1000.0,"Distributed boss arenas must be >=1000 blocks apart");
-                bossGround[0]=TimeTravel.ensureBossSectorAt(era,1,0,ice);
+            });
+            sequence.thenWaitUntil(()->{
+                bossGround[0]=TimeTravel.ensureBossSectorAt(p.serverLevel(),1,0,ice);
+                t.assertTrue(bossGround[0]!=null,"Wait for arena chunks");
             });
             sequence.thenWaitUntil(()->{
                 var era=p.serverLevel();

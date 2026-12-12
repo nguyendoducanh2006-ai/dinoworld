@@ -38,11 +38,14 @@ public final class TimeTravel{
         String id=frost?"boss_alpha_mammoth":"boss_tyrant_trex";
         return TYPES.register(id,()->EntityType.Builder.<EraBoss>of((t,l)->new EraBoss(t,l,frost),MobCategory.MONSTER).sized(4.8f,6.2f).clientTrackingRange(14).build(DinoWorld.id(id).toString()));
     }
+    public static boolean isEra(Level level){
+        return level.dimension().location().equals(DinoWorld.id("dinosaur_era"))||level.dimension().location().equals(DinoWorld.id("ice_age_era"));
+    }
     public static void register(IEventBus bus){
         TYPES.register(bus);
         bus.addListener((EntityAttributeCreationEvent e)->{e.put(TYRANT.get(),EraBoss.attributes(false));e.put(ALPHA.get(),EraBoss.attributes(true));});
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e)->{
-            if(e.getEntity() instanceof ServerPlayer sp && sp.tickCount%40==0 && sp.level() instanceof ServerLevel sl && sl.dimension().location().getNamespace().equals(DinoWorld.ID)){
+            if(e.getEntity() instanceof ServerPlayer sp && sp.tickCount%40==0 && sp.level() instanceof ServerLevel sl && isEra(sl)){
                 boolean ice=sl.dimension().location().getPath().equals("ice_age_era");
                 int[] sec=nearestBossSector(sp.blockPosition());
                 BlockPos center=bossCenterForSector(sec[0],sec[1]);
@@ -205,7 +208,7 @@ public final class TimeTravel{
         }
     }
     static final class Arena extends SavedData{
-        boolean entryBuilt; BlockPos entryPos;
+        boolean entryBuilt; BlockPos entryPos; BlockPos pendingEntry;
         final Set<String> spawnedSectors=new HashSet<>();
         @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){
             n.putBoolean("EntryBuilt",entryBuilt);
@@ -250,15 +253,15 @@ public final class TimeTravel{
         return bossCenterForSector(sec[0],sec[1]);
     }
     public static BlockPos ensureBossSectorAt(ServerLevel target,int cx,int cz,boolean ice){
-        if(cx==0&&cz==0)return null;
+        if(!isEra(target)||(cx==0&&cz==0))return null;
         var arena=target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
         String key=cx+","+cz;
         BlockPos raw=bossCenterForSector(cx,cz);
-        target.getChunkAt(raw);
+        // The 65x65 arena also updates the blocks immediately outside its perimeter.
+        if (!DestinationChunks.around(target, raw, 33)) return null;
         BlockPos ground=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,raw);
         ChunkPos bossChunk=new ChunkPos(ground);
         target.getChunkSource().addRegionTicket(TicketType.PORTAL,bossChunk,2,ground);
-        for(int dx=-2;dx<=2;dx++)for(int dz=-2;dz<=2;dz++)target.getChunk(bossChunk.x+dx,bossChunk.z+dz);
         if(!arena.spawnedSectors.contains(key)){
             buildArena(target,ground,ice);
             var boss=(ice?ALPHA:TYRANT).get().spawn(target,ground,MobSpawnType.EVENT);
@@ -274,29 +277,44 @@ public final class TimeTravel{
     private static void travel(ServerPlayer p,boolean ice){
         String id=ice?"ice_age_era":"dinosaur_era";
         var key=ResourceKey.create(Registries.DIMENSION,DinoWorld.id(id));var n=p.getPersistentData();
-        boolean returning=p.level().dimension().location().getNamespace().equals(DinoWorld.ID);
+        boolean returning=isEra(p.level());
         var target=returning?p.server.getLevel(ResourceKey.create(Registries.DIMENSION,net.minecraft.resources.ResourceLocation.parse(n.getString("DwReturnWorld").isEmpty()?"minecraft:overworld":n.getString("DwReturnWorld")))):p.server.getLevel(key);
         if(target==null)return;
         BlockPos dest;
-        if(returning){var origin=n.contains("DwReturnPos")?BlockPos.of(n.getLong("DwReturnPos")):target.getSharedSpawnPos();dest=safeLanding(target,origin);}
+        if (returning) {
+            var origin = n.contains("DwReturnPos") ? BlockPos.of(n.getLong("DwReturnPos")) : target.getSharedSpawnPos();
+            var landing = DestinationChunks.landingFor(p, target, origin, 5, 4);
+            if (landing.isEmpty()) return;
+            dest = landing.get();
+        }
         else{
-            n.putString("DwReturnWorld",p.level().dimension().location().toString());n.putLong("DwReturnPos",p.blockPosition().asLong());
             var arena=target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
-            if(arena.entryPos==null){
-                var near=target.findClosestBiome3d(b->b.is(ResourceKey.create(Registries.BIOME,DinoWorld.id(ice?"mammoth_steppe":"cycad_lowlands"))),new BlockPos(8,70,8),400,48,64);
-                var location=near==null?new BlockPos(8,70,8):near.getFirst();
-                target.getChunkAt(location);
+            if (arena.entryPos == null && arena.pendingEntry == null) {
+                var biome = ResourceKey.create(Registries.BIOME, DinoWorld.id(ice ? "mammoth_steppe" : "cycad_lowlands"));
+                var origin = new BlockPos(8, 70, 8);
+                var near = target.findClosestBiome3d(b -> b.is(biome), origin, 400, 48, 64);
+                arena.pendingEntry = near == null ? origin : near.getFirst();
+            }
+            // Gate collision retries each tick. Never queue a teleport after the player leaves.
+            var location = arena.entryPos == null ? arena.pendingEntry : arena.entryPos;
+            if (!DestinationChunks.around(target, location, 16)) {
+                DestinationChunks.waiting(p);
+                return;
+            }
+            if (arena.entryPos == null) {
                 arena.entryPos=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,location);
+                arena.pendingEntry = null;
                 arena.setDirty();
             }
             var entry=arena.entryPos;
             var entryChunk=new ChunkPos(entry);
             target.getChunkSource().addRegionTicket(TicketType.PORTAL,entryChunk,1,entry);
-            for(int dx=-1;dx<=1;dx++)for(int dz=-1;dz<=1;dz++)target.getChunk(entryChunk.x+dx,entryChunk.z+dz);
             if(!arena.entryBuilt){
                 buildLandingPad(target,entry,ice);
                 arena.entryBuilt=true;arena.setDirty();
             }
+            n.putString("DwReturnWorld",p.level().dimension().location().toString());
+            n.putLong("DwReturnPos",p.blockPosition().asLong());
             dest=entry;
         }
         p.setPortalCooldown(100);p.teleportTo(target,dest.getX()+.5,dest.getY(),dest.getZ()+.5,p.getYRot(),0);
@@ -314,8 +332,5 @@ public final class TimeTravel{
         if(!template.placeInWorld(target,origin,origin,settings,target.random,Block.UPDATE_CLIENTS)){
             throw new IllegalStateException("Could not place ancient structure "+id);
         }
-    }
-    private static BlockPos safeLanding(ServerLevel w,BlockPos start){
-        return BlockPos.findClosestMatch(start,5,4,p->w.getBlockState(p).isAir()&&w.getBlockState(p.above()).isAir()&&w.getBlockState(p.below()).isFaceSturdy(w,p.below(),Direction.UP)).orElseGet(()->w.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,start));
     }
 }

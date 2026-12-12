@@ -1,0 +1,11 @@
+{
+  "type": "dinoworld:deep_dark_realm",
+  "generator": {
+    "type": "minecraft:noise",
+    "settings": "dinoworld:deep_dark_realm",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "dinoworld:sculk_hollows"
+    }
+  }
+}
