@@ -24,6 +24,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import net.neoforged.neoforge.client.model.data.ModelData;
 import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
@@ -159,7 +160,7 @@ public final class SovereignBloom {
             super(original);
             // NeoForge bakes the selected blade faces' lightmap into UV2.
             // Cache the actual quads' positions, including element rotations.
-            for (var quad : original.getQuads(null, null, RandomSource.create(0))) {
+            for (var quad : original.getQuads(null, null, RandomSource.create(0), ModelData.EMPTY, null)) {
                 int[] data = quad.getVertices();
                 if (data.length != 32 || (data[6] & 255) != 240) continue;
                 float x = 0, y = 0;

@@ -1,6 +1,11 @@
 package com.dinoworldteam.dinoworld.gameplay;
 
+import com.dinoworldteam.dinoworld.test.GameTestPlayers;
 import java.util.function.Consumer;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.server.level.ChunkHolder;
+import net.minecraft.server.level.ChunkMap;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -14,6 +19,38 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("dinoworld")
 @PrefixGameTestTemplate(false)
 public class PortalSafetyGameTests {
+    @GameTest(template = "empty")
+    public static void staleUnloadCannotReschedule(GameTestHelper t) throws ReflectiveOperationException {
+        var level=t.getLevel();
+        var map=level.getChunkSource().chunkMap;
+        var pos=new ChunkPos(t.absolutePos(BlockPos.ZERO));
+        // Reproduce a retry after the holder left pendingUnloads and generation
+        // restarted. Use a detached holder so the test cannot unload a real chunk.
+        class ReactivatedHolder extends ChunkHolder {
+            int scheduled;
+            ReactivatedHolder(ChunkPos at) {
+                super(at,33,t.getLevel(),t.getLevel().getChunkSource().getLightEngine(),
+                        (key,oldLevel,newLevel,listener)->{},map);
+            }
+            @Override public CompletableFuture<?> getSaveSyncFuture(){
+                scheduled++;
+                return super.getSaveSyncFuture();
+            }
+        }
+        var holder=new ReactivatedHolder(pos);
+        var retry=ChunkMap.class.getDeclaredMethod("scheduleUnload",long.class,ChunkHolder.class);
+        retry.setAccessible(true);
+        holder.increaseGenerationRefCount();
+        try {
+            t.assertTrue(!holder.isReadyForSaving(),"Generation must hold the chunk");
+            retry.invoke(map,pos.toLong(),holder);
+            t.assertTrue(holder.scheduled==0,"Stale unload queued another completed future");
+        } finally {
+            holder.decreaseGenerationRefCount();
+        }
+        t.succeed();
+    }
+
     @GameTest(template = "empty")
     public static void cancelledBossSpawnCanRetry(GameTestHelper t) {
         var world = t.getLevel();
@@ -43,10 +80,10 @@ public class PortalSafetyGameTests {
         });
     }
 
-    @GameTest(template = "empty", timeoutTicks = 60000)
+    @GameTest(batch = "eraTravel", template = "empty", timeoutTicks = 60000)
     public static void coldReturnWaitsForChunk(GameTestHelper t) {
         var world = t.getLevel();
-        var player = t.makeMockServerPlayerInLevel();
+        var player = GameTestPlayers.creative(t);
         var home = t.absolutePos(new BlockPos(3, 2, 3));
         int x = (home.getX() >> 4) + (home.getX() > 0 ? -40 : 40);
         int z = home.getZ() >> 4;

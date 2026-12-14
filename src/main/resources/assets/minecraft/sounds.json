@@ -1,0 +1,47 @@
+{
+  "item.goat_horn.play": {
+    "sounds": [
+      {
+        "name": "minecraft:item.goat_horn.sound.0",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.goat_horn.sound.1",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.goat_horn.sound.2",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.goat_horn.sound.3",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.goat_horn.sound.4",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.goat_horn.sound.5",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.goat_horn.sound.6",
+        "type": "event"
+      },
+      {
+        "name": "minecraft:item.goat_horn.sound.7",
+        "type": "event"
+      }
+    ]
+  },
+  "entity.goat.screaming.horn_break": {
+    "subtitle": "subtitles.entity.goat.horn_break",
+    "sounds": [
+      {
+        "name": "minecraft:entity.goat.horn_break",
+        "type": "event"
+      }
+    ]
+  }
+}

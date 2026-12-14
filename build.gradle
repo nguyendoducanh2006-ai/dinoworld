@@ -7,7 +7,7 @@ plugins {
 }
 
 group = 'com.dinoworldteam.dinoworld'
-version = '1.2'
+version = '1.3'
 
 tasks.named('jar') {
     archiveFileName = "${project.version}.jar"
@@ -18,21 +18,39 @@ tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
 
 repositories {
     exclusiveContent {
+        forRepository { maven { url = uri('https://maven.blamejared.com') } }
+        filter { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' }
+    }
+    exclusiveContent {
         forRepository { maven { url = uri('https://api.modrinth.com/maven') } }
         filter { includeGroup 'maven.modrinth' }
     }
 }
 
 dependencies {
+    def jei = 'mezz.jei:jei-1.21.1-neoforge:19.76.1.484'
+    compileOnly(jei) { transitive = false }
+    if (project.hasProperty('withJei')) {
+        runtimeOnly(jei) { transitive = false }
+        runtimeOnly('net.mezzdev.config:mezz_config-1.21.1-neoforge:0.7.1') { transitive = false }
+    }
     implementation 'maven.modrinth:geckolib:Grwn5rUB'
 }
 
 neoForge {
     version = '21.1.267'
     runs {
-        client { client() }
+        configureEach {
+            // Gradle pipes child output. JLine needs a real console for line editing.
+            if (System.console() == null) systemProperty 'terminal.jline', 'false'
+        }
+        client {
+            client()
+            programArguments.addAll '--mixin.config', 'dinoworld.validation.mixins.json'
+        }
         gameTestServer {
             type = "gameTestServer"
+            programArguments.addAll '--mixin.config', 'dinoworld.validation.mixins.json'
             gameDirectory = file('build/species-gametest')
             programArguments.addAll '--world', 'era-integration'
             systemProperty 'neoforge.enabledGameTestNamespaces', 'dinoworld'

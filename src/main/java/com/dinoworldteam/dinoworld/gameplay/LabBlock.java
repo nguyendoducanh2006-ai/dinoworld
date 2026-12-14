@@ -45,7 +45,7 @@ public final class LabBlock extends Block implements EntityBlock {
 
     @Override
     protected BlockState mirror(BlockState state, Mirror mirror) {
-        return state.rotate(mirror.getRotation(state.getValue(FACING)));
+        return rotate(state, mirror.getRotation(state.getValue(FACING)));
     }
 
     @Override
@@ -104,10 +104,10 @@ public final class LabBlock extends Block implements EntityBlock {
             }
             return;
         }
-        int filled = Math.min(10, lab.progress * 10 / Math.max(1, Expansion.CONFIG.incubationTicks()));
+        int filled = Math.min(10, lab.progress * 10 / Math.max(1, DinoConfig.INCUBATION.get()));
         p.displayClientMessage(Component.translatable("msg.dinoworld.lab", label,
                 "■".repeat(filled) + "□".repeat(10 - filled),
-                100 * lab.progress / Math.max(1, Expansion.CONFIG.incubationTicks()), lab.temperature()), true);
+                100 * lab.progress / Math.max(1, DinoConfig.INCUBATION.get()), lab.temperature()), true);
     }
 
     @Override
@@ -126,7 +126,7 @@ public final class LabBlock extends Block implements EntityBlock {
                                 if (player instanceof ServerPlayer p) {
                                     p.getOffhandItem().consume(1, p);
                                     held.consume(1, p);
-                                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.DNA_FAIL_CHANCE)) {
+                                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, DinoConfig.DNA.get())) {
                                         give(p, new ItemStack(entry.embryo().get()));
                                         Expansion.award(p, "analyze_dna");
                                     }
@@ -139,7 +139,7 @@ public final class LabBlock extends Block implements EntityBlock {
                 }
                 if (player instanceof ServerPlayer p) {
                     held.consume(1, p);
-                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.DNA_FAIL_CHANCE)) {
+                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, DinoConfig.DNA.get())) {
                         ItemStack result = LabStorage.rollFossilResult(level.random, cold);
                         give(p, result);
                         if (LabStorage.isNaturalDna(result)) Expansion.award(p, "analyze_dna");
@@ -155,7 +155,7 @@ public final class LabBlock extends Block implements EntityBlock {
                     if (plants.isEmpty()) return ItemInteractionResult.FAIL;
                     if (player instanceof ServerPlayer p) {
                         held.consume(1, p);
-                        if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.ARCH_FAIL_CHANCE)) {
+                        if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, DinoConfig.ARCH.get())) {
                             give(p, new ItemStack(Expansion.item(plants.get(level.random.nextInt(plants.size())).getKey())));
                         }
                     }
@@ -166,7 +166,7 @@ public final class LabBlock extends Block implements EntityBlock {
                 }
                 if (player instanceof ServerPlayer p) {
                     held.consume(1, p);
-                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.ARCH_FAIL_CHANCE)) {
+                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, DinoConfig.ARCH.get())) {
                         var data = p.getPersistentData();
                         var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
                         var missing = all.stream().filter(e -> !saved.getBoolean("dw_lore_" + e.species().id())).toList();
@@ -209,7 +209,7 @@ public final class LabBlock extends Block implements EntityBlock {
                 }
                 if (player instanceof ServerPlayer p) {
                     held.consume(2, p);
-                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, LabStorage.FOOD_FAIL_CHANCE)) {
+                    if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, DinoConfig.FOOD.get())) {
                         give(p, new ItemStack(Expansion.item(food + "_ration")));
                     }
                 }

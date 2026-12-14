@@ -32,10 +32,49 @@ def homes(s):
         if s['id'] in ('woolly_mammoth','woolly_rhinoceros','elasmotherium'):return ['ice_valley','mammoth_steppe']
         return ['glacial_taiga','mammoth_steppe','ice_valley'] if small_cold(s) else ['glacial_taiga','mammoth_steppe']
     if s['habitat']=='aquatic':return ['fossil_river','paleo_marsh'] if s['id'] in RIVER_AQUATIC else ['ammonite_sea']
+    if s['id'] in ('protoceratops','pachycephalosaurus'):
+        return ['fern_forest','cycad_lowlands','volcanic_highlands']
+    if s['id'] in ('maiasaura','parasauralophus','iguanodon'):
+        return ['fern_forest','cycad_lowlands','paleo_marsh','fossil_river']
     if s['habitat']=='semi_aquatic':return ['paleo_marsh','fossil_river']
     if s['group']=='ArthropodLandAI':return ['fern_forest','paleo_marsh'] if s['id']=='arthropleura' else ['volcanic_highlands','fern_forest']
     if s['id'] in ('carnotaurus','dimetrodon','yutyrannus','t_rex'):return ['volcanic_highlands','cycad_lowlands','fern_forest']
     return ['fern_forest','cycad_lowlands']
+def spawn_table(name, coldEra, assign):
+    table={'creature': [], 'water_creature': []}
+    wildlife=json.loads((ROOT/'src/main/resources/dinoworld/wildlife.json').read_text(encoding='utf-8'))
+    for s in ROWS:
+        if name not in assign[s['id']]:continue
+        aquatic=s['habitat']=='aquatic'
+        if aquatic:
+            weight=max(16,s['spawnWeight']*8) if coldEra else max(24,s['spawnWeight']*14)
+            low,high=max(2,s['groupMin']),min(7,s['groupMax']+2)
+        elif s['diet']=='herbivore':
+            weight,low,high=(48,3,5) if s['hitbox']['width']<=1.65 else (32,2,4)
+        elif s['id'] in wildlife['territories']:
+            weight,low,high=9,1,1
+        elif s['id'] in wildlife['packs']:
+            weight,low,high=14,2,3
+        else:
+            weight,low,high=12,1,2
+        if coldEra and not aquatic and name in ('glacial_taiga','ice_valley','mammoth_steppe'):
+            if s['diet']=='herbivore':
+                low,high=2,3
+            else:
+                weight*=3
+        table['water_creature' if aquatic else 'creature'].append(
+            dict(type=rid(s['id']),weight=weight,minCount=low,maxCount=high))
+    if coldEra and name in ('mammoth_steppe','glacial_taiga','ice_valley'):
+        table['creature'].extend([
+            dict(type='minecraft:rabbit',weight=34,minCount=2,maxCount=5),
+            dict(type='minecraft:fox',weight=26,minCount=2,maxCount=4)])
+    return table
+
+def apply_spawn_settings(b, name, coldEra, assign):
+    b['creature_spawn_probability']=0.46
+    for group in b['spawners']:b['spawners'][group]=[]
+    b['spawners'].update(spawn_table(name,coldEra,assign))
+
 def generate():
     assign={s['id']:homes(s) for s in ROWS}
     assert sum(bool(v) for v in assign.values())==109-len(MODERN_EXTANT)
@@ -102,19 +141,7 @@ def generate():
             b['downfall']=.9 if coldEra or name!='volcanic_highlands' else .16
             b['effects']['sky_color']=0xB3D9FB if coldEra else 0x88CFC6
             b['effects']['grass_color']=0x9FB7B2 if coldEra else 0x47854A
-            b['creature_spawn_probability']=0.52 if coldEra else 0.58
-            for group in b['spawners']:b['spawners'][group]=[]
-            for s in ROWS:
-                if name in assign[s['id']]:
-                    group='water_creature' if s['habitat']=='aquatic' else 'creature'
-                    if coldEra:
-                        w=max(36,s['spawnWeight']*16) if small_cold(s) else max(16,s['spawnWeight']*8)
-                    else:
-                        w=max(24,s['spawnWeight']*14)
-                    b['spawners'][group].append({'type':rid(s['id']),'weight':w,'minCount':max(2,s['groupMin']),'maxCount':min(7,s['groupMax']+2)})
-            if coldEra and name in ('mammoth_steppe','glacial_taiga','ice_valley'):
-                b['spawners']['creature'].append({'type':'minecraft:rabbit','weight':34,'minCount':2,'maxCount':5})
-                b['spawners']['creature'].append({'type':'minecraft:fox','weight':26,'minCount':2,'maxCount':4})
+            apply_spawn_settings(b,name,coldEra,assign)
             sea='sea' in name;river='river' in name
             veg=[f for f in b['features'][9] if not any(tok in f for tok in VANILLA_VEG_STRIP)]
             veg.extend(rid(feat) for feat in sorted(ERA_FLORA[name]))

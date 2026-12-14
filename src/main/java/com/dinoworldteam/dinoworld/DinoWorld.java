@@ -11,7 +11,7 @@ import net.neoforged.fml.common.Mod;
 public final class DinoWorld {
     public static final String ID = "dinoworld";
 
-    public DinoWorld(IEventBus bus) {
+    public DinoWorld(IEventBus bus, net.neoforged.fml.ModContainer container) {
         DinoRegistry.register(bus);
         com.dinoworldteam.dinoworld.gameplay.Expansion.register(bus);
         com.dinoworldteam.dinoworld.gameplay.ExplorationSites.register(bus);
@@ -19,6 +19,8 @@ public final class DinoWorld {
         com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.register(bus);
         com.dinoworldteam.dinoworld.gameplay.EndgameBossGear.register(bus);
         DinosaurSounds.register(bus);
+        com.dinoworldteam.dinoworld.gameplay.DinoConfig.register(container);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.dinoworldteam.dinoworld.entity.EraEcology::tick);
         bus.addListener(SpeciesData::gather);
         bus.addListener(com.dinoworldteam.dinoworld.gameplay.GunNetwork::register);
         com.dinoworldteam.dinoworld.gameplay.GunNetwork.registerGameplayHooks();

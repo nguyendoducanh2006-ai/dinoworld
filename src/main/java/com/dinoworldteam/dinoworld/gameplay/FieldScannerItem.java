@@ -162,7 +162,7 @@ public final class FieldScannerItem extends Item {
 
     public static void scanBoss(EraBoss boss, ServerPlayer sp, InteractionHand hand) {
         Component era = Component.translatable(boss.frost ? "scan.dinoworld.era_ice" : "scan.dinoworld.era_dino");
-        Component phase = Component.translatable(boss.getHealth() <= 200f ? "scan.dinoworld.boss_enraged" : "scan.dinoworld.boss_normal");
+        Component phase = Component.translatable(boss.isEnraged() ? "scan.dinoworld.boss_enraged" : "scan.dinoworld.boss_normal");
         Component page1 = Component.translatable("scan.dinoworld.boss_dossier",
                 boss.getName(), (int) Math.ceil(boss.getHealth()), (int) boss.getMaxHealth(), phase, era);
         Component page2 = Component.translatable(boss.frost ? "scan.dinoworld.boss_tips_alpha" : "scan.dinoworld.boss_tips_tyrant");

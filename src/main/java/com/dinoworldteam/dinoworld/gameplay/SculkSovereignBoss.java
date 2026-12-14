@@ -185,7 +185,7 @@ public final class SculkSovereignBoss extends Monster implements GeoEntity {
             if (player instanceof ServerPlayer sp) {
                 sp.sendSystemMessage(Component.translatable("msg.dinoworld.boss.sculk_scan",
                         String.format("%.0f/%.0f", getHealth(), getMaxHealth()),
-                        isCoreExposed() ? "EXPOSED (2.5x DMG)" : "ARMORED (-65% DMG)")
+                        Component.translatable(isCoreExposed() ? "scan.dinoworld.core_open" : "scan.dinoworld.core_closed"))
                         .withStyle(ChatFormatting.AQUA));
             }
             return InteractionResult.sidedSuccess(level().isClientSide);

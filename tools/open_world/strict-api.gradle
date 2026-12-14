@@ -1,0 +1,8 @@
+// Run a full Java API audit even when the normal build would skip unchanged sources.
+allprojects { p ->
+    p.tasks.withType(JavaCompile).configureEach {
+        options.incremental = false
+        options.compilerArgs.addAll(['-Xlint:removal,deprecation', '-Werror'])
+        outputs.upToDateWhen { false }
+    }
+}

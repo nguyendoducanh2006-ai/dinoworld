@@ -151,11 +151,11 @@ def build_overview():
             "2. DNA Extraction & Incubation",
             "2. Chiết xuất DNA & Ấp trứng",
             ["dna_analyzer", "egg_incubator", "t_rex_dna", "t_rex_embryo"],
-            "1) Insert Mesozoic fossils/bones into the DNA Analyzer to extract warm-era DNA, or Ice Age fossils/bones/Frozen Meat to extract cold-era DNA.\n\n"
+            "1) Insert Mesozoic fossils into the DNA Analyzer to extract warm-era DNA, or Ice Age fossils/Frozen Meat to extract cold-era DNA.\n\n"
             "2) Hold a natural species DNA in your main hand and a Vanilla Chicken Egg in your offhand, then right-click the DNA Analyzer to produce a viable Embryo.\n\n"
             "3) Prehistoric eggs and embryos CANNOT hatch on the ground. Place them in an Egg Incubator and leave clear space directly above for the baby.\n\n"
             "4) Incubation needs 2400 progress (~120 s at >= 30°C; slows by half below 30°C). Place a Magma Block underneath to add +5°C. Shift-right-click empty-handed to retrieve.",
-            "1) Cho hóa thạch/đốt xương Khủng Long vào Máy phân tích DNA để tách DNA kỷ Khủng Long; hoặc cho hóa thạch/xương/Thịt đông lạnh Kỷ Băng Hà để tách DNA kỷ Băng Hà.\n\n"
+            "1) Cho hóa thạch Khủng Long vào Máy phân tích DNA để tách DNA kỷ Khủng Long; hoặc cho hóa thạch/Thịt đông lạnh Kỷ Băng Hà để tách DNA kỷ Băng Hà.\n\n"
             "2) Cầm DNA loài tự nhiên ở tay chính + Trứng gà (Egg) ở tay phụ, chuột phải vào Máy phân tích DNA để tạo Phôi.\n\n"
             "3) Trứng & phôi tiền sử BẮT BUỘC đặt vào Máy ấp trứng (đặt xuống đất sẽ không nở). Chừa khoảng trống ngay phía trên máy để con non ra đời.\n\n"
             "4) Chu kỳ ấp chuẩn 2.400 đơn vị (~120 giây khi >= 30°C; chậm gấp đôi dưới 30°C). Đặt Khối Magma ngay dưới máy ấp để tăng +5°C. Giữ Shift + chuột phải tay không để lấy trứng ra.",
@@ -369,14 +369,14 @@ def build_fossils(gp):
         b = blocks[oid]
         is_ice = "ice_age" in oid
         drop_en = (
-            "Drops Ancient Inscribed Stones, Prehistoric Plant Fossils, Ice Age Fossils/Bones, Frozen Meat, Glacial Relics, Bones, Bone Meal, and raw cold meats."
+            "Drops Ancient Inscribed Stones, Prehistoric Plant Fossils, Ice Age Fossils, Frozen Meat, Glacial Relics, Bones, Bone Meal, and raw cold meats."
             if is_ice
-            else "Drops Ancient Inscribed Stones, Prehistoric Plant Fossils, Mesozoic Fossils, Dinosaur Bones, Mesozoic Relics, Bones, and Bone Meal."
+            else "Drops Ancient Inscribed Stones, Prehistoric Plant Fossils, Mesozoic Fossils, Mesozoic Relics, Bones, and Bone Meal."
         )
         drop_vi = (
-            "Rơi ngẫu nhiên: Đá khắc cổ, Hóa thạch thực vật, Hóa thạch/Xương Kỷ Băng Hà, Thịt đông lạnh, Di vật băng cổ, Xương, Bột xương và thịt lạnh."
+            "Rơi ngẫu nhiên: Đá khắc cổ, Hóa thạch thực vật, Hóa thạch Kỷ Băng Hà, Thịt đông lạnh, Di vật băng cổ, Xương, Bột xương và thịt lạnh."
             if is_ice
-            else "Rơi ngẫu nhiên: Đá khắc cổ, Hóa thạch thực vật, Hóa thạch/Đốt xương Khủng Long, Di vật hổ phách, Xương và Bột xương."
+            else "Rơi ngẫu nhiên: Đá khắc cổ, Hóa thạch thực vật, Hóa thạch Khủng Long, Di vật hổ phách, Xương và Bột xương."
         )
         out.append(entry(
             f"fossil_{oid}",
@@ -837,7 +837,7 @@ def build_species(species_list, era_spawns):
         else:
             is_pred = sp["diet"] != "herbivore"
             tier = 2 if (is_pred and sp["maxHealth"] >= 60) else 1
-            era_en, era_vi = ("Ice Age (Cold Fossils/Frozen Meat)", "Kỷ Băng Hà (Hóa thạch/Thịt đông lạnh)") if is_ice else ("Dinosaur Era (Mesozoic Fossils/Bones)", "Kỷ Khủng Long (Hóa thạch/Xương Khủng Long)")
+            era_en, era_vi = ("Ice Age (Cold Fossils/Frozen Meat)", "Kỷ Băng Hà (Hóa thạch/Thịt đông lạnh)") if is_ice else ("Dinosaur Era (Mesozoic Fossils)", "Kỷ Khủng Long (Hóa thạch Khủng Long)")
             dim_en, dim_vi = ("Ice Age Era", "Kỷ Băng Hà") if is_ice else ("Dinosaur Era", "Kỷ Khủng Long")
             era_biomes = era_spawns.get(sid, [])
             b_en = ", ".join(BIOMES.get(b, (b, b))[0] for b in era_biomes) or "Prehistoric Biomes"
@@ -902,6 +902,7 @@ def build_building(gp):
         ("modern_glass_door", "Sleek minimal dark-aluminum swinging Modern Glass Door with crystal-clear glazing and vertical stainless pull bar.", "Cửa kính hiện đại viền nhôm đen siêu mảnh, kính trong suốt kèm tay nắm ống thép dọc sang trọng.", ["minecraft:iron_ingot*3", "minecraft:glass_pane*3", "minecraft:quartz"], "modern_glass_door*2", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
         ("containment_blast_door", "Armored heavy sliding Containment Blast Door (resistance 120.0) with hydraulic ribs, caution kickplate, and red/cyan lock LED.", "Cửa hầm chống nổ siêu bền (kháng nổ 120.0) trượt nặng có sọc cảnh báo & đèn LED trạng thái khóa.", ["minecraft:iron_block*2", "minecraft:iron_ingot*3", "containment_concrete", "hazard_warning_block*2", "minecraft:redstone_block"], "containment_blast_door", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
         ("quarantine_lab_door", "Biohazard quarantine cleanroom swinging steel door featuring a dark-gasketed cyan viewport and horizontal crash bar.", "Cửa phòng cách ly thép trắng sinh học có ô kính quan sát viền cao su và thanh đẩy ngang hiện đại.", ["lab_wall_panel*6", "reinforced_observation_glass", "minecraft:iron_ingot", "minecraft:copper_ingot"], "quarantine_lab_door*2", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
+        ("brood_nest", "Place a nest within 8 blocks of a healthy adult pair of the same species you own. Sneak and feed each a matching ration within two minutes. Use a submerged nest for aquatic animals. Collect the egg or embryo and incubate it. Hybrids are sterile.", "Đặt tổ cách cặp đực cái trưởng thành cùng loài của bạn tối đa 8 khối. Cúi người và cho từng con khỏe mạnh ăn khẩu phần phù hợp trong hai phút. Loài thủy sinh cần tổ ngập nước. Thu trứng hoặc phôi rồi đưa vào máy ấp. Loài lai không sinh sản.", ["minecraft:stick*5","minecraft:wheat*2","minecraft:hay_block"], "brood_nest", "Crafting Table (3×3)", "Bàn chế tạo (3×3)"),
         ("wild_dino_nest", "Natural woven stick-and-leaf dinosaur nest found in Prehistoric Refuges, Era biomes, and sanctuary islands. Right-click to harvest a matching era natural egg — beware of nearby wild adult dinosaurs!", "Ổ trứng khủng long tự nhiên mọc tại vùng Bảo tồn, hai chiều Kỷ nguyên và đảo bảo tồn. Chuột phải để thu hoạch trứng tự nhiên — coi chừng khủng long trưởng thành nổi giận!", [], "", "", ""),
         ("ancient_trap_plate", "Recessed ancient rune pressure plate hidden in temple crypts & DNA vaults. Stepping on it triggers a dart burst (damage + Slowness II + Poison I).", "Phiến đá bẫy khắc cổ ngữ ẩn trong hầm đền & kho DNA. Giẫm lên sẽ kích hoạt bẫy phi tiêu (gây sát thương + Chậm II + Độc I).", [], "", "", ""),
         ("tyrant_skull_trophy", "Sculpted T. rex skull trophy dropped by the Tyrant T. rex Boss! Emits a 16-block aura that heals & calms tamed pets while granting nearby Egg Incubators +6°C warmth, +25% speed, and 50% reduced fail risk.", "Chiến tích sọ T. rex Bạo Chúa rơi khi hạ Boss! Tỏa hào quang bán kính 16 block giúp hồi máu thú thuần và tăng +6°C, +25% tốc độ, giảm 50% tỷ lệ hỏng cho Máy ấp trứng.", [], "", "", ""),
@@ -994,11 +995,11 @@ def update_langs():
         "scan.dinoworld.era_overworld": "Overworld",
         "scan.dinoworld.era_dino": "Dinosaur Era",
         "scan.dinoworld.era_ice": "Ice Age Era",
-        "scan.dinoworld.boss_enraged": "ENRAGED (<50% HP)",
+        "scan.dinoworld.boss_enraged": "Phase 2 - Enraged",
         "scan.dinoworld.boss_normal": "Standard",
         "scan.dinoworld.boss_dossier": "ERA GUARDIAN DOSSIER\n%s\nHP: %s/%s\nPhase: %s\nEra: %s",
-        "scan.dinoworld.boss_tips_tyrant": "COMBAT INTEL\n- Roar Shockwave slows nearby players (13m).\n- Magma Stomp knocks targets back (7m).\n- Defeating Tyrant T. rex unlocks the Tyrant advancement toward Master of Prehistoric Eras.",
-        "scan.dinoworld.boss_tips_alpha": "COMBAT INTEL\n- Blizzard Trumpet freezes players (powder snow tick freeze).\n- Frost Stomp summons icy spikes around the arena.\n- Tusk Gore launches targets upward.",
+        "scan.dinoworld.boss_tips_tyrant": "Tyrant T. rex\nRoar slows you. Stomp knocks you back.\n\nAt 200 HP\n27 attack, 8 armor, +15% speed.\n\nMagma Rupture\nDodge the three flame trails within 1.2s or take 16 damage and burn for 3s.",
+        "scan.dinoworld.boss_tips_alpha": "Alpha Mammoth\nTrumpet freezes you. Watch for ice spikes and tusks.\n\nAt 200 HP\n22 attack, 12 armor, +10% speed.\n\nGlacial Burst\nLeave the snow rings within 1.2s to avoid 14 damage, freezing, slow and launch.",
         "scan.dinoworld.no_rifle": "None needed (Tier 1)",
         "scan.dinoworld.taming_guide": "TAMING & CARE\nTier: %s\nTreat: %s\nRifle: %s\nShots to sleep: %s\nBest Feeder Ration:\n%s",
         "scan.dinoworld.order_changed": "%s order: %s",
@@ -1097,11 +1098,11 @@ def update_langs():
         "scan.dinoworld.era_overworld": "Overworld",
         "scan.dinoworld.era_dino": "Kỷ Khủng Long",
         "scan.dinoworld.era_ice": "Kỷ Băng Hà",
-        "scan.dinoworld.boss_enraged": "CUỒNG NỘ (<50% HP)",
+        "scan.dinoworld.boss_enraged": "Pha 2 - Cuồng nộ",
         "scan.dinoworld.boss_normal": "Bình thường",
         "scan.dinoworld.boss_dossier": "HỒ SƠ BOSS THỜI KỲ\n%s\nMáu: %s/%s\nPha: %s\nThời kỳ: %s",
-        "scan.dinoworld.boss_tips_tyrant": "CHIẾN THUẬT\n- Tiếng gầm chấn động làm chậm diện rộng (13m).\n- Dậm dung nham hất văng mục tiêu (7m).\n- Hạ T. rex Bạo Chúa mở nhánh tới Bá Chủ Xuyên Thời Gian.",
-        "scan.dinoworld.boss_tips_alpha": "CHIẾN THUẬT\n- Kèn bão tuyết đóng băng liên tục người chơi.\n- Giẫm băng triệu hồi gai băng quanh đấu trường.\n- Húc ngà hất tung lên không.",
+        "scan.dinoworld.boss_tips_tyrant": "T-Rex Bạo Chúa\nGầm làm chậm, giậm đất hất lùi.\n\nKhi còn 200 HP\n27 công, 8 giáp, +15% tốc độ.\n\nNứt dung nham\nNé ba vệt lửa trong 1,2 giây để tránh 16 sát thương và cháy 3 giây.",
+        "scan.dinoworld.boss_tips_alpha": "Ma Mút Đầu Đàn\nTiếng rống làm đóng băng. Coi chừng gai và ngà.\n\nKhi còn 200 HP\n22 công, 12 giáp, +10% tốc độ.\n\nBăng bùng nổ\nRa khỏi vòng tuyết trong 1,2 giây để tránh 14 sát thương, đóng băng, chậm và hất tung.",
         "scan.dinoworld.no_rifle": "Không cần (Cấp 1)",
         "scan.dinoworld.taming_guide": "THUẦN HÓA & NUÔI\nCấp: %s\nMồi: %s\nSúng: %s\nPhát mê còn: %s\nKhẩu phần tốt nhất:\n%s",
         "scan.dinoworld.order_changed": "Lệnh %s: %s",

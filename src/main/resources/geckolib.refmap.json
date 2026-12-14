@@ -1,0 +1,22 @@
+{
+  "mappings": {
+    "software/bernie/geckolib/mixin/common/AbstractContainerMenuMixin": {
+      "doClick": "doClick(IILnet/minecraft/world/inventory/ClickType;Lnet/minecraft/world/entity/player/Player;)V",
+      "synchronizeSlotToRemote": "synchronizeSlotToRemote(ILnet/minecraft/world/item/ItemStack;Ljava/util/function/Supplier;)V",
+      "triggerSlotListeners": "triggerSlotListeners(ILnet/minecraft/world/item/ItemStack;Ljava/util/function/Supplier;)V"
+    },
+    "software/bernie/geckolib/mixin/common/ItemStackMixin": {
+      "split": "split(I)Lnet/minecraft/world/item/ItemStack;",
+      "isSameItemSameComponents": "isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"
+    },
+    "software/bernie/geckolib/mixin/common/LivingEntityMixin": {
+      "equipmentHasChanged": "equipmentHasChanged(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"
+    },
+    "software/bernie/geckolib/mixin/client/BlockEntityWithoutLevelRendererMixin": {
+      "renderByItem": "renderByItem(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;II)V"
+    },
+    "software/bernie/geckolib/mixin/client/LevelRendererMixin": {
+      "renderLevel": "renderLevel(Lnet/minecraft/client/DeltaTracker;ZLnet/minecraft/client/Camera;Lnet/minecraft/client/renderer/GameRenderer;Lnet/minecraft/client/renderer/LightTexture;Lorg/joml/Matrix4f;Lorg/joml/Matrix4f;)V"
+    }
+  }
+}

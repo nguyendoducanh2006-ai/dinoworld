@@ -4,10 +4,15 @@
   "package": "com.dinoworldteam.dinoworld.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "HybridChamberChunkMixin"
+    "HybridChamberChunkMixin",
+    "ChunkUnloadMixin",
+    "UnionPackRootsMixin"
   ],
   "client": [
-    "client.PanoramaRendererMixin"
+    "client.PanoramaRendererMixin",
+    "client.ScreenBackgroundMixin",
+    "client.EmissiveShaderMixin",
+    "client.LocalDisconnectMixin"
   ],
   "injectors": {
     "defaultRequire": 1

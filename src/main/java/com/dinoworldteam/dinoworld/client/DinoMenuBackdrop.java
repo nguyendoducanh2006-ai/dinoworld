@@ -1,4 +1,5 @@
 package com.dinoworldteam.dinoworld.client;
+import com.dinoworldteam.dinoworld.gameplay.DinoConfig;
 
 import com.dinoworldteam.dinoworld.DinoWorld;
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -153,6 +154,7 @@ public final class DinoMenuBackdrop {
     }
 
     public static void wrapOverlayIfNeeded() {
+        if (!DinoConfig.loading()) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc != null && mc.getOverlay() instanceof LoadingOverlay lo) {
             mc.setOverlay(new DinoLoadingOverlay(mc, lo));
@@ -164,23 +166,19 @@ public final class DinoMenuBackdrop {
         wrapOverlayIfNeeded();
     }
 
-    @SubscribeEvent
-    public static void onBackgroundRendered(ScreenEvent.BackgroundRendered event) {
-        Minecraft mc = Minecraft.getInstance();
-        Screen screen = event.getScreen();
-        if (!(screen instanceof TitleScreen)
-                && (mc.level == null
-                || screen instanceof LevelLoadingScreen
-                || screen instanceof ProgressScreen
-                || screen instanceof GenericMessageScreen)) {
-            renderAnimatedBackdrop(event.getGuiGraphics(), screen.width, screen.height, 1.0f, true);
+    public static void renderScreenBackground(Screen screen, GuiGraphics graphics) {
+        if (screen instanceof TitleScreen) return;
+        boolean loading = screen instanceof LevelLoadingScreen || screen instanceof ProgressScreen
+                || screen instanceof GenericMessageScreen;
+        if (loading ? DinoConfig.loading() : Minecraft.getInstance().level == null && DinoConfig.panorama()) {
+            renderAnimatedBackdrop(graphics, screen.width, screen.height, 1.0f, true);
         }
     }
 
     @SubscribeEvent
     public static void onScreenRenderPre(ScreenEvent.Render.Pre event) {
         wrapOverlayIfNeeded();
-        if (event.getScreen() instanceof ReceivingLevelScreen screen) {
+        if (DinoConfig.loading() && event.getScreen() instanceof ReceivingLevelScreen screen) {
             event.setCanceled(true);
             GuiGraphics g = event.getGuiGraphics();
             Minecraft mc = Minecraft.getInstance();

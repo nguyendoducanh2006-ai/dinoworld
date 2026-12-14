@@ -41,7 +41,7 @@ public final class AncientCityPortal {
 
     public static boolean intact(Level world,Frame frame) {
         if(world.isOutsideBuildHeight(frame.origin()) || world.isOutsideBuildHeight(frame.at(WIDTH-1,HEIGHT-1))
-                || !world.hasChunkAt(frame.origin()) || !world.hasChunkAt(frame.at(WIDTH-1,HEIGHT-1)))return false;
+                || !world.isLoaded(frame.origin()) || !world.isLoaded(frame.at(WIDTH-1,HEIGHT-1)))return false;
         for(int u=0;u<WIDTH;u++) {
             if(!world.getBlockState(frame.at(u,0)).is(Blocks.REINFORCED_DEEPSLATE)
                     || !world.getBlockState(frame.at(u,HEIGHT-1)).is(Blocks.REINFORCED_DEEPSLATE))return false;

@@ -180,7 +180,9 @@
   ],
   "iguanodon": [
     "fern_forest",
-    "cycad_lowlands"
+    "cycad_lowlands",
+    "paleo_marsh",
+    "fossil_river"
   ],
   "indominus_rex": [],
   "indoraptor": [],
@@ -208,7 +210,9 @@
   ],
   "maiasaura": [
     "fern_forest",
-    "cycad_lowlands"
+    "cycad_lowlands",
+    "paleo_marsh",
+    "fossil_river"
   ],
   "mamenchisaurus": [
     "fern_forest",
@@ -264,7 +268,8 @@
   "ostaposaurus": [],
   "pachycephalosaurus": [
     "fern_forest",
-    "cycad_lowlands"
+    "cycad_lowlands",
+    "volcanic_highlands"
   ],
   "pachygalosaurus": [],
   "pachyrhinosaurus": [
@@ -282,7 +287,9 @@
   ],
   "parasauralophus": [
     "fern_forest",
-    "cycad_lowlands"
+    "cycad_lowlands",
+    "paleo_marsh",
+    "fossil_river"
   ],
   "passenger_pigeon": [
     "glacial_taiga",
@@ -302,7 +309,8 @@
   "priotrodon": [],
   "protoceratops": [
     "fern_forest",
-    "cycad_lowlands"
+    "cycad_lowlands",
+    "volcanic_highlands"
   ],
   "pteranodon": [
     "fern_forest",

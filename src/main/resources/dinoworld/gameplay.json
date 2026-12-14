@@ -962,6 +962,12 @@
       "en": "Quarantine Lab Door",
       "vi": "Cửa phòng cách ly"
     },
+    "brood_nest": {
+      "kind": "exploration_site",
+      "texture": "hay_block_side",
+      "en": "Brood Nest",
+      "vi": "Tổ sinh sản"
+    },
     "wild_dino_nest": {
       "kind": "exploration_site",
       "texture": "hay_block_side",

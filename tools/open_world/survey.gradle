@@ -1,0 +1,52 @@
+allprojects { p ->
+ afterEvaluate {
+    def root = p.file('build/open-world-survey')
+    def client = new File(root,'client')
+    def jar = p.file("build/libs/${p.version}.jar")
+    def probe = new File(root, 'probe')
+    tasks.register('probeCompile', JavaCompile) {
+      dependsOn p.tasks.named('jar')
+      source=p.files('tools/open_world/SurvivalProbe.java', 'tools/open_world/RenderChecks.java')
+      classpath=p.sourceSets.main.compileClasspath + p.files(jar)
+      destinationDirectory.set(probe)
+      options.compilerArgs.add('-proc:none')
+      doLast { p.copy { from p.file('tools/survival/neoforge.mods.toml'); into new File(probe,'META-INF') } }
+    }
+    p.neoForge.runs.getByName('client').gameDirectory.set(client)
+    tasks.named('runClient') { t ->
+       t.dependsOn 'probeCompile'
+       t.systemProperty 'dinoworld.checkRenderers', p.findProperty('checkRenderers') ?: 'false'
+       t.systemProperty 'dinoworld.keyLead', p.findProperty('keyLead') ?: '0'
+       t.systemProperty 'dinoworld.testClose', p.findProperty('testClose') ?: 'false'
+       t.systemProperty 'dinoworld.verifyReload', p.findProperty('verifyReload') ?: 'false'
+       t.systemProperty 'dinoworld.iceGate', p.findProperty('iceGate') ?: 'false'
+       t.systemProperty 'dinoworld.surveyPortal', p.findProperty('surveyPortal') ?: 'false'
+       t.systemProperty 'dinoworld.surveyTicks', p.findProperty('surveyTicks') ?: '48000'
+       t.systemProperty 'dinoworld.surveySeed', p.findProperty('surveySeed') ?: '917323'
+       t.jvmArgs("-Dfml.modFolders=survivalprobe%%"+probe.absolutePath)
+       doFirst {
+         assert t.jvmArgumentProviders.removeAll { it.asArguments().any { it.startsWith('-Dfml.modFolders=') } }
+         p.copy { from jar; into new File(client,'mods') }
+         def options = new File(client,'options.txt')
+         if (!options.exists()) options.text = 'onboardAccessibility:false\nrenderDistance:6\nsimulationDistance:5\nmaxFps:40\npauseOnLostFocus:false\n'
+       }
+    }
+    // Test the same packaged mod on a dedicated GameTest server without the client probe.
+    def server = new File(root, 'gameTestServer')
+    p.neoForge.runs.getByName('gameTestServer').gameDirectory.set(server)
+    tasks.named('runGameTestServer') { t ->
+       dependsOn p.tasks.named('jar')
+       doFirst {
+         assert t.jvmArgumentProviders.removeAll { it.asArguments().any { it.startsWith('-Dfml.modFolders=') } }
+         server.mkdirs()
+         // Minecraft reads this file even on the first start of a disposable test server.
+         new File(server, 'server.properties').createNewFile()
+         p.copy { from jar; into new File(server,'mods') }
+         p.copy {
+           from p.file('build/species-gametest/era-integration/datapacks/dinoworld-test-eras')
+           into new File(server,'era-integration/datapacks/dinoworld-test-eras')
+         }
+       }
+    }
+ }
+}

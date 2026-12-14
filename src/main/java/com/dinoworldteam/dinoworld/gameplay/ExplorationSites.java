@@ -89,6 +89,10 @@ public final class ExplorationSites {
                     resolveBlocks("tyrant_skull_trophy", "mammoth_tusk_trophy")
             ).build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BroodNest.Contents>> BROOD =
+            BLOCK_ENTITIES.register(BroodNest.ID, () -> BlockEntityType.Builder.of(
+                    BroodNest.Contents::new, resolveBlocks(BroodNest.ID)).build(null));
+
     private ExplorationSites() {}
 
     public static void register(IEventBus bus) {
@@ -98,6 +102,7 @@ public final class ExplorationSites {
 
     public static Block block(String name, BlockBehaviour.Properties props) {
         return switch (name) {
+            case BroodNest.ID -> new BroodNest();
             case "wild_dino_nest" -> new WildDinoNestBlock(props.noOcclusion().randomTicks().sound(SoundType.GRASS));
             case "ancient_trap_plate" -> new AncientTrapPlateBlock(props.noOcclusion().sound(SoundType.STONE));
             case "tyrant_skull_trophy", "mammoth_tusk_trophy" ->
@@ -571,7 +576,7 @@ public final class ExplorationSites {
 
         @Override
         protected BlockState mirror(BlockState state, Mirror mirror) {
-            return state.rotate(mirror.getRotation(state.getValue(FACING)));
+            return rotate(state, mirror.getRotation(state.getValue(FACING)));
         }
 
         @Override
@@ -631,7 +636,7 @@ public final class ExplorationSites {
 
         @Override
         protected BlockState mirror(BlockState state, Mirror mirror) {
-            return state.rotate(mirror.getRotation(state.getValue(FACING)));
+            return rotate(state, mirror.getRotation(state.getValue(FACING)));
         }
 
         @Override
@@ -703,7 +708,7 @@ public final class ExplorationSites {
 
         @Override
         protected BlockState mirror(BlockState state, Mirror mirror) {
-            return state.rotate(mirror.getRotation(state.getValue(FACING)));
+            return rotate(state, mirror.getRotation(state.getValue(FACING)));
         }
 
         @Override

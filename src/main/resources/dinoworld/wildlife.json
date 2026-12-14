@@ -1,0 +1,13 @@
+{
+  "packs": ["dire_wolf", "velociraptor", "deinonychus", "utahraptor", "pyroraptor", "compsognathus", "cave_lion", "troodon"],
+  "herds": ["passenger_pigeon", "great_auk", "sturgeon", "arowana", "coelacanth", "ichthyosaurus"],
+  "solitary": ["javan_rhinoceros", "glyptodon", "ankylosaurus", "therizinosaurus", "arthropleura", "hallucigenia"],
+  "guards": ["triceratops", "pachyrhinosaurus", "stegosaurus", "ankylosaurus", "woolly_mammoth", "mastodon", "aurochs", "woolly_rhinoceros", "maiasaura", "deinotherium", "elasmotherium", "brachiosaurus"],
+  "territories": {
+    "t_rex": 32, "spinosaurus": 32, "giganotosaurus": 32, "allosaurus": 26,
+    "carnotaurus": 24, "smilodon": 24, "cave_bear": 20, "arctodus_simus": 26,
+    "deinosuchus": 22, "sarcosuchus": 22, "mosasaurus": 32, "megalodon": 32
+  },
+  "nightHunters": ["troodon", "indoraptor"],
+  "liveBearing": ["basilosaurus", "stellers_sea_cow", "ichthyosaurus", "plesiosaurus", "elasmosaurus", "mosasaurus", "liopleurodon"]
+}

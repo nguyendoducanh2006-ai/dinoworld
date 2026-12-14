@@ -30,7 +30,7 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
  * Custom 3D sculpted humanoid armor models (128x64 UV layout) for Dino-Hide,
  * Mammoth-Fur, Primordial Scarab, and Abyssal Scale armor sets.
  */
-@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT)
 public final class DinoArmorClient {
     private enum ArmorStyle {
         DINO_HIDE,

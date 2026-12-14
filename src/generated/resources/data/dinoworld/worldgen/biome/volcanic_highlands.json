@@ -100,33 +100,45 @@
     "creature": [
       {
         "type": "dinoworld:carnotaurus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:dimetrodon",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "dinoworld:pachycephalosaurus",
+        "weight": 48,
+        "minCount": 3,
+        "maxCount": 5
+      },
+      {
+        "type": "dinoworld:protoceratops",
+        "weight": 48,
+        "minCount": 3,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:pulmonoscorpius",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
       },
       {
         "type": "dinoworld:t_rex",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:yutyrannus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],
@@ -136,5 +148,5 @@
     "water_creature": []
   },
   "temperature": 0.95,
-  "creature_spawn_probability": 0.58
+  "creature_spawn_probability": 0.46
 }

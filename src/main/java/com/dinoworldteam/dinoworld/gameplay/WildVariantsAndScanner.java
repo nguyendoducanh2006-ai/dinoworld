@@ -110,7 +110,7 @@ public final class WildVariantsAndScanner {
 
             if (target == null) {
                 sp.displayClientMessage(
-                        Component.literal("No prehistoric creature or boss in sight (48m range).")
+                        Component.translatable("scan.dinoworld.no_target")
                                 .withStyle(ChatFormatting.GRAY),
                         true);
                 return InteractionResultHolder.sidedSuccess(stack, false);
@@ -122,8 +122,8 @@ public final class WildVariantsAndScanner {
 
         @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
-            tooltip.add(Component.literal("Long-range 48m wildlife & boss scanner").withStyle(ChatFormatting.AQUA));
-            tooltip.add(Component.literal("Tracks species discoveries (Milestones: 5, 15, 35, 70)").withStyle(ChatFormatting.GRAY));
+            tooltip.add(Component.translatable("scan.dinoworld.tools").withStyle(ChatFormatting.AQUA));
+            tooltip.add(Component.translatable("scan.dinoworld.goals").withStyle(ChatFormatting.GRAY));
         }
     }
 
@@ -193,7 +193,7 @@ public final class WildVariantsAndScanner {
     }
 
     private static void sendDinosaurReadout(ServerPlayer player, Dinosaur dino, String variant) {
-        String variantLabel = formatVariantLabel(variant);
+        Component variantLabel = Component.translatable("survey.dinoworld."+normalizeVariant(variant));
         ChatFormatting variantColor = switch (variant) {
             case VARIANT_ALPHA -> ChatFormatting.GOLD;
             case VARIANT_ALBINO -> ChatFormatting.WHITE;
@@ -206,47 +206,23 @@ public final class WildVariantsAndScanner {
         int water = Care.stat(dino, "Thirst");
         int friendliness = dino.friendliness();
 
-        String tameStatus;
-        if (dino.museum()) {
-            tameStatus = "Museum Specimen";
-        } else if (dino.owner() != null) {
-            tameStatus = player.getUUID().equals(dino.owner()) ? "Tamed (Yours)" : "Tamed";
-        } else {
-            tameStatus = Care.asleep(dino) ? "Wild (Sedated)" : "Wild";
-        }
-        String ageLabel = dino.isBaby() ? "Juvenile" : "Adult";
-
-        MutableComponent readout = Component.literal("[Bio-Scan] ").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)
-                .append(Component.literal(dino.species().englishName()).withStyle(ChatFormatting.WHITE))
-                .append(Component.literal(" | Variant: ").withStyle(ChatFormatting.GRAY))
-                .append(Component.literal(variantLabel).withStyle(variantColor))
-                .append(Component.literal(" | HP: " + hp + "/" + maxHp).withStyle(ChatFormatting.RED))
-                .append(Component.literal(" | " + tameStatus + " (" + ageLabel + ")").withStyle(ChatFormatting.YELLOW))
-                .append(Component.literal(
-                        " | Hunger: " + hunger + "% Water: " + water + "% Friendliness: " + friendliness + "%")
-                        .withStyle(ChatFormatting.GREEN));
-        player.sendSystemMessage(readout);
-        player.displayClientMessage(
-                Component.literal(dino.species().englishName() + " [" + variantLabel + "] HP " + hp + "/" + maxHp)
-                        .withStyle(variantColor),
-                true);
+        String status = dino.museum() ? "museum" : dino.owner()!=null
+                ? (player.getUUID().equals(dino.owner()) ? "mine" : "other")
+                : Care.asleep(dino) ? "sedated" : "wild";
+        player.sendSystemMessage(Component.translatable("scan.dinoworld.status_line",
+                dino.getType().getDescription(), variantLabel, hp, maxHp,
+                Component.translatable("survey.dinoworld."+status),
+                Component.translatable("survey.dinoworld."+(dino.isBaby() ? "young" : "adult")),
+                hunger,water,friendliness));
+        player.displayClientMessage(dino.getType().getDescription().copy().append(" · ")
+                .append(variantLabel.copy().withStyle(variantColor)).append(" "+hp+"/"+maxHp+" HP"), true);
     }
 
     private static void sendBossReadout(ServerPlayer player, EraBoss boss) {
-        int hp = (int) Math.ceil(boss.getHealth());
-        int maxHp = (int) Math.ceil(boss.getMaxHealth());
-        String phase = hp <= 200 ? "Enraged" : "Normal";
-        String era = boss.frost ? "Ice Age" : "Mesozoic";
-
-        MutableComponent readout = Component.literal("[Boss Scan] ").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD)
-                .append(boss.getName().copy().withStyle(ChatFormatting.GOLD))
-                .append(Component.literal(" | Boss HP: " + hp + "/" + maxHp).withStyle(ChatFormatting.RED))
-                .append(Component.literal(" | Phase: " + phase + " (" + era + ")").withStyle(ChatFormatting.YELLOW));
-        player.sendSystemMessage(readout);
-        player.displayClientMessage(
-                Component.literal(boss.getName().getString() + " | HP " + hp + "/" + maxHp + " [" + phase + "]")
-                        .withStyle(ChatFormatting.RED),
-                true);
+        var message=Component.translatable("scan.dinoworld.binocular_boss",boss.getName(),
+                (int)Math.ceil(boss.getHealth()),(int)boss.getMaxHealth(),boss.isEnraged()?2:1);
+        player.sendSystemMessage(message);
+        player.displayClientMessage(message,true);
     }
 
     private static int checkAndAwardMilestones(ServerPlayer player, int totalDiscovered) {
@@ -269,28 +245,23 @@ public final class WildVariantsAndScanner {
     }
 
     private static void grantMilestoneReward(ServerPlayer player, int milestone) {
-        String rewardSummary;
         switch (milestone) {
             case 5 -> {
                 player.giveExperiencePoints(60);
                 giveReward(player, "apex_tranq_dart", 6);
-                rewardSummary = "+60 XP, 6x Apex Tranq Dart";
             }
             case 15 -> {
                 player.giveExperiencePoints(150);
                 giveReward(player, "mutagen_dna", 15);
-                rewardSummary = "+150 XP, 15x Purple Mutagen DNA";
             }
             case 35 -> {
                 player.giveExperiencePoints(350);
                 giveReward(player, "dino_cryo_pod", 1);
-                rewardSummary = "+350 XP, 1x Dino Cryo Pod";
             }
             case 70 -> {
                 player.giveExperiencePoints(700);
                 giveReward(player, "boss_locator_map", 1);
                 giveReward(player, "mutagen_dna", 30);
-                rewardSummary = "+700 XP, 1x Boss Locator Map, 30x Purple Mutagen DNA";
             }
             default -> {
                 return;
@@ -304,10 +275,8 @@ public final class WildVariantsAndScanner {
                 SoundSource.PLAYERS,
                 0.95f,
                 1.1f);
-        player.sendSystemMessage(
-                Component.literal("[Field Discovery Milestone: " + milestone + " Species!] ")
-                        .withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD)
-                        .append(Component.literal("Rewarded: " + rewardSummary).withStyle(ChatFormatting.AQUA)));
+        player.sendSystemMessage(Component.translatable("scan.dinoworld.reached", milestone,
+                Component.translatable("survey.dinoworld."+milestone)).withStyle(ChatFormatting.GOLD));
     }
 
     private static void giveReward(ServerPlayer player, String itemId, int count) {
@@ -520,6 +489,14 @@ public final class WildVariantsAndScanner {
 
     private static void onEntityTick(EntityTickEvent.Post event) {
         if (!(event.getEntity() instanceof Dinosaur dino)) return;
+        // Chunk generation validates the normal footprint before the Alpha scale modifier.
+        // Check once chunks are ticking. Never query neighbouring chunks from the join event.
+        if (dino.tickCount==1 && dino.level() instanceof ServerLevel world && dino.owner()==null
+                && !dino.museum() && VARIANT_ALPHA.equals(getVariant(dino))
+                && world.getBlockCollisions(dino,dino.getBoundingBox().deflate(.001)).iterator().hasNext()) {
+            removeModifier(dino,Attributes.SCALE,MOD_SCALE);
+            dino.refreshDimensions();
+        }
         if (!(dino.level() instanceof ServerLevel sl) || dino.tickCount % 20 != 0 || !dino.isAlive() || dino.museum()) {
             return;
         }

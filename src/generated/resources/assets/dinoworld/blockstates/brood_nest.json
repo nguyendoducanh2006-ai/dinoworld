@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "harvested=false": {
+      "model": "dinoworld:block/wild_dino_nest"
+    },
+    "harvested=true": {
+      "model": "dinoworld:block/wild_dino_nest_empty"
+    }
+  }
+}

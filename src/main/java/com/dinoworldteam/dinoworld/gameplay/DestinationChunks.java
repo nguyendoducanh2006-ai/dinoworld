@@ -19,6 +19,15 @@ final class DestinationChunks {
 
     private DestinationChunks() {}
 
+    // Poll an existing ticket without refreshing it or generating more chunks.
+    static boolean loadedAround(ServerLevel level, BlockPos center, int radius) {
+        var source=level.getChunkSource();
+        for (int x=(center.getX()-radius)>>4; x<=((center.getX()+radius)>>4); x++)
+            for (int z=(center.getZ()-radius)>>4; z<=((center.getZ()+radius)>>4); z++)
+                if (source.getChunkNow(x,z)==null) return false;
+        return true;
+    }
+
     static boolean around(ServerLevel level, BlockPos center, int radius) {
         return ready(level, center.getX() - radius, center.getZ() - radius,
                 center.getX() + radius, center.getZ() + radius);

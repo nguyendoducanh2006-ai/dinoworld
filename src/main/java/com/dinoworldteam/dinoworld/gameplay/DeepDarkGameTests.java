@@ -1,5 +1,6 @@
 package com.dinoworldteam.dinoworld.gameplay;
 
+import com.dinoworldteam.dinoworld.test.GameTestPlayers;
 import com.dinoworldteam.dinoworld.DinoWorld;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.*;
@@ -70,12 +71,12 @@ public class DeepDarkGameTests {
         t.succeed();
     }
     // GameTestServer runs unpaced ticks while chunk workers generate the destinations.
-    @GameTest(template="empty",timeoutTicks=60000)
+    @GameTest(batch="sculkTravel",template="empty",timeoutTicks=60000)
     public static void sculkTravelReturnAndIsolation(GameTestHelper t) {
         var origin=t.getLevel();var realm=origin.getServer().getLevel(DeepDarkRealm.KEY);
         t.assertTrue(realm!=null&&!realm.dimensionType().hasSkyLight()&&realm.dimensionType().hasCeiling(),"Loaded cavern realm");
         t.assertTrue(!TimeTravel.isEra(realm)&&TimeTravel.ensureBossSectorAt(realm,1,0,false)==null,"No old boss sectors in new realm");
-        var p=t.makeMockServerPlayerInLevel();
+        var p=GameTestPlayers.creative(t);
         var source=t.absolutePos(new BlockPos(2,5,2));
         for(int x=-3;x<=3;x++)for(int z=-3;z<=3;z++)origin.setBlock(source.offset(x,-1,z),Blocks.DEEPSLATE_BRICKS.defaultBlockState(),2);
         p.setPos(source.getX()+.5,source.getY(),source.getZ()+.5);p.setPortalCooldown(0);
@@ -91,7 +92,7 @@ public class DeepDarkGameTests {
             t.assertTrue(realm.getBlockState(marker).is(Blocks.GOLD_BLOCK),"Hub initialized once; keep player edits");
             realm.removeBlock(marker,false);
             var snapshot=DeepDarkRealm.returnData(p).copy();
-            var other=t.makeMockServerPlayerInLevel();
+            var other=GameTestPlayers.creative(t);
             var second=source.east(20);origin.setBlockAndUpdate(second.below(),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
             other.setPos(second.getX()+.5,second.getY(),second.getZ()+.5);other.setPortalCooldown(0);
             t.assertTrue(DeepDarkRealm.travel(other),"Second player enters");
@@ -104,14 +105,22 @@ public class DeepDarkGameTests {
             t.assertTrue(DeepDarkRealm.safeLanding(realm,new BlockPos(0,230,0)).isEmpty(),"Reject solid roof destination");
         }).thenIdle(20).thenSucceed();
     }
+    // GameTest waits only for the chunks intersecting the 3x3 template. Use
+    // separate heights so neighboring tests cannot hit or collect each other's entities.
+    private static BlockPos arena(GameTestHelper t, int height) {
+        var anchor=t.absolutePos(new BlockPos(1,height,1));
+        var center=new ChunkPos(anchor).getMiddleBlockPosition(anchor.getY());
+        t.assertTrue(t.getLevel().isPositionEntityTicking(center),"Inactive test arena at "+center);
+        return center;
+    }
+
     @GameTest(template="empty",timeoutTicks=1200)
     public static void scarabDropsAndRecipe(GameTestHelper t) {
         var w=t.getLevel();var player=t.makeMockPlayer(GameType.SURVIVAL);
         for(boolean ice:new boolean[]{false,true}) {
-            var pos=t.absolutePos(new BlockPos(4,2,ice?8:2));
-            w.getChunk(pos);
+            var pos=arena(t,ice?72:56);
             var boss=(ice?TimeTravel.ALPHA:TimeTravel.TYRANT).get().create(w);
-            boss.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5);boss.setNoAi(true);w.addFreshEntity(boss);
+            boss.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5);boss.setNoAi(true);t.assertTrue(w.addFreshEntity(boss),"Could not add boss at "+pos);
             boss.hurt(w.damageSources().playerAttack(player),10000);
             var drops=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(pos).inflate(5));
             var scarab=Expansion.item(ice?"mammoth_scarab":"tyrant_scarab");
@@ -137,13 +146,12 @@ public class DeepDarkGameTests {
     @GameTest(template="empty",timeoutTicks=1200)
     public static void sculkSovereignWeakPointAndDrops(GameTestHelper t) {
         var w=t.getLevel();
-        var pos=t.absolutePos(new BlockPos(5,2,5));
-        w.getChunk(pos);
+        var pos=arena(t,40);
         var boss=EndgameBossGear.SCULK_SOVEREIGN.get().create(w);
         t.assertTrue(boss!=null,"Create SculkSovereignBoss");
         boss.moveTo(pos.getX()+.5,pos.getY(),pos.getZ()+.5,0f,0f);
         boss.setNoAi(true);
-        w.addFreshEntity(boss);
+        t.assertTrue(w.addFreshEntity(boss),"Could not add boss at "+pos);
 
         t.assertTrue(boss.getMaxHealth()==1000.0f,"Boss HP 1000");
         t.assertTrue(boss.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)==24.0,"Boss Armor 24");
@@ -180,6 +188,7 @@ public class DeepDarkGameTests {
         // 4) Defeat boss and verify 4..6 Abyssal Boss Scale drops
         boss.invulnerableTime=0;
         boss.hurt(w.damageSources().genericKill(),10000.0f);
+        t.assertTrue(boss.isDeadOrDying(),"Sculk Sovereign survived the lethal hit");
         var drops=w.getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,new AABB(pos).inflate(6));
         var scale=Expansion.item("abyssal_boss_scale");
         int count=drops.stream().filter(e->e.getItem().is(scale)).mapToInt(e->e.getItem().getCount()).sum();
@@ -223,25 +232,33 @@ public class DeepDarkGameTests {
         t.assertTrue(!player.hurt(w.damageSources().inFire(),6.0f),"Full Scarab set blocks fire damage");
 
         var dummy=net.minecraft.world.entity.EntityType.HUSK.create(w);
-        var dPos=t.absolutePos(new BlockPos(4,2,4));
+        var dPos=arena(t,24).north(3);
         dummy.moveTo(dPos.getX()+.5,dPos.getY(),dPos.getZ()+.5);
         dummy.setNoAi(true);
-        w.addFreshEntity(dummy);
-        scarabSwordStack.getItem().hurtEnemy(scarabSwordStack,dummy,player);
-        t.assertTrue(dummy.isOnFire() && dummy.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Scarab greatsword ignites & frost-slows");
+        t.assertTrue(w.addFreshEntity(dummy),"Could not spawn Sonic Slash target");
+        try {
+            t.assertTrue(w.getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class,
+                    dummy.getBoundingBox()).contains(dummy),"Sonic Slash target missing from entity lookup at "+dPos);
+            scarabSwordStack.getItem().hurtEnemy(scarabSwordStack,dummy,player);
+            t.assertTrue(dummy.isOnFire() && dummy.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN),"Scarab greatsword ignites & frost-slows");
 
-        // Test Abyssal Echo Greatsword right-click Sonic Slash & full Abyssal Darkness clear
-        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(abyssHelm));
-        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new ItemStack(abyssChest));
-        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,new ItemStack(abyssLegs));
-        player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,new ItemStack(abyssBoots));
-        player.setPos(dPos.getX()+.5,dPos.getY(),dPos.getZ()-3.5);
-        player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,dummy.position().add(0,1.0,0));
-        player.setItemInHand(InteractionHand.MAIN_HAND,abyssSwordStack);
-        float dHp=dummy.getHealth();
-        abyssSwordStack.getItem().use(w,player,InteractionHand.MAIN_HAND);
-        t.assertTrue(dummy.getHealth()<dHp && player.getCooldowns().isOnCooldown(abyssSwordStack.getItem()),"Sonic Slash hits & triggers cooldown");
-        dummy.discard();
+            // Test Sonic Slash with the full Abyssal set.
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.HEAD,new ItemStack(abyssHelm));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.CHEST,new ItemStack(abyssChest));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.LEGS,new ItemStack(abyssLegs));
+            player.setItemSlot(net.minecraft.world.entity.EquipmentSlot.FEET,new ItemStack(abyssBoots));
+            player.setPos(dPos.getX()+.5,dPos.getY(),dPos.getZ()-3.5);
+            player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,dummy.position().add(0,1.0,0));
+            player.setItemInHand(InteractionHand.MAIN_HAND,abyssSwordStack);
+            float dHp=dummy.getHealth();
+            abyssSwordStack.getItem().use(w,player,InteractionHand.MAIN_HAND);
+            t.assertTrue(dummy.getHealth()<dHp,"Sonic Slash missed the visible target at "+dPos);
+            t.assertTrue(player.getCooldowns().isOnCooldown(abyssSwordStack.getItem()),"Missing Sonic Slash cooldown");
+            var retry=abyssSwordStack.getItem().use(w,player,InteractionHand.MAIN_HAND);
+            t.assertTrue(retry.getResult()==InteractionResult.PASS,"Sonic Slash ignored its cooldown");
+        } finally {
+            dummy.discard();
+        }
         t.startSequence().thenIdle(20).thenSucceed();
     }
 

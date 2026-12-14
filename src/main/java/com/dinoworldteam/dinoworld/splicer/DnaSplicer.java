@@ -1,4 +1,5 @@
 package com.dinoworldteam.dinoworld.splicer;
+import com.dinoworldteam.dinoworld.gameplay.DinoConfig;
 import java.util.*;
 import com.google.gson.*;
 import com.dinoworldteam.dinoworld.DinoWorld;
@@ -33,7 +34,7 @@ public class DnaSplicer extends Block {
     @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING);}
     @Override public BlockState getStateForPlacement(BlockPlaceContext ctx){return defaultBlockState().setValue(FACING,ctx.getHorizontalDirection().getOpposite());}
     @Override protected BlockState rotate(BlockState state,Rotation rot){return state.setValue(FACING,rot.rotate(state.getValue(FACING)));}
-    @Override protected BlockState mirror(BlockState state,Mirror mirror){return state.rotate(mirror.getRotation(state.getValue(FACING)));}
+    @Override protected BlockState mirror(BlockState state,Mirror mirror){return rotate(state, mirror.getRotation(state.getValue(FACING)));}
     @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){return SPLICER_SHAPE;}
     private record Pair(Item a, Item b) {
         static Pair of(Item a,Item b){return BuiltInRegistries.ITEM.getId(a)<BuiltInRegistries.ITEM.getId(b)?new Pair(a,b):new Pair(b,a);}
@@ -87,7 +88,7 @@ public class DnaSplicer extends Block {
                     player.getInventory().clearOrCountMatchingItems(s->s.is(mutagen),cost,player.inventoryMenu.getCraftSlots());
                 }
                 a.consume(1,player);b.consume(1,player);
-                if(!LabStorage.disableRandomFailuresForTest && level.random.nextDouble()<LabStorage.HYBRID_FAIL_CHANCE){
+                if(!LabStorage.disableRandomFailuresForTest && level.random.nextDouble()<DinoConfig.HYBRID.get()){
                     player.displayClientMessage(Component.translatable("msg.dinoworld.machine_failed"),true);
                     level.playSound(null,pos,SoundEvents.FIRE_EXTINGUISH,SoundSource.BLOCKS,0.75f,0.8f);
                     if(level instanceof net.minecraft.server.level.ServerLevel sl){

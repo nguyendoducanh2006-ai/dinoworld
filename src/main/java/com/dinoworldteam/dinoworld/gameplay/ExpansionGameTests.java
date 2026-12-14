@@ -1,4 +1,5 @@
 package com.dinoworldteam.dinoworld.gameplay;
+import com.dinoworldteam.dinoworld.test.GameTestPlayers;
 import com.dinoworldteam.dinoworld.DinoWorld;
 import com.dinoworldteam.dinoworld.registry.DinoRegistry;
 import net.minecraft.core.*;
@@ -22,9 +23,40 @@ public class ExpansionGameTests {
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item));
         t.getLevel().getBlockState(pos).useItemOn(p.getMainHandItem(),t.getLevel(),p,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));
     }
+    @GameTest(template="empty")
+    public static void analyzerRetainsRollAndRejectsSwappedSample(GameTestHelper t) {
+        var world=t.getLevel();
+        var pos=t.absolutePos(new BlockPos(1,2,1));
+        world.setBlockAndUpdate(pos,block("dna_analyzer").defaultBlockState());
+        var machine=(LabStorage)world.getBlockEntity(pos);
+        machine.skipFailureForTest=true;
+        machine.setItem(0,new ItemStack(Expansion.item("mesozoic_fossil")));
+        machine.setItem(2,new ItemStack(Items.STONE,64));
+        LabStorage.forceFossilDnaForTest=true;
+        try {
+            for(int i=0;i<60;i++)machine.tick(world);
+            var tag=machine.saveWithoutMetadata(world.registryAccess());
+            t.assertTrue(tag.contains("AnalyzerPending"),"A blocked roll must be saved");
+            machine.clearContent();
+            machine.loadWithComponents(tag,world.registryAccess());
+            machine.tick(world);
+            var restored=machine.saveWithoutMetadata(world.registryAccess());
+            t.assertTrue(tag.get("AnalyzerPending").equals(restored.get("AnalyzerPending")),"Roll changed after reload");
+            machine.removeItemNoUpdate(0);
+            machine.setItem(0,new ItemStack(Expansion.item("frozen_meat")));
+            machine.removeItem(2,64);
+            machine.tick(world);
+            t.assertTrue(machine.progress==1 && machine.getItem(2).isEmpty(),"New sample inherited old progress");
+            for(int i=1;i<60;i++)machine.tick(world);
+            t.assertTrue(DinoRegistry.ENTRIES.stream().anyMatch(e->Expansion.ice(e.species()) &&
+                    machine.getItem(2).is(e.dna().get())),"Warm DNA leaked into frozen sample");
+        } finally { LabStorage.forceFossilDnaForTest=false; }
+        t.succeed();
+    }
+
     @GameTest(template="empty",timeoutTicks=120)
     public static void analyzeAndIncubate(GameTestHelper t){
-        var p=t.makeMockServerPlayerInLevel();var world=t.getLevel();var pos=t.absolutePos(new BlockPos(1,2,1));
+        var p=GameTestPlayers.creative(t);var world=t.getLevel();var pos=t.absolutePos(new BlockPos(1,2,1));
         world.setBlockAndUpdate(pos,block("dna_analyzer").defaultBlockState());
         for(boolean cold:new boolean[]{false,true}){
             p.getInventory().clearContent();
@@ -41,7 +73,7 @@ public class ExpansionGameTests {
         var storage=(LabStorage)world.getBlockEntity(pos);
         storage.skipFailureForTest=true;
         t.assertTrue(storage.slot.is(animal.embryo().get()),"Incubator must hold embryo");
-        storage.progress=Expansion.CONFIG.incubationTicks()-1;
+        storage.progress=DinoConfig.INCUBATION.get()-1;
         t.succeedWhen(()->{
             t.assertTrue(storage.slot.isEmpty(),"Waiting for hatch");
             t.assertTrue(!world.getEntitiesOfClass(com.dinoworldteam.dinoworld.entity.Dinosaur.class,new AABB(pos).inflate(6),d->d.isBaby()&&d.species().id().equals("dodo")).isEmpty(),"Expected juvenile");
@@ -57,6 +89,18 @@ public class ExpansionGameTests {
         t.assertTrue(Care.stat(grazer,"Hunger")==75 && storage.slot.getCount()==1,"Feeder consumption");
         world.setBlockAndUpdate(pos.east(),net.minecraft.world.level.block.Blocks.WATER.defaultBlockState());
         Care.change(grazer,"Thirst",-70);Care.tick(grazer);t.assertTrue(Care.stat(grazer,"Thirst")==65,"Drinking from water");
+        world.setBlockAndUpdate(pos.east(),net.minecraft.world.level.block.Blocks.WATER_CAULDRON.defaultBlockState());
+        Care.tick(grazer);
+        t.assertTrue(Care.stat(grazer,"Thirst")==100,"Drinking at a cauldron");
+        var offline=species("dodo").type().get().create(world);
+        var tag=offline.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+        tag.putUUID("TameOwner",java.util.UUID.randomUUID());
+        offline.load(tag);
+        offline.getPersistentData().putInt("Thirst",0);
+        offline.tickCount=20;
+        float health=offline.getHealth();
+        Care.tick(offline);
+        t.assertTrue(offline.getHealth()==health,"Offline owner protection");
         var hybrid=species("indoraptor").type().get().create(world);
         for(int i=0;i<8;i++)Care.dart(hybrid,false);
         t.assertTrue(!Care.asleep(hybrid),"Basic darts must not sedate hybrids");
@@ -67,9 +111,9 @@ public class ExpansionGameTests {
         t.assertTrue(Care.asleep(predator)&&Care.tier(predator)==2,"Large predator sedation");t.succeed();
     }
     // GameTestServer runs unpaced ticks while chunk workers generate the destinations.
-    @GameTest(template="empty",timeoutTicks=60000)
+    @GameTest(batch="eraTravel",template="empty",timeoutTicks=60000)
     public static void portalsBossesAndReturn(GameTestHelper t){
-        var p=t.makeMockServerPlayerInLevel();var origin=t.getLevel();var pos=t.absolutePos(new BlockPos(5,3,2));
+        var p=GameTestPlayers.creative(t);var origin=t.getLevel();var pos=t.absolutePos(new BlockPos(5,3,2));
         var machine=block("time_machine").defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
         origin.setBlockAndUpdate(pos,machine);
         Direction right=Direction.NORTH.getCounterClockWise();
@@ -93,13 +137,18 @@ public class ExpansionGameTests {
             });
             sequence.thenWaitUntil(()->{
                 BlockPos gatePos=pos.relative(right,2).above();
-                origin.getBlockState(gatePos).entityInside(origin,gatePos,p);
+                if(p.level()==origin){
+                    p.mainSupportingBlockPos=java.util.Optional.of(gatePos.below());
+                    origin.getBlockState(gatePos).entityInside(origin,gatePos,p);
+                }
                 var era=p.serverLevel();
                 t.assertTrue(era.dimension().location().equals(DinoWorld.id(ice?"ice_age_era":"dinosaur_era")),
                         "Travel into era (ice="+ice+", got="+era.dimension().location()+")");
             });
             sequence.thenExecute(()->{
                 var era=p.serverLevel();
+                t.assertTrue(p.mainSupportingBlockPos.map(b->b.closerThan(p.blockPosition(),3)).orElse(true),
+                        "Arrival retained the source dimension's supporting block");
                 // Safe arrival: no boss directly at spawn
                 var nearBosses=era.getEntitiesOfClass(EraBoss.class,p.getBoundingBox().inflate(100));
                 t.assertTrue(nearBosses.isEmpty(),"Arriving through portal must land safely without an immediate boss");
@@ -130,7 +179,23 @@ public class ExpansionGameTests {
                 t.assertTrue(retGate.is(block(ice?"ice_age_gate":"mesozoic_gate"))
                         && retGate.getValue(BlockStateProperties.HORIZONTAL_FACING)==Direction.WEST,
                         "Expected 4x5 return portal next to landing pad");
+                p.setPos(returnPos.getX()+.5,returnPos.getY(),returnPos.getZ()+.5);
                 retGate.entityInside(era,returnPos,p);
+                t.assertTrue(p.level()==era,"Do not change dimension inside a collision callback");
+                p.setPos(returnPos.getX()-1.5,returnPos.getY()-1,returnPos.getZ()+.5);
+            });
+            sequence.thenIdle(2);
+            sequence.thenExecute(()->{
+                t.assertTrue(p.level()!=origin,"Leaving the gate must cancel the pending transfer");
+                var gate=p.blockPosition().east(2).above();
+                p.setPos(gate.getX()+.5,gate.getY(),gate.getZ()+.5);
+            });
+            sequence.thenWaitUntil(()->{
+                if(p.level()!=origin){
+                    var era=p.serverLevel();
+                    var gate=p.blockPosition();
+                    era.getBlockState(gate).entityInside(era,gate,p);
+                }
                 t.assertTrue(p.level()==origin,"Return gate must teleport player back cleanly");
             });
             sequence.thenIdle(2);

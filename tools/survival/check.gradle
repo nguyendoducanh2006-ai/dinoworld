@@ -1,0 +1,24 @@
+allprojects { p ->
+ afterEvaluate {
+    def root = p.file('build/survival-'+p.version)
+    def client = new File(root,'client')
+    def jar = p.file("build/libs/${p.version}.jar")
+    def probe = new File(root, 'probe')
+    tasks.register('probeCompile', JavaCompile) {
+      source=p.file('tools/survival/SurvivalProbe.java')
+      classpath=p.sourceSets.main.compileClasspath + p.files(jar)
+      destinationDirectory.set(probe)
+      options.compilerArgs.add('-proc:none')
+      doLast { p.copy { from p.file('tools/survival/neoforge.mods.toml'); into new File(probe,'META-INF') } }
+    }
+    p.neoForge.runs.getByName('client').gameDirectory.set(client)
+    tasks.named('runClient') { t ->
+       t.dependsOn 'probeCompile'
+       t.jvmArgs("-Dfml.modFolders=survivalprobe%%"+probe.absolutePath)
+       doFirst {
+         assert t.jvmArgumentProviders.removeAll { it.asArguments().any { it.startsWith('-Dfml.modFolders=') } }
+         p.copy { from jar; into new File(client,'mods') }
+       }
+    }
+ }
+}

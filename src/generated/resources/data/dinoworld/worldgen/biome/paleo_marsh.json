@@ -110,75 +110,93 @@
     "creature": [
       {
         "type": "dinoworld:arthropleura",
-        "weight": 24,
+        "weight": 32,
         "minCount": 2,
         "maxCount": 4
       },
       {
         "type": "dinoworld:baryonyx",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
       },
       {
         "type": "dinoworld:deinosuchus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:diplocaulus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "dinoworld:iguanodon",
+        "weight": 48,
+        "minCount": 3,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:koolasuchus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "dinoworld:maiasaura",
+        "weight": 48,
+        "minCount": 3,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:microposaurus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
+      },
+      {
+        "type": "dinoworld:parasauralophus",
+        "weight": 48,
+        "minCount": 3,
+        "maxCount": 5
       },
       {
         "type": "dinoworld:prionosuchus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
       },
       {
         "type": "dinoworld:sarcosuchus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:spinosaurus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 9,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:suchomimus",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
       },
       {
         "type": "dinoworld:tiktaalik",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
       },
       {
         "type": "dinoworld:titanoboa",
-        "weight": 24,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 12,
+        "minCount": 1,
+        "maxCount": 2
       }
     ],
     "misc": [],
@@ -195,5 +213,5 @@
     ]
   },
   "temperature": 0.95,
-  "creature_spawn_probability": 0.58
+  "creature_spawn_probability": 0.46
 }

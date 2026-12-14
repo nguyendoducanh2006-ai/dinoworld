@@ -1,6 +1,8 @@
 package com.dinoworldteam.dinoworld.test;
 
 import com.dinoworldteam.dinoworld.entity.Dinosaur;
+import com.dinoworldteam.dinoworld.gameplay.LabStorage;
+import net.minecraft.util.RandomSource;
 import com.dinoworldteam.dinoworld.registry.DinoRegistry;
 import net.minecraft.core.registries.Registries;
 import java.util.stream.Collectors;
@@ -19,7 +21,7 @@ import net.neoforged.neoforge.gametest.*;
 public class SpeciesGameTests {
     private static final java.util.Set<String> REFUGE_SPECIES=java.util.Set.of("t_rex","triceratops","velociraptor","stegosaurus","brachiosaurus","parasauralophus","spinosaurus","ankylosaurus","pteranodon","therizinosaurus");
     private static final java.util.Set<String> REFUGE_BIOMES=java.util.Set.of("minecraft:mushroom_fields","minecraft:bamboo_jungle","minecraft:sparse_jungle","minecraft:old_growth_pine_taiga","minecraft:old_growth_spruce_taiga");
-    @GameTest(template="empty")
+    @GameTest(batch="species",template="empty")
     public static void createSpeciesAndSpliceParents(GameTestHelper test){
         var byId=DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e->e.species().id(),e->e));
         test.assertTrue(byId.size()==127,"Expected 127 species");
@@ -134,7 +136,7 @@ public class SpeciesGameTests {
 
     private static void verifyRecipesAndGuis(GameTestHelper test, java.util.Map<String, DinoRegistry.Entry> byId) {
         var world=test.getLevel();
-        var player=test.makeMockServerPlayerInLevel();
+        var player=GameTestPlayers.creative(test);
         test.assertTrue(com.dinoworldteam.dinoworld.gameplay.Expansion.LAB_MENU.get()!=null,"Missing LAB_MENU registration");
 
         // Verify all non-plank, non-guidebook crafting recipes are 3x3 ShapedRecipe with 6..9 non-empty ingredients
@@ -150,7 +152,7 @@ public class SpeciesGameTests {
             test.assertTrue(itemCount>=6 && itemCount<=9,
                     "Expected 6..9 ingredients in "+path+", got "+itemCount);
         }
-        test.assertTrue(harderRecipes==67,"Expected 67 harder crafting recipes, got "+harderRecipes);
+        test.assertTrue(harderRecipes==68,"Expected 68 harder crafting recipes, got "+harderRecipes);
         test.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("dinosaur_bone"))
                 && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("ice_age_bone")),
                 "dinosaur_bone and ice_age_bone must be removed");
@@ -168,10 +170,11 @@ public class SpeciesGameTests {
         for(int i=0;i<60;i++)dnaLab.tick(world);
         com.dinoworldteam.dinoworld.gameplay.LabStorage.forceFossilDnaForTest=false;
         test.assertTrue(com.dinoworldteam.dinoworld.gameplay.LabStorage.isNaturalDna(dnaLab.getItem(2)),"DNA Analyzer GUI tick should output natural DNA");
-        // Yield check: 64 fossils must give only a small share of DNA (rest common items)
+        // Keep the 400-sample yield check independent of other world activity.
+        var yieldRandom = RandomSource.create(917324L);
         int dnaCount=0;
         for(int i=0;i<400;i++){
-            if(com.dinoworldteam.dinoworld.gameplay.LabStorage.isNaturalDna(com.dinoworldteam.dinoworld.gameplay.LabStorage.rollFossilResult(world.random,false)))dnaCount++;
+            if(com.dinoworldteam.dinoworld.gameplay.LabStorage.isNaturalDna(com.dinoworldteam.dinoworld.gameplay.LabStorage.rollFossilResult(yieldRandom,false)))dnaCount++;
         }
         test.assertTrue(dnaCount>=20&&dnaCount<=90,"Expected ~12.5% DNA yield from fossils, got "+dnaCount+"/400");
         dnaLab.clearContent();
@@ -247,7 +250,7 @@ public class SpeciesGameTests {
 
     private static void verifyScannerAndGear(GameTestHelper test, java.util.Map<String, DinoRegistry.Entry> byId) {
         var world = test.getLevel();
-        var player = test.makeMockServerPlayerInLevel();
+        var player = GameTestPlayers.creative(test);
         var scannerItem = com.dinoworldteam.dinoworld.gameplay.Expansion.item("field_scanner_book");
         test.assertTrue(scannerItem instanceof com.dinoworldteam.dinoworld.gameplay.FieldScannerItem,
                 "field_scanner_book must use FieldScannerItem");
@@ -256,10 +259,11 @@ public class SpeciesGameTests {
         test.assertTrue(rex != null, "Expected test t_rex");
         var anchor = test.absolutePos(new BlockPos(2, 2, 2));
         player.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5);
-        world.getEntitiesOfClass(com.dinoworldteam.dinoworld.entity.Dinosaur.class, player.getBoundingBox().inflate(8.0))
-                .forEach(net.minecraft.world.entity.Entity::discard);
-        rex.setPos(anchor.getX() + 1.5, anchor.getY(), anchor.getZ() + 0.5);
-        world.addFreshEntity(rex);
+        // Keep the target in the same loaded chunk even when the template straddles a border.
+        // Never discard actors belonging to neighbouring GameTests.
+        rex.setPos(player.getX()+0.25, player.getY(), player.getZ());
+        test.assertTrue(world.addFreshEntity(rex) && world.getEntity(rex.getUUID())==rex,
+                "Radar fixture must be in the server entity index");
 
         // 1) Normal air right-click -> 48m Bio-Radar applies Glowing
         player.setShiftKeyDown(false);
@@ -378,7 +382,7 @@ public class SpeciesGameTests {
         dino.discard();
     }
 
-    @GameTest(template="empty")
+    @GameTest(batch="species",template="empty")
     public static void verifySaddleAndRiding(GameTestHelper test) {
         var world = test.getLevel();
         var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
@@ -395,8 +399,8 @@ public class SpeciesGameTests {
         var saddleItem = com.dinoworldteam.dinoworld.gameplay.Expansion.item("dino_saddle");
         test.assertTrue(saddleItem != net.minecraft.world.item.Items.AIR, "Missing dinoworld:dino_saddle");
 
-        var owner = test.makeMockServerPlayerInLevel();
-        var stranger = test.makeMockServerPlayerInLevel();
+        var owner = GameTestPlayers.creative(test);
+        var stranger = GameTestPlayers.creative(test);
         var anchor = test.absolutePos(new BlockPos(2, 2, 2));
         owner.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 0.5);
         stranger.setPos(anchor.getX() + 0.5, anchor.getY(), anchor.getZ() + 1.5);
@@ -428,6 +432,28 @@ public class SpeciesGameTests {
         owner.interactOn(rex, InteractionHand.MAIN_HAND);
         test.assertTrue(owner.getVehicle() == null, "Baby t_rex must reject mounting");
 
+        for (String drug : java.util.List.of("growth_serum", "stunt_elixir")) {
+            stranger.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(
+                com.dinoworldteam.dinoworld.gameplay.Expansion.item(drug)));
+            stranger.interactOn(rex, InteractionHand.MAIN_HAND);
+            test.assertTrue(!rex.stunted() && rex.growth()==0 && rex.friendliness()==75
+                && stranger.getMainHandItem().getCount()==1, "Non-owner must not change growth");
+        }
+        while (rex.growth() < 75) rex.applyGrowthSerum(owner);
+        test.assertTrue(!rex.isRideableAdult(), "Too young at 75 percent");
+        rex.applyGrowthSerum(owner);
+        test.assertTrue(rex.growth()==80 && rex.isRideableAdult(), "Allow riding at 80 percent");
+        var atEighty = byId.get("t_rex").type().get().create(world);
+        atEighty.load(rex.saveWithoutId(new net.minecraft.nbt.CompoundTag()));
+        atEighty.setFriendliness(75);
+        owner.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(saddleItem));
+        owner.interactOn(atEighty,InteractionHand.MAIN_HAND);
+        test.assertTrue(atEighty.saddled() && atEighty.canMountBy(owner), "80 percent saddle after reload");
+        owner.setItemInHand(InteractionHand.MAIN_HAND,ItemStack.EMPTY);
+        owner.interactOn(atEighty,InteractionHand.MAIN_HAND);
+        test.assertTrue(owner.getVehicle()==atEighty,"Owner must actually mount at 80 percent");
+        owner.stopRiding();
+        atEighty.discard();
         // Grow to adult & restore healthy friendliness
         while (rex.growth() < 100) rex.applyGrowthSerum(owner);
         rex.setFriendliness(75);
@@ -529,7 +555,7 @@ public class SpeciesGameTests {
         test.succeed();
     }
 
-    @GameTest(template="empty")
+    @GameTest(batch="species",template="empty")
     public static void verifyStructuresAndTemplates(GameTestHelper test) {
         var world = test.getLevel();
         var mgr = world.getStructureManager();
@@ -620,26 +646,42 @@ public class SpeciesGameTests {
                 test.assertTrue(d >= 1000.0, "Expected boss centers >= 1000 blocks apart, got " + d);
             }
         }
-        // Check failure rate activation (DNA Analyzer across 50 deterministic trials with failures enabled)
-        com.dinoworldteam.dinoworld.gameplay.LabStorage.disableRandomFailuresForTest = false;
+        // Compare each failure roll against its expected outcome, independently of world RNG.
         var pos = test.absolutePos(new BlockPos(2, 2, 1));
-        world.setBlockAndUpdate(pos, net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(com.dinoworldteam.dinoworld.DinoWorld.id("dna_analyzer")).defaultBlockState());
-        var lab = (com.dinoworldteam.dinoworld.gameplay.LabStorage) world.getBlockEntity(pos);
-        int failures = 0;
-        for (int trial = 0; trial < 50; trial++) {
-            lab.clearContent();
-            lab.setItem(0, new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil")));
-            for (int t = 0; t < 60; t++) lab.tick(world);
-            if (lab.statusCode() == 5 && lab.getItem(2).isEmpty()) failures++;
+        var analyzer = net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(
+                com.dinoworldteam.dinoworld.DinoWorld.id("dna_analyzer"));
+        var fossil = com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_fossil");
+        boolean disabled = LabStorage.disableRandomFailuresForTest;
+        try {
+            LabStorage.disableRandomFailuresForTest = false;
+            world.setBlockAndUpdate(pos, analyzer.defaultBlockState());
+            var lab = (LabStorage) world.getBlockEntity(pos);
+            long seed = 917324L;
+            lab.seedFailureRollsForTest(seed);
+            var expected = RandomSource.create(seed);
+            double chance = com.dinoworldteam.dinoworld.gameplay.DinoConfig.DNA.get();
+            int failures = 0;
+            for (int trial = 0; trial < 50; trial++) {
+                lab.clearContent();
+                lab.setItem(0, new ItemStack(fossil));
+                for (int tick = 0; tick < 60; tick++) lab.tick(world);
+                boolean failed = expected.nextDouble() < chance;
+                test.assertTrue(lab.getItem(0).isEmpty() && (failed
+                        ? lab.statusCode() == 5 && lab.getItem(2).isEmpty()
+                        : !lab.getItem(2).isEmpty()), "Unexpected DNA analyzer result on trial " + trial);
+                if (failed) failures++;
+            }
+            test.assertTrue(failures > 0 && failures < 50, "Expected both DNA analyzer outcomes, got " + failures + "/50");
+        } finally {
+            LabStorage.disableRandomFailuresForTest = disabled;
+            world.removeBlock(pos, false);
         }
-        test.assertTrue(failures > 0 && failures < 50, "Expected realistic non-zero, non-100% failure rate in DNA Analyzer, got " + failures + "/50");
-        world.removeBlock(pos, false);
     }
 
     private static void verifyModernBuildingAndDoors(GameTestHelper test) {
         var world = test.getLevel();
         var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
-        var player = test.makeMockServerPlayerInLevel();
+        var player = GameTestPlayers.creative(test);
 
         test.assertTrue(com.dinoworldteam.dinoworld.gameplay.GuidebookData.CATEGORIES.contains("building"),
                 "Guidebook must contain building category");
@@ -725,7 +767,7 @@ public class SpeciesGameTests {
         }
     }
 
-    @GameTest(template="empty")
+    @GameTest(batch="species",template="empty")
     public static void verifyExplorationSystems(GameTestHelper test) {
         var world = test.getLevel();
         var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
@@ -758,7 +800,7 @@ public class SpeciesGameTests {
         wildAdult.discard();
         world.removeBlock(nestPos, false);
 
-        var player = test.makeMockServerPlayerInLevel();
+        var player = GameTestPlayers.creative(test);
         player.setPos(test.absolutePos(new BlockPos(2, 2, 2)).getCenter());
 
         // 2) Ancient Trap Plate trigger

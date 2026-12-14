@@ -1,4 +1,5 @@
 package com.dinoworldteam.dinoworld.entity;
+import com.dinoworldteam.dinoworld.gameplay.DinoConfig;
 
 import com.dinoworldteam.dinoworld.data.Species;
 import com.dinoworldteam.dinoworld.gameplay.*;
@@ -59,6 +60,8 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     private final Map<String, RawAnimation> loops = new HashMap<>();
     private final Map<String, RawAnimation> actions = new HashMap<>();
     private int juvenileTicks;
+    // Store remaining growth in legacy 30-day units so changing config preserves existing pets.
+    private int growthRemainder;
     private static final EntityDataAccessor<Optional<UUID>> OWNER=SynchedEntityData.defineId(Dinosaur.class,EntityDataSerializers.OPTIONAL_UUID);
     public UUID owner(){return entityData.get(OWNER).orElse(null);}
     private boolean sitting;
@@ -67,11 +70,15 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     private int restUntil;
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final Species species;
+    final Wildlife wildlife;
+    private final SeekWaterGoal waterGoal=new SeekWaterGoal(this);
+    public boolean seekingWater(){return waterGoal.moving();}
     private int nextBreathTick;
 
     protected Dinosaur(EntityType<? extends Dinosaur> type, Level level, Species species) {
         super(type, level);
         this.species = species;
+        wildlife = new Wildlife(this);
         entityData.set(APPEARANCE, random.nextBoolean()?1:0);
         entityData.set(GROWTH, 100);
         entityData.set(STUNTED, false);
@@ -87,18 +94,16 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         if (!species.id().equals("stellers_sea_cow") && !species.id().equals("dodo")) {
             goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true));
             targetSelector.addGoal(1, new HurtByTargetGoal(this){
+                @Override public boolean canUse(){return !Dinosaur.this.isBaby() && super.canUse();}
                 @Override protected void alertOther(Mob ally,LivingEntity enemy){
-                    if(ally.getType()==getType() && !isAlliedTo(enemy))super.alertOther(ally,enemy);
+                    if(ally instanceof Dinosaur d && d.getType()==getType() && Objects.equals(owner(), d.owner())
+                            && DinoConfig.SOCIAL.get() && WildlifeProfiles.DATA.social(d.species())
+                            && !d.isBaby() && !d.museum() && !Care.asleep(d) && !d.sitting() && !d.isAlliedTo(enemy))super.alertOther(ally,enemy);
                 }
             }.setAlertOthers());
         }
-        if (species.predator()) targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 14, true, false,
-                prey -> prey != this && prey.getType()!=getType() && !isAlliedTo(prey)
-                    && (prey instanceof Animal || prey instanceof AbstractFish || prey instanceof Dinosaur)
-                    && (!species.id().equals("troodon") && !species.id().equals("indoraptor") || level().isNight())
-                    && prey.getBbWidth() < getBbWidth()*1.5f));
-        if(java.util.Set.of("passenger_pigeon","dire_wolf","compsognathus","utahraptor","deinonychus","velociraptor","pyroraptor").contains(species.id()))
-            goalSelector.addGoal(4,new FollowGroupGoal(this));
+        if (!species.habitat().equals("aquatic")) goalSelector.addGoal(1,waterGoal);
+        goalSelector.addGoal(1,new FollowGroupGoal(this));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 7));
         goalSelector.addGoal(8, new RandomLookAroundGoal(this));
         if (!species.habitat().equals("aquatic") && !species.habitat().equals("flying")) {
@@ -107,6 +112,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         }
     }
 
+    public boolean hasTerritory(){return owner()==null && DinoConfig.TERRITORIES.get() && WildlifeProfiles.DATA.territories().containsKey(species.id());}
     public boolean female(){return (entityData.get(APPEARANCE)&1)!=0;}
     public boolean museum(){return (entityData.get(APPEARANCE)&8)!=0;}
     public boolean sitting(){return sitting;}
@@ -128,6 +134,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     }
     public float growthScale(){return 0.35f + 0.65f*(growth()/100.0f);}
     public void applyGrowthSerum(net.minecraft.server.level.ServerPlayer sp){
+        if (owner()!=null && !owner().equals(sp.getUUID())) return;
         entityData.set(STUNTED,false);
         int next=Math.min(100,growth()+GROWTH_SERUM_STEP);
         entityData.set(GROWTH,next);
@@ -144,6 +151,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         sp.displayClientMessage(Component.translatable("msg.dinoworld.growth_used",getName(),next,friendliness()),true);
     }
     public void applyStuntElixir(net.minecraft.server.level.ServerPlayer sp){
+        if (owner()!=null && !owner().equals(sp.getUUID())) return;
         entityData.set(STUNTED,true);
         int next=Math.max(15,growth()-STUNT_ELIXIR_STEP);
         entityData.set(GROWTH,next);
@@ -208,7 +216,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         }
         if (saddled) setPersistenceRequired();
     }
-    public boolean isRideableAdult() { return species.canRide() && !isBaby() && growth() >= 80; }
+    public boolean isRideableAdult() { return species.canRide() && growth() >= 80; }
     public boolean canMountBy(Player p) {
         return p != null && p.getUUID().equals(owner()) && isRideableAdult() && saddled() && friendliness() >= 25 && !Care.asleep(this) && !museum();
     }
@@ -238,6 +246,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         super.addAdditionalSaveData(tag);
         tag.putInt("Appearance",entityData.get(APPEARANCE));
         tag.putInt("JuvenileTicks",juvenileTicks);
+        tag.putInt("GrowthRemainder",growthRemainder);
         tag.putInt("Growth",growth());
         tag.putBoolean("Stunted",stunted());
         tag.putInt("Friendliness",friendliness());
@@ -255,6 +264,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         entityData.set(OWNER,tag.hasUUID("TameOwner")?Optional.of(tag.getUUID("TameOwner")):Optional.empty());
         if(Care.asleep(this) && !museum()){setNoAi(true);restPose("sleep");}
         juvenileTicks=tag.getInt("JuvenileTicks");
+        growthRemainder=Math.clamp(tag.getInt("GrowthRemainder"),0,179);
         int g=tag.contains("Growth")?tag.getInt("Growth"):(juvenileTicks>0?Math.clamp(100-(int)((long)juvenileTicks*100L/MAX_JUVENILE_TICKS),0,100):(isBaby()?35:100));
         entityData.set(GROWTH,Math.clamp(g,0,100));
         entityData.set(STUNTED,tag.getBoolean("Stunted"));
@@ -270,7 +280,8 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
 
     @Override
     public boolean removeWhenFarAway(double distanceToClosestPlayer) {
-        return owner()==null && !museum() && !saddled() && growth()>=100 && !isPersistenceRequired();
+        return owner()==null && !museum() && !saddled() && growth()>=100 && !isPersistenceRequired()
+                && EraEcology.outsideRefuge(level(),distanceToClosestPlayer);
     }
 
     @Override public boolean isAlliedTo(Entity entity) {
@@ -293,6 +304,11 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
         }
+        if (owner()!=null && !owner().equals(p.getUUID())
+                && (item.is(Expansion.item("growth_serum")) || item.is(Expansion.item("stunt_elixir")))) {
+            if (!level().isClientSide) p.displayClientMessage(Component.translatable("msg.dinoworld.growth_owner"), true);
+            return InteractionResult.FAIL;
+        }
         if(item.is(Expansion.item("growth_serum")) && !museum() && (growth()<100 || stunted())){
             if(p instanceof net.minecraft.server.level.ServerPlayer sp){
                 applyGrowthSerum(sp);
@@ -311,6 +327,12 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         int nutrition=FoodRules.nutrition(species,item);boolean food=nutrition>0;
         var potion=item.get(DataComponents.POTION_CONTENTS);
         boolean water=item.is(Items.POTION) && potion!=null && potion.is(Potions.WATER);
+        if(nutrition==45 && p.isShiftKeyDown() && p.getUUID().equals(owner())
+                && DinoConfig.BREEDING.get()) {
+            if(level() instanceof net.minecraft.server.level.ServerLevel world)
+                WildlifeBreeding.offer(world,this,p,item);
+            return InteractionResult.sidedSuccess(level().isClientSide);
+        }
         if(food || water) {
             if(!level().isClientSide) {
                 Care.feed(this,nutrition,water);
@@ -336,7 +358,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
                     p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.not_owner"), true);
                 } else if (!species.canRide()) {
                     p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.too_small", getDisplayName()), true);
-                } else if (isBaby() || growth() < 80) {
+                } else if (!isRideableAdult()) {
                     p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.too_young", getDisplayName()), true);
                 } else if (saddled()) {
                     p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.already_saddled", getDisplayName()), true);
@@ -362,7 +384,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         if(p.getUUID().equals(owner()) && item.isEmpty()) {
             if(!level().isClientSide) {
                 if(species.canRide() && !p.isShiftKeyDown()) {
-                    if (isBaby() || growth() < 80) {
+                    if (!isRideableAdult()) {
                         p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.too_young", getDisplayName()), true);
                     } else if (!saddled()) {
                         p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.need_saddle", getDisplayName()), true);
@@ -456,9 +478,11 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
 
     @Override public void aiStep() {
         super.aiStep();
+        if (level() instanceof net.minecraft.server.level.ServerLevel world) wildlife.tick(world);
         Care.tick(this);
+        if(level() instanceof net.minecraft.server.level.ServerLevel world && !isNoAi()) WildlifeBreeding.tick(world,this);
         if(level().isClientSide || isNoAi()) return;
-        if (isVehicle() && (!saddled() || friendliness() < 20 || Care.asleep(this) || !(getControllingPassenger() instanceof Player p && p.getUUID().equals(owner())))) {
+        if (isVehicle() && (!isRideableAdult() || !saddled() || friendliness() < 20 || Care.asleep(this) || !(getControllingPassenger() instanceof Player p && p.getUUID().equals(owner())))) {
             net.minecraft.world.entity.Entity rider = getFirstPassenger();
             boolean lowFriendliness = friendliness() < 20;
             ejectPassengers();
@@ -467,7 +491,10 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
             }
         }
         if(!stunted() && juvenileTicks>0){
-            juvenileTicks--;
+            int days = DinoConfig.GROWTH.get();
+            growthRemainder += MAX_JUVENILE_DAYS;
+            juvenileTicks = Math.max(0, juvenileTicks - growthRemainder / days);
+            growthRemainder %= days;
             int pct=juvenileTicks==0?100:Math.clamp(100-(int)((long)juvenileTicks*100L/MAX_JUVENILE_TICKS),0,99);
             int prev=growth();
             if(pct!=prev){
@@ -481,7 +508,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         }
         if(submerged && !isUnderWater() && isInWater() && species.clips().contains("surface_breathe"))triggerAnim("action","surface_breathe");
         submerged=isUnderWater();
-        boolean nocturnal=species.id().equals("troodon") || species.id().equals("indoraptor");
+        boolean nocturnal=WildlifeProfiles.DATA.nightHunters().contains(species.id());
         boolean restingTime=nocturnal?level().isDay():level().isNight();
         if(tickCount%120==0 && restingTime && getTarget()==null && hurtTime==0 && random.nextInt(4)==0 && (onGround()||isInWater()))
             restUntil=tickCount+200+random.nextInt(200);
@@ -521,15 +548,17 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     }
 
     @Override public boolean doHurtTarget(Entity target) {
+        if (Care.asleep(this) || museum() || isVehicle() || isBaby()) return false;
         boolean hit=super.doHurtTarget(target);
-        if(hit && species.predator() && target instanceof LivingEntity prey && !prey.isAlive()){Care.feed(this,35,false);perform("eat","eat_swallow");}
+        if(hit && species.predator() && target instanceof LivingEntity prey && !prey.isAlive()){wildlife.shareMeal(prey);Care.eatPrey(this,35);perform("eat","eat_swallow");}
         if(hit && !species.attacks().isEmpty()) {
             String clip=species.attacks().get(random.nextInt(species.attacks().size()));
             if(clip.equals("venom_spit"))clip=species.firstClip("attack_bite");
             triggerAnim("action",clip);
             if(clip.contains("stomp") || clip.contains("tail_sweep")){
                 for(var other:level().getEntitiesOfClass(LivingEntity.class,getBoundingBox().inflate(2,1,2),
-                        e->e!=this && e!=target && e.getType()!=getType() && !isAlliedTo(e))){
+                        e->e!=this && e!=target && e.getType()!=getType() && !isAlliedTo(e)
+                                && !(e instanceof Dinosaur d && (d.owner()!=null || d.museum())))){
                     other.hurt(damageSources().mobAttack(this),(float)species.attackDamage()*.4f);
                     other.knockback(.6,getX()-other.getX(),getZ()-other.getZ());
                 }

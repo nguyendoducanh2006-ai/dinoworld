@@ -1,10 +1,12 @@
 package com.dinoworldteam.dinoworld.client;
+import com.dinoworldteam.dinoworld.gameplay.DinoConfig;
 
 import com.dinoworldteam.dinoworld.DinoWorld;
 import com.dinoworldteam.dinoworld.data.Species;
 import com.dinoworldteam.dinoworld.entity.Dinosaur;
 import com.dinoworldteam.dinoworld.gameplay.EndgameBossGear;
 import com.dinoworldteam.dinoworld.gameplay.EraBoss;
+import com.dinoworldteam.dinoworld.gameplay.TimeTravel;
 import com.dinoworldteam.dinoworld.gameplay.Expansion;
 import com.dinoworldteam.dinoworld.gameplay.SculkSovereignBoss;
 import com.dinoworldteam.dinoworld.registry.DinoRegistry;
@@ -35,16 +37,18 @@ import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
-import software.bernie.geckolib.model.GeoModel;
+import software.bernie.geckolib.animatable.GeoAnimatable;
+import software.bernie.geckolib.model.DefaultedGeoModel;
+import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
-@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT)
 public final class DinosaurRenderers {
     @SubscribeEvent
     public static void register(EntityRenderersEvent.RegisterRenderers event) {
-        for (var boss : List.of(com.dinoworldteam.dinoworld.gameplay.TimeTravel.TYRANT, com.dinoworldteam.dinoworld.gameplay.TimeTravel.ALPHA)) {
-            event.registerEntityRenderer(boss.get(), ctx -> new GeoEntityRenderer<EraBoss>(ctx, new BossModel()).withScale(1.65f));
+        for (var boss : List.of(TimeTravel.TYRANT, TimeTravel.ALPHA)) {
+            event.registerEntityRenderer(boss.get(), ctx -> new EraBossRenderer(ctx, boss.getId().getPath()).withScale(boss.get() == TimeTravel.TYRANT.get() ? 1.48f : 1.65f));
         }
         event.registerEntityRenderer(EndgameBossGear.SCULK_SOVEREIGN.get(), ctx ->
                 new SculkSovereignRenderer(ctx).withScale(1.56f));
@@ -152,6 +156,7 @@ public final class DinosaurRenderers {
         }
 
         private void renderOverheadHud(Dinosaur entity, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+            if (!DinoConfig.bars()) return;
             List<Component> rows = new ArrayList<>(4);
             if (entity.saddled()) {
                 rows.add(Component.translatable("hud.dinoworld.saddled").withColor(0xFFFFD15C));
@@ -199,10 +204,40 @@ public final class DinosaurRenderers {
         }
     }
 
-    private static final class BossModel extends GeoModel<EraBoss> {
-        public ResourceLocation getModelResource(EraBoss boss) { return DinoWorld.id("geo/bosses/" + boss.id() + ".geo.json"); }
-        public ResourceLocation getAnimationResource(EraBoss boss) { return DinoWorld.id("animations/bosses/" + boss.id() + ".animation.json"); }
-        public ResourceLocation getTextureResource(EraBoss boss) { return DinoWorld.id("textures/entity/bosses/" + boss.id() + (boss.getHealth() <= 200 ? "_enraged" : "") + ".png"); }
+    // DinoWorld stores geometry and animations directly under their roots.
+    // Only textures use GeckoLib's entity subdirectory.
+    private abstract static class DinoGeoModel<T extends GeoAnimatable> extends DefaultedGeoModel<T> {
+        DinoGeoModel(String path) {
+            super(DinoWorld.id(path));
+        }
+
+        @Override protected String subtype() { return "entity"; }
+        @Override public ResourceLocation buildFormattedModelPath(ResourceLocation id) {
+            return id.withPath("geo/" + id.getPath() + ".geo.json");
+        }
+        @Override public ResourceLocation buildFormattedAnimationPath(ResourceLocation id) {
+            return id.withPath("animations/" + id.getPath() + ".animation.json");
+        }
+    }
+
+    private static final class EraBossRenderer extends GeoEntityRenderer<EraBoss> {
+        EraBossRenderer(EntityRendererProvider.Context ctx, String id) {
+            super(ctx, new BossModel(id));
+            addRenderLayer(new AutoGlowingGeoLayer<>(this));
+        }
+    }
+
+    private static final class BossModel extends DinoGeoModel<EraBoss> {
+        private final ResourceLocation enraged;
+
+        BossModel(String id) {
+            super("bosses/" + id);
+            enraged = DinoWorld.id("textures/entity/bosses/" + id + "_enraged.png");
+        }
+
+        @Override public ResourceLocation getTextureResource(EraBoss boss, GeoRenderer<EraBoss> renderer) {
+            return boss.isEnraged() ? enraged : super.getTextureResource(boss, renderer);
+        }
     }
 
     @SubscribeEvent
@@ -223,31 +258,30 @@ public final class DinosaurRenderers {
         }
     }
 
-    private static final class SculkSovereignModel extends GeoModel<SculkSovereignBoss> {
-        private static final ResourceLocation GEO = DinoWorld.id("geo/bosses/boss_sculk_sovereign.geo.json");
-        private static final ResourceLocation ANIM = DinoWorld.id("animations/bosses/boss_sculk_sovereign.animation.json");
-        private static final ResourceLocation TEX_NORMAL = DinoWorld.id("textures/entity/bosses/boss_sculk_sovereign.png");
-        private static final ResourceLocation TEX_EXPOSED = DinoWorld.id("textures/entity/bosses/boss_sculk_sovereign_exposed.png");
+    private static final class SculkSovereignModel extends DinoGeoModel<SculkSovereignBoss> {
+        private static final ResourceLocation EXPOSED = DinoWorld.id("textures/entity/bosses/boss_sculk_sovereign_exposed.png");
 
-        @Override public ResourceLocation getModelResource(SculkSovereignBoss boss) { return GEO; }
-        @Override public ResourceLocation getAnimationResource(SculkSovereignBoss boss) { return ANIM; }
-        @Override public ResourceLocation getTextureResource(SculkSovereignBoss boss) {
-            return boss.isCoreExposed() ? TEX_EXPOSED : TEX_NORMAL;
+        SculkSovereignModel() {
+            super("bosses/boss_sculk_sovereign");
+        }
+
+        @Override public ResourceLocation getTextureResource(SculkSovereignBoss boss, GeoRenderer<SculkSovereignBoss> renderer) {
+            return boss.isCoreExposed() ? EXPOSED : super.getTextureResource(boss, renderer);
         }
     }
 
-    private static final class Model extends GeoModel<Dinosaur> {
-        private final ResourceLocation geometry, animation;
+    private static final class Model extends DinoGeoModel<Dinosaur> {
         private BakedGeoModel loaded;
 
         Model(Species species) {
-            geometry = DinoWorld.id("geo/" + species.id() + ".geo.json");
-            animation = DinoWorld.id("animations/" + species.id() + ".animation.json");
+            super(species.id());
+            withAltTexture(DinoWorld.id(species.id() + "/" + species.id() + "_male"));
         }
 
-        @Override public ResourceLocation getModelResource(Dinosaur dinosaur) { return geometry; }
-        @Override public ResourceLocation getTextureResource(Dinosaur dinosaur) { String id = dinosaur.species().id(); return DinoWorld.id("textures/entity/" + id + "/" + id + "_" + dinosaur.skin() + ".png"); }
-        @Override public ResourceLocation getAnimationResource(Dinosaur dinosaur) { return animation; }
+        @Override public ResourceLocation getTextureResource(Dinosaur dinosaur, GeoRenderer<Dinosaur> renderer) {
+            String id = dinosaur.species().id();
+            return DinoWorld.id("textures/entity/" + id + "/" + id + "_" + dinosaur.skin() + ".png");
+        }
 
         @Override
         public BakedGeoModel getBakedModel(ResourceLocation location) {

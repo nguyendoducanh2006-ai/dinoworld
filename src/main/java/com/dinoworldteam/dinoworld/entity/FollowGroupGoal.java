@@ -1,22 +1,39 @@
 package com.dinoworldteam.dinoworld.entity;
 
-import java.util.Comparator;
 import java.util.EnumSet;
 import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.phys.Vec3;
 
-/** Follow an older member so flock movement cannot form cycles. */
+/** Owns MOVE only for a short waypoint, including an approach from the flank. */
 final class FollowGroupGoal extends Goal {
     private final Dinosaur mob;
-    private Dinosaur leader;
-    FollowGroupGoal(Dinosaur mob){this.mob=mob;setFlags(EnumSet.of(Flag.MOVE));}
-    @Override public boolean canUse(){
-        if(mob.getTarget()!=null || mob.getRandom().nextInt(16)!=0)return false;
-        leader=mob.level().getEntitiesOfClass(Dinosaur.class,mob.getBoundingBox().inflate(18,9,18),
-                d->d.getType()==mob.getType() && d.getId()<mob.getId() && d.isAlive())
-                .stream().min(Comparator.comparingInt(Dinosaur::getId)).orElse(null);
-        return leader!=null && mob.distanceToSqr(leader)>36;
+    private final Wildlife brain;
+    private Vec3 last;
+
+    FollowGroupGoal(Dinosaur mob) {
+        this.mob=mob;
+        brain=mob.wildlife;
+        setFlags(EnumSet.of(Flag.MOVE));
     }
-    @Override public void start(){mob.getNavigation().moveTo(leader,1.1);}
-    @Override public boolean canContinueToUse(){return leader!=null && leader.isAlive() && mob.getTarget()==null && !mob.getNavigation().isDone() && mob.distanceToSqr(leader)>12;}
-    @Override public void stop(){leader=null;mob.getNavigation().stop();}
+
+    @Override public boolean canUse() {
+        return brain.destination!=null && mob.tickCount<brain.moveUntil && brain.active()
+                && !mob.sleeping() && !mob.sitting() && mob.distanceToSqr(brain.destination)>2.25
+                && (mob.getTarget()==null || brain.flank!=0 && !mob.isWithinMeleeAttackRange(mob.getTarget()));
+    }
+    @Override public boolean canContinueToUse() {
+        return canUse() && (!mob.getNavigation().isDone() || last!=brain.destination);
+    }
+    @Override public void start() { tick(); }
+    @Override public void tick() {
+        if (last!=brain.destination) {
+            last=brain.destination;
+            mob.getNavigation().moveTo(last.x,last.y,last.z,brain.speed);
+        }
+    }
+    @Override public void stop() {
+        if (last==brain.destination) brain.destination=null;
+        last=null;
+        mob.getNavigation().stop();
+    }
 }

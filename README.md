@@ -2,7 +2,7 @@
   <img src="src/main/resources/logo.png" alt="DinoWorld logo" width="150">
 </p>
 
-# DinoWorld
+# DinoWorld 1.3 · Wildlife Update
 
 **A prehistoric wildlife mod for Minecraft Java Edition 1.21.1**
 
@@ -16,7 +16,15 @@ Your first dinosaur starts with a fossil, a chicken egg and a little luck. Build
 | --- | --- | --- |
 | ![Dinosaur Era landscape](docs/verification/1.2/portals/0_dinosaur_era.png) | ![Ice Age landscape](docs/verification/1.2/portals/2_ice_age_era.png) | ![Sculk Abyss entrance](docs/verification/1.2/portals/4_deep_dark_realm.png) |
 
-> **Version guide** — The source on this branch builds **1.2**. The [1.3 Wildlife Update](#wildlife-update-13) section describes a separately tested build. Check your version in the Mods menu before following the breeding instructions.
+## Wildlife Update 1.3
+
+A juvenile Triceratops follows the adults in its herd. If it comes under attack, nearby adults can turn to defend it. Velociraptors and dire wolves can recruit up to three nearby packmates to flank prey and share a kill. Watch for territorial displays as you explore. A warning gives you three seconds to retreat.
+
+| Herd behavior | Territorial display |
+| --- | --- |
+| ![Herd in the Wildlife Update](docs/verification/1.3/herd.png) | ![Territorial animal in the Wildlife Update](docs/verification/1.3/territory.png) |
+
+Build a [Brood Nest](#breeding-in-a-reserve) to raise a second generation in captivity. If you are returning from 1.2 or 1.2.1, back up your world before loading it in 1.3. Choose **Create Backup and Load** when NeoForge prompts you.
 
 ## Installation
 
@@ -31,7 +39,22 @@ Your first dinosaur starts with a fossil, a chicken egg and a little luck. Build
 2. Put the DinoWorld and GeckoLib JARs in that profile's `mods/` folder. Keep only one version of each. If you downloaded the source ZIP, [build the JAR](#build-from-source) first.
 3. Launch the profile and look for **DinoWorld** in the Mods menu. For multiplayer, use matching versions on the server and every client.
 
-Back up existing worlds before upgrading. Explore newly generated chunks to find fossil ores and ruins.
+Explore newly generated chunks to find fossil ores and ruins in an existing world.
+
+### Optional recipe browser
+
+Install **JEI 19.76.1.484** and **Mezz Config 0.7.1** for NeoForge 1.21.1. Hover over an item and press **R** for recipes or **U** for uses. JEI covers DNA analysis, archaeology, incubation, hybrid splicing and food synthesis.
+
+### Configuration
+
+Launch the game once to generate the settings. Close it before editing the files in `config/`. Check the world's `serverconfig/` folder for overrides.
+
+| File | What you can change |
+| --- | --- |
+| `dinoworld-client.toml` | Toggle the custom panorama, loading screens and creature bars independently. |
+| `dinoworld-server.toml` | Adjust growth, hunger, thirst, feeder range, incubation, wildlife behavior and machine failure rates. |
+
+By default, a Feeder serves animals within 12 blocks and growth takes 30 Minecraft days of active simulation. Tamed animals stop losing food and water while their owner is offline. Environmental hazards can still hurt them.
 
 ## Your first hatchling
 
@@ -52,6 +75,10 @@ Save inscribed stones for the **Archaeology Analyzer**. They can unlock species 
 Plan each enclosure around the adult animal. Leave room for flyers to take off and enough water for aquatic species to swim. Hunger and thirst can make animals aggressive. At zero food or water, they start losing health.
 
 Small animals and herbivores accept basic taming treats. Large carnivores need sedation and a treat made from a relic of their own era. Hybrids require the highest tier of care. Stay within 12 blocks and keep both food and water at 60 or above for ten seconds during bonding.
+
+### Breeding in a reserve
+
+Place a **Brood Nest** within eight blocks of both parents. Waterlog the nest for aquatic species. Choose two adults of the same species and opposite sexes that you own. Both must be out of combat with at least 75% health, 70 food and 70 water. Sneak and feed each parent the correct synthesized ration within two minutes. Take the resulting egg or embryo to an incubator.
 
 ## Hybrid recipes
 
@@ -118,21 +145,13 @@ Use the key on the intact reinforced deepslate frame in an Ancient City. In the 
 
 </details>
 
-## Wildlife Update 1.3
-
-In the 1.3 build, juveniles follow adults and some herds defend their young. Velociraptors and dire wolves can recruit nearby hunters to flank prey and share a kill. If a territorial animal warns you, use the next three seconds to move away.
-
-### Breeding in a reserve
-
-Place a **Brood Nest** within eight blocks of both parents. Waterlog the nest for aquatic species. Choose two adults of the same species and opposite sexes that you own. Both must be out of combat with at least 75% health, 70 food and 70 water. Sneak and feed each parent the correct synthesized ration within two minutes. Take the resulting egg or embryo to an incubator.
-
-### Boss encounters and recipes
+### Boss encounters
 
 At half health, the Tyrant T-Rex and Alpha Mammoth enter Phase 2. Move sideways out of the T-Rex's fire lanes or leave the Mammoth's ice circle before it erupts.
 
-For in-game machine recipes, the 1.3 build supports **JEI 19.76.1.484** with **Mezz Config 0.7.1**. Hover over an item and press **R** for recipes or **U** for uses.
+## Verification
 
-### What we tested in 1.3
+[Release checks](docs/verification/1.3/release-checks.md) · [Survival measurements](docs/verification/1.3/survival-13.csv)
 
 - Two automated clients joined a local dedicated server, tamed separate Dodos and damaged the same boss. Both returned from the Sculk Abyss to their own departure points.
 - Copies of 1.2 and 1.2.1 worlds kept player positions and main inventories after saving and reopening. A feeder placed after each upgrade also survived the reload.
@@ -154,7 +173,9 @@ cd dinoworld
 | Launch the development client | `.\gradlew.bat runClient` | `./gradlew runClient` |
 | Run GameTests | `.\gradlew.bat runGameTestServer` | `./gradlew runGameTestServer` |
 
-Find the compiled JAR in `build/libs/`. The filename follows the version in [build.gradle](build.gradle). See the [asset guide](ASSETS.md) before editing [models](models) or [generated resources](src/generated/resources).
+The [Gradle build](build.gradle) produces **`build/libs/1.3.jar`**. Add `-PwithJei` to the client command to load JEI and Mezz Config. The generated resources are included, so you can build directly from a fresh clone.
+
+See the [asset guide](ASSETS.md) before editing [models](models) or [generated resources](src/generated/resources).
 
 ## Reporting bugs
 

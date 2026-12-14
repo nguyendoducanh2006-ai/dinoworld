@@ -6,6 +6,7 @@ import net.minecraft.core.particles.*;
 import net.minecraft.core.registries.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.*;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.*;
@@ -18,6 +19,10 @@ import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.structure.templatesystem.BlockIgnoreProcessor;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
@@ -43,6 +48,7 @@ public final class TimeTravel{
     }
     public static void register(IEventBus bus){
         TYPES.register(bus);
+        NeoForge.EVENT_BUS.addListener(TimeTravel::finishContacts);
         bus.addListener((EntityAttributeCreationEvent e)->{e.put(TYRANT.get(),EraBoss.attributes(false));e.put(ALPHA.get(),EraBoss.attributes(true));});
         NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e)->{
             if(e.getEntity() instanceof ServerPlayer sp && sp.tickCount%40==0 && sp.level() instanceof ServerLevel sl && isEra(sl)){
@@ -54,6 +60,60 @@ public final class TimeTravel{
             }
         });
     }
+    // A collision callback is still iterating the source coordinates. Changing levels
+    // inside it makes the rest of that loop synchronously load unrelated terrain.
+    private record Contact(ResourceKey<Level> source, BlockPos pos, PortalGateBlock gate) {}
+    private static final Map<ServerPlayer,Contact> CONTACTS=new WeakHashMap<>();
+
+    // All machines share one Ice Age arrival. Keep no player, world or server
+    // references in the request, and never schedule a player transfer here.
+    private record IceActivation(ResourceKey<Level> source, BlockPos gate, int expires) {}
+    private static final Map<MinecraftServer,IceActivation> ICE_WARMUP=new WeakHashMap<>();
+
+    static void prepareIceKey(ServerLevel source) {
+        if(isEra(source)) return;
+        var target=source.getServer().getLevel(eraKey(true));
+        if(target!=null) prepareEntry(target,true);
+    }
+
+    private static void finishIceActivation(MinecraftServer server) {
+        var activation=ICE_WARMUP.get(server);
+        if(activation==null)return;
+        var source=server.getLevel(activation.source());
+        var target=server.getLevel(eraKey(true));
+        var gate=activation.gate();
+        if(server.getTickCount()>=activation.expires() || source==null || target==null
+                || !source.isLoaded(gate)
+                || !(source.getBlockState(gate).getBlock() instanceof PortalGateBlock block && block.ice)
+                || !source.hasNearbyAlivePlayer(gate.getX()+.5,gate.getY(),gate.getZ()+.5,16)) {
+            ICE_WARMUP.remove(server);
+            return;
+        }
+        var arena=arenaData(target);
+        if(!arena.entryBuilt) {
+            var pos=arena.entryPos==null ? arena.pendingEntry : arena.entryPos;
+            if(pos==null || !DestinationChunks.loadedAround(target,pos,16))return;
+            ensureLanding(target,arena,true);
+        }
+        ICE_WARMUP.remove(server);
+    }
+
+    private static void finishContacts(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event){
+        finishIceActivation(event.getServer());
+        if(CONTACTS.isEmpty())return;
+        var batch=new HashMap<>(CONTACTS);
+        CONTACTS.clear();
+        batch.forEach((player,contact)->{
+            if(player.server!=event.getServer() || !player.isAlive() || player.isRemoved()
+                    || player.isOnPortalCooldown() || !player.level().dimension().equals(contact.source()))return;
+            var pos=contact.pos();
+            if(player.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(pos))
+                    && player.level().isLoaded(pos) && player.level().getBlockState(pos).is(contact.gate())){
+                travel(player,contact.gate().ice);
+            }
+        });
+    }
+
     static Block block(String name,BlockBehaviour.Properties p){
         if(name.equals("frost_spike"))return new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.ICE)){
             @Override protected void tick(BlockState s,ServerLevel w,BlockPos pos,RandomSource r){w.removeBlock(pos,false);}
@@ -83,6 +143,18 @@ public final class TimeTravel{
     static void placePortalSide(Level world,BlockPos tmPos,boolean ice,Direction facing){
         Direction dir=normalizeHorizontal(facing);
         placePortal(world,tmPos.relative(dir.getCounterClockWise(),1),ice,dir);
+        // Activation authorizes the shrine. Travel still requires a live contact.
+        if(world instanceof ServerLevel source && !isEra(source)){
+            var target=source.getServer().getLevel(eraKey(ice));
+            if(target!=null){
+                prepareEntry(target,ice);
+                if(ice && !arenaData(target).entryBuilt){
+                    var gate=tmPos.relative(dir.getCounterClockWise(),2).above().immutable();
+                    ICE_WARMUP.put(source.getServer(),new IceActivation(source.dimension(),gate,
+                            source.getServer().getTickCount()+80));
+                }
+            }
+        }
     }
     /** Builds a full 4x5 portal frame (2x3 interior gate) starting at originBottomLeft extending along facing.getCounterClockWise(). */
     static void placePortal(Level world,BlockPos originBottomLeft,boolean ice,Direction facing){
@@ -127,7 +199,7 @@ public final class TimeTravel{
         }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(FACING,HALF);}
         @Override protected BlockState rotate(BlockState state,Rotation rot){return state.setValue(FACING,rot.rotate(state.getValue(FACING)));}
-        @Override protected BlockState mirror(BlockState state,Mirror mirror){return state.rotate(mirror.getRotation(state.getValue(FACING)));}
+        @Override protected BlockState mirror(BlockState state,Mirror mirror){return rotate(state, mirror.getRotation(state.getValue(FACING)));}
         @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){
             return state.getValue(FACING).getAxis()==Direction.Axis.Z?SHAPE_NS:SHAPE_EW;
         }
@@ -138,7 +210,8 @@ public final class TimeTravel{
             return super.updateShape(state,side,other,world,pos,neighbor);
         }
         @Override protected void entityInside(BlockState s,Level l,BlockPos pos,Entity entity){
-            if(entity instanceof ServerPlayer sp && !sp.isOnPortalCooldown())travel(sp,ice);
+            if(entity instanceof ServerPlayer sp && sp.level()==l && !sp.isOnPortalCooldown())
+                CONTACTS.put(sp,new Contact(l.dimension(),pos.immutable(),this));
         }
         @Override public void animateTick(BlockState state,Level level,BlockPos pos,RandomSource random){
             boolean ew=state.getValue(FACING).getAxis()==Direction.Axis.X;
@@ -177,7 +250,7 @@ public final class TimeTravel{
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block,BlockState> builder){builder.add(BlockStateProperties.HORIZONTAL_FACING);}
         @Override public BlockState getStateForPlacement(BlockPlaceContext ctx){return defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,ctx.getHorizontalDirection().getOpposite());}
         @Override protected BlockState rotate(BlockState state,Rotation rot){return state.setValue(BlockStateProperties.HORIZONTAL_FACING,rot.rotate(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
-        @Override protected BlockState mirror(BlockState state,Mirror mirror){return state.rotate(mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
+        @Override protected BlockState mirror(BlockState state,Mirror mirror){return rotate(state, mirror.getRotation(state.getValue(BlockStateProperties.HORIZONTAL_FACING)));}
         @Override protected VoxelShape getShape(BlockState state,BlockGetter level,BlockPos pos,CollisionContext ctx){return MACHINE_SHAPE;}
         @Override public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos,BlockState state){return new LabStorage(pos,state);}
         @Override protected void onRemove(BlockState old,Level level,BlockPos pos,BlockState next,boolean moved){
@@ -209,6 +282,7 @@ public final class TimeTravel{
     }
     static final class Arena extends SavedData{
         boolean entryBuilt; BlockPos entryPos; BlockPos pendingEntry;
+        boolean shrineRequested; // Session-only, like pendingEntry.
         final Set<String> spawnedSectors=new HashSet<>();
         @Override public CompoundTag save(CompoundTag n,HolderLookup.Provider r){
             n.putBoolean("EntryBuilt",entryBuilt);
@@ -274,9 +348,47 @@ public final class TimeTravel{
                 ice?"glacial_arrival_shrine":"mesozoic_arrival_shrine");
         placePortal(target,entry.offset(2,0,-1),ice,Direction.WEST);
     }
+    private static ResourceKey<Level> eraKey(boolean ice){
+        return ResourceKey.create(Registries.DIMENSION,DinoWorld.id(ice?"ice_age_era":"dinosaur_era"));
+    }
+    private static Arena arenaData(ServerLevel target) {
+        return target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
+    }
+    private static Arena prepareEntry(ServerLevel target,boolean ice){
+        var arena=arenaData(target);
+        if (arena.entryPos == null && arena.pendingEntry == null) {
+            var biome = ResourceKey.create(Registries.BIOME, DinoWorld.id(ice ? "mammoth_steppe" : "cycad_lowlands"));
+            var origin = new BlockPos(8, 70, 8);
+            var near = target.findClosestBiome3d(b -> b.is(biome), origin, 400, 48, 64);
+            arena.pendingEntry = near == null ? origin : near.getFirst();
+        }
+        var location=arena.entryPos==null ? arena.pendingEntry : arena.entryPos;
+        boolean ready=DestinationChunks.around(target,location,16);
+        // The manager caches the decoded template. Start terrain work first, then
+        // read the shrine while the chunks are being prepared, before contact.
+        if(ice && !ready && !arena.entryBuilt && !arena.shrineRequested) {
+            target.getStructureManager().get(DinoWorld.id("glacial_arrival_shrine"));
+            arena.shrineRequested=true;
+        }
+        return ready ? arena : null;
+    }
+    private static BlockPos ensureLanding(ServerLevel target,Arena arena,boolean ice){
+        if(arena.entryPos==null){
+            arena.entryPos=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,arena.pendingEntry);
+            arena.pendingEntry=null;
+            arena.setDirty();
+        }
+        if(!arena.entryBuilt){
+            buildLandingPad(target,arena.entryPos,ice);
+            arena.entryBuilt=true;
+            arena.setDirty();
+        }
+        return arena.entryPos;
+    }
+
     private static void travel(ServerPlayer p,boolean ice){
-        String id=ice?"ice_age_era":"dinosaur_era";
-        var key=ResourceKey.create(Registries.DIMENSION,DinoWorld.id(id));var n=p.getPersistentData();
+        var key=eraKey(ice);
+        var n=p.getPersistentData();
         boolean returning=isEra(p.level());
         var target=returning?p.server.getLevel(ResourceKey.create(Registries.DIMENSION,net.minecraft.resources.ResourceLocation.parse(n.getString("DwReturnWorld").isEmpty()?"minecraft:overworld":n.getString("DwReturnWorld")))):p.server.getLevel(key);
         if(target==null)return;
@@ -288,48 +400,52 @@ public final class TimeTravel{
             dest = landing.get();
         }
         else{
-            var arena=target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
-            if (arena.entryPos == null && arena.pendingEntry == null) {
-                var biome = ResourceKey.create(Registries.BIOME, DinoWorld.id(ice ? "mammoth_steppe" : "cycad_lowlands"));
-                var origin = new BlockPos(8, 70, 8);
-                var near = target.findClosestBiome3d(b -> b.is(biome), origin, 400, 48, 64);
-                arena.pendingEntry = near == null ? origin : near.getFirst();
-            }
-            // Gate collision retries each tick. Never queue a teleport after the player leaves.
-            var location = arena.entryPos == null ? arena.pendingEntry : arena.entryPos;
-            if (!DestinationChunks.around(target, location, 16)) {
+            var arena=prepareEntry(target,ice);
+            if(arena==null){
                 DestinationChunks.waiting(p);
                 return;
             }
-            if (arena.entryPos == null) {
-                arena.entryPos=target.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,location);
-                arena.pendingEntry = null;
-                arena.setDirty();
-            }
-            var entry=arena.entryPos;
-            var entryChunk=new ChunkPos(entry);
-            target.getChunkSource().addRegionTicket(TicketType.PORTAL,entryChunk,1,entry);
-            if(!arena.entryBuilt){
-                buildLandingPad(target,entry,ice);
-                arena.entryBuilt=true;arena.setDirty();
-            }
+            var entry=ensureLanding(target,arena,ice);
+            target.getChunkSource().addRegionTicket(TicketType.PORTAL,new ChunkPos(entry),1,entry);
             n.putString("DwReturnWorld",p.level().dimension().location().toString());
             n.putLong("DwReturnPos",p.blockPosition().asLong());
             dest=entry;
         }
-        p.setPortalCooldown(100);p.teleportTo(target,dest.getX()+.5,dest.getY(),dest.getZ()+.5,p.getYRot(),0);
+        p.setPortalCooldown(100);
+        p.teleportTo(target,dest.getX()+.5,dest.getY(),dest.getZ()+.5,p.getYRot(),0);
+        // getOnPos() would otherwise load the old floor coordinates in the new dimension.
+        if(p.level()==target)p.setOnGround(false);
     }
     private static void buildArena(ServerLevel target,BlockPos ground,boolean ice){
         placeAncientTemplate(target,ground.offset(-32,-3,-32),
                 ice?"mammoth_ancient_arena":"tyrant_ancient_arena");
     }
+    // The 25 x 25 x 33 clearance volume is mostly empty on the steppe.
+    // Do clear obstacles, ice and water. Skip only exact air-to-air writes.
+    private static final BlockIgnoreProcessor SKIP_EMPTY_AIR=new BlockIgnoreProcessor(List.of()) {
+        @Override public StructureBlockInfo process(LevelReader level,BlockPos origin,BlockPos pivot,
+                StructureBlockInfo original,StructureBlockInfo placed,StructurePlaceSettings settings,
+                StructureTemplate template) {
+            return placed.state().is(Blocks.AIR) && level.getBlockState(placed.pos()).is(Blocks.AIR)
+                    ? null : placed;
+        }
+    };
+
     private static void placeAncientTemplate(ServerLevel target,BlockPos origin,String name){
         var id=DinoWorld.id(name);
         var template=target.getStructureManager().get(id).orElseThrow(
             ()->new IllegalStateException("Missing ancient structure "+id));
-        var settings=new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings()
+        var settings=new StructurePlaceSettings()
                 .setIgnoreEntities(true);
-        if(!template.placeInWorld(target,origin,origin,settings,target.random,Block.UPDATE_CLIENTS)){
+        // The ice shrine has thousands of blocks. Avoid propagating intermediate
+        // shapes for every write. StructureTemplate still updates edges and does
+        // its final neighbour pass because settings.knownShape remains false.
+        int flags=Block.UPDATE_CLIENTS;
+        if(name.equals("glacial_arrival_shrine")){
+            settings.addProcessor(SKIP_EMPTY_AIR);
+            flags|=Block.UPDATE_KNOWN_SHAPE;
+        }
+        if(!template.placeInWorld(target,origin,origin,settings,target.random,flags)){
             throw new IllegalStateException("Could not place ancient structure "+id);
         }
     }

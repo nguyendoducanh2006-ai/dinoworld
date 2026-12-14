@@ -6,7 +6,7 @@
       "minecraft:canyon"
     ]
   },
-  "creature_spawn_probability": 0.52,
+  "creature_spawn_probability": 0.46,
   "downfall": 0.9,
   "effects": {
     "fog_color": 12638463,
@@ -95,99 +95,99 @@
     "creature": [
       {
         "type": "dinoworld:aepyornis",
-        "weight": 36,
+        "weight": 48,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:andrewsarchus",
         "weight": 36,
-        "minCount": 2,
-        "maxCount": 4
+        "minCount": 1,
+        "maxCount": 2
       },
       {
         "type": "dinoworld:arctodus_simus",
-        "weight": 36,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 27,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:aurochs",
-        "weight": 36,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:cave_bear",
-        "weight": 36,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 27,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:cave_lion",
-        "weight": 36,
+        "weight": 42,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:dinornis",
-        "weight": 36,
+        "weight": 48,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:dodo",
-        "weight": 36,
+        "weight": 48,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:elasmotherium",
-        "weight": 36,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:macrauchenia",
-        "weight": 36,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:megaloceros",
-        "weight": 36,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:paraceratherium",
-        "weight": 36,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:quagga",
-        "weight": 36,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:smilodon",
-        "weight": 36,
-        "minCount": 2,
-        "maxCount": 4
+        "weight": 27,
+        "minCount": 1,
+        "maxCount": 1
       },
       {
         "type": "dinoworld:woolly_mammoth",
-        "weight": 16,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "dinoworld:woolly_rhinoceros",
-        "weight": 16,
+        "weight": 32,
         "minCount": 2,
-        "maxCount": 4
+        "maxCount": 3
       },
       {
         "type": "minecraft:rabbit",
