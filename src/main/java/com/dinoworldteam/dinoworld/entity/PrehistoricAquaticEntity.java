@@ -34,12 +34,6 @@ public class PrehistoricAquaticEntity extends Dinosaur {
         }
         return super.getMaxAirSupply();
     }
-    @Override public boolean canDrownInFluidType(net.neoforged.neoforge.fluids.FluidType type) {
-        if (isVehicle() && type == net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value()) {
-            return false;
-        }
-        return super.canDrownInFluidType(type);
-    }
     @Override protected int increaseAirSupply(int air){return getMaxAirSupply();}
     @Override protected void tickRidden(net.minecraft.world.entity.player.Player p, Vec3 input) {
         super.tickRidden(p, input);

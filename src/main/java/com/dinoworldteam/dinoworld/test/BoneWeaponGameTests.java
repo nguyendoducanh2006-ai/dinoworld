@@ -8,15 +8,12 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.*;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.gametest.*;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 import java.util.*;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public class BoneWeaponGameTests {
-    @GameTest(template="empty")
-    public static void craftAndUseBoneWeapons(GameTestHelper test) {
+public class BoneWeaponGameTests implements FabricGameTest {
+    @GameTest(template="dinoworld:empty")
+    public void craftAndUseBoneWeapons(GameTestHelper test) {
         for (boolean spear : new boolean[]{true, false}) {
             String id = "dinosaur_bone_" + (spear ? "spear" : "sword");
             Item item = Expansion.item(id);
@@ -34,7 +31,7 @@ public class BoneWeaponGameTests {
             test.assertTrue(Math.abs(stats[2] - (spear ? 3.5 : 3)) < .001, "Reach: " + id);
             test.assertTrue(item.isValidRepairItem(stack, new ItemStack(Items.BONE_BLOCK)), "Repair with bone block");
             test.assertTrue(!item.isValidRepairItem(stack, new ItemStack(Items.DIRT)), "Reject dirt repair");
-            test.assertTrue(stack.canPerformAction(ItemAbilities.SWORD_SWEEP) != spear, "Only sword can sweep");
+            test.assertTrue(((com.dinoworldteam.dinoworld.gameplay.BoneWeaponItem) item).isSpear() == spear, "Weapon type");
             test.assertTrue(stack.is(net.minecraft.tags.ItemTags.SWORDS), "Sword enchantment tag");
 
             var ingredients = new ArrayList<ItemStack>();

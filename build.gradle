@@ -3,20 +3,35 @@ import groovy.json.JsonSlurper
 
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.148'
+    id 'fabric-loom' version '1.14.10'
 }
 
-group = 'com.dinoworldteam.dinoworld'
-version = '1.3'
+group = project.maven_group
+version = project.mod_version
 
-tasks.named('jar') {
-    archiveFileName = "${project.version}.jar"
-    manifest.attributes('Implementation-Version': project.version)
+base {
+    archivesName = "${project.archives_base_name}-${project.version}-fabric-${project.minecraft_version}"
 }
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
-tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+java {
+    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 21
+}
 
 repositories {
+    maven {
+        name = 'GeckoLib'
+        url = uri('https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/')
+        content {
+            includeGroup 'software.bernie.geckolib'
+        }
+    }
     exclusiveContent {
         forRepository { maven { url = uri('https://maven.blamejared.com') } }
         filter { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' }
@@ -28,53 +43,55 @@ repositories {
 }
 
 dependencies {
-    def jei = 'mezz.jei:jei-1.21.1-neoforge:19.76.1.484'
-    compileOnly(jei) { transitive = false }
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    modImplementation "software.bernie.geckolib:geckolib-fabric-${project.minecraft_version}:${project.geckolib_version}"
+
+    def jei = "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"
+    modCompileOnly(jei) { transitive = false }
     if (project.hasProperty('withJei')) {
-        runtimeOnly(jei) { transitive = false }
-        runtimeOnly('net.mezzdev.config:mezz_config-1.21.1-neoforge:0.7.1') { transitive = false }
+        modRuntimeOnly(jei) { transitive = false }
+        modRuntimeOnly("net.mezzdev.config:mezz_config-${project.minecraft_version}-fabric:${project.mezz_config_version}") { transitive = false }
     }
-    implementation 'maven.modrinth:geckolib:Grwn5rUB'
 }
 
-neoForge {
-    version = '21.1.267'
+loom {
     runs {
-        configureEach {
-            // Gradle pipes child output. JLine needs a real console for line editing.
-            if (System.console() == null) systemProperty 'terminal.jline', 'false'
-        }
         client {
             client()
-            programArguments.addAll '--mixin.config', 'dinoworld.validation.mixins.json'
+            setConfigName("Fabric Client")
+            ideConfigGenerated(true)
+            runDir("run")
         }
-        gameTestServer {
-            type = "gameTestServer"
-            programArguments.addAll '--mixin.config', 'dinoworld.validation.mixins.json'
-            gameDirectory = file('build/species-gametest')
-            programArguments.addAll '--world', 'era-integration'
-            systemProperty 'neoforge.enabledGameTestNamespaces', 'dinoworld'
+        server {
+            server()
+            setConfigName("Fabric Server")
+            ideConfigGenerated(true)
+            runDir("run-server")
         }
-        data {
-            data()
-            programArguments.addAll '--mod', 'dinoworld', '--all', '--output',
-                file('src/generated/resources').absolutePath, '--existing', file('src/main/resources').absolutePath
+        gametest {
+            inherit server
+            name "Game Test"
+            vmArg "-Dfabric-api.gametest"
+            vmArg "-Dfabric-api.gametest.report-file=${project.buildDir}/junit.xml"
+            runDir "build/gametest"
         }
     }
-    mods { dinoworld { sourceSet(sourceSets.main) } }
 }
 
 // Import the authored Blockbench exports without changing the model sources.
-def manifest = file('docs/all_127_species_manifest.json')
+def speciesManifest = file('docs/all_127_species_manifest.json')
 def gameAssets = layout.buildDirectory.dir('generated/prehistoric')
 def importSpecies = tasks.register('importSpecies') {
-    inputs.file(manifest)
+    inputs.file(speciesManifest)
     inputs.files(fileTree('models') { include '*/*.json', '*/textures/*.png' })
     outputs.dir(gameAssets)
     doLast {
         def root = gameAssets.get().asFile
         def assets = new File(root, 'assets/dinoworld')
-        def species = new JsonSlurper().parse(manifest, 'UTF-8')
+        def species = new JsonSlurper().parse(speciesManifest, 'UTF-8')
         if (species.size() != 127 || species.id.toSet().size() != 127)
             throw new GradleException('Invalid species manifest')
         def write = { dest, value -> dest.parentFile.mkdirs(); dest.setText(JsonOutput.toJson(value), 'UTF-8') }
@@ -96,6 +113,7 @@ def importSpecies = tasks.register('importSpecies') {
         write(new File(root, 'dinoworld/species.json'), species)
     }
 }
+
 sourceSets.main.resources {
     srcDir importSpecies
     srcDir 'src/generated/resources'
@@ -105,7 +123,7 @@ sourceSets.main.resources {
 tasks.named('processResources') {
     def modVersion = project.version.toString()
     inputs.property('mod_version', modVersion)
-    filesMatching('META-INF/neoforge.mods.toml') {
+    filesMatching('fabric.mod.json') {
         expand(mod_version: modVersion)
     }
 
@@ -118,30 +136,68 @@ tasks.named('processResources') {
     }
 }
 
-// GameTestServer bakes the flat preset against an empty dimension registry.
+tasks.named('jar') {
+    manifest.attributes('Implementation-Version': project.version)
+}
+
+tasks.named('remapJar') {
+    archiveFileName = "${project.archives_base_name}-${project.version}-fabric-${project.minecraft_version}.jar"
+}
+
+// GameTestServer bakes the flat preset against an empty custom dimension registry.
 // Extend that preset only in the disposable test world to exercise real era travel.
 def eraTestPack = tasks.register('prepareEraTestPack') {
-    dependsOn 'createMinecraftArtifacts'
     def dimensions = fileTree('src/generated/resources/data/dinoworld/dimension') { include '*.json' }
-    def vanilla = layout.buildDirectory.file('moddev/artifacts/neoforge-21.1.267-client-extra-aka-minecraft-resources.jar')
-    def target = layout.buildDirectory.dir('species-gametest/era-integration/datapacks/dinoworld-test-eras')
-    inputs.files(dimensions, vanilla)
+    def target = layout.buildDirectory.dir('gametest/world/datapacks/dinoworld-test-eras')
+    inputs.files(dimensions)
     outputs.dir(target)
     doLast {
-        def preset = new java.util.zip.ZipFile(vanilla.get().asFile).withCloseable { jar ->
-            jar.getInputStream(jar.getEntry('data/minecraft/worldgen/world_preset/flat.json')).withCloseable {
-                new JsonSlurper().parse(it)
-            }
-        }
+        def preset = [
+            dimensions: [
+                'minecraft:overworld': [
+                    type: 'minecraft:overworld',
+                    generator: [
+                        type: 'minecraft:flat',
+                        settings: [
+                            biome: 'minecraft:plains',
+                            lakes: false,
+                            features: false,
+                            layers: [
+                                [block: 'minecraft:bedrock', height: 1],
+                                [block: 'minecraft:dirt', height: 2],
+                                [block: 'minecraft:grass_block', height: 1]
+                            ],
+                            structure_overrides: []
+                        ]
+                    ]
+                ],
+                'minecraft:the_nether': [
+                    type: 'minecraft:the_nether',
+                    generator: [
+                        type: 'minecraft:noise',
+                        biome_source: [type: 'minecraft:multi_noise', preset: 'minecraft:nether'],
+                        settings: 'minecraft:nether'
+                    ]
+                ],
+                'minecraft:the_end': [
+                    type: 'minecraft:the_end',
+                    generator: [
+                        type: 'minecraft:noise',
+                        biome_source: [type: 'minecraft:the_end'],
+                        settings: 'minecraft:end'
+                    ]
+                ]
+            ]
+        ]
         dimensions.each { dimension ->
-            preset.dimensions['dinoworld:' + dimension.name - '.json'] = new JsonSlurper().parse(dimension)
+            preset.dimensions['dinoworld:' + (dimension.name - '.json')] = new JsonSlurper().parse(dimension)
         }
         def dir = target.get().asFile
         dir.mkdirs()
-        new File(dir,'pack.mcmeta').text = JsonOutput.toJson([pack:[pack_format:48,description:'DinoWorld era integration tests']])
-        def file = new File(dir,'data/minecraft/worldgen/world_preset/flat.json')
+        new File(dir, 'pack.mcmeta').text = JsonOutput.toJson([pack: [pack_format: 48, description: 'DinoWorld era integration tests']])
+        def file = new File(dir, 'data/minecraft/worldgen/world_preset/flat.json')
         file.parentFile.mkdirs()
         file.text = JsonOutput.toJson(preset)
     }
 }
-tasks.named('runGameTestServer') { dependsOn eraTestPack }
+tasks.matching { it.name == 'runGametest' }.configureEach { dependsOn eraTestPack }

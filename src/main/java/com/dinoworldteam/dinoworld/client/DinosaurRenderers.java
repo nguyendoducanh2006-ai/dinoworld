@@ -27,15 +27,15 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
 import software.bernie.geckolib.cache.object.BakedGeoModel;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.model.DefaultedGeoModel;
@@ -43,74 +43,41 @@ import software.bernie.geckolib.renderer.GeoRenderer;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 
-@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT)
 public final class DinosaurRenderers {
-    @SubscribeEvent
-    public static void register(EntityRenderersEvent.RegisterRenderers event) {
+    public static void register() {
         for (var boss : List.of(TimeTravel.TYRANT, TimeTravel.ALPHA)) {
-            event.registerEntityRenderer(boss.get(), ctx -> new EraBossRenderer(ctx, boss.getId().getPath()).withScale(boss.get() == TimeTravel.TYRANT.get() ? 1.48f : 1.65f));
+            EntityRendererRegistry.register(boss.get(), ctx -> new EraBossRenderer(ctx, boss.getId().getPath()).withScale(boss.get() == TimeTravel.TYRANT.get() ? 1.48f : 1.65f));
         }
-        event.registerEntityRenderer(EndgameBossGear.SCULK_SOVEREIGN.get(), ctx ->
+        EntityRendererRegistry.register(EndgameBossGear.SCULK_SOVEREIGN.get(), ctx ->
                 new SculkSovereignRenderer(ctx).withScale(1.56f));
         for (var entry : DinoRegistry.ENTRIES) {
             Species species = entry.species();
-            event.registerEntityRenderer(entry.type().get(), context -> new DinosaurRenderer(context, species));
+            EntityRendererRegistry.register(entry.type().get(), context -> new DinosaurRenderer(context, species));
         }
+        MenuScreens.register(Expansion.LAB_MENU.get(), LabScreen::new);
+        KeyBindingHelper.registerKeyBinding(DinoGunClient.RELOAD_KEY);
+        HudRenderCallback.EVENT.register(DinoGunClient::renderHud);
+        ClientLifecycleEvents.CLIENT_STARTED.register(mc -> DinoMenuBackdrop.wrapOverlayIfNeeded());
+        registerBlockRenderLayers();
     }
 
-    @SubscribeEvent
-    public static void registerScreens(RegisterMenuScreensEvent event) {
-        event.register(Expansion.LAB_MENU.get(), LabScreen::new);
-    }
-
-    @SubscribeEvent
-    public static void onClientSetup(net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) {
-        event.enqueueWork(() -> Minecraft.getInstance().execute(DinoMenuBackdrop::wrapOverlayIfNeeded));
-    }
-
-    @SubscribeEvent
-    public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
-        event.register(DinoGunClient.RELOAD_KEY);
-    }
-
-    @SubscribeEvent
-    public static void registerGuiLayers(RegisterGuiLayersEvent event) {
-        event.registerAboveAll(DinoWorld.id("tranq_scope_hud"), DinoGunClient::renderHud);
-    }
-
-    @SubscribeEvent
-    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        IClientItemExtensions rifleExtensions = new IClientItemExtensions() {
-            @Override
-            public HumanoidModel.ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
-                return !itemStack.isEmpty() ? HumanoidModel.ArmPose.CROSSBOW_HOLD : HumanoidModel.ArmPose.EMPTY;
+    private static void registerBlockRenderLayers() {
+        var cutoutKinds = java.util.Set.of(
+                "sapling", "plant", "aquatic_plant", "leaves",
+                "fence_post", "electric_fence", "grate",
+                "auto_door", "modern_door", "blast_door", "lab_door",
+                "exploration_site", "machine", "chamber", "device"
+        );
+        var translucentKinds = java.util.Set.of("reinforced_glass", "reinforced_pane", "gate");
+        Expansion.CONFIG.blocks().forEach((name, def) -> {
+            Block block = BuiltInRegistries.BLOCK.get(DinoWorld.id(name));
+            if (translucentKinds.contains(def.kind())) {
+                BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.translucent());
+            } else if (cutoutKinds.contains(def.kind())) {
+                BlockRenderLayerMap.INSTANCE.putBlock(block, RenderType.cutout());
             }
-
-            @Override
-            public boolean applyForgeHandTransform(PoseStack poseStack, LocalPlayer player, HumanoidArm arm,
-                                                   ItemStack itemInHand, float partialTick, float equipProcess, float swingProcess) {
-                if (arm == HumanoidArm.RIGHT && DinoGunClient.isScopeVisible()) {
-                    // Move rifle off-screen cleanly when peering down the 2D optical scope overlay
-                    poseStack.translate(0.0f, -4.0f, 0.0f);
-                    return true;
-                }
-                int side = arm == HumanoidArm.RIGHT ? 1 : -1;
-                float recoil = arm == HumanoidArm.RIGHT ? DinoGunClient.recoilProgress() : 0.0f;
-                float reloadProg = com.dinoworldteam.dinoworld.gameplay.TranqItem.getReloadProgress(itemInHand);
-                float reloadDip = reloadProg > 0.0f ? (float) Math.sin(reloadProg * Math.PI) : 0.0f;
-
-                poseStack.translate(
-                        side * (0.44f - reloadDip * 0.10f),
-                        -0.34f - equipProcess * 0.42f + recoil * 0.045f - reloadDip * 0.18f,
-                        -0.76f + recoil * 0.16f + reloadDip * 0.08f
-                );
-                poseStack.mulPose(Axis.XP.rotationDegrees(recoil * 11.0f - reloadDip * 28.0f));
-                poseStack.mulPose(Axis.YP.rotationDegrees(side * 2.5f + reloadDip * 22.0f));
-                poseStack.mulPose(Axis.ZP.rotationDegrees(reloadDip * -18.0f));
-                return true;
-            }
-        };
-        event.registerItem(rifleExtensions, Expansion.item("basic_tranq_rifle"), Expansion.item("apex_tranq_rifle"));
+        });
+        BlockRenderLayerMap.INSTANCE.putBlock(DinoRegistry.SPLICER.get(), RenderType.cutout());
     }
 
     private static final class DinosaurRenderer extends GeoEntityRenderer<Dinosaur> {
@@ -238,16 +205,6 @@ public final class DinosaurRenderers {
         @Override public ResourceLocation getTextureResource(EraBoss boss, GeoRenderer<EraBoss> renderer) {
             return boss.isEnraged() ? enraged : super.getTextureResource(boss, renderer);
         }
-    }
-
-    @SubscribeEvent
-    public static void registerBloomShader(net.neoforged.neoforge.client.event.RegisterShadersEvent event) throws java.io.IOException {
-        SovereignBloom.registerShader(event);
-    }
-
-    @SubscribeEvent
-    public static void bakeBlades(net.neoforged.neoforge.client.event.ModelEvent.ModifyBakingResult event) {
-        SovereignBloom.wrapSwords(event);
     }
 
     private static final class SculkSovereignRenderer extends GeoEntityRenderer<SculkSovereignBoss> {

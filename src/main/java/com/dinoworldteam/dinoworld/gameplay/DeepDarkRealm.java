@@ -16,8 +16,7 @@ import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.levelgen.structure.templatesystem.*;
 import net.minecraft.world.level.saveddata.SavedData;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 
 /** Persistent Sculk Abyss hub, per-player return points, and final arena boss spawn. */
 public final class DeepDarkRealm {
@@ -55,12 +54,13 @@ public final class DeepDarkRealm {
         static Hub load(CompoundTag tag,HolderLookup.Provider registries){var hub=new Hub();hub.built=tag.getBoolean("Built");hub.placed=tag.getInt("Placed");hub.bossSpawned=tag.getBoolean("BossSpawned");return hub;}
     }
     public static void register() {
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.Clone event)->{
-            var old=event.getOriginal().getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-            if(old.contains(RETURN_TAG)) {
-                var data=event.getEntity().getPersistentData();
-                var saved=data.getCompound(Player.PERSISTED_NBT_TAG);
-                saved.put(RETURN_TAG,old.getCompound(RETURN_TAG).copy());data.put(Player.PERSISTED_NBT_TAG,saved);
+        ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> {
+            var old = DinoPersistentData.get(oldPlayer).getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);
+            if (old.contains(RETURN_TAG)) {
+                var data = DinoPersistentData.get(newPlayer);
+                var saved = data.getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);
+                saved.put(RETURN_TAG, old.getCompound(RETURN_TAG).copy());
+                data.put(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG, saved);
             }
         });
     }
@@ -98,7 +98,7 @@ public final class DeepDarkRealm {
     /** False while the gate must wait. Progress belongs to the realm, not the player. */
     public static boolean ensureHub(ServerLevel world) {
         if(!world.dimension().equals(KEY))throw new IllegalArgumentException("Sculk hub only belongs in its realm");
-        var hub=world.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Hub::new,Hub::load),"dinoworld_sculk_hub");
+        var hub=world.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Hub::new,Hub::load,null),"dinoworld_sculk_hub");
         if(!hub.built) {
             int tick = world.getServer().getTickCount();
             if (hub.lastBuildTick == tick) return false;
@@ -140,12 +140,12 @@ public final class DeepDarkRealm {
         return DestinationChunks.findLanding(world, near, 12, 6);
     }
     static CompoundTag returnData(Player player) {
-        return player.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).getCompound(RETURN_TAG);
+        return com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player).getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG).getCompound(RETURN_TAG);
     }
     private static void saveReturn(ServerPlayer player,BlockPos origin) {
-        var data=player.getPersistentData();var persisted=data.getCompound(Player.PERSISTED_NBT_TAG);var back=new CompoundTag();
+        var data=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player);var persisted=data.getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);var back=new CompoundTag();
         back.putLong("Pos",origin.asLong());back.putFloat("Yaw",player.getYRot());
-        persisted.put(RETURN_TAG,back);data.put(Player.PERSISTED_NBT_TAG,persisted);
+        persisted.put(RETURN_TAG,back);data.put(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG,persisted);
     }
     public static boolean travel(ServerPlayer player) {
         if(player.isOnPortalCooldown())return false;

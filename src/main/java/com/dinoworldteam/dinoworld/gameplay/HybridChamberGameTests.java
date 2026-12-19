@@ -17,12 +17,9 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.chunk.UpgradeData;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder(DinoWorld.ID)
-@PrefixGameTestTemplate(false)
-public class HybridChamberGameTests {
+public class HybridChamberGameTests implements FabricGameTest {
     // WorldGenRegion defers entity creation until the generated chunk is promoted.
     private static void defer(ChunkAccess chunk, BlockPos pos) {
         var tag = new CompoundTag();
@@ -33,8 +30,8 @@ public class HybridChamberGameTests {
         chunk.setBlockEntityNbt(tag);
     }
 
-    @GameTest(template = "empty")
-    public static void generatedChamberHasOnlyOneStorage(GameTestHelper test) {
+    @GameTest(template = "dinoworld:empty")
+    public void generatedChamberHasOnlyOneStorage(GameTestHelper test) {
         var level = test.getLevel();
         var chamber = BuiltInRegistries.BLOCK.get(DinoWorld.id("hybrid_splicing_chamber"));
         var lower = new BlockPos(107, -49, 64);

@@ -55,11 +55,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.dinoworldteam.dinoworld.registry.FabricDeferred;
 
 /**
  * Interactive exploration site blocks, museum boss trophies, ancient traps, and paleontologist bartering.
@@ -74,30 +70,29 @@ public final class ExplorationSites {
     private static final String TRAP_COOLDOWN_TAG = "dw_trap_plate_cd";
     private static final String DESK_TRADE_COUNT_TAG = "dw_desk_trades";
 
-    private static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE, DinoWorld.ID);
+    private static final FabricDeferred<BlockEntityType<?>> BLOCK_ENTITIES =
+            FabricDeferred.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, DinoWorld.ID);
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PedestalBlockEntity>> PEDESTAL_BE =
+    public static final FabricDeferred.Entry<BlockEntityType<PedestalBlockEntity>> PEDESTAL_BE =
             BLOCK_ENTITIES.register("fossil_display_pedestal", () -> BlockEntityType.Builder.of(
                     PedestalBlockEntity::new,
                     resolveBlocks("fossil_display_pedestal")
             ).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<TrophyBlockEntity>> TROPHY_BE =
+    public static final FabricDeferred.Entry<BlockEntityType<TrophyBlockEntity>> TROPHY_BE =
             BLOCK_ENTITIES.register("boss_trophy", () -> BlockEntityType.Builder.of(
                     TrophyBlockEntity::new,
                     resolveBlocks("tyrant_skull_trophy", "mammoth_tusk_trophy")
             ).build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<BroodNest.Contents>> BROOD =
+    public static final FabricDeferred.Entry<BlockEntityType<BroodNest.Contents>> BROOD =
             BLOCK_ENTITIES.register(BroodNest.ID, () -> BlockEntityType.Builder.of(
                     BroodNest.Contents::new, resolveBlocks(BroodNest.ID)).build(null));
 
     private ExplorationSites() {}
 
-    public static void register(IEventBus bus) {
-        BLOCK_ENTITIES.register(bus);
-        NeoForge.EVENT_BUS.addListener(ExplorationSites::onLivingDrops);
+    public static void register() {
+        BLOCK_ENTITIES.register();
     }
 
     public static Block block(String name, BlockBehaviour.Properties props) {
@@ -126,11 +121,11 @@ public final class ExplorationSites {
 
     // --- Boss Trophy Drops & Aura Hooks ---
 
-    private static void onLivingDrops(LivingDropsEvent event) {
-        if (event.getEntity() instanceof EraBoss boss && !boss.level().isClientSide) {
+    static void addBossDrops(net.minecraft.world.entity.LivingEntity entity, List<ItemEntity> drops) {
+        if (entity instanceof EraBoss boss && !boss.level().isClientSide) {
             ItemStack trophy = bossTrophyDrop(boss);
             if (!trophy.isEmpty()) {
-                event.getDrops().add(new ItemEntity(
+                drops.add(new ItemEntity(
                         boss.level(),
                         boss.getX(),
                         boss.getY() + 0.5,
@@ -266,7 +261,7 @@ public final class ExplorationSites {
         if (player.isCreative() || player.isSpectator()) return false;
 
         long now = level.getGameTime();
-        CompoundTag data = player.getPersistentData();
+        CompoundTag data = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player);
         if (data.contains(TRAP_COOLDOWN_TAG) && now - data.getLong(TRAP_COOLDOWN_TAG) < TRAP_COOLDOWN_TICKS) {
             return false;
         }
@@ -426,7 +421,7 @@ public final class ExplorationSites {
                 cost = 4;
                 reward = new ItemStack(dartItem, 4);
             } else {
-                int tradeIdx = player.getPersistentData().getInt(DESK_TRADE_COUNT_TAG);
+                int tradeIdx = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player).getInt(DESK_TRADE_COUNT_TAG);
                 if (tradeIdx % 2 == 0 && dartItem != Items.AIR) {
                     cost = 4;
                     reward = new ItemStack(dartItem, 4);
@@ -446,8 +441,8 @@ public final class ExplorationSites {
         if (!player.getAbilities().instabuild) {
             offered.shrink(cost);
         }
-        int nextTrade = player.getPersistentData().getInt(DESK_TRADE_COUNT_TAG) + 1;
-        player.getPersistentData().putInt(DESK_TRADE_COUNT_TAG, nextTrade);
+        int nextTrade = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player).getInt(DESK_TRADE_COUNT_TAG) + 1;
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player).putInt(DESK_TRADE_COUNT_TAG, nextTrade);
         return reward;
     }
 

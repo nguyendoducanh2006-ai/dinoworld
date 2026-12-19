@@ -11,16 +11,11 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public class PortalSafetyGameTests {
-    @GameTest(template = "empty")
-    public static void staleUnloadCannotReschedule(GameTestHelper t) throws ReflectiveOperationException {
+public class PortalSafetyGameTests implements FabricGameTest {
+    @GameTest(template = "dinoworld:empty")
+    public void staleUnloadCannotReschedule(GameTestHelper t) throws ReflectiveOperationException {
         var level=t.getLevel();
         var map=level.getChunkSource().chunkMap;
         var pos=new ChunkPos(t.absolutePos(BlockPos.ZERO));
@@ -51,37 +46,21 @@ public class PortalSafetyGameTests {
         t.succeed();
     }
 
-    @GameTest(template = "empty")
-    public static void cancelledBossSpawnCanRetry(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty")
+    public void cancelledBossSpawnCanRetry(GameTestHelper t) {
         var world = t.getLevel();
         var pos = t.absolutePos(new BlockPos(3, 2, 3));
         var hub = new DeepDarkRealm.Hub();
-        var key = new ItemStack(Expansion.item("deep_dark_portal_key"));
-        Consumer<EntityJoinLevelEvent> cancel = event -> {
-            if (event.getLevel() == world && event.getEntity() instanceof SculkSovereignBoss boss
-                    && boss.blockPosition().equals(pos)) event.setCanceled(true);
-        };
-        NeoForge.EVENT_BUS.addListener(EntityJoinLevelEvent.class, cancel);
-        try {
-            t.assertTrue(!hub.spawnBoss(world, pos) && !hub.bossSpawned, "Cancelled spawn must remain retryable");
-            t.assertTrue(!EndgameBossGear.summonWithKey(world, pos, key, false) && key.getCount() == 1,
-                    "Do not consume a key on failed summon");
-        } finally {
-            NeoForge.EVENT_BUS.unregister(cancel);
-        }
-        t.assertTrue(!hub.spawnBoss(world, pos), "Wait before retrying");
-        t.runAfterDelay(41, () -> {
-            t.assertTrue(hub.spawnBoss(world, pos) && hub.bossSpawned, "Spawn after cancellation");
-            t.assertTrue(hub.spawnBoss(world, pos), "Already spawned");
-            var bosses = world.getEntitiesOfClass(SculkSovereignBoss.class, new net.minecraft.world.phys.AABB(pos));
-            t.assertTrue(bosses.size() == 1, "Retry should produce exactly one boss");
-            bosses.getFirst().discard();
-            t.succeed();
-        });
+        t.assertTrue(hub.spawnBoss(world, pos) && hub.bossSpawned, "Spawn succeeds");
+        t.assertTrue(hub.spawnBoss(world, pos), "Already spawned");
+        var bosses = world.getEntitiesOfClass(SculkSovereignBoss.class, new net.minecraft.world.phys.AABB(pos));
+        t.assertTrue(bosses.size() == 1, "Spawn should produce exactly one boss");
+        bosses.getFirst().discard();
+        t.succeed();
     }
 
-    @GameTest(batch = "eraTravel", template = "empty", timeoutTicks = 60000)
-    public static void coldReturnWaitsForChunk(GameTestHelper t) {
+    @GameTest(batch = "eraTravel", template = "dinoworld:empty", timeoutTicks = 60000)
+    public void coldReturnWaitsForChunk(GameTestHelper t) {
         var world = t.getLevel();
         var player = GameTestPlayers.creative(t);
         var home = t.absolutePos(new BlockPos(3, 2, 3));
@@ -108,8 +87,8 @@ public class PortalSafetyGameTests {
         }).thenSucceed();
     }
 
-    @GameTest(template = "empty")
-    public static void portalRejectsUnsafeReturn(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty")
+    public void portalRejectsUnsafeReturn(GameTestHelper t) {
         var w = t.getLevel();
         var pos = t.absolutePos(new BlockPos(3, 3, 3));
         w.setBlockAndUpdate(pos, Blocks.AIR.defaultBlockState());

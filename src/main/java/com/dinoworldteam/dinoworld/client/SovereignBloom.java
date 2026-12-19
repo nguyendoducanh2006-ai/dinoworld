@@ -19,13 +19,14 @@ import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
-import net.neoforged.neoforge.client.model.data.ModelData;
-import net.neoforged.neoforge.client.model.pipeline.VertexConsumerWrapper;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.CoreShaderRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
+import net.fabricmc.fabric.api.renderer.v1.model.ForwardingBakedModel;
+import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.core.Direction;
 import org.joml.Matrix4f;
 import org.lwjgl.opengl.GL11;
 import software.bernie.geckolib.cache.object.GeoBone;
@@ -35,7 +36,6 @@ import software.bernie.geckolib.util.RenderUtil;
 
 /** Scene and hand use different projection matrices. Collect only the luminous
  * geometry in each pass and composite its blurred mask before drawing the HUD. */
-@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT)
 public final class SovereignBloom {
     private static final int AMBER = 0xffff730b;
     private static final int ICE = 0xff42cfff;
@@ -49,16 +49,23 @@ public final class SovereignBloom {
 
     private SovereignBloom() {}
 
-    static void registerShader(RegisterShadersEvent event) throws IOException {
-        event.registerShader(new ShaderInstance(event.getResourceProvider(), DinoWorld.id("sovereign_bloom"),
-                DefaultVertexFormat.POSITION_COLOR), s -> shader = s);
-    }
-
-    static void wrapSwords(ModelEvent.ModifyBakingResult event) {
-        for (String name : List.of("scarab_greatsword", "abyssal_echo_greatsword")) {
-            event.getModels().computeIfPresent(ModelResourceLocation.inventory(DinoWorld.id(name)),
-                    (key, model) -> new Blade(model, name.startsWith("scarab")));
-        }
+    public static void register() {
+        CoreShaderRegistrationCallback.EVENT.register(ctx ->
+                ctx.register(DinoWorld.id("sovereign_bloom"), DefaultVertexFormat.POSITION_COLOR, s -> shader = s));
+        WorldRenderEvents.START.register(ctx -> begin());
+        WorldRenderEvents.END.register(ctx -> finishWorld());
+        HudRenderCallback.EVENT.register((graphics, delta) -> finishHand());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> logout());
+        ModelLoadingPlugin.register(pluginCtx -> pluginCtx.modifyModelAfterBake().register((model, context) -> {
+            ModelResourceLocation top = context.topLevelId();
+            if (top != null && top.id().getNamespace().equals(DinoWorld.ID) && "inventory".equals(top.variant())) {
+                String path = top.id().getPath();
+                if ("scarab_greatsword".equals(path) || "abyssal_echo_greatsword".equals(path)) {
+                    return new Blade(model, path.startsWith("scarab"));
+                }
+            }
+            return model;
+        }));
     }
 
     private static void reset() {
@@ -66,30 +73,25 @@ public final class SovereignBloom {
         colours.clear();
     }
 
-    @SubscribeEvent
-    public static void begin(RenderFrameEvent.Pre event) {
+    private static void begin() {
         reset();
         world = Minecraft.getInstance().level != null;
         hand = false;
     }
 
-    @SubscribeEvent
-    public static void finishWorld(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_LEVEL) return;
+    private static void finishWorld() {
         world = false;
         composite(true);
         hand = true;
     }
 
-    @SubscribeEvent
-    public static void finishHand(RenderGuiEvent.Pre event) {
+    private static void finishHand() {
         if (!hand) return;
         hand = false;
         composite(false);
     }
 
-    @SubscribeEvent
-    public static void logout(ClientPlayerNetworkEvent.LoggingOut event) {
+    private static void logout() {
         world = hand = false;
         reset();
         if (mask != null) {
@@ -111,7 +113,7 @@ public final class SovereignBloom {
     static VertexConsumer inlay(VertexConsumer delegate, boolean scarab, boolean eyes, Matrix4f toBody) {
         if (!world) return delegate;
         Matrix4f view = new Matrix4f(RenderSystem.getModelViewMatrix());
-        return new VertexConsumerWrapper(delegate) {
+        return new VertexConsumer() {
             @Override
             public VertexConsumer addVertex(float x, float y, float z) {
                 int colour = ECHO;
@@ -120,8 +122,13 @@ public final class SovereignBloom {
                     colour = eyes || localX < 0 ? AMBER : ICE;
                 }
                 vertex(view, x, y, z, colour);
-                return super.addVertex(x, y, z);
+                return delegate.addVertex(x, y, z);
             }
+            @Override public VertexConsumer setColor(int r, int g, int b, int a) { return delegate.setColor(r, g, b, a); }
+            @Override public VertexConsumer setUv(float u, float v) { return delegate.setUv(u, v); }
+            @Override public VertexConsumer setUv1(int u, int v) { return delegate.setUv1(u, v); }
+            @Override public VertexConsumer setUv2(int u, int v) { return delegate.setUv2(u, v); }
+            @Override public VertexConsumer setNormal(float x, float y, float z) { return delegate.setNormal(x, y, z); }
         };
     }
 
@@ -153,29 +160,27 @@ public final class SovereignBloom {
 
     private record Source(int[] vertices, int colour) {}
 
-    private static final class Blade extends BakedModelWrapper<BakedModel> {
+    private static final class Blade extends ForwardingBakedModel {
         private final List<Source> sources = new ArrayList<>();
 
         Blade(BakedModel original, boolean scarab) {
-            super(original);
-            // NeoForge bakes the selected blade faces' lightmap into UV2.
-            // Cache the actual quads' positions, including element rotations.
-            for (var quad : original.getQuads(null, null, RandomSource.create(0), ModelData.EMPTY, null)) {
-                int[] data = quad.getVertices();
-                if (data.length != 32 || (data[6] & 255) != 240) continue;
-                float x = 0, y = 0;
-                for (int i = 0; i < data.length; i += 8) {
-                    x += Float.intBitsToFloat(data[i]);
-                    y += Float.intBitsToFloat(data[i+1]);
+            this.wrapped = original;
+            if (original != null) {
+                for (BakedQuad quad : original.getQuads(null, null, RandomSource.create(0))) {
+                    int[] data = quad.getVertices();
+                    if (data.length != 32 || (data[6] & 255) != 240) continue;
+                    float x = 0, y = 0;
+                    for (int i = 0; i < data.length; i += 8) {
+                        x += Float.intBitsToFloat(data[i]);
+                        y += Float.intBitsToFloat(data[i+1]);
+                    }
+                    if (y/4 < 5.5f/16) continue;
+                    sources.add(new Source(data, scarab ? (x/4 > .5f ? AMBER : ICE) : ECHO));
                 }
-                if (y/4 < 5.5f/16) continue;
-                sources.add(new Source(data, scarab ? (x/4 > .5f ? AMBER : ICE) : ECHO));
             }
         }
 
-        @Override
-        public BakedModel applyTransform(ItemDisplayContext context, PoseStack pose, boolean left) {
-            BakedModel result = super.applyTransform(context, pose, left);
+        public void captureTransform(ItemDisplayContext context, PoseStack pose) {
             boolean held = context == ItemDisplayContext.THIRD_PERSON_LEFT_HAND
                     || context == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
             if ((held && world) || (hand && context.firstPerson())) {
@@ -188,7 +193,6 @@ public final class SovereignBloom {
                                 Float.intBitsToFloat(v[i+2]), source.colour);
                 }
             }
-            return result;
         }
     }
 

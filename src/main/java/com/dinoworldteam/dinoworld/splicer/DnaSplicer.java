@@ -25,7 +25,9 @@ import net.minecraft.world.level.block.state.*;
 import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
-import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.fabricmc.fabric.api.resource.IdentifiableResourceReloadListener;
+import net.fabricmc.fabric.api.resource.ResourceManagerHelper;
+import net.minecraft.server.packs.PackType;
 
 public class DnaSplicer extends Block {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
@@ -41,20 +43,24 @@ public class DnaSplicer extends Block {
     }
     private static volatile Map<Pair,Item> recipes=Map.of();
     public static Item lookup(Item a,Item b){return recipes.get(Pair.of(a,b));}
-    public static void registerRecipes(AddReloadListenerEvent event){
-        event.addListener(new SimpleJsonResourceReloadListener(new Gson(),"recipes/dna_splicer"){
-            @Override protected void apply(Map<ResourceLocation,JsonElement> data,ResourceManager manager,ProfilerFiller profiler){
-                Map<Pair,Item> next=new HashMap<>();
-                data.forEach((id,value)->{
-                    var json=value.getAsJsonObject();var parents=json.getAsJsonArray("parents");
-                    if(parents.size()!=2)throw new IllegalArgumentException("Expected two parents in "+id);
-                    var pair=Pair.of(item(parents.get(0)),item(parents.get(1)));
-                    if(next.put(pair,item(json.get("result")))!=null)throw new IllegalArgumentException("Duplicate parent pair in "+id);
-                });
-                recipes=Map.copyOf(next);
-            }
-            private Item item(JsonElement value){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(value.getAsString())).orElseThrow();}
-        });
+    public static void registerRecipes(){
+        ResourceManagerHelper.get(PackType.SERVER_DATA).registerReloadListener(new DnaSplicerReloadListener());
+    }
+    private static final class DnaSplicerReloadListener extends SimpleJsonResourceReloadListener implements IdentifiableResourceReloadListener {
+        private static final ResourceLocation FABRIC_ID = DinoWorld.id("dna_splicer_recipes");
+        DnaSplicerReloadListener(){super(new Gson(),"recipes/dna_splicer");}
+        @Override public ResourceLocation getFabricId(){return FABRIC_ID;}
+        @Override protected void apply(Map<ResourceLocation,JsonElement> data,ResourceManager manager,ProfilerFiller profiler){
+            Map<Pair,Item> next=new HashMap<>();
+            data.forEach((id,value)->{
+                var json=value.getAsJsonObject();var parents=json.getAsJsonArray("parents");
+                if(parents.size()!=2)throw new IllegalArgumentException("Expected two parents in "+id);
+                var pair=Pair.of(item(parents.get(0)),item(parents.get(1)));
+                if(next.put(pair,item(json.get("result")))!=null)throw new IllegalArgumentException("Duplicate parent pair in "+id);
+            });
+            recipes=Map.copyOf(next);
+        }
+        private Item item(JsonElement value){return BuiltInRegistries.ITEM.getOptional(ResourceLocation.parse(value.getAsString())).orElseThrow();}
     }
     public static final int MUTAGEN_MIN = 30;
     public static final int MUTAGEN_MAX = 100;

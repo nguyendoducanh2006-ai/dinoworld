@@ -159,7 +159,7 @@ public final class ModernArchitecture {
             if (living instanceof Player player && (player.isSpectator() || player.isShiftKeyDown())) return;
 
             long now = level.getGameTime();
-            var data = living.getPersistentData();
+            var data = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(living);
             if (now - data.getLong("DwFenceShockTick") < 20L) return;
             data.putLong("DwFenceShockTick", now);
 

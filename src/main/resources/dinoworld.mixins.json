@@ -6,13 +6,23 @@
   "mixins": [
     "HybridChamberChunkMixin",
     "ChunkUnloadMixin",
-    "UnionPackRootsMixin"
+    "EntityPersistentDataMixin",
+    "ProjectileImpactMixin",
+    "SpawnPlacementsInvoker",
+    "LivingEntityHooksMixin",
+    "MobFinalizeSpawnMixin"
   ],
   "client": [
     "client.PanoramaRendererMixin",
     "client.ScreenBackgroundMixin",
     "client.EmissiveShaderMixin",
-    "client.LocalDisconnectMixin"
+    "client.LocalDisconnectMixin",
+    "client.MinecraftGunInputMixin",
+    "client.AbstractClientPlayerFovMixin",
+    "client.ItemInHandGunMixin",
+    "client.PlayerRendererGunPoseMixin",
+    "client.ConnectionAccessor",
+    "client.ServerCommonPacketListenerAccessor"
   ],
   "injectors": {
     "defaultRequire": 1

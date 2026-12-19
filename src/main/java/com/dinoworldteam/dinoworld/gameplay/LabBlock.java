@@ -83,10 +83,7 @@ public final class LabBlock extends Block implements EntityBlock {
                 lab.setChanged();
             } else {
                 lab.setOperator(sp);
-                sp.openMenu(lab, buf -> {
-                    buf.writeBlockPos(pos);
-                    buf.writeUtf(lab.machineId());
-                });
+                sp.openMenu(lab);
             }
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
@@ -167,13 +164,13 @@ public final class LabBlock extends Block implements EntityBlock {
                 if (player instanceof ServerPlayer p) {
                     held.consume(1, p);
                     if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, DinoConfig.ARCH.get())) {
-                        var data = p.getPersistentData();
-                        var saved = data.getCompound(Player.PERSISTED_NBT_TAG);
+                        var data = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(p);
+                        var saved = data.getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);
                         var missing = all.stream().filter(e -> !saved.getBoolean("dw_lore_" + e.species().id())).toList();
                         if (!missing.isEmpty()) {
                             var e = missing.get(level.random.nextInt(missing.size()));
                             saved.putBoolean("dw_lore_" + e.species().id(), true);
-                            data.put(Player.PERSISTED_NBT_TAG, saved);
+                            data.put(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG, saved);
                             p.displayClientMessage(Component.translatable("msg.dinoworld.discovered",
                                     Component.translatable(e.type().get().getDescriptionId())), false);
                         }

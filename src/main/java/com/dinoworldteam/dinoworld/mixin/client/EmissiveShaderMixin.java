@@ -12,10 +12,11 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin(ShaderInstance.class)
 public abstract class EmissiveShaderMixin {
     @ModifyExpressionValue(
-            method = "<init>(Lnet/minecraft/server/packs/resources/ResourceProvider;Lnet/minecraft/resources/ResourceLocation;Lcom/mojang/blaze3d/vertex/VertexFormat;)V",
+            method = "<init>(Lnet/minecraft/server/packs/resources/ResourceProvider;Ljava/lang/String;Lcom/mojang/blaze3d/vertex/VertexFormat;)V",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/util/GsonHelper;parse(Ljava/io/Reader;)Lcom/google/gson/JsonObject;"))
     private static JsonObject dinoworld$vanillaEmissiveInputs(JsonObject definition,
-                                                               ResourceProvider resources, ResourceLocation shader) {
+                                                               ResourceProvider resources, String shaderName) {
+        ResourceLocation shader = ResourceLocation.parse(shaderName);
         if (!shader.getNamespace().equals("minecraft")
                 || !shader.getPath().equals("rendertype_entity_translucent_emissive")) return definition;
 

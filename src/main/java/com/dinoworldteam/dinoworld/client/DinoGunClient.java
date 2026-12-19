@@ -15,16 +15,10 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ComputeFovModifierEvent;
-import net.neoforged.neoforge.client.event.InputEvent;
-import net.neoforged.neoforge.network.PacketDistributor;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import org.lwjgl.glfw.GLFW;
 
-@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT)
 public final class DinoGunClient {
     public static final KeyMapping RELOAD_KEY = new KeyMapping(
             "key.dinoworld.reload",
@@ -59,38 +53,41 @@ public final class DinoGunClient {
         return (float) Math.sin((1.0f - t) * Math.PI * 0.5);
     }
 
-    @SubscribeEvent
-    public static void onInteractionInput(InputEvent.InteractionKeyMappingTriggered event) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null || mc.screen != null) return;
-        ItemStack main = mc.player.getMainHandItem();
-        if (!(main.getItem() instanceof TranqItem gun)) return;
-
-        if (event.isAttack()) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
-            if (!TranqItem.isReloading(main) && !mc.player.getCooldowns().isOnCooldown(gun) && TranqItem.getAmmo(main) > 0) {
-                lastFireMs = Util.getMillis();
-            }
-            PacketDistributor.sendToServer(new GunActionPayload(GunNetwork.ACTION_FIRE, aiming));
-        } else if (event.isUseItem() && event.getHand() == InteractionHand.MAIN_HAND) {
-            event.setCanceled(true);
-            event.setSwingHand(false);
-            long now = Util.getMillis();
-            if (now - lastScopeToggleMs < 220L) return;
-            lastScopeToggleMs = now;
-            if (TranqItem.isReloading(main)) {
-                aiming = false;
-                return;
-            }
-            aiming = !aiming;
-            mc.player.playSound(aiming ? SoundEvents.SPYGLASS_USE : SoundEvents.SPYGLASS_STOP_USING, 0.7f, 1.1f);
-        }
+    public static void register() {
+        ClientTickEvents.END_CLIENT_TICK.register(DinoGunClient::onClientTick);
     }
 
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Post event) {
+    public static boolean handleAttackInput() {
         Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.screen != null) return false;
+        ItemStack main = mc.player.getMainHandItem();
+        if (!(main.getItem() instanceof TranqItem gun)) return false;
+        if (!TranqItem.isReloading(main) && !mc.player.getCooldowns().isOnCooldown(gun) && TranqItem.getAmmo(main) > 0) {
+            lastFireMs = Util.getMillis();
+        }
+        ClientPlayNetworking.send(new GunActionPayload(GunNetwork.ACTION_FIRE, aiming));
+        return true;
+    }
+
+    public static boolean handleUseInput(InteractionHand hand) {
+        if (hand != InteractionHand.MAIN_HAND) return false;
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player == null || mc.screen != null) return false;
+        ItemStack main = mc.player.getMainHandItem();
+        if (!(main.getItem() instanceof TranqItem)) return false;
+        long now = Util.getMillis();
+        if (now - lastScopeToggleMs < 220L) return true;
+        lastScopeToggleMs = now;
+        if (TranqItem.isReloading(main)) {
+            aiming = false;
+            return true;
+        }
+        aiming = !aiming;
+        mc.player.playSound(aiming ? SoundEvents.SPYGLASS_USE : SoundEvents.SPYGLASS_STOP_USING, 0.7f, 1.1f);
+        return true;
+    }
+
+    private static void onClientTick(Minecraft mc) {
         if (mc.player == null || mc.screen != null) {
             aiming = false;
             aimBlend = 0.0f;
@@ -105,7 +102,7 @@ public final class DinoGunClient {
         while (RELOAD_KEY.consumeClick()) {
             if (holdingGun) {
                 aiming = false;
-                PacketDistributor.sendToServer(new GunActionPayload(GunNetwork.ACTION_RELOAD, false));
+                ClientPlayNetworking.send(new GunActionPayload(GunNetwork.ACTION_RELOAD, false));
             }
         }
 
@@ -113,14 +110,14 @@ public final class DinoGunClient {
         aimBlend = Mth.clamp(aimBlend + Math.signum(target - aimBlend) * Math.min(0.28f, Math.abs(target - aimBlend)), 0.0f, 1.0f);
     }
 
-    @SubscribeEvent
-    public static void onComputeFov(ComputeFovModifierEvent event) {
+    public static float adjustFovModifier(float current) {
         Minecraft mc = Minecraft.getInstance();
-        if (aimBlend <= 0.01f || mc.player == null) return;
+        if (aimBlend <= 0.01f || mc.player == null) return current;
         if (mc.player.getMainHandItem().getItem() instanceof TranqItem gun) {
             float zoomTarget = gun.isApex() ? 0.34f : 0.52f;
-            event.setNewFovModifier(Mth.lerp(aimBlend, event.getNewFovModifier(), zoomTarget));
+            return Mth.lerp(aimBlend, current, zoomTarget);
         }
+        return current;
     }
 
     public static void renderHud(GuiGraphics g, DeltaTracker deltaTracker) {

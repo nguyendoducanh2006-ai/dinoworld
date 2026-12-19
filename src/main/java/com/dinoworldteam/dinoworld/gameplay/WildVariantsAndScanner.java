@@ -37,13 +37,8 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
-import net.neoforged.neoforge.event.entity.living.FinalizeSpawnEvent;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents;
 import org.joml.Vector3f;
 
 public final class WildVariantsAndScanner {
@@ -85,12 +80,9 @@ public final class WildVariantsAndScanner {
         return new PaleoBinocularsItem();
     }
 
-    public static void register(IEventBus bus) {
-        NeoForge.EVENT_BUS.addListener(WildVariantsAndScanner::onFinalizeSpawn);
-        NeoForge.EVENT_BUS.addListener(WildVariantsAndScanner::onEntityJoinLevel);
-        NeoForge.EVENT_BUS.addListener(WildVariantsAndScanner::onEntityTick);
-        NeoForge.EVENT_BUS.addListener(WildVariantsAndScanner::onLivingDrops);
-        NeoForge.EVENT_BUS.addListener(WildVariantsAndScanner::onPlayerClone);
+    public static void register() {
+        ServerEntityEvents.ENTITY_LOAD.register((entity, world) -> onEntityJoinLevel(entity, world));
+        ServerPlayerEvents.COPY_FROM.register((oldPlayer, newPlayer, alive) -> onPlayerClone(oldPlayer, newPlayer));
     }
 
     public static final class PaleoBinocularsItem extends Item {
@@ -167,11 +159,11 @@ public final class WildVariantsAndScanner {
             sendBossReadout(player, boss);
         }
 
-        CompoundTag discovered = getOrCreateCompound(player.getPersistentData(), TAG_DISCOVERED_SPECIES);
+        CompoundTag discovered = getOrCreateCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player), TAG_DISCOVERED_SPECIES);
         boolean newlyDiscovered = !discovered.getBoolean(speciesId);
         if (newlyDiscovered) {
             discovered.putBoolean(speciesId, true);
-            player.getPersistentData().put(TAG_DISCOVERED_SPECIES, discovered);
+            com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player).put(TAG_DISCOVERED_SPECIES, discovered);
             player.giveExperiencePoints(10);
         }
 
@@ -226,7 +218,7 @@ public final class WildVariantsAndScanner {
     }
 
     private static int checkAndAwardMilestones(ServerPlayer player, int totalDiscovered) {
-        CompoundTag milestones = getOrCreateCompound(player.getPersistentData(), TAG_SCAN_MILESTONES);
+        CompoundTag milestones = getOrCreateCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player), TAG_SCAN_MILESTONES);
         int highestTriggered = 0;
 
         for (int milestone : MILESTONES) {
@@ -239,7 +231,7 @@ public final class WildVariantsAndScanner {
         }
 
         if (highestTriggered > 0) {
-            player.getPersistentData().put(TAG_SCAN_MILESTONES, milestones);
+            com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player).put(TAG_SCAN_MILESTONES, milestones);
         }
         return highestTriggered;
     }
@@ -294,27 +286,27 @@ public final class WildVariantsAndScanner {
 
     public static int discoveredCount(Player player) {
         if (player == null) return 0;
-        CompoundTag data = player.getPersistentData();
+        CompoundTag data = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player);
         if (!data.contains(TAG_DISCOVERED_SPECIES, CompoundTag.TAG_COMPOUND)) return 0;
         return data.getCompound(TAG_DISCOVERED_SPECIES).size();
     }
 
     public static boolean hasDiscovered(Player player, String speciesId) {
         if (player == null || speciesId == null || speciesId.isEmpty()) return false;
-        CompoundTag data = player.getPersistentData();
+        CompoundTag data = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(player);
         return data.contains(TAG_DISCOVERED_SPECIES, CompoundTag.TAG_COMPOUND)
                 && data.getCompound(TAG_DISCOVERED_SPECIES).getBoolean(speciesId);
     }
 
     public static String getVariant(Dinosaur dino) {
         if (dino == null) return VARIANT_NORMAL;
-        return normalizeVariant(dino.getPersistentData().getString(TAG_VARIANT));
+        return normalizeVariant(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(dino).getString(TAG_VARIANT));
     }
 
     public static void assignVariant(Dinosaur dino, String variant) {
         if (dino == null) return;
         String normalized = normalizeVariant(variant);
-        CompoundTag tag = dino.getPersistentData();
+        CompoundTag tag = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(dino);
         tag.putBoolean(TAG_VARIANT_ROLLED, true);
         tag.putString(TAG_VARIANT, normalized);
         applyVariantTraits(dino, normalized, true);
@@ -439,12 +431,11 @@ public final class WildVariantsAndScanner {
         dino.setCustomName(prefixed);
     }
 
-    private static void onFinalizeSpawn(FinalizeSpawnEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Dinosaur dino)) return;
-        CompoundTag tag = dino.getPersistentData();
+    static void onDinosaurFinalizeSpawn(Dinosaur dino, MobSpawnType spawnType) {
+        if (dino.level().isClientSide()) return;
+        CompoundTag tag = DinoPersistentData.get(dino);
         if (tag.getBoolean(TAG_VARIANT_ROLLED)) return;
 
-        MobSpawnType spawnType = event.getSpawnType();
         boolean naturalWild = (spawnType == MobSpawnType.NATURAL || spawnType == MobSpawnType.CHUNK_GENERATION)
                 && dino.owner() == null
                 && !dino.museum()
@@ -473,10 +464,10 @@ public final class WildVariantsAndScanner {
         return VARIANT_NORMAL;
     }
 
-    private static void onEntityJoinLevel(EntityJoinLevelEvent event) {
-        if (event.getLevel().isClientSide() || !(event.getEntity() instanceof Dinosaur dino)) return;
-        CompoundTag tag = dino.getPersistentData();
-        if (event.loadedFromDisk() || tag.contains(TAG_VARIANT)) {
+    private static void onEntityJoinLevel(net.minecraft.world.entity.Entity entity, ServerLevel level) {
+        if (!(entity instanceof Dinosaur dino)) return;
+        CompoundTag tag = DinoPersistentData.get(dino);
+        if (tag.contains(TAG_VARIANT)) {
             String variant = getVariant(dino);
             if (!VARIANT_NORMAL.equals(variant)) {
                 applyVariantTraits(dino, variant, false);
@@ -487,8 +478,7 @@ public final class WildVariantsAndScanner {
         }
     }
 
-    private static void onEntityTick(EntityTickEvent.Post event) {
-        if (!(event.getEntity() instanceof Dinosaur dino)) return;
+    public static void tickDinosaur(Dinosaur dino) {
         // Chunk generation validates the normal footprint before the Alpha scale modifier.
         // Check once chunks are ticking. Never query neighbouring chunks from the join event.
         if (dino.tickCount==1 && dino.level() instanceof ServerLevel world && dino.owner()==null
@@ -530,28 +520,28 @@ public final class WildVariantsAndScanner {
         }
     }
 
-    private static void onLivingDrops(LivingDropsEvent event) {
-        if (!(event.getEntity() instanceof Dinosaur dino) || dino.level().isClientSide) return;
+    static void addVariantDrops(LivingEntity entity, List<ItemEntity> drops) {
+        if (!(entity instanceof Dinosaur dino) || dino.level().isClientSide) return;
         if (!VARIANT_ALPHA.equals(getVariant(dino)) || dino.owner() != null || dino.museum()) return;
 
         Level level = dino.level();
         int mutagenCount = 4 + dino.getRandom().nextInt(7);
         Item mutagen = Expansion.item("mutagen_dna");
         if (mutagen != Items.AIR) {
-            event.getDrops().add(new ItemEntity(
+            drops.add(new ItemEntity(
                     level, dino.getX(), dino.getY() + 0.3, dino.getZ(), new ItemStack(mutagen, mutagenCount)));
         }
 
         Item speciesDna = Expansion.item(dino.species().id() + "_dna");
         if (speciesDna != Items.AIR) {
-            event.getDrops().add(new ItemEntity(
+            drops.add(new ItemEntity(
                     level, dino.getX(), dino.getY() + 0.3, dino.getZ(), new ItemStack(speciesDna, 1)));
         }
     }
 
-    private static void onPlayerClone(PlayerEvent.Clone event) {
-        CompoundTag oldData = event.getOriginal().getPersistentData();
-        CompoundTag newData = event.getEntity().getPersistentData();
+    private static void onPlayerClone(ServerPlayer oldPlayer, ServerPlayer newPlayer) {
+        CompoundTag oldData = DinoPersistentData.get(oldPlayer);
+        CompoundTag newData = DinoPersistentData.get(newPlayer);
         if (oldData.contains(TAG_DISCOVERED_SPECIES, CompoundTag.TAG_COMPOUND)) {
             newData.put(TAG_DISCOVERED_SPECIES, oldData.getCompound(TAG_DISCOVERED_SPECIES).copy());
         }

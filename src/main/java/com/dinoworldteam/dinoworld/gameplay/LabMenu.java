@@ -21,12 +21,12 @@ public final class LabMenu extends AbstractContainerMenu {
     private final ContainerData data;
     private final int machineSlots;
 
-    public LabMenu(int id, Inventory inv, RegistryFriendlyByteBuf buf) {
+    public LabMenu(int id, Inventory inv, LabMenuData menuData) {
         this(
                 id,
                 inv,
-                resolveStorage(inv, buf.readBlockPos()),
-                buf.readUtf(64),
+                resolveStorage(inv, menuData.pos()),
+                menuData.machine(),
                 new SimpleContainerData(6));
     }
 

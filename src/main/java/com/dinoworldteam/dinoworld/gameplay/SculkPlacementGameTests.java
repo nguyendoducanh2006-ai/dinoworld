@@ -9,12 +9,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public class SculkPlacementGameTests {
+public class SculkPlacementGameTests implements FabricGameTest {
     // Reproduce WorldGenRegion's deferred block entities without depending on a random sculk patch.
     private static void pending(ServerLevel level, BlockPos pos, Block block) {
         level.setBlock(pos, block.defaultBlockState(), Block.UPDATE_CLIENTS);
@@ -28,8 +25,8 @@ public class SculkPlacementGameTests {
         chunk.setBlockEntityNbt(tag);
     }
 
-    @GameTest(template = "empty")
-    public static void sculkFoundationReplacesPendingEntities(GameTestHelper test) {
+    @GameTest(template = "dinoworld:empty")
+    public void sculkFoundationReplacesPendingEntities(GameTestHelper test) {
         var level = test.getLevel();
         var source = test.absolutePos(new BlockPos(1, 2, 1));
         var start = source.south(2);

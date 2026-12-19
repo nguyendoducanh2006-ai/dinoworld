@@ -12,11 +12,9 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.gametest.*;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public class DeepDarkGameTests {
+public class DeepDarkGameTests implements FabricGameTest {
     private static UseOnContext context(Level w,net.minecraft.world.entity.player.Player p,ItemStack key,BlockPos pos) {
         p.setItemInHand(InteractionHand.MAIN_HAND,key);
         return new UseOnContext(w,p,InteractionHand.MAIN_HAND,key,new BlockHitResult(Vec3.atCenterOf(pos),Direction.NORTH,pos,false));
@@ -27,8 +25,8 @@ public class DeepDarkGameTests {
             w.setBlock(f.at(x,y),(x==0||x==21||y==0||y==7?Blocks.REINFORCED_DEEPSLATE:Blocks.AIR).defaultBlockState(),2);
         return f;
     }
-    @GameTest(template="empty",timeoutTicks=1200)
-    public static void ancientCityKeyActivatesFrame(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty",timeoutTicks=1200)
+    public void ancientCityKeyActivatesFrame(GameTestHelper t) {
         var w=t.getLevel();var p=t.makeMockPlayer(GameType.SURVIVAL);
         for(var axis:new Direction.Axis[]{Direction.Axis.X,Direction.Axis.Z}) {
             var base=t.absolutePos(new BlockPos(2,6,axis==Direction.Axis.X?2:6));
@@ -49,8 +47,8 @@ public class DeepDarkGameTests {
         }
         t.succeed();
     }
-    @GameTest(template="empty",timeoutTicks=1200)
-    public static void recognizeVanillaCityFrames(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty",timeoutTicks=1200)
+    public void recognizeVanillaCityFrames(GameTestHelper t) {
         var w=t.getLevel();
         var origin=t.absolutePos(new BlockPos(2,8,2));
         for(int i=1;i<=3;i++)for(var rot:Rotation.values()) {
@@ -71,8 +69,8 @@ public class DeepDarkGameTests {
         t.succeed();
     }
     // GameTestServer runs unpaced ticks while chunk workers generate the destinations.
-    @GameTest(batch="sculkTravel",template="empty",timeoutTicks=60000)
-    public static void sculkTravelReturnAndIsolation(GameTestHelper t) {
+    @GameTest(batch="sculkTravel",template = "dinoworld:empty",timeoutTicks=60000)
+    public void sculkTravelReturnAndIsolation(GameTestHelper t) {
         var origin=t.getLevel();var realm=origin.getServer().getLevel(DeepDarkRealm.KEY);
         t.assertTrue(realm!=null&&!realm.dimensionType().hasSkyLight()&&realm.dimensionType().hasCeiling(),"Loaded cavern realm");
         t.assertTrue(!TimeTravel.isEra(realm)&&TimeTravel.ensureBossSectorAt(realm,1,0,false)==null,"No old boss sectors in new realm");
@@ -114,8 +112,8 @@ public class DeepDarkGameTests {
         return center;
     }
 
-    @GameTest(template="empty",timeoutTicks=1200)
-    public static void scarabDropsAndRecipe(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty",timeoutTicks=1200)
+    public void scarabDropsAndRecipe(GameTestHelper t) {
         var w=t.getLevel();var player=t.makeMockPlayer(GameType.SURVIVAL);
         for(boolean ice:new boolean[]{false,true}) {
             var pos=arena(t,ice?72:56);
@@ -143,8 +141,8 @@ public class DeepDarkGameTests {
         t.succeed();
     }
 
-    @GameTest(template="empty",timeoutTicks=1200)
-    public static void sculkSovereignWeakPointAndDrops(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty",timeoutTicks=1200)
+    public void sculkSovereignWeakPointAndDrops(GameTestHelper t) {
         var w=t.getLevel();
         var pos=arena(t,40);
         var boss=EndgameBossGear.SCULK_SOVEREIGN.get().create(w);
@@ -169,8 +167,7 @@ public class DeepDarkGameTests {
         // 2) Apex tranq dart tag exposes Resonant Echo Core
         var dart=new net.minecraft.world.entity.projectile.Arrow(w,attacker,new ItemStack(Items.ARROW),null);
         dart.addTag("dw_apex_dart");
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(
-                new net.neoforged.neoforge.event.entity.ProjectileImpactEvent(dart,new EntityHitResult(boss)));
+        com.dinoworldteam.dinoworld.DinoWorld.handleProjectileImpact(dart,new EntityHitResult(boss));
         t.assertTrue(boss.isCoreExposed(),"Apex dart must expose Echo Core");
 
         // 3) Exposed frontal strike deals 2.5x damage, staggers boss, heals & buffs player
@@ -199,8 +196,8 @@ public class DeepDarkGameTests {
         t.startSequence().thenIdle(20).thenSucceed();
     }
 
-    @GameTest(template="empty",timeoutTicks=1200)
-    public static void scarabAndAbyssalEndgameGear(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty",timeoutTicks=1200)
+    public void scarabAndAbyssalEndgameGear(GameTestHelper t) {
         var w=t.getLevel();
         var scarabChest=(ArmorItem)Expansion.item("scarab_chestplate");
         var scarabHelm=(ArmorItem)Expansion.item("scarab_helmet");
@@ -263,7 +260,7 @@ public class DeepDarkGameTests {
     }
 
     private static double swordAttackMod(ItemStack stack) {
-        var mods=stack.getAttributeModifiers().modifiers();
+        var mods=stack.getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS,net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY).modifiers();
         return mods.stream().filter(e->e.attribute().equals(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE))
                 .mapToDouble(e->e.modifier().amount()).sum();
     }

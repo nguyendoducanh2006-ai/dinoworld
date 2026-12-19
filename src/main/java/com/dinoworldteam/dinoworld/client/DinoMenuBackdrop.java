@@ -19,14 +19,10 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.ScreenEvent;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import org.joml.Matrix4f;
 
-@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT)
 public final class DinoMenuBackdrop {
     private static final ResourceLocation BACKDROP_TEX = DinoWorld.id("textures/gui/title/dinoworld_backdrop.png");
     private static final ResourceLocation LOGO_TEX = DinoWorld.id("textures/gui/title/dinoworld_logo.png");
@@ -59,11 +55,7 @@ public final class DinoMenuBackdrop {
         }
 
         private static Class<?> innerClassChainStart() {
-            try {
-                return Class.forName("net.neoforged.neoforge.client.loading.NeoForgeLoadingOverlay");
-            } catch (ClassNotFoundException ignored) {
-                return LoadingOverlay.class;
-            }
+            return LoadingOverlay.class;
         }
 
         @Override
@@ -161,9 +153,21 @@ public final class DinoMenuBackdrop {
         }
     }
 
-    @SubscribeEvent
-    public static void onClientTick(ClientTickEvent.Pre event) {
-        wrapOverlayIfNeeded();
+    public static void register() {
+        ClientTickEvents.START_CLIENT_TICK.register(mc -> wrapOverlayIfNeeded());
+        ScreenEvents.BEFORE_INIT.register((mc, screen, scaledWidth, scaledHeight) -> {
+            if (screen instanceof ReceivingLevelScreen) {
+                ScreenEvents.beforeRender(screen).register((s, g, mouseX, mouseY, tickDelta) -> {
+                    wrapOverlayIfNeeded();
+                    if (DinoConfig.loading()) {
+                        renderAnimatedBackdrop(g, s.width, s.height, 1.0f, true);
+                        String dots = ".".repeat(((int) (Util.getMillis() / 350L)) % 4);
+                        Component title = Component.translatable("multiplayer.downloadingTerrain");
+                        g.drawCenteredString(mc.font, title.getString() + dots, s.width / 2, s.height / 2 - 8, 0xFFFFF4D6);
+                    }
+                });
+            }
+        });
     }
 
     public static void renderScreenBackground(Screen screen, GuiGraphics graphics) {
@@ -172,20 +176,6 @@ public final class DinoMenuBackdrop {
                 || screen instanceof GenericMessageScreen;
         if (loading ? DinoConfig.loading() : Minecraft.getInstance().level == null && DinoConfig.panorama()) {
             renderAnimatedBackdrop(graphics, screen.width, screen.height, 1.0f, true);
-        }
-    }
-
-    @SubscribeEvent
-    public static void onScreenRenderPre(ScreenEvent.Render.Pre event) {
-        wrapOverlayIfNeeded();
-        if (DinoConfig.loading() && event.getScreen() instanceof ReceivingLevelScreen screen) {
-            event.setCanceled(true);
-            GuiGraphics g = event.getGuiGraphics();
-            Minecraft mc = Minecraft.getInstance();
-            renderAnimatedBackdrop(g, screen.width, screen.height, 1.0f, true);
-            String dots = ".".repeat(((int) (Util.getMillis() / 350L)) % 4);
-            Component title = Component.translatable("multiplayer.downloadingTerrain");
-            g.drawCenteredString(mc.font, title.getString() + dots, screen.width / 2, screen.height / 2 - 8, 0xFFFFF4D6);
         }
     }
 

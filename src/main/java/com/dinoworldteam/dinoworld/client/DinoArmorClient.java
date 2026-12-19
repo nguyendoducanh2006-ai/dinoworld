@@ -19,18 +19,14 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
-import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+import net.fabricmc.fabric.api.client.rendering.v1.ArmorRenderer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.minecraft.resources.ResourceLocation;
 
 /**
  * Custom 3D sculpted humanoid armor models (128x64 UV layout) for Dino-Hide,
  * Mammoth-Fur, Primordial Scarab, and Abyssal Scale armor sets.
  */
-@EventBusSubscriber(modid = DinoWorld.ID, value = Dist.CLIENT)
 public final class DinoArmorClient {
     private enum ArmorStyle {
         DINO_HIDE,
@@ -53,62 +49,35 @@ public final class DinoArmorClient {
 
     private DinoArmorClient() {}
 
-    @SubscribeEvent
-    public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
-        event.registerLayerDefinition(DINO_HIDE_LAYER, DinoArmorClient::createDinoHideLayer);
-        event.registerLayerDefinition(MAMMOTH_FUR_LAYER, DinoArmorClient::createMammothFurLayer);
-        event.registerLayerDefinition(SCARAB_LAYER, DinoArmorClient::createScarabLayer);
-        event.registerLayerDefinition(ABYSSAL_SCALE_LAYER, DinoArmorClient::createAbyssalScaleLayer);
-    }
+    public static void register() {
+        EntityModelLayerRegistry.registerModelLayer(DINO_HIDE_LAYER, DinoArmorClient::createDinoHideLayer);
+        EntityModelLayerRegistry.registerModelLayer(MAMMOTH_FUR_LAYER, DinoArmorClient::createMammothFurLayer);
+        EntityModelLayerRegistry.registerModelLayer(SCARAB_LAYER, DinoArmorClient::createScarabLayer);
+        EntityModelLayerRegistry.registerModelLayer(ABYSSAL_SCALE_LAYER, DinoArmorClient::createAbyssalScaleLayer);
 
-    @SubscribeEvent
-    public static void addLayers(EntityRenderersEvent.AddLayers event) {
-        var set = event.getEntityModels();
-        MODELS.put(ArmorStyle.DINO_HIDE, new SculptedArmorModel(set.bakeLayer(DINO_HIDE_LAYER)));
-        MODELS.put(ArmorStyle.MAMMOTH_FUR, new SculptedArmorModel(set.bakeLayer(MAMMOTH_FUR_LAYER)));
-        MODELS.put(ArmorStyle.SCARAB, new SculptedArmorModel(set.bakeLayer(SCARAB_LAYER)));
-        MODELS.put(ArmorStyle.ABYSSAL_SCALE, new SculptedArmorModel(set.bakeLayer(ABYSSAL_SCALE_LAYER)));
-    }
-
-    @SubscribeEvent
-    public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
-        registerArmorSet(event, ArmorStyle.DINO_HIDE,
+        registerArmorSet(ArmorStyle.DINO_HIDE, DinoWorld.id("textures/models/armor/dino_hide_3d.png"),
                 "dino_hide_helmet", "dino_hide_chestplate", "dino_hide_leggings", "dino_hide_boots");
-        registerArmorSet(event, ArmorStyle.MAMMOTH_FUR,
+        registerArmorSet(ArmorStyle.MAMMOTH_FUR, DinoWorld.id("textures/models/armor/mammoth_fur_3d.png"),
                 "mammoth_fur_helmet", "mammoth_fur_chestplate", "mammoth_fur_leggings", "mammoth_fur_boots");
-        registerArmorSet(event, ArmorStyle.SCARAB,
+        registerArmorSet(ArmorStyle.SCARAB, DinoWorld.id("textures/models/armor/scarab_3d.png"),
                 "scarab_helmet", "scarab_chestplate", "scarab_leggings", "scarab_boots");
-        registerArmorSet(event, ArmorStyle.ABYSSAL_SCALE,
+        registerArmorSet(ArmorStyle.ABYSSAL_SCALE, DinoWorld.id("textures/models/armor/abyssal_scale_3d.png"),
                 "abyssal_scale_helmet", "abyssal_scale_chestplate", "abyssal_scale_leggings", "abyssal_scale_boots");
     }
 
-    private static void registerArmorSet(RegisterClientExtensionsEvent event, ArmorStyle style, String... itemIds) {
-        IClientItemExtensions ext = createArmorExtensions(style);
-        for (String id : itemIds) {
-            event.registerItem(ext, Expansion.item(id));
+    private static void registerArmorSet(ArmorStyle style, ResourceLocation texture, String... itemIds) {
+        net.minecraft.world.item.Item[] items = new net.minecraft.world.item.Item[itemIds.length];
+        for (int i = 0; i < itemIds.length; i++) {
+            items[i] = Expansion.item(itemIds[i]);
         }
-    }
-
-    private static IClientItemExtensions createArmorExtensions(ArmorStyle style) {
-        return new IClientItemExtensions() {
-            @Override
-            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack,
-                                                          EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
-                SculptedArmorModel model = getOrBakeModel(style);
-                model.applySlotVisibility(equipmentSlot);
-                return model;
-            }
-
-            @Override
-            public void setupModelAnimations(LivingEntity livingEntity, ItemStack itemStack,
-                                             EquipmentSlot equipmentSlot, Model model,
-                                             float limbSwing, float limbSwingAmount, float partialTick,
-                                             float ageInTicks, float netHeadYaw, float headPitch) {
-                if (model instanceof SculptedArmorModel armorModel) {
-                    armorModel.applySlotVisibility(equipmentSlot);
-                }
-            }
-        };
+        ArmorRenderer.register((matrices, vertexConsumers, stack, entity, slot, light, contextModel) -> {
+            SculptedArmorModel model = getOrBakeModel(style);
+            @SuppressWarnings("unchecked")
+            HumanoidModel<LivingEntity> base = (HumanoidModel<LivingEntity>) (HumanoidModel<?>) contextModel;
+            base.copyPropertiesTo(model);
+            model.applySlotVisibility(slot);
+            ArmorRenderer.renderPart(matrices, vertexConsumers, light, stack, model, texture);
+        }, items);
     }
 
     private static SculptedArmorModel getOrBakeModel(ArmorStyle style) {

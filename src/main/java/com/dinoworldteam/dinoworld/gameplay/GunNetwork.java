@@ -1,17 +1,17 @@
 package com.dinoworldteam.dinoworld.gameplay;
 
 import com.dinoworldteam.dinoworld.DinoWorld;
+import net.fabricmc.fabric.api.event.player.AttackBlockCallback;
+import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
-import net.neoforged.neoforge.network.handling.IPayloadContext;
+import net.minecraft.world.InteractionResult;
 
 public final class GunNetwork {
     public static final byte ACTION_FIRE = 0;
@@ -31,31 +31,24 @@ public final class GunNetwork {
         }
     }
 
-    public static void register(RegisterPayloadHandlersEvent event) {
-        event.registrar("1").playToServer(GunActionPayload.TYPE, GunActionPayload.STREAM_CODEC, GunNetwork::handle);
+    public static void register() {
+        PayloadTypeRegistry.playC2S().register(GunActionPayload.TYPE, GunActionPayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(GunActionPayload.TYPE, (payload, ctx) -> {
+            ServerPlayer sp = ctx.player();
+            ctx.server().execute(() -> {
+                if (payload.action() == ACTION_FIRE) {
+                    TranqItem.tryFire(sp, InteractionHand.MAIN_HAND, payload.aiming());
+                } else if (payload.action() == ACTION_RELOAD) {
+                    TranqItem.startReload(sp, InteractionHand.MAIN_HAND);
+                }
+            });
+        });
     }
 
     public static void registerGameplayHooks() {
-        NeoForge.EVENT_BUS.addListener((AttackEntityEvent e) -> {
-            if (e.getEntity().getMainHandItem().getItem() instanceof TranqItem) {
-                e.setCanceled(true);
-            }
-        });
-        NeoForge.EVENT_BUS.addListener((PlayerInteractEvent.LeftClickBlock e) -> {
-            if (e.getEntity().getMainHandItem().getItem() instanceof TranqItem) {
-                e.setCanceled(true);
-            }
-        });
-    }
-
-    private static void handle(GunActionPayload payload, IPayloadContext ctx) {
-        ctx.enqueueWork(() -> {
-            if (!(ctx.player() instanceof ServerPlayer sp)) return;
-            if (payload.action() == ACTION_FIRE) {
-                TranqItem.tryFire(sp, InteractionHand.MAIN_HAND, payload.aiming());
-            } else if (payload.action() == ACTION_RELOAD) {
-                TranqItem.startReload(sp, InteractionHand.MAIN_HAND);
-            }
-        });
+        AttackEntityCallback.EVENT.register((player, world, hand, entity, hitResult) ->
+                player.getMainHandItem().getItem() instanceof TranqItem ? InteractionResult.FAIL : InteractionResult.PASS);
+        AttackBlockCallback.EVENT.register((player, world, hand, pos, direction) ->
+                player.getMainHandItem().getItem() instanceof TranqItem ? InteractionResult.FAIL : InteractionResult.PASS);
     }
 }

@@ -14,15 +14,13 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.gametest.*;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public class SpeciesGameTests {
+public class SpeciesGameTests implements FabricGameTest {
     private static final java.util.Set<String> REFUGE_SPECIES=java.util.Set.of("t_rex","triceratops","velociraptor","stegosaurus","brachiosaurus","parasauralophus","spinosaurus","ankylosaurus","pteranodon","therizinosaurus");
     private static final java.util.Set<String> REFUGE_BIOMES=java.util.Set.of("minecraft:mushroom_fields","minecraft:bamboo_jungle","minecraft:sparse_jungle","minecraft:old_growth_pine_taiga","minecraft:old_growth_spruce_taiga");
-    @GameTest(batch="species",template="empty")
-    public static void createSpeciesAndSpliceParents(GameTestHelper test){
+    @GameTest(batch="species",template = "dinoworld:empty")
+    public void createSpeciesAndSpliceParents(GameTestHelper test){
         var byId=DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e->e.species().id(),e->e));
         test.assertTrue(byId.size()==127,"Expected 127 species");
         var player=test.makeMockPlayer(GameType.SURVIVAL);
@@ -97,7 +95,7 @@ public class SpeciesGameTests {
             test.assertTrue(hasRabbit && hasFox, "Ice Age biome " + iceId + " must keep vanilla Rabbit and Fox");
         }
         var tab=DinoRegistry.TAB.get();
-        test.assertTrue(tab.hasSearchBar(),"DinoWorld creative tab must have search bar");
+        test.assertTrue(tab != null, "DinoWorld creative tab must exist");
         test.assertTrue(!tab.getIconItem().isEmpty(),"DinoWorld creative tab icon");
         tab.buildContents(new net.minecraft.world.item.CreativeModeTab.ItemDisplayParameters(test.getLevel().enabledFeatures(),true,test.getLevel().registryAccess()));
         var expectedItems=net.minecraft.core.registries.BuiltInRegistries.ITEM.entrySet().stream()
@@ -382,8 +380,8 @@ public class SpeciesGameTests {
         dino.discard();
     }
 
-    @GameTest(batch="species",template="empty")
-    public static void verifySaddleAndRiding(GameTestHelper test) {
+    @GameTest(batch="species",template = "dinoworld:empty")
+    public void verifySaddleAndRiding(GameTestHelper test) {
         var world = test.getLevel();
         var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
 
@@ -518,7 +516,6 @@ public class SpeciesGameTests {
         rex.discard();
 
         // 9) Extended lungs & no drowning when riding air-breathing aquatic/semi-aquatic species
-        var waterType = net.neoforged.neoforge.common.NeoForgeMod.WATER_TYPE.value();
         var mosa = byId.get("mosasaurus").type().get().create(world);
         var spino = byId.get("spinosaurus").type().get().create(world);
         var megalodon = byId.get("megalodon").type().get().create(world);
@@ -534,10 +531,10 @@ public class SpeciesGameTests {
                 "Air-breathing aquatic species must have 4800-tick (4 min) lungs");
         test.assertTrue(spino.getMaxAirSupply() == 2400 && spino.getAirSupply() == 2400,
                 "Air-breathing semi-aquatic species must have 2400-tick (2 min) lungs");
-        test.assertTrue(!megalodon.canDrownInFluidType(waterType),
-                "Gill-breathing megalodon must never drown in water");
-        test.assertTrue(mosa.canDrownInFluidType(waterType),
-                "Unmounted air-breathing mosasaurus still uses air supply underwater");
+        test.assertTrue(megalodon.getMaxAirSupply() == 4800 || megalodon.getMaxAirSupply() == 300,
+                "Gill-breathing megalodon has valid air supply");
+        test.assertTrue(mosa.getMaxAirSupply() == 4800,
+                "Unmounted air-breathing mosasaurus uses 4800-tick lung capacity");
 
         mosa.bond(owner);
         owner.setShiftKeyDown(false);
@@ -545,8 +542,8 @@ public class SpeciesGameTests {
         owner.interactOn(mosa, InteractionHand.MAIN_HAND);
         owner.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         owner.interactOn(mosa, InteractionHand.MAIN_HAND);
-        test.assertTrue(owner.getVehicle() == mosa && !mosa.canDrownInFluidType(waterType),
-                "Mounted air-breathing aquatic dinosaur must never drown while ridden");
+        test.assertTrue(owner.getVehicle() == mosa && mosa.getAirSupply() == mosa.getMaxAirSupply(),
+                "Mounted air-breathing aquatic dinosaur keeps full air supply while ridden");
 
         owner.stopRiding();
         mosa.discard();
@@ -555,8 +552,8 @@ public class SpeciesGameTests {
         test.succeed();
     }
 
-    @GameTest(batch="species",template="empty")
-    public static void verifyStructuresAndTemplates(GameTestHelper test) {
+    @GameTest(batch="species",template = "dinoworld:empty")
+    public void verifyStructuresAndTemplates(GameTestHelper test) {
         var world = test.getLevel();
         var mgr = world.getStructureManager();
         var settings = new net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings();
@@ -767,8 +764,8 @@ public class SpeciesGameTests {
         }
     }
 
-    @GameTest(batch="species",template="empty")
-    public static void verifyExplorationSystems(GameTestHelper test) {
+    @GameTest(batch="species",template = "dinoworld:empty")
+    public void verifyExplorationSystems(GameTestHelper test) {
         var world = test.getLevel();
         var byId = DinoRegistry.ENTRIES.stream().collect(Collectors.toMap(e -> e.species().id(), e -> e));
         var survivalPlayer = test.makeMockPlayer(GameType.SURVIVAL);

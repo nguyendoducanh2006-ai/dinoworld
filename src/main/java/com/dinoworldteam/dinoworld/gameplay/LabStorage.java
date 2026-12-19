@@ -20,7 +20,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -35,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class LabStorage extends BlockEntity implements Container, MenuProvider {
+public final class LabStorage extends BlockEntity implements Container, ExtendedScreenHandlerFactory<LabMenuData> {
     public static final int SLOT_COUNT = 6;
     public static final int MUTAGEN_MAX_BUFFER = 256;
     public static volatile boolean disableRandomFailuresForTest = false;
@@ -452,15 +452,15 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
                 if (rollFailure(world, DinoConfig.ARCH.get())) return;
                 var sp = onlineOperator(world);
                 if (sp != null) {
-                    var pData = sp.getPersistentData();
-                    var saved = pData.getCompound(Player.PERSISTED_NBT_TAG);
+                    var pData = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(sp);
+                    var saved = pData.getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);
                     var missing = DinoRegistry.ENTRIES.stream()
                             .filter(e -> !saved.getBoolean("dw_lore_" + e.species().id()))
                             .toList();
                     if (!missing.isEmpty()) {
                         var unlocked = missing.get(world.random.nextInt(missing.size()));
                         saved.putBoolean("dw_lore_" + unlocked.species().id(), true);
-                        pData.put(Player.PERSISTED_NBT_TAG, saved);
+                        pData.put(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG, saved);
                         sp.displayClientMessage(Component.translatable("msg.dinoworld.discovered",
                                 Component.translatable(unlocked.type().get().getDescriptionId())), false);
                     }
@@ -713,6 +713,11 @@ public final class LabStorage extends BlockEntity implements Container, MenuProv
         slot = ItemStack.EMPTY;
         for (int i = 0; i < extra.length; i++) extra[i] = ItemStack.EMPTY;
         setChanged();
+    }
+
+    @Override
+    public LabMenuData getScreenOpeningData(ServerPlayer player) {
+        return new LabMenuData(this.worldPosition, machineId());
     }
 
     // --- MenuProvider implementation ---

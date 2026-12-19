@@ -17,26 +17,23 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.DeferredSpawnEggItem;
-import net.neoforged.neoforge.event.entity.*;
-import net.neoforged.neoforge.registries.*;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import com.dinoworldteam.dinoworld.mixin.SpawnPlacementsInvoker;
 
 public final class DinoRegistry {
-    static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,DinoWorld.ID);
-    static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(DinoWorld.ID);
-    static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(DinoWorld.ID);
-    public static final DeferredBlock<DnaSplicer> SPLICER=BLOCKS.register("dna_splicer",()->new DnaSplicer(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()));
-    static final DeferredItem<BlockItem> MACHINE=ITEMS.registerSimpleBlockItem(SPLICER);
-    public record Entry(Species species,DeferredHolder<EntityType<?>,EntityType<Dinosaur>> type,
-        DeferredItem<DeferredSpawnEggItem> egg, DeferredItem<Item> dna, DeferredItem<IncubationItem> embryo, DeferredItem<IncubationItem> naturalEgg){}
+    static final FabricDeferred<EntityType<?>> TYPES=FabricDeferred.create(BuiltInRegistries.ENTITY_TYPE,DinoWorld.ID);
+    static final FabricDeferred<Item> ITEMS=FabricDeferred.create(BuiltInRegistries.ITEM,DinoWorld.ID);
+    static final FabricDeferred<Block> BLOCKS=FabricDeferred.create(BuiltInRegistries.BLOCK,DinoWorld.ID);
+    public static final FabricDeferred.Entry<DnaSplicer> SPLICER=BLOCKS.register("dna_splicer",()->new DnaSplicer(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).noOcclusion()));
+    static final FabricDeferred.Entry<BlockItem> MACHINE=ITEMS.register("dna_splicer",()->new BlockItem(SPLICER.get(),new Item.Properties()));
+    public record Entry(Species species,FabricDeferred.Entry<EntityType<Dinosaur>> type,
+        FabricDeferred.Entry<SpawnEggItem> egg, FabricDeferred.Entry<Item> dna, FabricDeferred.Entry<IncubationItem> embryo, FabricDeferred.Entry<IncubationItem> naturalEgg){}
     public static final List<Entry> ENTRIES=Species.load().stream().map(DinoRegistry::define).toList();
-    static final DeferredRegister<CreativeModeTab> TABS=DeferredRegister.create(Registries.CREATIVE_MODE_TAB,DinoWorld.ID);
-    public static final DeferredHolder<CreativeModeTab,CreativeModeTab> TAB=TABS.register("dinoworld",()->CreativeModeTab.builder()
+    static final FabricDeferred<CreativeModeTab> TABS=FabricDeferred.create(BuiltInRegistries.CREATIVE_MODE_TAB,DinoWorld.ID);
+    public static final FabricDeferred.Entry<CreativeModeTab> TAB=TABS.register("dinoworld",()->FabricItemGroup.builder()
             .title(Component.translatable("itemGroup.dinoworld.main"))
             .icon(()->new ItemStack(ENTRIES.stream().filter(e->e.species().id().equals("t_rex")).findFirst().orElseThrow().egg().get()))
-            .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
-            .withSearchBar()
             .displayItems((params,out)->populateTab(out))
             .build());
     private static Entry define(Species s){
@@ -50,21 +47,19 @@ public final class DinoRegistry {
         var category=s.habitat().equals("aquatic")?MobCategory.WATER_CREATURE:MobCategory.CREATURE;
         var type=TYPES.register(s.id(),()->EntityType.Builder.of(factory,category).sized(s.hitbox().width(),s.hitbox().height())
                 .clientTrackingRange(12).build(DinoWorld.id(s.id()).toString()));
-        var egg=ITEMS.register(s.id()+"_spawn_egg",()->new DeferredSpawnEggItem(type,0xFFFFFF,0xFFFFFF,new Item.Properties()));
-        return new Entry(s,type,egg,ITEMS.registerSimpleItem(s.id()+"_dna"),ITEMS.register(s.id()+"_embryo",()->new IncubationItem(type)),ITEMS.register(s.id()+"_egg",()->new IncubationItem(type)));
+        var egg=ITEMS.register(s.id()+"_spawn_egg",()->new SpawnEggItem(type.get(),0xFFFFFF,0xFFFFFF,new Item.Properties()));
+        return new Entry(s,type,egg,ITEMS.register(s.id()+"_dna",()->new Item(new Item.Properties())),ITEMS.register(s.id()+"_embryo",()->new IncubationItem(type)),ITEMS.register(s.id()+"_egg",()->new IncubationItem(type)));
     }
-    public static void register(IEventBus bus){
-        TYPES.addAlias(DinoWorld.id("tyrannosaurus_rex"),DinoWorld.id("t_rex"));
-        ITEMS.addAlias(DinoWorld.id("tyrannosaurus_rex_spawn_egg"),DinoWorld.id("t_rex_spawn_egg"));
-        BLOCKS.register(bus);TYPES.register(bus);ITEMS.register(bus);TABS.register(bus);
-        bus.addListener(DinoRegistry::attributes);bus.addListener(DinoRegistry::placements);
+    public static void register(){
+        BLOCKS.register();TYPES.register();ITEMS.register();TABS.register();
+        attributes();placements();
     }
-    private static void attributes(EntityAttributeCreationEvent e){ENTRIES.forEach(s->e.put(s.type.get(),Dinosaur.attributes(s.species)));}
-    private static void placements(RegisterSpawnPlacementsEvent e){
+    private static void attributes(){ENTRIES.forEach(s->FabricDefaultAttributeRegistry.register(s.type.get(),Dinosaur.attributes(s.species)));}
+    private static void placements(){
         for(var entry:ENTRIES){
             var s=entry.species;
             boolean water=s.habitat().equals("aquatic"), amphibious=s.habitat().equals("semi_aquatic");
-            e.register(entry.type.get(),water?SpawnPlacementTypes.IN_WATER:amphibious?SpawnPlacementTypes.NO_RESTRICTIONS:SpawnPlacementTypes.ON_GROUND,
+            SpawnPlacementsInvoker.dinoworld$register(entry.type.get(),water?SpawnPlacementTypes.IN_WATER:amphibious?SpawnPlacementTypes.NO_RESTRICTIONS:SpawnPlacementTypes.ON_GROUND,
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,(type,level,reason,pos,random)->{
                     if(reason!=MobSpawnType.NATURAL && reason!=MobSpawnType.CHUNK_GENERATION)return true;
                     if(s.hybrid()!=null)return false;
@@ -75,7 +70,7 @@ public final class DinoRegistry {
                             && (ground.is(net.minecraft.tags.BlockTags.LOGS) || ground.is(net.minecraft.tags.BlockTags.LEAVES))) return false;
                     return ground.isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
                         && (s.id().equals("pulmonoscorpius") || s.id().equals("troodon") || level.getRawBrightness(pos,0)>7);
-                },RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                });
         }
     }
     private static void populateTab(CreativeModeTab.Output out){

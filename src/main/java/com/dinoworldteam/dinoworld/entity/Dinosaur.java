@@ -84,8 +84,8 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         entityData.set(STUNTED, false);
         entityData.set(HUNGER, 100);
         entityData.set(FRIENDLINESS, 60);
-        getPersistentData().putInt("Hunger", 100);
-        getPersistentData().putInt("Friendliness", 60);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putInt("Hunger", 100);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putInt("Friendliness", 60);
         for (String clip : species.clips()) {
             String name = "animation." + species.id() + "." + clip;
             loops.put(clip, RawAnimation.begin().thenLoop(name));
@@ -125,12 +125,12 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     public void setHunger(int v){
         int c=Math.clamp(v,0,100);
         if(entityData.get(HUNGER)!=c) entityData.set(HUNGER,c);
-        getPersistentData().putInt("Hunger",c);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putInt("Hunger",c);
     }
     public void setFriendliness(int v){
         int c=Math.clamp(v,0,100);
         if(entityData.get(FRIENDLINESS)!=c) entityData.set(FRIENDLINESS,c);
-        getPersistentData().putInt("Friendliness",c);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putInt("Friendliness",c);
     }
     public float growthScale(){return 0.35f + 0.65f*(growth()/100.0f);}
     public void applyGrowthSerum(net.minecraft.server.level.ServerPlayer sp){
@@ -270,7 +270,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         entityData.set(STUNTED,tag.getBoolean("Stunted"));
         setFriendliness(tag.contains("Friendliness")?tag.getInt("Friendliness"):60);
         if(tag.contains("HungerSync")) setHunger(tag.getInt("HungerSync"));
-        else if(getPersistentData().contains("Hunger")) setHunger(getPersistentData().getInt("Hunger"));
+        else if(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).contains("Hunger")) setHunger(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getInt("Hunger"));
         sitting=tag.getBoolean("Sitting");
         entityData.set(SADDLED,tag.getBoolean("Saddled"));
         if(tag.contains("SaddleItem")) saddleItemId=tag.getString("SaddleItem");
@@ -294,10 +294,10 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         if(item.is(Expansion.item("field_scanner_book"))){
             if(p instanceof net.minecraft.server.level.ServerPlayer sp){
                 if(p.isShiftKeyDown() && p.getUUID().equals(owner())){
-                    boolean following=getPersistentData().getBoolean("Following");
-                    getPersistentData().putBoolean("Following",!sitting && !following);
+                    boolean following=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getBoolean("Following");
+                    com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putBoolean("Following",!sitting && !following);
                     sitting=following;
-                    var state=Component.translatable("scan.dinoworld."+(sitting?"stay":getPersistentData().getBoolean("Following")?"follow":"free"));
+                    var state=Component.translatable("scan.dinoworld."+(sitting?"stay":com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getBoolean("Following")?"follow":"free"));
                     sp.displayClientMessage(Component.translatable("scan.dinoworld.order_changed",getName(),state),true);
                     level().playSound(null,blockPosition(),net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,net.minecraft.sounds.SoundSource.PLAYERS,0.7f,1.2f);
                 } else Care.scan(this,sp,hand);
@@ -394,14 +394,14 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
                         p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.sleeping", getDisplayName()), true);
                     } else {
                         sitting = false;
-                        getPersistentData().putBoolean("Following", false);
+                        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putBoolean("Following", false);
                         p.setYRot(getYRot());
                         p.setXRot(getXRot());
                         p.startRiding(this);
                     }
                 } else {
-                    boolean following=getPersistentData().getBoolean("Following");
-                    getPersistentData().putBoolean("Following",!sitting && !following);
+                    boolean following=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getBoolean("Following");
+                    com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putBoolean("Following",!sitting && !following);
                     sitting=following;
                 }
             }
@@ -606,7 +606,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
             } else {
                 if (!onGround()) return;
                 BlockPos pos = getOnPos();
-                var surface = level().getBlockState(pos).getSoundType(level(), pos, this);
+                var surface = level().getBlockState(pos).getSoundType();
                 playLocal(surface.getStepSound(), volume * 0.22f, surface.getPitch());
             }
         }

@@ -31,7 +31,7 @@ final class WildlifeBreeding {
 
     static void offer(ServerLevel world,Dinosaur animal,Player keeper,ItemStack ration) {
         if (!keeper.getUUID().equals(animal.owner()) || FoodRules.nutrition(animal.species(),ration)!=45) return;
-        var n=animal.getPersistentData();
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(animal);
         long now=world.getGameTime(), remaining=n.getLong(REST)-now;
         String message;
         if (animal.species().hybrid()!=null) message="sterile";
@@ -54,7 +54,7 @@ final class WildlifeBreeding {
     }
 
     private static boolean ready(Dinosaur d,long now) {
-        var n=d.getPersistentData();
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d);
         return n.getLong(REST)<=now && (d.owner()==null ? !d.isLeashed() && !d.sleeping() && d.tickCount>=600
                 : n.getLong(READY)>now) && healthy(d);
     }
@@ -69,7 +69,6 @@ final class WildlifeBreeding {
         boolean wild=female.owner()==null;
         if (!DinoConfig.BREEDING.get() || !female.female() || !ready(female,now)) return false;
         if (wild && (!DinoConfig.WILD_BREEDING.get() || !world.getGameRules().getBoolean(GameRules.RULE_MOBGRIEFING)
-                || !net.neoforged.neoforge.event.EventHooks.canEntityGrief(world,female)
                 || guardedNest(female)!=null)) return false;
         var partners=world.getEntitiesOfClass(Dinosaur.class,female.getBoundingBox().inflate(RADIUS),
                 m->m.getType()==female.getType() && !m.female() && Objects.equals(m.owner(),female.owner())
@@ -83,7 +82,7 @@ final class WildlifeBreeding {
             ItemStack product=new ItemStack(DATA.embryo(female.species()) ? entry.embryo().get() : entry.naturalEgg().get());
             if (!nest.lay(world,female,male,product)) return false;
             for (Dinosaur parent:List.of(female,male)) {
-                var n=parent.getPersistentData();
+                var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(parent);
                 n.remove(READY);
                 n.putLong(REST,now+DinoConfig.BREED_COOLDOWN.get());
                 if (wild) n.putLong(GUARD,nest.getBlockPos().asLong());
@@ -99,7 +98,7 @@ final class WildlifeBreeding {
     }
 
     static BlockPos guardedNest(Dinosaur d) {
-        var n=d.getPersistentData();
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d);
         if (!n.contains(GUARD)) return null;
         var pos=BlockPos.of(n.getLong(GUARD));
         if (d.owner()==null && pos.closerToCenterThan(d.position(),24) && d.level().isLoaded(pos)

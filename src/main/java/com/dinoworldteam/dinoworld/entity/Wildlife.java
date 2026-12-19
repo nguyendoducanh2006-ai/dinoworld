@@ -50,7 +50,7 @@ final class Wildlife {
     }
 
     BlockPos home() {
-        var n=self.getPersistentData();
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(self);
         String key=self.level().dimension().location().toString();
         if (!n.contains(HOME) || !key.equals(n.getString("dwRangeWorld"))) {
             n.putLong(HOME,self.blockPosition().asLong());

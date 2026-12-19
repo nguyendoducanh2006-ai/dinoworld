@@ -10,8 +10,6 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.ItemAbilities;
-import net.neoforged.neoforge.common.ItemAbility;
 
 /** Mid-game bone weapons: spear trades sweep and attack speed for reach and damage. */
 public final class BoneWeaponItem extends SwordItem {
@@ -30,15 +28,14 @@ public final class BoneWeaponItem extends SwordItem {
         this.spear = spear;
     }
 
+    public boolean isSpear() {
+        return spear;
+    }
+
     private static ItemAttributeModifiers attributes(boolean spear) {
         var attributes = SwordItem.createAttributes(BONE_TIER, spear ? 5 : 3, spear ? -2.9f : -2.4f);
         return spear ? attributes.withModifierAdded(Attributes.ENTITY_INTERACTION_RANGE,
                 new AttributeModifier(DinoWorld.id("bone_spear_reach"), .5, AttributeModifier.Operation.ADD_VALUE),
                 EquipmentSlotGroup.MAINHAND) : attributes;
-    }
-
-    @Override
-    public boolean canPerformAction(ItemStack stack, ItemAbility ability) {
-        return !(spear && ability == ItemAbilities.SWORD_SWEEP) && super.canPerformAction(stack, ability);
     }
 }

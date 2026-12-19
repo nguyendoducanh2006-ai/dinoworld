@@ -66,7 +66,7 @@ public final class HybridChamber extends DnaSplicer implements EntityBlock {
 
     @Override
     public BlockState playerWillDestroy(Level world, BlockPos pos, BlockState state, Player player) {
-        if (!world.isClientSide && (player.isCreative() || !player.hasCorrectToolForDrops(state, world, pos))) {
+        if (!world.isClientSide && (player.isCreative() || !player.hasCorrectToolForDrops(state))) {
             if (state.getValue(HALF) == DoubleBlockHalf.UPPER && world.getBlockState(pos.below()).is(this)) {
                 if (world.getBlockEntity(pos.below()) instanceof LabStorage lab) {
                     Containers.dropContents(world, pos.below(), lab);
@@ -106,10 +106,7 @@ public final class HybridChamber extends DnaSplicer implements EntityBlock {
         var base = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
         if (!level.isClientSide && level.getBlockEntity(base) instanceof LabStorage lab && player instanceof ServerPlayer sp) {
             lab.setOperator(sp);
-            sp.openMenu(lab, buf -> {
-                buf.writeBlockPos(base);
-                buf.writeUtf(lab.machineId());
-            });
+            sp.openMenu(lab);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

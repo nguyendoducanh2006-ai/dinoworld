@@ -9,14 +9,11 @@ import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public final class RuntimeGameTests {
-    @GameTest(template = "empty")
-    public static void teleportPathsAndAmbiguityDiagnostics(GameTestHelper test) {
+public final class RuntimeGameTests implements FabricGameTest {
+    @GameTest(template = "dinoworld:empty")
+    public void teleportPathsAndAmbiguityDiagnostics(GameTestHelper test) {
         var server = test.getLevel().getServer();
         var live = server.getCommands().getDispatcher();
         for (String command : List.of("teleport 0 0 0", "teleport Player", "teleport @s 0 0 0",

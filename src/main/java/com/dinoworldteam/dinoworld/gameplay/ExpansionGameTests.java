@@ -12,19 +12,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.gametest.*;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder(DinoWorld.ID)
-@PrefixGameTestTemplate(false)
-public class ExpansionGameTests {
+public class ExpansionGameTests implements FabricGameTest {
     private static Block block(String id){return BuiltInRegistries.BLOCK.get(DinoWorld.id(id));}
     private static DinoRegistry.Entry species(String id){return DinoRegistry.ENTRIES.stream().filter(e->e.species().id().equals(id)).findFirst().orElseThrow();}
     private static void operate(GameTestHelper t,BlockPos pos,ServerPlayer p,Item item){
         p.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(item));
         t.getLevel().getBlockState(pos).useItemOn(p.getMainHandItem(),t.getLevel(),p,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));
     }
-    @GameTest(template="empty")
-    public static void analyzerRetainsRollAndRejectsSwappedSample(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty")
+    public void analyzerRetainsRollAndRejectsSwappedSample(GameTestHelper t) {
         var world=t.getLevel();
         var pos=t.absolutePos(new BlockPos(1,2,1));
         world.setBlockAndUpdate(pos,block("dna_analyzer").defaultBlockState());
@@ -54,8 +52,8 @@ public class ExpansionGameTests {
         t.succeed();
     }
 
-    @GameTest(template="empty",timeoutTicks=120)
-    public static void analyzeAndIncubate(GameTestHelper t){
+    @GameTest(template = "dinoworld:empty",timeoutTicks=120)
+    public void analyzeAndIncubate(GameTestHelper t){
         var p=GameTestPlayers.creative(t);var world=t.getLevel();var pos=t.absolutePos(new BlockPos(1,2,1));
         world.setBlockAndUpdate(pos,block("dna_analyzer").defaultBlockState());
         for(boolean cold:new boolean[]{false,true}){
@@ -79,8 +77,8 @@ public class ExpansionGameTests {
             t.assertTrue(!world.getEntitiesOfClass(com.dinoworldteam.dinoworld.entity.Dinosaur.class,new AABB(pos).inflate(6),d->d.isBaby()&&d.species().id().equals("dodo")).isEmpty(),"Expected juvenile");
         });
     }
-    @GameTest(template="empty")
-    public static void feederWaterAndSedation(GameTestHelper t){
+    @GameTest(template = "dinoworld:empty")
+    public void feederWaterAndSedation(GameTestHelper t){
         var world=t.getLevel();var pos=t.absolutePos(new BlockPos(1,2,1));
         world.setBlockAndUpdate(pos,block("feeder").defaultBlockState());
         var storage=(LabStorage)world.getBlockEntity(pos);storage.slot=new ItemStack(Expansion.item("herbivore_ration"),2);
@@ -96,7 +94,7 @@ public class ExpansionGameTests {
         var tag=offline.saveWithoutId(new net.minecraft.nbt.CompoundTag());
         tag.putUUID("TameOwner",java.util.UUID.randomUUID());
         offline.load(tag);
-        offline.getPersistentData().putInt("Thirst",0);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(offline).putInt("Thirst",0);
         offline.tickCount=20;
         float health=offline.getHealth();
         Care.tick(offline);
@@ -111,8 +109,8 @@ public class ExpansionGameTests {
         t.assertTrue(Care.asleep(predator)&&Care.tier(predator)==2,"Large predator sedation");t.succeed();
     }
     // GameTestServer runs unpaced ticks while chunk workers generate the destinations.
-    @GameTest(batch="eraTravel",template="empty",timeoutTicks=60000)
-    public static void portalsBossesAndReturn(GameTestHelper t){
+    @GameTest(batch="eraTravel",template = "dinoworld:empty",timeoutTicks=60000)
+    public void portalsBossesAndReturn(GameTestHelper t){
         var p=GameTestPlayers.creative(t);var origin=t.getLevel();var pos=t.absolutePos(new BlockPos(5,3,2));
         var machine=block("time_machine").defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING,Direction.NORTH);
         origin.setBlockAndUpdate(pos,machine);
@@ -202,8 +200,8 @@ public class ExpansionGameTests {
         }
         sequence.thenSucceed();
     }
-    @GameTest(template="empty")
-    public static void tranqMagazineFireAndReload(GameTestHelper t){
+    @GameTest(template = "dinoworld:empty")
+    public void tranqMagazineFireAndReload(GameTestHelper t){
         var p=t.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);var world=t.getLevel();
         var anchor=t.absolutePos(new BlockPos(2,2,2));
         p.setPos(anchor.getX()+.5,anchor.getY(),anchor.getZ()+.5);

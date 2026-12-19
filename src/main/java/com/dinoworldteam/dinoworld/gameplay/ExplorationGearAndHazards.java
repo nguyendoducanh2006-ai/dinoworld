@@ -63,14 +63,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent;
-import net.neoforged.neoforge.event.level.BlockEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.PlayerBlockBreakEvents;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
  * Exploration gear (Cryo Pod, Tracker Collar, Archaeology Brush, Fossil Pickaxe,
@@ -105,11 +102,8 @@ public final class ExplorationGearAndHazards {
 
     public static volatile boolean forceBonusDropForTest = false;
 
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
-            DeferredRegister.create(Registries.ARMOR_MATERIAL, DinoWorld.ID);
-
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> DINO_HIDE_ARMOR =
-            ARMOR_MATERIALS.register("dino_hide", () -> new ArmorMaterial(
+    public static final Holder<ArmorMaterial> DINO_HIDE_ARMOR = Registry.registerForHolder(
+            BuiltInRegistries.ARMOR_MATERIAL, DinoWorld.id("dino_hide"), new ArmorMaterial(
                     armorDefense(3, 5, 7, 3, 6),
                     15,
                     SoundEvents.ARMOR_EQUIP_LEATHER,
@@ -119,8 +113,8 @@ public final class ExplorationGearAndHazards {
                     0.05f
             ));
 
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> MAMMOTH_FUR_ARMOR =
-            ARMOR_MATERIALS.register("mammoth_fur", () -> new ArmorMaterial(
+    public static final Holder<ArmorMaterial> MAMMOTH_FUR_ARMOR = Registry.registerForHolder(
+            BuiltInRegistries.ARMOR_MATERIAL, DinoWorld.id("mammoth_fur"), new ArmorMaterial(
                     armorDefense(3, 6, 7, 3, 7),
                     14,
                     SoundEvents.ARMOR_EQUIP_LEATHER,
@@ -173,12 +167,13 @@ public final class ExplorationGearAndHazards {
         };
     }
 
-    public static void register(IEventBus bus) {
-        ARMOR_MATERIALS.register(bus);
-        NeoForge.EVENT_BUS.addListener(ExplorationGearAndHazards::onPlayerTick);
-        NeoForge.EVENT_BUS.addListener(ExplorationGearAndHazards::onLivingIncomingDamage);
-        NeoForge.EVENT_BUS.addListener(ExplorationGearAndHazards::onLivingKnockBack);
-        NeoForge.EVENT_BUS.addListener(ExplorationGearAndHazards::onBlockBreak);
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer sp : server.getPlayerList().getPlayers()) onPlayerTick(sp);
+        });
+        PlayerBlockBreakEvents.AFTER.register((world, player, pos, state, blockEntity) -> {
+            if (world instanceof ServerLevel sl) onBlockBreak(sl, player, pos, state);
+        });
     }
 
     // -------------------------------------------------------------------------
@@ -265,7 +260,7 @@ public final class ExplorationGearAndHazards {
     }
 
     public static boolean isTrackedDino(Dinosaur dino) {
-        return dino != null && dino.getPersistentData().getBoolean(TAG_TRACKED);
+        return dino != null && com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(dino).getBoolean(TAG_TRACKED);
     }
 
     public static boolean tagTrackedDino(ItemStack collarStack, Player player, Dinosaur dino) {
@@ -273,8 +268,8 @@ public final class ExplorationGearAndHazards {
         if (!dino.isAlive() || dino.museum()) return false;
         if (dino.owner() == null || !dino.owner().equals(player.getUUID())) return false;
 
-        dino.getPersistentData().putBoolean(TAG_TRACKED, true);
-        dino.getPersistentData().putUUID(TAG_TRACKED_OWNER, player.getUUID());
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(dino).putBoolean(TAG_TRACKED, true);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(dino).putUUID(TAG_TRACKED_OWNER, player.getUUID());
         CustomData.update(DataComponents.CUSTOM_DATA, collarStack, tag -> {
             tag.putUUID(TAG_TRACKED_UUID, dino.getUUID());
             tag.putString(TAG_TRACKED_NAME, dino.getName().getString());
@@ -537,8 +532,8 @@ public final class ExplorationGearAndHazards {
     // Event Listeners
     // -------------------------------------------------------------------------
 
-    private static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer sp) || !(sp.level() instanceof ServerLevel sl)) return;
+    private static void onPlayerTick(ServerPlayer sp) {
+        if (!(sp.level() instanceof ServerLevel sl)) return;
 
         // Powder snow & freezing immunity when wearing >= 2 Mammoth Fur pieces
         if (sp.getTicksFrozen() > 0 && isProtectedFromBlizzard(sp)) {
@@ -559,7 +554,7 @@ public final class ExplorationGearAndHazards {
             if (sl.canSeeSky(sp.blockPosition())) {
                 sl.sendParticles(ParticleTypes.ASH, sp.getX(), sp.getY() + 1.8, sp.getZ(),
                         5, 2.5, 1.2, 2.5, 0.01);
-                CompoundTag pdata = sp.getPersistentData();
+                CompoundTag pdata = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(sp);
                 long nextTick = pdata.getLong(TAG_NEXT_METEOR_TICK);
                 if (sp.tickCount >= nextTick && sl.random.nextInt(45) == 0) {
                     pdata.putLong(TAG_NEXT_METEOR_TICK, sp.tickCount + 400L);
@@ -574,28 +569,27 @@ public final class ExplorationGearAndHazards {
         }
     }
 
-    private static void onLivingIncomingDamage(LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof Player player)) return;
-        if (event.getSource().is(DamageTypeTags.IS_FALL) && countDinoHidePieces(player) >= 2) {
-            event.setAmount(event.getAmount() * 0.5f);
-        } else if (event.getSource().is(DamageTypeTags.IS_FREEZING) && isProtectedFromBlizzard(player)) {
-            event.setCanceled(true);
+    static float modifyIncomingDamage(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (!(entity instanceof Player player)) return amount;
+        if (source.is(DamageTypeTags.IS_FALL) && countDinoHidePieces(player) >= 2) {
+            return amount * 0.5f;
+        } else if (source.is(DamageTypeTags.IS_FREEZING) && isProtectedFromBlizzard(player)) {
+            return -1.0f;
         }
+        return amount;
     }
 
-    private static void onLivingKnockBack(LivingKnockBackEvent event) {
-        if (!(event.getEntity() instanceof Player player)) return;
+    static float modifyKnockback(LivingEntity entity, float strength) {
+        if (!(entity instanceof Player player)) return strength;
         int pieces = countDinoHidePieces(player);
         if (pieces >= 2) {
-            event.setStrength(event.getStrength() * (pieces >= 4 ? 0.5f : 0.65f));
+            return strength * (pieces >= 4 ? 0.5f : 0.65f);
         }
+        return strength;
     }
 
-    private static void onBlockBreak(BlockEvent.BreakEvent event) {
-        if (event.isCanceled() || !(event.getLevel() instanceof ServerLevel sl)) return;
-        Player player = event.getPlayer();
+    private static void onBlockBreak(ServerLevel sl, Player player, BlockPos pos, BlockState state) {
         if (player == null || player.isSpectator()) return;
-        BlockState state = event.getState();
         if (!isFossilOre(state)) return;
 
         ItemStack main = player.getMainHandItem();
@@ -608,7 +602,6 @@ public final class ExplorationGearAndHazards {
         if (forceBonusDropForTest || sl.random.nextDouble() < chance) {
             boolean iceAge = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath().contains("ice_age");
             ItemStack bonus = rollBonusFossilDrop(sl.random, iceAge);
-            BlockPos pos = event.getPos();
             spawnDrop(sl, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, bonus);
             sl.sendParticles(ParticleTypes.HAPPY_VILLAGER, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                     6, 0.3, 0.3, 0.3, 0.02);
@@ -875,16 +868,6 @@ public final class ExplorationGearAndHazards {
         }
 
         @Override
-        public ResourceLocation getArmorTexture(
-                ItemStack stack,
-                Entity entity,
-                EquipmentSlot slot,
-                ArmorMaterial.Layer layer,
-                boolean innerModel) {
-            return TEXTURE_3D;
-        }
-
-        @Override
         public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tooltip, TooltipFlag flag) {
             tooltip.add(Component.translatableWithFallback(
                     "tooltip.dinoworld.dino_hide_armor",
@@ -897,16 +880,6 @@ public final class ExplorationGearAndHazards {
 
         MammothFurArmorItem(Type type) {
             super(MAMMOTH_FUR_ARMOR, type, new Properties().durability(type.getDurability(26)));
-        }
-
-        @Override
-        public ResourceLocation getArmorTexture(
-                ItemStack stack,
-                Entity entity,
-                EquipmentSlot slot,
-                ArmorMaterial.Layer layer,
-                boolean innerModel) {
-            return TEXTURE_3D;
         }
 
         @Override

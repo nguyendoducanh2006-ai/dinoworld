@@ -16,7 +16,7 @@ import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.NaturalSpawner;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.minecraft.server.MinecraftServer;
 
 /** Limited extra natural spawn attempts in depleted era habitats. */
 public final class EraEcology {
@@ -67,8 +67,14 @@ public final class EraEcology {
         return species.predator() || Care.landPasture(level,site,true);
     }
 
-    public static void tick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player) || player.isSpectator() || !player.isAlive()
+    public static void tick(MinecraftServer server) {
+        for (ServerPlayer player : server.getPlayerList().getPlayers()) {
+            tickPlayer(player);
+        }
+    }
+
+    private static void tickPlayer(ServerPlayer player) {
+        if (player.isSpectator() || !player.isAlive()
                 || (player.tickCount+player.getId())%200!=0) return;
         var level=player.serverLevel();
         if (!inEra(level) || !level.getServer().isSpawningAnimals() || !level.getGameRules().getBoolean(GameRules.RULE_DOMOBSPAWNING)) return;

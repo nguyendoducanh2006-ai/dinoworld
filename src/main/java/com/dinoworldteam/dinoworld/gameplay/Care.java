@@ -20,19 +20,19 @@ import net.minecraft.server.network.Filterable;
 import net.minecraft.network.protocol.game.ClientboundOpenBookPacket;
 
 public final class Care{
-    public static int stat(Dinosaur d,String k){var n=d.getPersistentData();return n.contains(k)?n.getInt(k):100;}
+    public static int stat(Dinosaur d,String k){var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d);return n.contains(k)?n.getInt(k):100;}
     static void change(Dinosaur d,String key,int by){
         int next=Math.clamp(stat(d,key)+by,0,100);
-        d.getPersistentData().putInt(key,next);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).putInt(key,next);
         if(key.equals("Hunger"))d.setHunger(next);
     }
     public static int friendliness(Dinosaur d){return d.friendliness();}
     public static void changeFriendliness(Dinosaur d,int by){d.setFriendliness(d.friendliness()+by);}
     public static boolean distressed(Dinosaur d){return Math.min(stat(d,"Hunger"),stat(d,"Thirst"))<40;}
-    public static boolean asleep(Dinosaur d){return d.getPersistentData().getInt("Sedation")>0;}
+    public static boolean asleep(Dinosaur d){return com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).getInt("Sedation")>0;}
     public static void tick(Dinosaur d){
         if(d.level().isClientSide || d.museum())return;
-        var n=d.getPersistentData();
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d);
         int curHunger=stat(d,"Hunger");
         if(d.hunger()!=curHunger)d.setHunger(curHunger);
         if(asleep(d)){
@@ -71,7 +71,7 @@ public final class Care{
         if(!protectedPet && d.tickCount%400==0 && (stat(d,"Hunger")<25||stat(d,"Thirst")<25))changeFriendliness(d,-1);
         if(!protectedPet && d.tickCount%100==0 && friendliness(d)<15 && !asleep(d))d.hurt(d.damageSources().starve(),2.0f);
         if(!protectedPet && d.tickCount%20==0 && (stat(d,"Hunger")==0||stat(d,"Thirst")==0))d.hurt(d.damageSources().starve(),4);
-        int schedule = d.tickCount + (d.isAddedToLevel() ? d.getId() : 0);
+        int schedule = d.tickCount + (d.level().getEntity(d.getId()) == d ? d.getId() : 0);
         if(schedule%40!=0 || d.isNoAi() || d.getTarget()!=null)return;
         if(stat(d,"Thirst")<75){
             if(d.seekingWater()) return;
@@ -229,7 +229,7 @@ public final class Care{
     public static int tier(Dinosaur d){return d.species().hybrid()!=null?3:d.species().predator() && d.species().maxHealth()>=60?2:1;}
     public static void dart(Dinosaur d,boolean apex){
         if(d.museum() || d.owner()!=null || tier(d)==3&&!apex || asleep(d))return;
-        var n=d.getPersistentData();int score=n.getInt("Torpor")+(apex?45:24);n.putInt("Torpor",score);
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d);int score=n.getInt("Torpor")+(apex?45:24);n.putInt("Torpor",score);
         if(score>=(tier(d)==3?165:80)){n.putInt("Sedation",1200);d.getNavigation().stop();d.setTarget(null);d.setNoAi(true);d.restPose("sleep");}
     }
     public static boolean tame(Dinosaur d,Player p,ItemStack stack){
@@ -239,17 +239,17 @@ public final class Care{
             if(tier(d)>1&&!asleep(d) || tier(d)==3 && (stat(d,"Hunger")<60 || stat(d,"Thirst")<60)){
                 p.displayClientMessage(Component.translatable("msg.dinoworld.tame_conditions"),true);return true;
             }
-            if(d.getPersistentData().hasUUID("BondPlayer"))return true;
+            if(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).hasUUID("BondPlayer"))return true;
             stack.consume(1,p);
-            if(tier(d)==3){d.getPersistentData().putUUID("BondPlayer",sp.getUUID());d.getPersistentData().putInt("BondTicks",200);sp.displayClientMessage(Component.translatable("msg.dinoworld.bond"),true);}
+            if(tier(d)==3){com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).putUUID("BondPlayer",sp.getUUID());com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).putInt("BondTicks",200);sp.displayClientMessage(Component.translatable("msg.dinoworld.bond"),true);}
             else finishTaming(d,sp);
         }
         return true;
     }
     private static void finishTaming(Dinosaur d,ServerPlayer sp){
-            d.bond(sp);d.getPersistentData().putInt("Sedation",0);d.getPersistentData().putInt("Torpor",0);d.setNoAi(false);d.restPose("");d.setTarget(null);
+            d.bond(sp);com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).putInt("Sedation",0);com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).putInt("Torpor",0);d.setNoAi(false);d.restPose("");d.setTarget(null);
             if(tier(d)>1 || d.species().diet().equals("herbivore"))Expansion.award(sp,tier(d)==3?"tame_hybrid":tier(d)==2?"tame_predator":"tame_grazer");
-            var data=sp.getPersistentData();var saved=data.getCompound(Player.PERSISTED_NBT_TAG);saved.putBoolean("dw_tamed_"+d.species().id(),true);data.put(Player.PERSISTED_NBT_TAG,saved);
+            var data=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(sp);var saved=data.getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);saved.putBoolean("dw_tamed_"+d.species().id(),true);data.put(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG,saved);
             if(List.of("t_rex","triceratops","velociraptor").stream().allMatch(k->saved.getBoolean("dw_tamed_"+k)))Expansion.award(sp,"classic_three");
     }
     public static void feed(Dinosaur d,int nutrition,boolean water){
@@ -258,16 +258,16 @@ public final class Care{
     }
     private static String bar(int value){int n=value/10;return "■".repeat(n)+"□".repeat(10-n)+" "+value;}
     public static void scan(Dinosaur d,ServerPlayer p,InteractionHand hand){
-        var n=p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        var state=Component.translatable("scan.dinoworld."+ (d.sitting()?"stay":d.getPersistentData().getBoolean("Following")?"follow":"free"));
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(p).getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);
+        var state=Component.translatable("scan.dinoworld."+ (d.sitting()?"stay":com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).getBoolean("Following")?"follow":"free"));
         var owner=d.owner()==null?Component.translatable("scan.dinoworld.wild"):Component.literal(p.server.getProfileCache().get(d.owner()).map(com.mojang.authlib.GameProfile::getName).orElse(d.owner().toString()));
         var page=Component.translatable("scan.dinoworld.status",d.getName(),owner,Component.translatable("scan.dinoworld."+(d.female()?"female":"male")),Component.translatable("scan.dinoworld."+(d.isBaby()?"young":"adult")),(int)d.getHealth(),(int)d.getMaxHealth(),state,Component.translatable("scan.dinoworld."+(d.owner()==null?"wild":"owned")));
-        var needs=Component.translatable("scan.dinoworld.needs",bar(stat(d,"Hunger")),bar(stat(d,"Thirst")),bar(friendliness(d)),d.growth()+"%",d.getPersistentData().getInt("Torpor"),Component.translatable("scan.dinoworld."+(distressed(d)?"angry":"calm")),Component.translatable("scan.dinoworld."+d.species().diet()));
+        var needs=Component.translatable("scan.dinoworld.needs",bar(stat(d,"Hunger")),bar(stat(d,"Thirst")),bar(friendliness(d)),d.growth()+"%",com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).getInt("Torpor"),Component.translatable("scan.dinoworld."+(distressed(d)?"angry":"calm")),Component.translatable("scan.dinoworld."+d.species().diet()));
         var profile=n.getBoolean("dw_lore_"+d.species().id())?Component.translatable("lore.dinoworld."+d.species().id()):Component.translatable("scan.dinoworld.locked");
         int tierNum=tier(d);
         String treatId=switch(tierNum){case 1->"basic_taming_treat";case 2->Expansion.ice(d.species())?"glacial_taming_treat":"amber_taming_treat";default->"apex_taming_treat";};
         Component rifleComp=switch(tierNum){case 1->Component.translatable("scan.dinoworld.no_rifle");case 2->Component.translatable("item.dinoworld.basic_tranq_rifle");default->Component.translatable("item.dinoworld.apex_tranq_rifle");};
-        int curTorpor=d.getPersistentData().getInt("Torpor");
+        int curTorpor=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).getInt("Torpor");
         int needTorpor=tierNum==1?0:tierNum==2?80:165;
         int perDart=tierNum==3?45:24;
         int shotsLeft=tierNum==1?0:Math.max(0,(int)Math.ceil((needTorpor-curTorpor)/(double)perDart));

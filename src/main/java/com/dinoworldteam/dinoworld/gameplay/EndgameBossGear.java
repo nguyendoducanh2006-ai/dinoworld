@@ -46,14 +46,13 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
-import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.registries.DeferredHolder;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import com.dinoworldteam.dinoworld.registry.FabricDeferred;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.event.player.UseBlockCallback;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 /**
  * Endgame Deep Dark final boss entity registration plus the Primordial Scarab
@@ -73,20 +72,20 @@ public final class EndgameBossGear {
             "abyssal_echo_greatsword"
     );
 
-    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
-            DeferredRegister.create(Registries.ENTITY_TYPE, DinoWorld.ID);
-    public static final DeferredRegister<ArmorMaterial> ARMOR_MATERIALS =
-            DeferredRegister.create(Registries.ARMOR_MATERIAL, DinoWorld.ID);
+    public static final FabricDeferred<EntityType<?>> ENTITY_TYPES =
+            FabricDeferred.create(BuiltInRegistries.ENTITY_TYPE, DinoWorld.ID);
+    public static final FabricDeferred<ArmorMaterial> ARMOR_MATERIALS =
+            FabricDeferred.create(BuiltInRegistries.ARMOR_MATERIAL, DinoWorld.ID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<SculkSovereignBoss>> SCULK_SOVEREIGN =
+    public static final FabricDeferred.Entry<EntityType<SculkSovereignBoss>> SCULK_SOVEREIGN =
             ENTITY_TYPES.register("boss_sculk_sovereign", () -> EntityType.Builder
                     .of(SculkSovereignBoss::new, MobCategory.MONSTER)
                     .sized(5.2f, 6.8f)
                     .clientTrackingRange(16)
                     .build(DinoWorld.id("boss_sculk_sovereign").toString()));
 
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> SCARAB_ARMOR =
-            ARMOR_MATERIALS.register("scarab", () -> new ArmorMaterial(
+    public static final Holder<ArmorMaterial> SCARAB_ARMOR = Registry.registerForHolder(
+            BuiltInRegistries.ARMOR_MATERIAL, DinoWorld.id("scarab"), new ArmorMaterial(
                     armorDefense(8, 12, 15, 9, 14),
                     20,
                     SoundEvents.ARMOR_EQUIP_NETHERITE,
@@ -96,8 +95,8 @@ public final class EndgameBossGear {
                     0.20f
             ));
 
-    public static final DeferredHolder<ArmorMaterial, ArmorMaterial> ABYSSAL_SCALE_ARMOR =
-            ARMOR_MATERIALS.register("abyssal_scale", () -> new ArmorMaterial(
+    public static final Holder<ArmorMaterial> ABYSSAL_SCALE_ARMOR = Registry.registerForHolder(
+            BuiltInRegistries.ARMOR_MATERIAL, DinoWorld.id("abyssal_scale"), new ArmorMaterial(
                     armorDefense(10, 16, 20, 12, 18),
                     24,
                     SoundEvents.ARMOR_EQUIP_NETHERITE,
@@ -163,13 +162,14 @@ public final class EndgameBossGear {
         };
     }
 
-    public static void register(IEventBus bus) {
-        ENTITY_TYPES.register(bus);
-        ARMOR_MATERIALS.register(bus);
-        bus.addListener((EntityAttributeCreationEvent e) -> e.put(SCULK_SOVEREIGN.get(), SculkSovereignBoss.attributes()));
-        NeoForge.EVENT_BUS.addListener(EndgameBossGear::onPlayerTick);
-        NeoForge.EVENT_BUS.addListener(EndgameBossGear::onIncomingDamage);
-        NeoForge.EVENT_BUS.addListener(EndgameBossGear::onRightClickCatalyst);
+    public static void register() {
+        ENTITY_TYPES.register();
+        ARMOR_MATERIALS.register();
+        FabricDefaultAttributeRegistry.register(SCULK_SOVEREIGN.get(), SculkSovereignBoss.attributes());
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            for (ServerPlayer sp : server.getPlayerList().getPlayers()) onPlayerTick(sp);
+        });
+        UseBlockCallback.EVENT.register((player, world, hand, hit) -> onRightClickCatalyst(player, world, player.getItemInHand(hand), hit.getBlockPos()));
     }
 
     public static int countScarabPieces(LivingEntity entity) {
@@ -192,10 +192,7 @@ public final class EndgameBossGear {
         return count;
     }
 
-    private static void onPlayerTick(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer sp)) {
-            return;
-        }
+    private static void onPlayerTick(ServerPlayer sp) {
         int abyssal = countAbyssalPieces(sp);
         int scarab = countScarabPieces(sp);
         if (abyssal >= 4 || scarab >= 4) {
@@ -209,25 +206,21 @@ public final class EndgameBossGear {
         }
     }
 
-    private static void onIncomingDamage(LivingIncomingDamageEvent event) {
-        if (!(event.getEntity() instanceof LivingEntity entity) || event.getSource().is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
-            return;
+    static float modifyIncomingDamage(LivingEntity entity, net.minecraft.world.damagesource.DamageSource source, float amount) {
+        if (source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
+            return amount;
         }
         int abyssal = countAbyssalPieces(entity);
         int scarab = countScarabPieces(entity);
-        if (abyssal >= 4 && (event.getSource().is(DamageTypeTags.IS_FREEZING) || event.getSource().is(DamageTypeTags.IS_FIRE))) {
-            event.setCanceled(true);
-            return;
+        if (abyssal >= 4 && (source.is(DamageTypeTags.IS_FREEZING) || source.is(DamageTypeTags.IS_FIRE))) {
+            return -1.0f;
         }
-        if (scarab >= 4 && (event.getSource().is(DamageTypeTags.IS_FREEZING) || event.getSource().is(DamageTypeTags.IS_FIRE))) {
-            event.setCanceled(true);
-            return;
+        if (scarab >= 4 && (source.is(DamageTypeTags.IS_FREEZING) || source.is(DamageTypeTags.IS_FIRE))) {
+            return -1.0f;
         }
         // Flat set reduction above vanilla armor cap (up to 35% Abyssal / 20% Scarab)
         float reduction = Math.min(0.45f, abyssal * 0.0875f + scarab * 0.05f);
-        if (reduction > 0.0f) {
-            event.setAmount(event.getAmount() * (1.0f - reduction));
-        }
+        float out = reduction > 0.0f ? amount * (1.0f - reduction) : amount;
 
         // Abyssal 4-piece emergency Echo Repulse when taking a hit below 30% HP (10s cooldown)
         if (abyssal >= 4 && entity instanceof Player player
@@ -250,6 +243,7 @@ public final class EndgameBossGear {
                 }
             }
         }
+        return out;
     }
 
     static boolean spawnSovereign(ServerLevel level, BlockPos arena) {
@@ -265,40 +259,34 @@ public final class EndgameBossGear {
         return true;
     }
 
-    private static void onRightClickCatalyst(PlayerInteractEvent.RightClickBlock event) {
-        Level level = event.getLevel();
+    private static InteractionResult onRightClickCatalyst(Player player, Level level, ItemStack stack, BlockPos clicked) {
         if (level.isClientSide || !level.dimension().equals(DeepDarkRealm.KEY)) {
-            return;
+            return InteractionResult.PASS;
         }
-        if (!event.getItemStack().is(Expansion.item("deep_dark_portal_key"))) {
-            return;
+        if (!stack.is(Expansion.item("deep_dark_portal_key"))) {
+            return InteractionResult.PASS;
         }
-        BlockPos clicked = event.getPos();
         if (!level.getBlockState(clicked).is(Blocks.SCULK_CATALYST)) {
-            return;
+            return InteractionResult.PASS;
         }
         BlockPos arena = DeepDarkRealm.pos(DeepDarkRealm.LAYOUT.arenaCenter());
         if (!clicked.closerThan(arena, 6.0)) {
-            return;
+            return InteractionResult.PASS;
         }
         ServerLevel sl = (ServerLevel) level;
         boolean alive = !sl.getEntitiesOfClass(SculkSovereignBoss.class, new AABB(arena).inflate(48.0), Entity::isAlive).isEmpty();
         if (alive) {
-            event.getEntity().displayClientMessage(Component.translatable("msg.dinoworld.boss.already_awake")
+            player.displayClientMessage(Component.translatable("msg.dinoworld.boss.already_awake")
                     .withStyle(ChatFormatting.YELLOW), true);
-            event.setCancellationResult(InteractionResult.FAIL);
-            event.setCanceled(true);
-            return;
+            return InteractionResult.FAIL;
         }
-        if (summonWithKey(sl, arena, event.getItemStack(), event.getEntity().getAbilities().instabuild)) {
+        if (summonWithKey(sl, arena, stack, player.getAbilities().instabuild)) {
             sl.playSound(null, arena, SoundEvents.WARDEN_ROAR, SoundSource.HOSTILE, 2.0f, 0.7f);
             sl.sendParticles(ParticleTypes.SCULK_SOUL, arena.getX() + 0.5, arena.getY() + 2.0, arena.getZ() + 0.5,
                     30, 1.5, 1.5, 1.5, 0.08);
-            event.setCancellationResult(InteractionResult.CONSUME);
-        } else {
-            event.setCancellationResult(InteractionResult.FAIL);
+            return InteractionResult.CONSUME;
         }
-        event.setCanceled(true);
+        return InteractionResult.FAIL;
     }
 
     private static final class ScarabArmorItem extends ArmorItem {
@@ -309,12 +297,6 @@ public final class EndgameBossGear {
                     .durability(type.getDurability(120))
                     .rarity(Rarity.EPIC)
                     .fireResistant());
-        }
-
-        @Override
-        public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-                                                ArmorMaterial.Layer layer, boolean innerModel) {
-            return TEXTURE_3D;
         }
 
         @Override
@@ -332,12 +314,6 @@ public final class EndgameBossGear {
                     .durability(type.getDurability(280))
                     .rarity(Rarity.EPIC)
                     .fireResistant());
-        }
-
-        @Override
-        public ResourceLocation getArmorTexture(ItemStack stack, Entity entity, EquipmentSlot slot,
-                                                ArmorMaterial.Layer layer, boolean innerModel) {
-            return TEXTURE_3D;
         }
 
         @Override

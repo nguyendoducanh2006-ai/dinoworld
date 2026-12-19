@@ -26,37 +26,38 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.*;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
-import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.neoforged.neoforge.registries.*;
+import com.dinoworldteam.dinoworld.registry.FabricDeferred;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import org.joml.Vector3f;
 
 public final class TimeTravel{
     public static final int BOSS_GRID_SPACING=1280;
     public static final int BOSS_MAX_JITTER=120;
     private static final VoxelShape MACHINE_SHAPE=Shapes.or(Block.box(0,0,0,16,10.5,16),Block.box(4,10.5,4,12,16,12));
-    private static final DeferredRegister<EntityType<?>> TYPES=DeferredRegister.create(Registries.ENTITY_TYPE,DinoWorld.ID);
-    public static final DeferredHolder<EntityType<?>,EntityType<EraBoss>> TYRANT=type(false),ALPHA=type(true);
-    private static DeferredHolder<EntityType<?>,EntityType<EraBoss>> type(boolean frost){
+    private static final FabricDeferred<EntityType<?>> TYPES=FabricDeferred.create(BuiltInRegistries.ENTITY_TYPE,DinoWorld.ID);
+    public static final FabricDeferred.Entry<EntityType<EraBoss>> TYRANT=type(false),ALPHA=type(true);
+    private static FabricDeferred.Entry<EntityType<EraBoss>> type(boolean frost){
         String id=frost?"boss_alpha_mammoth":"boss_tyrant_trex";
         return TYPES.register(id,()->EntityType.Builder.<EraBoss>of((t,l)->new EraBoss(t,l,frost),MobCategory.MONSTER).sized(4.8f,6.2f).clientTrackingRange(14).build(DinoWorld.id(id).toString()));
     }
     public static boolean isEra(Level level){
         return level.dimension().location().equals(DinoWorld.id("dinosaur_era"))||level.dimension().location().equals(DinoWorld.id("ice_age_era"));
     }
-    public static void register(IEventBus bus){
-        TYPES.register(bus);
-        NeoForge.EVENT_BUS.addListener(TimeTravel::finishContacts);
-        bus.addListener((EntityAttributeCreationEvent e)->{e.put(TYRANT.get(),EraBoss.attributes(false));e.put(ALPHA.get(),EraBoss.attributes(true));});
-        NeoForge.EVENT_BUS.addListener((PlayerTickEvent.Post e)->{
-            if(e.getEntity() instanceof ServerPlayer sp && sp.tickCount%40==0 && sp.level() instanceof ServerLevel sl && isEra(sl)){
-                boolean ice=sl.dimension().location().getPath().equals("ice_age_era");
-                int[] sec=nearestBossSector(sp.blockPosition());
-                BlockPos center=bossCenterForSector(sec[0],sec[1]);
-                double distSq=sp.distanceToSqr(center.getX()+0.5,sp.getY(),center.getZ()+0.5);
-                if(distSq<=88.0*88.0) ensureBossSectorAt(sl,sec[0],sec[1],ice);
+    public static void register(){
+        TYPES.register();
+        FabricDefaultAttributeRegistry.register(TYRANT.get(),EraBoss.attributes(false));
+        FabricDefaultAttributeRegistry.register(ALPHA.get(),EraBoss.attributes(true));
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            finishContacts(server);
+            for (ServerPlayer sp : server.getPlayerList().getPlayers()) {
+                if (sp.tickCount % 40 == 0 && sp.level() instanceof ServerLevel sl && isEra(sl)) {
+                    boolean ice = sl.dimension().location().getPath().equals("ice_age_era");
+                    int[] sec = nearestBossSector(sp.blockPosition());
+                    BlockPos center = bossCenterForSector(sec[0], sec[1]);
+                    double distSq = sp.distanceToSqr(center.getX() + 0.5, sp.getY(), center.getZ() + 0.5);
+                    if (distSq <= 88.0 * 88.0) ensureBossSectorAt(sl, sec[0], sec[1], ice);
+                }
             }
         });
     }
@@ -98,13 +99,13 @@ public final class TimeTravel{
         ICE_WARMUP.remove(server);
     }
 
-    private static void finishContacts(net.neoforged.neoforge.event.tick.ServerTickEvent.Post event){
-        finishIceActivation(event.getServer());
+    private static void finishContacts(MinecraftServer server){
+        finishIceActivation(server);
         if(CONTACTS.isEmpty())return;
         var batch=new HashMap<>(CONTACTS);
         CONTACTS.clear();
         batch.forEach((player,contact)->{
-            if(player.server!=event.getServer() || !player.isAlive() || player.isRemoved()
+            if(player.server!=server || !player.isAlive() || player.isRemoved()
                     || player.isOnPortalCooldown() || !player.level().dimension().equals(contact.source()))return;
             var pos=contact.pos();
             if(player.getBoundingBox().intersects(new net.minecraft.world.phys.AABB(pos))
@@ -267,7 +268,7 @@ public final class TimeTravel{
         @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos pos,Player player,BlockHitResult hit){
             if(!l.isClientSide && l.getBlockEntity(pos) instanceof LabStorage lab && player instanceof ServerPlayer sp){
                 lab.setOperator(sp);
-                sp.openMenu(lab,buf->{buf.writeBlockPos(pos);buf.writeUtf(lab.machineId());});
+                sp.openMenu(lab);
             }
             return InteractionResult.sidedSuccess(l.isClientSide);
         }
@@ -328,7 +329,7 @@ public final class TimeTravel{
     }
     public static BlockPos ensureBossSectorAt(ServerLevel target,int cx,int cz,boolean ice){
         if(!isEra(target)||(cx==0&&cz==0))return null;
-        var arena=target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
+        var arena=target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load,null),"dinoworld_arena");
         String key=cx+","+cz;
         BlockPos raw=bossCenterForSector(cx,cz);
         // The 65x65 arena also updates the blocks immediately outside its perimeter.
@@ -352,7 +353,7 @@ public final class TimeTravel{
         return ResourceKey.create(Registries.DIMENSION,DinoWorld.id(ice?"ice_age_era":"dinosaur_era"));
     }
     private static Arena arenaData(ServerLevel target) {
-        return target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load),"dinoworld_arena");
+        return target.getDataStorage().computeIfAbsent(new SavedData.Factory<>(Arena::new,Arena::load,null),"dinoworld_arena");
     }
     private static Arena prepareEntry(ServerLevel target,boolean ice){
         var arena=arenaData(target);
@@ -388,7 +389,7 @@ public final class TimeTravel{
 
     private static void travel(ServerPlayer p,boolean ice){
         var key=eraKey(ice);
-        var n=p.getPersistentData();
+        var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(p);
         boolean returning=isEra(p.level());
         var target=returning?p.server.getLevel(ResourceKey.create(Registries.DIMENSION,net.minecraft.resources.ResourceLocation.parse(n.getString("DwReturnWorld").isEmpty()?"minecraft:overworld":n.getString("DwReturnWorld")))):p.server.getLevel(key);
         if(target==null)return;
@@ -423,9 +424,8 @@ public final class TimeTravel{
     // The 25 x 25 x 33 clearance volume is mostly empty on the steppe.
     // Do clear obstacles, ice and water. Skip only exact air-to-air writes.
     private static final BlockIgnoreProcessor SKIP_EMPTY_AIR=new BlockIgnoreProcessor(List.of()) {
-        @Override public StructureBlockInfo process(LevelReader level,BlockPos origin,BlockPos pivot,
-                StructureBlockInfo original,StructureBlockInfo placed,StructurePlaceSettings settings,
-                StructureTemplate template) {
+        @Override public StructureBlockInfo processBlock(LevelReader level,BlockPos origin,BlockPos pivot,
+                StructureBlockInfo original,StructureBlockInfo placed,StructurePlaceSettings settings) {
             return placed.state().is(Blocks.AIR) && level.getBlockState(placed.pos()).is(Blocks.AIR)
                     ? null : placed;
         }

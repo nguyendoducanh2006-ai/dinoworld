@@ -11,33 +11,35 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.*;
+import com.dinoworldteam.dinoworld.registry.FabricDeferred;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerType;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
 
 public final class Expansion {
     public record Definition(String kind,String texture,String en,String vi){}
     public record Config(Map<String,Definition> items,Map<String,Definition> blocks,int incubationTicks,double fragmentChance,int feederRadius){}
     public static final Config CONFIG=load();
-    public static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks(DinoWorld.ID);
-    public static final DeferredRegister.Items ITEMS=DeferredRegister.createItems(DinoWorld.ID);
-    private static final DeferredRegister<BlockEntityType<?>> ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,DinoWorld.ID);
-    private static final DeferredRegister<net.minecraft.world.inventory.MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,DinoWorld.ID);
-    private static final List<DeferredBlock<? extends Block>> machines=new ArrayList<>();
-    private static final List<DeferredBlock<? extends Block>> autoDoors=new ArrayList<>();
-    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<LabStorage>> STORAGE;
-    public static final DeferredHolder<BlockEntityType<?>,BlockEntityType<ModernArchitecture.AutoDoorEntity>> AUTO_DOOR_BE;
-    public static final DeferredHolder<net.minecraft.world.inventory.MenuType<?>,net.minecraft.world.inventory.MenuType<LabMenu>> LAB_MENU=MENUS.register("lab_machine",()->net.neoforged.neoforge.common.extensions.IMenuTypeExtension.create(LabMenu::new));
+    public static final FabricDeferred<Block> BLOCKS=FabricDeferred.create(BuiltInRegistries.BLOCK,DinoWorld.ID);
+    public static final FabricDeferred<Item> ITEMS=FabricDeferred.create(BuiltInRegistries.ITEM,DinoWorld.ID);
+    private static final FabricDeferred<BlockEntityType<?>> ENTITIES=FabricDeferred.create(BuiltInRegistries.BLOCK_ENTITY_TYPE,DinoWorld.ID);
+    private static final FabricDeferred<net.minecraft.world.inventory.MenuType<?>> MENUS=FabricDeferred.create(BuiltInRegistries.MENU,DinoWorld.ID);
+    private static final List<FabricDeferred.Entry<? extends Block>> machines=new ArrayList<>();
+    private static final List<FabricDeferred.Entry<? extends Block>> autoDoors=new ArrayList<>();
+    public static final FabricDeferred.Entry<BlockEntityType<LabStorage>> STORAGE;
+    public static final FabricDeferred.Entry<BlockEntityType<ModernArchitecture.AutoDoorEntity>> AUTO_DOOR_BE;
+    public static final FabricDeferred.Entry<net.minecraft.world.inventory.MenuType<LabMenu>> LAB_MENU=MENUS.register("lab_machine",()->new ExtendedScreenHandlerType<>(LabMenu::new,LabMenuData.STREAM_CODEC));
     static {
         CONFIG.items.forEach((name,def)->ITEMS.register(name,()->makeItem(name,def)));
         CONFIG.blocks.forEach((name,def)->{
             var block=BLOCKS.register(name,()->makeBlock(name,def));
-            if(!Set.of("gate","spike").contains(def.kind))ITEMS.registerSimpleBlockItem(block);
+            if(!Set.of("gate","spike").contains(def.kind))ITEMS.register(name,()->new BlockItem(block.get(),new Item.Properties()));
             if(Set.of("machine","chamber","device").contains(def.kind))machines.add(block);
             if(def.kind.equals("auto_door"))autoDoors.add(block);
         });
-        STORAGE=ENTITIES.register("lab_storage",()->BlockEntityType.Builder.of(LabStorage::new,machines.stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
-        AUTO_DOOR_BE=ENTITIES.register("auto_door",()->BlockEntityType.Builder.of(ModernArchitecture.AutoDoorEntity::new,autoDoors.stream().map(DeferredBlock::get).toArray(Block[]::new)).build(null));
+        STORAGE=ENTITIES.register("lab_storage",()->BlockEntityType.Builder.of(LabStorage::new,machines.stream().map(FabricDeferred.Entry::get).toArray(Block[]::new)).build(null));
+        AUTO_DOOR_BE=ENTITIES.register("auto_door",()->BlockEntityType.Builder.of(ModernArchitecture.AutoDoorEntity::new,autoDoors.stream().map(FabricDeferred.Entry::get).toArray(Block[]::new)).build(null));
     }
     private static Config load(){
         try(var reader=new InputStreamReader(Objects.requireNonNull(Expansion.class.getResourceAsStream("/dinoworld/gameplay.json")),StandardCharsets.UTF_8)){
@@ -79,16 +81,17 @@ public final class Expansion {
             default->new Block(properties);
         };
     }
-    public static void register(IEventBus bus){
-        DeepDarkRealm.register();TimeTravel.register(bus);BLOCKS.register(bus);ITEMS.register(bus);ENTITIES.register(bus);MENUS.register(bus);
-        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e)->{
-            if(e.getEntity() instanceof ServerPlayer sp && !(sp instanceof net.neoforged.neoforge.common.util.FakePlayer)){
-                var data=sp.getPersistentData();var saved=data.getCompound(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG);
-                if(!saved.getBoolean("dw_guidebook_given")){
-                    saved.putBoolean("dw_guidebook_given",true);data.put(net.minecraft.world.entity.player.Player.PERSISTED_NBT_TAG,saved);
-                    var book=new ItemStack(item("guidebook"));
-                    if(!sp.getInventory().contains(book) && !sp.addItem(book))sp.drop(book,false);
-                }
+    public static void register(){
+        DeepDarkRealm.register();TimeTravel.register();BLOCKS.register();ITEMS.register();ENTITIES.register();MENUS.register();
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            ServerPlayer sp = handler.getPlayer();
+            var data = DinoPersistentData.get(sp);
+            var saved = data.getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);
+            if (!saved.getBoolean("dw_guidebook_given")) {
+                saved.putBoolean("dw_guidebook_given", true);
+                data.put(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG, saved);
+                var book = new ItemStack(item("guidebook"));
+                if (!sp.getInventory().contains(book) && !sp.addItem(book)) sp.drop(book, false);
             }
         });
     }

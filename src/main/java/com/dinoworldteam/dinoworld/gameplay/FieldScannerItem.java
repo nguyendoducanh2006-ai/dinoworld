@@ -82,7 +82,7 @@ public final class FieldScannerItem extends Item {
     }
 
     private static void openExpeditionLog(ServerLevel sl, ServerPlayer sp, InteractionHand hand, ItemStack stack) {
-        var saved = sp.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        var saved = com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(sp).getCompound(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.PERSISTED_NBT_TAG);
         int loreCount = 0;
         int tamedCount = 0;
         for (var e : DinoRegistry.ENTRIES) {

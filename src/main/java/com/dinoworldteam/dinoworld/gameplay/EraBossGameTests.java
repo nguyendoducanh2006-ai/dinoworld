@@ -9,19 +9,16 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
-import net.neoforged.neoforge.gametest.GameTestHolder;
-import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public class EraBossGameTests {
-    @GameTest(template = "empty")
-    public static void tyrantRupture(GameTestHelper t) {
+public class EraBossGameTests implements FabricGameTest {
+    @GameTest(template = "dinoworld:empty")
+    public void tyrantRupture(GameTestHelper t) {
         check(t, false);
     }
 
-    @GameTest(template = "empty")
-    public static void mammothGlacialBurst(GameTestHelper t) {
+    @GameTest(template = "dinoworld:empty")
+    public void mammothGlacialBurst(GameTestHelper t) {
         check(t, true);
     }
 

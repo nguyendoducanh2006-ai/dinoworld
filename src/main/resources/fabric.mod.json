@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "id": "dinoworld",
+  "version": "${mod_version}",
+  "name": "DinoWorld",
+  "description": "Prehistoric animals with data-driven behaviours.",
+  "authors": [
+    "DinoWorld Team"
+  ],
+  "license": "All Rights Reserved",
+  "icon": "logo.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.dinoworldteam.dinoworld.DinoWorld"
+    ],
+    "client": [
+      "com.dinoworldteam.dinoworld.client.DinoWorldClient"
+    ],
+    "jei_mod_plugin": [
+      "com.dinoworldteam.dinoworld.compat.DinoJei"
+    ],
+    "fabric-gametest": [
+      "com.dinoworldteam.dinoworld.test.SpeciesGameTests",
+      "com.dinoworldteam.dinoworld.test.BoneWeaponGameTests",
+      "com.dinoworldteam.dinoworld.test.RuntimeGameTests",
+      "com.dinoworldteam.dinoworld.entity.WildlifeGameTests",
+      "com.dinoworldteam.dinoworld.gameplay.ExpansionGameTests",
+      "com.dinoworldteam.dinoworld.gameplay.DeepDarkGameTests",
+      "com.dinoworldteam.dinoworld.gameplay.EraBossGameTests",
+      "com.dinoworldteam.dinoworld.gameplay.HybridChamberGameTests",
+      "com.dinoworldteam.dinoworld.gameplay.PortalSafetyGameTests",
+      "com.dinoworldteam.dinoworld.gameplay.SculkPlacementGameTests"
+    ]
+  },
+  "mixins": [
+    "dinoworld.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "1.21.1",
+    "java": ">=21",
+    "fabric-api": "*",
+    "geckolib": ">=4.7"
+  }
+}

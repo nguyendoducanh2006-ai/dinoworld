@@ -14,11 +14,9 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.*;
-import net.neoforged.neoforge.gametest.*;
+import net.fabricmc.fabric.api.gametest.v1.FabricGameTest;
 
-@GameTestHolder("dinoworld")
-@PrefixGameTestTemplate(false)
-public class WildlifeGameTests {
+public class WildlifeGameTests implements FabricGameTest {
     private static DinoRegistry.Entry entry(String id) {
         return DinoRegistry.ENTRIES.stream().filter(e->e.species().id().equals(id)).findFirst().orElseThrow();
     }
@@ -41,8 +39,8 @@ public class WildlifeGameTests {
         return d;
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void recoveryPrioritizesPrey(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void recoveryPrioritizesPrey(GameTestHelper t) {
         t.assertTrue(EraEcology.quota(0,0,0)==0 && EraEcology.quota(16,0,0)==3
                 && EraEcology.quota(16,12,4)==0 && EraEcology.quota(16,16,0)==1
                 && EraEcology.quota(16,48,0)==0,"Recovery quota");
@@ -74,11 +72,11 @@ public class WildlifeGameTests {
             var era=level.getServer().getLevel(net.minecraft.resources.ResourceKey.create(
                     net.minecraft.core.registries.Registries.DIMENSION,DinoWorld.id(key)));
             var wild=entry("velociraptor").type().get().create(era);
-            wild.getPersistentData().putInt("Thirst",65);
+            com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(wild).putInt("Thirst",65);
             Care.eatPrey(wild,35);
             t.assertTrue(Care.stat(wild,"Thirst")==75,"Wild dietary moisture cap");
             wild.bond(keeper);
-            wild.getPersistentData().putInt("Thirst",45);
+            com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(wild).putInt("Thirst",45);
             Care.eatPrey(wild,35);
             t.assertTrue(Care.stat(wild,"Thirst")==45,"Tamed pet bypassed water care");
             t.assertTrue(era!=null && !EraEcology.outsideRefuge(era,48*48)
@@ -87,8 +85,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void volcanicForage(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void volcanicForage(GameTestHelper t) {
         var level=t.getLevel();
         // Match the generator that supplies the ground being tested, including flat worlds.
         int seaLevel=level.getChunkSource().getGenerator().getSeaLevel();
@@ -117,8 +115,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void eraFoodWeb(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void eraFoodWeb(GameTestHelper t) {
         var biomes=t.getLevel().registryAccess().registryOrThrow(net.minecraft.core.registries.Registries.BIOME);
         for (String name:List.of("cycad_lowlands","fern_forest","mammoth_steppe","glacial_taiga",
                 "ice_valley","paleo_marsh","fossil_river","volcanic_highlands")) {
@@ -141,8 +139,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void herdResumesGrazingAfterCombat(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void herdResumesGrazingAfterCombat(GameTestHelper t) {
         var p=t.absolutePos(new BlockPos(1,62,1));
         var world=t.getLevel();
         world.setBlockAndUpdate(p.below(),Blocks.GRASS_BLOCK.defaultBlockState());
@@ -167,8 +165,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty",timeoutTicks=400)
-    public static void largeAnimalDrinksFromBank(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=400)
+    public void largeAnimalDrinksFromBank(GameTestHelper t) {
         var world=t.getLevel();
         var center=habitatCenter(t,35);
         var min=center.offset(-8,-2,-4);
@@ -180,7 +178,7 @@ public class WildlifeGameTests {
         for (int z=-2;z<=2;z++) world.setBlockAndUpdate(center.offset(-3,-1,z),Blocks.WATER.defaultBlockState());
         var mammoth=animal(t,"woolly_mammoth",center.offset(6,0,2),false);
         mammoth.bond(t.makeMockPlayer(GameType.SURVIVAL));
-        mammoth.getPersistentData().putInt("Thirst",39);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(mammoth).putInt("Thirst",39);
         t.runAfterDelay(300,()->{
             t.assertTrue(mammoth.isAlive() && Care.stat(mammoth,"Thirst")>=70,
                     "Mammoth failed to approach a narrow pool from the bank");
@@ -190,8 +188,8 @@ public class WildlifeGameTests {
         });
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void packStopsWhenPreyIsProtected(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void packStopsWhenPreyIsProtected(GameTestHelper t) {
         var p=t.absolutePos(new BlockPos(1,46,1));
         var hunter=animal(t,"velociraptor",p,false);
         var prey=animal(t,"dodo",p.south(5),true);
@@ -206,8 +204,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void packHuntAndSharing(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void packHuntAndSharing(GameTestHelper t) {
         var p=t.absolutePos(new BlockPos(1,12,1));
         var a=animal(t,"velociraptor",p,false);
         var b=animal(t,"velociraptor",p.east(2),true);
@@ -231,8 +229,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void calfAndGuard(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void calfAndGuard(GameTestHelper t) {
         var p=t.absolutePos(new BlockPos(1,26,1));
         var guard=animal(t,"triceratops",p,false);
         var calf=animal(t,"triceratops",p.south(9),true);
@@ -247,8 +245,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void territorialReturn(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void territorialReturn(GameTestHelper t) {
         var p=t.absolutePos(new BlockPos(1,40,1));
         var rex=animal(t,"t_rex",p,false);
         t.assertTrue(rex.wildlife.home().equals(p),"Wrong territory");
@@ -266,8 +264,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void ownedBroodAndPersistence(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void ownedBroodAndPersistence(GameTestHelper t) {
         var world=t.getLevel();
         var pos=t.absolutePos(new BlockPos(1,54,1));
         var pair=List.of(animal(t,"triceratops",pos.east(3),true),animal(t,"triceratops",pos.west(3),false));
@@ -283,11 +281,11 @@ public class WildlifeGameTests {
         for(var d:pair) {
             owner.setItemInHand(InteractionHand.MAIN_HAND,new ItemStack(Expansion.item("herbivore_ration"),2));
             owner.interactOn(d,InteractionHand.MAIN_HAND);
-            t.assertTrue(owner.getMainHandItem().getCount()==1 && d.getPersistentData().getLong(WildlifeBreeding.READY)>world.getGameTime(),"Ration interaction");
+            t.assertTrue(owner.getMainHandItem().getCount()==1 && com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).getLong(WildlifeBreeding.READY)>world.getGameTime(),"Ration interaction");
         }
-        mother.getPersistentData().putInt("Thirst",40);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(mother).putInt("Thirst",40);
         t.assertTrue(!WildlifeBreeding.pair(world,mother),"Thirsty parent bred");
-        mother.getPersistentData().putInt("Thirst",90);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(mother).putInt("Thirst",90);
         t.assertTrue(WildlifeBreeding.pair(world,mother),"No clutch");
         var data=nest.saveWithoutMetadata(world.registryAccess());
         var copy=ExplorationSites.BROOD.get().create(pos,world.getBlockState(pos));
@@ -301,8 +299,8 @@ public class WildlifeGameTests {
         t.assertTrue(owner.getInventory().countItem(entry("triceratops").naturalEgg().get())==1
                 && nest.available(owner.getUUID(),false),"Egg missing or duplicated");
         for (var d:pair) {
-            t.assertTrue(d.getPersistentData().getLong(WildlifeBreeding.REST)>world.getGameTime(),"Cooldown missing");
-            d.getPersistentData().putLong(WildlifeBreeding.READY,world.getGameTime()+100);
+            t.assertTrue(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).getLong(WildlifeBreeding.REST)>world.getGameTime(),"Cooldown missing");
+            com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).putLong(WildlifeBreeding.READY,world.getGameTime()+100);
         }
         t.assertTrue(!WildlifeBreeding.pair(world,mother),"Cooldown bypass");
         pair.forEach(Dinosaur::discard);
@@ -310,8 +308,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void wildNestAndEmbryo(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void wildNestAndEmbryo(GameTestHelper t) {
         var world=t.getLevel();
         var p=t.absolutePos(new BlockPos(1,67,1));
         var mother=animal(t,"woolly_mammoth",p,true);
@@ -332,8 +330,8 @@ public class WildlifeGameTests {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template="empty",timeoutTicks=100)
-    public static void aquaticPairThroughTicks(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=100)
+    public void aquaticPairThroughTicks(GameTestHelper t) {
         var world=t.getLevel();
         var pos=habitatCenter(t,19);
         t.assertTrue(world.isPositionEntityTicking(pos.west(2)) && world.isPositionEntityTicking(pos.east(2)),
@@ -356,7 +354,7 @@ public class WildlifeGameTests {
         for(var d:List.of(female,male)) {
             d.bond(owner);
             d.setPersistenceRequired();
-            d.getPersistentData().putLong(WildlifeBreeding.READY,world.getGameTime()+200);
+            com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(d).putLong(WildlifeBreeding.READY,world.getGameTime()+200);
         }
         t.runAfterDelay(45,()->{
             t.assertTrue(nest.incubatingFor(female) && nest.incubatingFor(male),"Aquatic tick pairing failed, female ticks="+female.tickCount+", male ticks="+male.tickCount);
@@ -369,8 +367,8 @@ public class WildlifeGameTests {
         });
     }
 
-    @GameTest(batch="wildlife",template="empty")
-    public static void profilesAndSterility(GameTestHelper t) {
+    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    public void profilesAndSterility(GameTestHelper t) {
         var data=WildlifeProfiles.DATA;
         for(var ids:List.of(data.packs(),data.herds(),data.solitary(),data.guards(),data.territories().keySet(),
                 data.nightHunters(),data.liveBearing())) for(String id:ids) entry(id);
@@ -382,7 +380,7 @@ public class WildlifeGameTests {
             female.bond(keeper);
             var ration=new ItemStack(Expansion.item("carnivore_ration"));
             WildlifeBreeding.offer(t.getLevel(),female,keeper,ration);
-            t.assertTrue(!ration.isEmpty() && !female.getPersistentData().contains(WildlifeBreeding.READY),"Fertile hybrid");
+            t.assertTrue(!ration.isEmpty() && !com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(female).contains(WildlifeBreeding.READY),"Fertile hybrid");
             female.discard();
             sterile++;
         }
