@@ -10,7 +10,8 @@
     "ProjectileImpactMixin",
     "SpawnPlacementsInvoker",
     "LivingEntityHooksMixin",
-    "MobFinalizeSpawnMixin"
+    "MobFinalizeSpawnMixin",
+    "GameTestDimensionsMixin"
   ],
   "client": [
     "client.PanoramaRendererMixin",
@@ -22,7 +23,8 @@
     "client.ItemInHandGunMixin",
     "client.PlayerRendererGunPoseMixin",
     "client.ConnectionAccessor",
-    "client.ServerCommonPacketListenerAccessor"
+    "client.ServerCommonPacketListenerAccessor",
+    "client.ItemRendererBladeBloomMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -160,7 +160,7 @@ public final class SovereignBloom {
 
     private record Source(int[] vertices, int colour) {}
 
-    private static final class Blade extends ForwardingBakedModel {
+    public static final class Blade extends ForwardingBakedModel {
         private final List<Source> sources = new ArrayList<>();
 
         Blade(BakedModel original, boolean scarab) {
