@@ -1,0 +1,50 @@
+site_name: DinoWorld Wiki
+site_description: Official wiki for the DinoWorld Minecraft 1.21.1 mod (NeoForge & Fabric) — 127 prehistoric creatures, hybrids, laboratory machines, dimensions, and bosses.
+site_url: https://nguyendoducanh2006-ai.github.io/dinoworld/
+repo_url: https://github.com/nguyendoducanh2006-ai/dinoworld
+repo_name: dinoworld
+docs_dir: wiki
+
+theme:
+  name: material
+  logo: assets/logo.png
+  favicon: assets/logo.png
+  palette:
+    - scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to light mode
+    - scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Home: index.md
+  - Installation: installation.md
+  - Creatures (109 Wild): creatures.md
+  - Hybrids (18 Lab): hybrids.md
+  - Lab & Breeding: machines-and-breeding.md
+  - Dimensions & Bosses: dimensions-and-bosses.md
+  - Armor & Weapons: armor-and-weapons.md
