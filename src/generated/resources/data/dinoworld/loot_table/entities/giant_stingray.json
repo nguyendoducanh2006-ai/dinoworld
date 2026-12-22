@@ -8,6 +8,12 @@
           "type": "minecraft:item",
           "name": "dinoworld:giant_stingray_dna"
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.04
+        }
       ]
     }
   ]

@@ -32,7 +32,7 @@ def generate():
             lang['message.dinoworld.invalid_pair'] = 'Hai mẫu này không tạo thành cặp lai.' if vi else 'These samples do not form a hybrid pair.'
         for suffix in ('spawn_egg', 'dna', 'embryo', 'egg'):
             item_model(f'{ident}_{suffix}', f'dinoworld:item/{suffix}/{ident}_{suffix}')
-        write(DATA/f'loot_table/entities/{ident}.json',{'type':'minecraft:entity','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':f'dinoworld:{ident}_dna'}]}]})
+        write(DATA/f'loot_table/entities/{ident}.json',{'type':'minecraft:entity','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':f'dinoworld:{ident}_dna'}],'conditions':[{'condition':'minecraft:random_chance','chance':0.04}]}]})
         if s['hybrid']:
             write(DATA/f'recipes/dna_splicer/{ident}.json',{'type':'dinoworld:dna_splicer','parents':[f'dinoworld:{p}_dna' for p in s['hybrid']['parents']],'result':f'dinoworld:{ident}_embryo','tier':s['hybrid']['tier']})
         mod_file = DATA/f'neoforge/biome_modifier/{ident}.json'

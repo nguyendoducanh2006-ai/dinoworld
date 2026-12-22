@@ -8,6 +8,12 @@
           "type": "minecraft:item",
           "name": "dinoworld:diplodocus_dna"
         }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.04
+        }
       ]
     }
   ]
