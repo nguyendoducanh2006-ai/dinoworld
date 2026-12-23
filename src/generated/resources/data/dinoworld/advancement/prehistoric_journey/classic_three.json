@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/tame_predator"
+  "parent": "dinoworld:prehistoric_journey/tame_predator",
+  "rewards": {
+    "experience": 250,
+    "loot": [
+      "dinoworld:advancements/tamer"
+    ]
+  }
 }

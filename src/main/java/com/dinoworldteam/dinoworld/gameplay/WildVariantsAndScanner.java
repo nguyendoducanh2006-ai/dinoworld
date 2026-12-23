@@ -58,11 +58,13 @@ public final class WildVariantsAndScanner {
     public static final String TAG_VARIANT = "dw_variant";
     public static final String TAG_VARIANT_ROLLED = "dw_variant_rolled";
 
-    private static final int[] MILESTONES = {5, 15, 35, 70};
+    private static final int[] MILESTONES = {5, 15, 35, 70, 100, 127};
 
     private static final ResourceLocation MOD_HEALTH = DinoWorld.id("variant_max_health");
     private static final ResourceLocation MOD_ATTACK = DinoWorld.id("variant_attack_damage");
     private static final ResourceLocation MOD_SCALE = DinoWorld.id("variant_scale");
+    private static final ResourceLocation MOD_SPEED = DinoWorld.id("variant_move_speed");
+    private static final ResourceLocation MOD_ARMOR = DinoWorld.id("variant_armor");
 
     private static final DustParticleOptions ALPHA_RED_GOLD_DUST =
             new DustParticleOptions(new Vector3f(1.0f, 0.35f, 0.08f), 1.35f);
@@ -263,6 +265,19 @@ public final class WildVariantsAndScanner {
                 giveReward(player, "boss_locator_map", 1);
                 giveReward(player, "mutagen_dna", 30);
             }
+            case 100 -> {
+                player.giveExperiencePoints(1200);
+                giveReward(player, "dino_cryo_pod", 2);
+                giveReward(player, "mutagen_dna", 40);
+                giveReward(player, "ancient_map_fragment", 4);
+            }
+            case 127 -> {
+                player.giveExperiencePoints(2500);
+                giveReward(player, "dino_cryo_pod", 3);
+                giveReward(player, "mutagen_dna", 64);
+                giveReward(player, "growth_serum", 16);
+                Expansion.award(player, "master");
+            }
             default -> {
                 return;
             }
@@ -304,6 +319,86 @@ public final class WildVariantsAndScanner {
         CompoundTag data = player.getPersistentData();
         return data.contains(TAG_DISCOVERED_SPECIES, CompoundTag.TAG_COMPOUND)
                 && data.getCompound(TAG_DISCOVERED_SPECIES).getBoolean(speciesId);
+    }
+
+    /** Records a species discovery from Field Scanner or Taming, awarding XP and milestones. */
+    public static boolean recordDiscovery(ServerPlayer player, String speciesId) {
+        if (player == null || speciesId == null || speciesId.isEmpty()) return false;
+        CompoundTag discovered = getOrCreateCompound(player.getPersistentData(), TAG_DISCOVERED_SPECIES);
+        if (discovered.getBoolean(speciesId)) return false;
+        discovered.putBoolean(speciesId, true);
+        player.getPersistentData().put(TAG_DISCOVERED_SPECIES, discovered);
+        player.giveExperiencePoints(10);
+        checkAndAwardMilestones(player, discovered.size());
+        return true;
+    }
+
+    public static int nextMilestone(int discoveredCount) {
+        for (int m : MILESTONES) {
+            if (discoveredCount < m) return m;
+        }
+        return 127;
+    }
+
+    /** Rolls inherited variant & rare-morph genetics for an egg/embryo laid by two parents. */
+    public static void writeOffspringGenetics(ItemStack egg, Dinosaur mother, Dinosaur father, RandomSource random) {
+        if (egg == null || egg.isEmpty() || mother == null || father == null || random == null) return;
+        String mVar = getVariant(mother);
+        String fVar = getVariant(father);
+        boolean mHas = !VARIANT_NORMAL.equals(mVar);
+        boolean fHas = !VARIANT_NORMAL.equals(fVar);
+
+        String childVar = VARIANT_NORMAL;
+        if (mHas && fHas) {
+            if (random.nextDouble() < 0.75) {
+                childVar = random.nextBoolean() ? mVar : fVar;
+            }
+        } else if (mHas || fHas) {
+            if (random.nextDouble() < 0.40) {
+                childVar = mHas ? mVar : fVar;
+            }
+        } else {
+            double mut = random.nextDouble();
+            if (mut < 0.02) childVar = VARIANT_ALBINO;
+            else if (mut < 0.04) childVar = VARIANT_MELANISTIC;
+        }
+
+        boolean mRare = mother.rareMorph();
+        boolean fRare = father.rareMorph();
+        boolean childRare;
+        if (mRare && fRare) childRare = random.nextDouble() < 0.80;
+        else if (mRare || fRare) childRare = random.nextDouble() < 0.45;
+        else childRare = random.nextDouble() < 0.06;
+
+        if (VARIANT_ALBINO.equals(childVar) || VARIANT_MELANISTIC.equals(childVar)) {
+            childRare = true;
+        }
+
+        final String finalVar = childVar;
+        final boolean finalRare = childRare;
+        net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, egg, tag -> {
+            tag.putBoolean("dw_egg_genetics", true);
+            if (!VARIANT_NORMAL.equals(finalVar)) tag.putString("dw_egg_variant", finalVar);
+            if (finalRare) tag.putBoolean("dw_egg_rare_morph", true);
+        });
+    }
+
+    /** Applies egg genetics (or natural 6% rare morph chance for lab embryos) to a freshly hatched dinosaur. */
+    public static void applyHatchedGenetics(Dinosaur baby, ItemStack egg, RandomSource random) {
+        if (baby == null || egg == null) return;
+        CompoundTag custom = egg.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,
+                net.minecraft.world.item.component.CustomData.EMPTY).copyTag();
+        if (custom.getBoolean("dw_egg_genetics")) {
+            String variant = normalizeVariant(custom.getString("dw_egg_variant"));
+            if (!VARIANT_NORMAL.equals(variant)) {
+                assignVariant(baby, variant);
+            }
+            if (custom.getBoolean("dw_egg_rare_morph")) {
+                baby.setRareMorph(true);
+            }
+        } else if (random != null && random.nextDouble() < 0.06) {
+            baby.setRareMorph(true);
+        }
     }
 
     public static String getVariant(Dinosaur dino) {
@@ -348,11 +443,23 @@ public final class WildVariantsAndScanner {
             case VARIANT_ALPHA -> {
                 addModifier(dino, Attributes.MAX_HEALTH, MOD_HEALTH, 0.35, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
                 addModifier(dino, Attributes.ATTACK_DAMAGE, MOD_ATTACK, 0.25, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                addModifier(dino, Attributes.MOVEMENT_SPEED, MOD_SPEED, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                addModifier(dino, Attributes.ARMOR, MOD_ARMOR, 4.0, AttributeModifier.Operation.ADD_VALUE);
                 addModifier(dino, Attributes.SCALE, MOD_SCALE, 0.22, AttributeModifier.Operation.ADD_VALUE);
                 dino.setGlowingTag(true);
             }
-            case VARIANT_ALBINO, VARIANT_MELANISTIC -> {
+            case VARIANT_ALBINO -> {
                 addModifier(dino, Attributes.MAX_HEALTH, MOD_HEALTH, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                addModifier(dino, Attributes.ATTACK_DAMAGE, MOD_ATTACK, 0.10, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                addModifier(dino, Attributes.MOVEMENT_SPEED, MOD_SPEED, 0.12, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                dino.setRareMorph(true);
+                dino.setGlowingTag(false);
+            }
+            case VARIANT_MELANISTIC -> {
+                addModifier(dino, Attributes.MAX_HEALTH, MOD_HEALTH, 0.20, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                addModifier(dino, Attributes.ATTACK_DAMAGE, MOD_ATTACK, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+                addModifier(dino, Attributes.ARMOR, MOD_ARMOR, 6.0, AttributeModifier.Operation.ADD_VALUE);
+                dino.setRareMorph(true);
                 dino.setGlowingTag(false);
             }
             default -> dino.setGlowingTag(false);
@@ -381,6 +488,8 @@ public final class WildVariantsAndScanner {
         removeModifier(dino, Attributes.MAX_HEALTH, MOD_HEALTH);
         removeModifier(dino, Attributes.ATTACK_DAMAGE, MOD_ATTACK);
         removeModifier(dino, Attributes.SCALE, MOD_SCALE);
+        removeModifier(dino, Attributes.MOVEMENT_SPEED, MOD_SPEED);
+        removeModifier(dino, Attributes.ARMOR, MOD_ARMOR);
     }
 
     private static void addModifier(
@@ -461,6 +570,9 @@ public final class WildVariantsAndScanner {
         } else {
             tag.putBoolean(TAG_VARIANT_ROLLED, true);
             tag.putString(TAG_VARIANT, VARIANT_NORMAL);
+            if (dino.getRandom().nextDouble() < 0.06) {
+                dino.setRareMorph(true);
+            }
         }
     }
 

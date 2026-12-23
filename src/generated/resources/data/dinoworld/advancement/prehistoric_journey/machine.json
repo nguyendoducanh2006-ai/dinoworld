@@ -26,5 +26,11 @@
       }
     }
   },
-  "parent": "dinoworld:prehistoric_journey"
+  "parent": "dinoworld:prehistoric_journey",
+  "rewards": {
+    "experience": 60,
+    "loot": [
+      "dinoworld:advancements/lab_craft"
+    ]
+  }
 }

@@ -27,5 +27,11 @@
       }
     }
   },
-  "parent": "dinoworld:prehistoric_journey"
+  "parent": "dinoworld:prehistoric_journey",
+  "rewards": {
+    "experience": 120,
+    "loot": [
+      "dinoworld:advancements/hybrid_master"
+    ]
+  }
 }

@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/analyze_dna"
+  "parent": "dinoworld:prehistoric_journey/analyze_dna",
+  "rewards": {
+    "experience": 100,
+    "loot": [
+      "dinoworld:advancements/dna_hatch"
+    ]
+  }
 }

@@ -2,6 +2,11 @@
   "replace": false,
   "entries": [
     "dinoworld:end_city_machine",
-    "dinoworld:ancient_city_paleo_loot"
+    "dinoworld:ancient_city_paleo_loot",
+    "dinoworld:vanilla_dungeon_paleo",
+    "dinoworld:vanilla_mineshaft_paleo",
+    "dinoworld:vanilla_desert_pyramid_paleo",
+    "dinoworld:vanilla_jungle_temple_paleo",
+    "dinoworld:vanilla_igloo_paleo"
   ]
 }

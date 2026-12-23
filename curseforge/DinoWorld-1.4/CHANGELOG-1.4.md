@@ -2,6 +2,16 @@
 
 ## Models & Visuals
 - Rebuilt geometry and 256×256 textures for **78 species** (Batches 1–6), bringing all **130 DinoWorld models** up to standard while preserving iconic details (such as the alligator gar's spotted amber-orange fins and seamless sauropod necks).
+- **Full 127-Species Skins Activated**: Females now display distinct `female` textures, sleeping/sedated dinosaurs close their eyes (`male_sleeping` / `female_sleeping`), and all 127 species can spawn or hatch with their unique **Rare Morph (`altMorphName`)** color variant (~6% base chance).
+
+## Variants, Genetics & Collection Progression
+- **Variant Stat Bonuses & Breeding Genetics**: Alpha (`+35% HP, +25% Atk, +10% Speed, +4 Armor`), Albino (`+15% HP, +10% Atk, +12% Speed` + rare morph), and Melanistic (`+20% HP, +15% Atk, +6 Armor` + rare morph) traits now inherit onto Brood Nest eggs/embryos (75% if both parents are variants, 40% if one, 4% mutation; rare morphs 80%/45%/6%) with genetic tooltips and Jade badges.
+- **25/25 Advancement Rewards & 127/127 Dinopedia Tracker**: Every `prehistoric_journey` advancement now grants XP and themed supply rewards. Added a 4th page to the Field Scanner Expedition Log tracking `X / 127` discovered species, decoded lore, tamed species, and expanded discovery milestones (`5 / 15 / 35 / 70 / 100 / 127`).
+
+## Daily Research, Villager & Early Exploration
+- **Daily Research Contracts (`paleontologist_desk`)**: Each Minecraft day, the Paleontologist Desk requests 1 natural species DNA (1 free reroll/day on sneak-click) for Mutagen DNA, Emeralds, Map Fragments, and streak Cryo-Pods — with a **Live Sample Bonus** (`+2 Mutagen DNA + 1 Dino Medkit`) when extracted using the `dna_syringe`.
+- **Paleontologist Villager & Wandering Trader**: Unemployed villagers now claim `paleontologist_desk` to become Paleontologists (5 trade tiers buying relics and selling fossils, darts, rations, keeper gear, Mutagen DNA, Cryo-Pods & DNA). Wandering Traders also offer rare DNA, map fragments, and stimulants.
+- **Early-Game Vanilla Chest Loot**: Added prehistoric finds (`dinoworld:chests/vanilla_paleo_finds`) to Dungeons, Mineshafts, Desert Pyramids, Jungle Temples, and Igloos.
 
 ## Keeper Gear, AI & Mounted Combat
 - **Live DNA Syringe (`dna_syringe`)**: Extract `1× DNA` non-lethally from sedated wild adults or your own tamed adults (8 uses, 1-day cooldown per animal).
@@ -25,4 +35,4 @@
 > **Existing worlds**: Delete `config/dinoworld-server.toml` (or `serverconfig/dinoworld-server.toml`) to regenerate the new 1.4 default balance values.
 
 ## Verification
-- Automated checks: **44/44 GameTests PASS** (NeoForge 1.21.1).
+- Automated checks: **46/46 GameTests PASS** (NeoForge 1.21.1 & Fabric 1.21.1).

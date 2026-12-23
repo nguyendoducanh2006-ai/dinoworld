@@ -250,6 +250,7 @@ public final class Care{
             d.bond(sp);d.getPersistentData().putInt("Sedation",0);d.getPersistentData().putInt("Torpor",0);d.setNoAi(false);d.restPose("");d.setTarget(null);
             if(tier(d)>1 || d.species().diet().equals("herbivore"))Expansion.award(sp,tier(d)==3?"tame_hybrid":tier(d)==2?"tame_predator":"tame_grazer");
             var data=sp.getPersistentData();var saved=data.getCompound(Player.PERSISTED_NBT_TAG);saved.putBoolean("dw_tamed_"+d.species().id(),true);data.put(Player.PERSISTED_NBT_TAG,saved);
+            WildVariantsAndScanner.recordDiscovery(sp,d.species().id());
             if(List.of("t_rex","triceratops","velociraptor").stream().allMatch(k->saved.getBoolean("dw_tamed_"+k)))Expansion.award(sp,"classic_three");
     }
     public static void feed(Dinosaur d,int nutrition,boolean water){
@@ -258,8 +259,9 @@ public final class Care{
     }
     private static String bar(int value){int n=value/10;return "■".repeat(n)+"□".repeat(10-n)+" "+value;}
     public static void scan(Dinosaur d,ServerPlayer p,InteractionHand hand){
+        WildVariantsAndScanner.recordDiscovery(p,d.species().id());
         var n=p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
-        var state=Component.translatable("scan.dinoworld."+ (d.sitting()?"stay":d.getPersistentData().getBoolean("Following")?"follow":"free"));
+        var state=Component.translatable(d.behaviorMode().langKey());
         var owner=d.owner()==null?Component.translatable("scan.dinoworld.wild"):Component.literal(p.server.getProfileCache().get(d.owner()).map(com.mojang.authlib.GameProfile::getName).orElse(d.owner().toString()));
         var page=Component.translatable("scan.dinoworld.status",d.getName(),owner,Component.translatable("scan.dinoworld."+(d.female()?"female":"male")),Component.translatable("scan.dinoworld."+(d.isBaby()?"young":"adult")),(int)d.getHealth(),(int)d.getMaxHealth(),state,Component.translatable("scan.dinoworld."+(d.owner()==null?"wild":"owned")));
         var needs=Component.translatable("scan.dinoworld.needs",bar(stat(d,"Hunger")),bar(stat(d,"Thirst")),bar(friendliness(d)),d.growth()+"%",d.getPersistentData().getInt("Torpor"),Component.translatable("scan.dinoworld."+(distressed(d)?"angry":"calm")),Component.translatable("scan.dinoworld."+d.species().diet()));

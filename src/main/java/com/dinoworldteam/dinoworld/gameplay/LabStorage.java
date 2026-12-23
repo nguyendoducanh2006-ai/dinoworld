@@ -518,7 +518,10 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
                     setChanged();
                     return;
                 }
-                if (e.type().get().spawn(world, Dinosaur::hatch, pos, MobSpawnType.BREEDING, false, false) != null) {
+                ItemStack hatchedEgg = slot.copy();
+                Dinosaur baby = e.type().get().spawn(world, Dinosaur::hatch, pos, MobSpawnType.BREEDING, false, false);
+                if (baby != null) {
+                    WildVariantsAndScanner.applyHatchedGenetics(baby, hatchedEgg, world.random);
                     var sp = onlineOperator(world);
                     if (sp != null) Expansion.award(sp, "hatch");
                     slot = ItemStack.EMPTY;

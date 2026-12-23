@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/excavate"
+  "parent": "dinoworld:prehistoric_journey/excavate",
+  "rewards": {
+    "experience": 80,
+    "loot": [
+      "dinoworld:advancements/dna_hatch"
+    ]
+  }
 }

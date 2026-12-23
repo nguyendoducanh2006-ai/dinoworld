@@ -22,5 +22,11 @@
       }
     }
   },
-  "parent": "dinoworld:prehistoric_journey/decode"
+  "parent": "dinoworld:prehistoric_journey/decode",
+  "rewards": {
+    "experience": 120,
+    "loot": [
+      "dinoworld:advancements/expedition"
+    ]
+  }
 }

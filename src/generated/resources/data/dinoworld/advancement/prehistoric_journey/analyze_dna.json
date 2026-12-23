@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/map"
+  "parent": "dinoworld:prehistoric_journey/map",
+  "rewards": {
+    "experience": 80,
+    "loot": [
+      "dinoworld:advancements/dna_hatch"
+    ]
+  }
 }

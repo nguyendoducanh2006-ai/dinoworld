@@ -22,5 +22,11 @@
       }
     }
   },
-  "parent": "dinoworld:prehistoric_journey/dinosaur_era"
+  "parent": "dinoworld:prehistoric_journey/dinosaur_era",
+  "rewards": {
+    "experience": 180,
+    "loot": [
+      "dinoworld:advancements/expedition"
+    ]
+  }
 }

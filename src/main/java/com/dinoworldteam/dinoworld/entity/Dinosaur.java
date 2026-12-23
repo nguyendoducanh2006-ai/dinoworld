@@ -135,6 +135,11 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     public boolean hasTerritory(){return owner()==null && DinoConfig.TERRITORIES.get() && WildlifeProfiles.DATA.territories().containsKey(species.id());}
     public boolean female(){return (entityData.get(APPEARANCE)&1)!=0;}
     public boolean museum(){return (entityData.get(APPEARANCE)&8)!=0;}
+    public boolean rareMorph(){return (entityData.get(APPEARANCE)&16)!=0 && species.altMorphName()!=null && !species.altMorphName().isBlank();}
+    public void setRareMorph(boolean rare){
+        int bits=entityData.get(APPEARANCE);
+        entityData.set(APPEARANCE, rare ? (bits|16) : (bits&~16));
+    }
     public boolean sitting(){return sitting || behaviorMode() == BehaviorMode.STAY;}
     public BehaviorMode behaviorMode() { return BehaviorMode.byId(entityData.get(MODE)); }
     public void setBehaviorMode(BehaviorMode mode) {
@@ -258,12 +263,15 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         return p != null && p.getUUID().equals(owner()) && isRideableAdult() && saddled() && friendliness() >= 25 && !Care.asleep(this) && !museum();
     }
 
-    public boolean sleeping(){return entityData.get(REST).equals("sleep");}
+    public boolean sleeping(){return entityData.get(REST).equals("sleep") || Care.asleep(this);}
     public String skin() {
         int bits=entityData.get(APPEARANCE);
         if ((bits&8)!=0) return "skeleton";
         if (isBaby()) return "juvenile";
-        return "male";
+        if (rareMorph()) return species.altMorphName();
+        boolean fem = (bits&1)!=0;
+        if (sleeping()) return fem ? "female_sleeping" : "male_sleeping";
+        return fem ? "female" : "male";
     }
 
     public void hatch() {

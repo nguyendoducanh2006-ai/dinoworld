@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey"
+  "parent": "dinoworld:prehistoric_journey",
+  "rewards": {
+    "experience": 40,
+    "loot": [
+      "dinoworld:advancements/starter"
+    ]
+  }
 }

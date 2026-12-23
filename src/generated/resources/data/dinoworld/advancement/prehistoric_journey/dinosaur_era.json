@@ -22,5 +22,11 @@
       }
     }
   },
-  "parent": "dinoworld:prehistoric_journey/machine"
+  "parent": "dinoworld:prehistoric_journey/machine",
+  "rewards": {
+    "experience": 180,
+    "loot": [
+      "dinoworld:advancements/expedition"
+    ]
+  }
 }

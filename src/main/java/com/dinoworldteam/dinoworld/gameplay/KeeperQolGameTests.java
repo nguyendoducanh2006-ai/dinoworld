@@ -320,4 +320,109 @@ public class KeeperQolGameTests {
 
         t.succeed();
     }
+
+    @GameTest(template = "empty")
+    public static void variantGeneticsAndAdvancementRewards(GameTestHelper t) {
+        ServerLevel world = t.getLevel();
+        BlockPos base = t.absolutePos(new BlockPos(2, 2, 2));
+
+        Dinosaur mother = spawnAdult(world, "velociraptor", base);
+        Dinosaur father = spawnAdult(world, "velociraptor", base.east(2));
+        double baseArmor = mother.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        double baseSpeed = father.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED);
+
+        WildVariantsAndScanner.assignVariant(mother, WildVariantsAndScanner.VARIANT_MELANISTIC);
+        WildVariantsAndScanner.assignVariant(father, WildVariantsAndScanner.VARIANT_ALBINO);
+        t.assertTrue(mother.rareMorph() && father.rareMorph(), "Albino and Melanistic must activate rareMorph texture");
+        t.assertTrue(mother.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR) > baseArmor,
+                "Melanistic must boost armor");
+        t.assertTrue(father.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED) > baseSpeed,
+                "Albino must boost speed");
+
+        // Verify genetics transfer onto eggs and onto hatched offspring over multiple rolls.
+        boolean sawInheritedVariant = false;
+        boolean sawInheritedRare = false;
+        for (int i = 0; i < 20; i++) {
+            ItemStack egg = new ItemStack(species("velociraptor").naturalEgg().get());
+            WildVariantsAndScanner.writeOffspringGenetics(egg, mother, father, world.random);
+            Dinosaur baby = species("velociraptor").type().get().create(world);
+            baby.hatch();
+            WildVariantsAndScanner.applyHatchedGenetics(baby, egg, world.random);
+            if (!WildVariantsAndScanner.VARIANT_NORMAL.equals(WildVariantsAndScanner.getVariant(baby))) {
+                sawInheritedVariant = true;
+            }
+            if (baby.rareMorph()) {
+                sawInheritedRare = true;
+            }
+        }
+        t.assertTrue(sawInheritedVariant && sawInheritedRare, "Offspring must inherit rare variant and morph genetics from rare parents");
+
+        // Verify all 25 prehistoric_journey advancements carry XP & loot rewards.
+        int rewardedCount = 0;
+        for (var holder : world.getServer().getAdvancements().getAllAdvancements()) {
+            var loc = holder.id();
+            if (!loc.getNamespace().equals(DinoWorld.ID)) continue;
+            if (!loc.getPath().equals("prehistoric_journey") && !loc.getPath().startsWith("prehistoric_journey/")) continue;
+            var rewards = holder.value().rewards();
+            t.assertTrue(rewards.experience() > 0 && !rewards.loot().isEmpty(),
+                    "Advancement " + loc + " must have both XP and loot rewards");
+            rewardedCount++;
+        }
+        t.assertTrue(rewardedCount == 25, "Expected 25 rewarded prehistoric_journey advancements, got " + rewardedCount);
+
+        t.succeed();
+    }
+
+    @GameTest(template = "empty")
+    public static void dailyContractVillagerTradesAndVanillaLoot(GameTestHelper t) {
+        ServerLevel world = t.getLevel();
+        ServerPlayer player = survival(t);
+        BlockPos base = t.absolutePos(new BlockPos(2, 2, 2));
+
+        // 1) Daily Research Contract + live syringe bonus
+        var initialTarget = ExplorationSites.getDailyContractSpecies(world, player);
+        t.assertTrue(initialTarget != null && initialTarget.species().hybrid() == null, "Daily contract must select a natural species");
+        t.assertTrue(ExplorationSites.rerollDailyContract(world, player), "First daily reroll must succeed");
+        t.assertTrue(!ExplorationSites.rerollDailyContract(world, player), "Second reroll on same day must be blocked");
+
+        var target = ExplorationSites.getDailyContractSpecies(world, player);
+        Dinosaur subject = spawnAdult(world, target.species().id(), base);
+        subject.bond(player);
+        ItemStack syringe = new ItemStack(Expansion.item("dna_syringe"));
+        player.setItemInHand(InteractionHand.MAIN_HAND, syringe);
+        ItemStack dna = KeeperGear.extractLiveDna(player, subject, syringe, InteractionHand.MAIN_HAND);
+        t.assertTrue(dna.is(target.dna().get()), "Live extraction must yield contract species DNA");
+
+        player.getInventory().clearContent();
+        boolean done = ExplorationSites.submitDailyContract(world, player, dna);
+        t.assertTrue(done && ExplorationSites.hasCompletedDailyContract(world, player), "Daily contract must complete on matching DNA");
+        t.assertTrue(player.getInventory().contains(new ItemStack(Expansion.item("mutagen_dna")))
+                        && player.getInventory().contains(new ItemStack(Expansion.item("dino_medkit")))
+                        && player.getInventory().contains(new ItemStack(Items.EMERALD)),
+                "Live-sample daily contract must grant Mutagen DNA, Emeralds, and bonus Dino Medkit");
+
+        // 2) Paleontologist Villager profession & Wandering Trader listings
+        t.assertTrue(PaleontologistVillager.PALEONTOLOGIST.isBound() && PaleontologistVillager.PALEONTOLOGIST_POI.isBound(),
+                "Paleontologist villager profession and POI must be registered");
+        for (int lvl = 1; lvl <= 5; lvl++) {
+            var offers = PaleontologistVillager.listingsForLevel(lvl);
+            t.assertTrue(!offers.isEmpty(), "Expected trades at Paleontologist level " + lvl);
+            for (var listing : offers) {
+                t.assertTrue(listing.getOffer(player, world.random) != null, "Trade offer must resolve at level " + lvl);
+            }
+        }
+        for (var listing : PaleontologistVillager.wandererRareListings()) {
+            t.assertTrue(listing.getOffer(player, world.random) != null, "Wandering Trader offer must resolve");
+        }
+
+        // 3) Vanilla chest paleo loot table resolves cleanly
+        var tableKey = net.minecraft.resources.ResourceKey.create(
+                net.minecraft.core.registries.Registries.LOOT_TABLE,
+                DinoWorld.id("chests/vanilla_paleo_finds"));
+        var lootTable = world.getServer().reloadableRegistries().getLootTable(tableKey);
+        t.assertTrue(lootTable != net.minecraft.world.level.storage.loot.LootTable.EMPTY,
+                "dinoworld:chests/vanilla_paleo_finds loot table must exist");
+
+        t.succeed();
+    }
 }

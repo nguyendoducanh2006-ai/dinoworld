@@ -6,7 +6,9 @@ A lone Triceratops calf wanders into a clearing. Raise a herd, extract live DNA 
 
 ## What's new in 1.4?
 
-- **78 Rebuilt Models & 256×256 Textures** — major upgrades across 78 species so every creature in the roster looks sharp and cohesive.
+- **78 Rebuilt Models & Full 127-Species Skins** — major upgrades across 78 species, plus active **Male / Female / Sleeping** textures and **127 unique Rare Morph (`altMorphName`)** color variants.
+- **Variant Genetics & 127/127 Collection Tracker** — enhanced Alpha / Albino / Melanistic stats that pass down through Brood Nest eggs, rewards on all **25 Prehistoric Journey advancements**, and a 4-page Field Scanner Collection Log with milestones up to `127 / 127`.
+- **Daily Research Contracts & Paleontologist Villager** — complete daily DNA sampling contracts at the `paleontologist_desk` (with live `dna_syringe` bonuses), trade across 5 tiers with the new Paleontologist villager & Wandering Trader, and discover prehistoric fossils inside vanilla Dungeons, Mineshafts, Pyramids, Temples, and Igloos.
 - **Live DNA Syringe** — extract DNA without killing sedated wild adults or your own tamed adults (pairs with the rebalanced 4% kill-drop rate).
 - **Dino Command Whistle & Guard AI** — cycle `Wander / Follow / Stay / Guard`, recall your pack within 48 blocks, or issue group orders within 32 blocks.
 - **Mounted Combat (`G` Attack · `V` Roar)** — unleash species melee strikes and intimidation roars with a compact Mount Controls HUD.

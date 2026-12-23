@@ -15,6 +15,7 @@ public final class DinoWorld {
         DinoRegistry.register(bus);
         com.dinoworldteam.dinoworld.gameplay.Expansion.register(bus);
         com.dinoworldteam.dinoworld.gameplay.ExplorationSites.register(bus);
+        com.dinoworldteam.dinoworld.gameplay.PaleontologistVillager.register(bus);
         com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.register(bus);
         com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.register(bus);
         com.dinoworldteam.dinoworld.gameplay.EndgameBossGear.register(bus);

@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/tame_grazer"
+  "parent": "dinoworld:prehistoric_journey/tame_grazer",
+  "rewards": {
+    "experience": 150,
+    "loot": [
+      "dinoworld:advancements/tamer"
+    ]
+  }
 }

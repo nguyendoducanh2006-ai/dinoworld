@@ -20,5 +20,11 @@
       "trigger": "minecraft:tick",
       "conditions": {}
     }
+  },
+  "rewards": {
+    "experience": 25,
+    "loot": [
+      "dinoworld:advancements/starter"
+    ]
   }
 }

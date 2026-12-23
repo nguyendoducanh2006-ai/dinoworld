@@ -24,5 +24,11 @@
       }
     }
   },
-  "parent": "dinoworld:prehistoric_journey/tyrant"
+  "parent": "dinoworld:prehistoric_journey/tyrant",
+  "rewards": {
+    "experience": 400,
+    "loot": [
+      "dinoworld:advancements/boss_slayer"
+    ]
+  }
 }

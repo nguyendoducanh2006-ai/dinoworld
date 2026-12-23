@@ -105,6 +105,11 @@ public final class KeeperGear {
 
         ServerLevel sl = (ServerLevel) dino.level();
         dino.getPersistentData().putLong(TAG_DNA_COOLDOWN_UNTIL, sl.getGameTime() + DNA_SAMPLE_COOLDOWN_TICKS);
+        var pData = player.getPersistentData();
+        var saved = pData.getCompound(Player.PERSISTED_NBT_TAG);
+        saved.putLong("dw_live_sampled_" + dino.species().id(), sl.getDayTime() / 24_000L);
+        pData.put(Player.PERSISTED_NBT_TAG, saved);
+        WildVariantsAndScanner.recordDiscovery(player, dino.species().id());
         if (dino.getHealth() > 2.0f) {
             dino.setHealth(Math.max(1.0f, dino.getHealth() - 1.0f));
         }

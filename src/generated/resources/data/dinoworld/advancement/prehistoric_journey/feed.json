@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/build_feeder"
+  "parent": "dinoworld:prehistoric_journey/build_feeder",
+  "rewards": {
+    "experience": 60,
+    "loot": [
+      "dinoworld:advancements/lab_craft"
+    ]
+  }
 }

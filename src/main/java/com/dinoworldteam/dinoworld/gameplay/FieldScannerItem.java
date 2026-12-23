@@ -149,11 +149,23 @@ public final class FieldScannerItem extends Item {
                 : Component.literal(biomeKey.getPath().replace('_', ' '));
         Component page3 = Component.translatable("scan.dinoworld.log_region", dimName, biomeName);
 
+        // Page 4: 127/127 Collection Tracker & Milestones
+        int discovered = WildVariantsAndScanner.discoveredCount(sp);
+        int totalSpecies = DinoRegistry.ENTRIES.size();
+        int pct = totalSpecies > 0 ? Math.min(100, (discovered * 100) / totalSpecies) : 0;
+        int nextGoal = WildVariantsAndScanner.nextMilestone(discovered);
+        Component milestoneLine = discovered >= totalSpecies
+                ? Component.translatable("scan.dinoworld.collection_complete")
+                : Component.translatable("scan.dinoworld.collection_next", nextGoal, Math.max(0, nextGoal - discovered));
+        Component page4 = Component.translatable("scan.dinoworld.log_collection",
+                discovered, totalSpecies, pct, loreCount, totalSpecies, tamedCount, totalSpecies, milestoneLine);
+
         stack.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(
                 Filterable.passThrough("Field Log"),
                 "DinoWorld",
                 0,
-                List.of(Filterable.passThrough(page1), Filterable.passThrough(page2), Filterable.passThrough(page3)),
+                List.of(Filterable.passThrough(page1), Filterable.passThrough(page2),
+                        Filterable.passThrough(page3), Filterable.passThrough(page4)),
                 true));
         sp.containerMenu.broadcastChanges();
         sp.connection.send(new ClientboundOpenBookPacket(hand));
