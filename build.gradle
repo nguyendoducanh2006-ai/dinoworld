@@ -10,7 +10,7 @@ group = 'com.dinoworldteam.dinoworld'
 version = '1.4'
 
 tasks.named('jar') {
-    archiveFileName = "${project.version}.jar"
+    archiveFileName = "dinoworld-${project.version}-neoforge-1.21.1.jar"
     manifest.attributes('Implementation-Version': project.version)
 }
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
