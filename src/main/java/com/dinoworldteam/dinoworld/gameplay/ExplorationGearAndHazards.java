@@ -209,12 +209,14 @@ public final class ExplorationGearAndHazards {
         String speciesId = dino.species().id();
         String displayName = dino.getName().getString();
         int growth = dino.growth();
+        boolean female = dino.female();
 
         CustomData.update(DataComponents.CUSTOM_DATA, stack, tag -> {
             tag.put(TAG_POD_ENTITY, entityTag);
             tag.putString(TAG_POD_SPECIES, speciesId);
             tag.putString(TAG_POD_NAME, displayName);
             tag.putInt(TAG_POD_GROWTH, growth);
+            tag.putBoolean("dw_pod_female", female);
         });
 
         if (dino.level() instanceof ServerLevel sl) {
@@ -253,6 +255,7 @@ public final class ExplorationGearAndHazards {
             tag.remove(TAG_POD_SPECIES);
             tag.remove(TAG_POD_NAME);
             tag.remove(TAG_POD_GROWTH);
+            tag.remove("dw_pod_female");
         });
         if (stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).isEmpty()) {
             stack.remove(DataComponents.CUSTOM_DATA);
@@ -668,6 +671,35 @@ public final class ExplorationGearAndHazards {
         }
 
         @Override
+        public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+            ItemStack stack = player.getItemInHand(hand);
+            if (!hasStoredEntity(stack)) {
+                return InteractionResultHolder.pass(stack);
+            }
+            var hit = getPlayerPOVHitResult(level, player, net.minecraft.world.level.ClipContext.Fluid.SOURCE_ONLY);
+            if (hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) {
+                return InteractionResultHolder.pass(stack);
+            }
+            BlockPos pos = hit.getBlockPos();
+            if (!level.getFluidState(pos).is(FluidTags.WATER)) {
+                return InteractionResultHolder.pass(stack);
+            }
+            if (!(level instanceof ServerLevel sl)) {
+                return InteractionResultHolder.success(stack);
+            }
+            Dinosaur released = releaseEntity(stack, sl, pos);
+            if (released != null) {
+                if (player.getAbilities().instabuild) {
+                    player.setItemInHand(hand, stack);
+                }
+                player.displayClientMessage(Component.translatableWithFallback(
+                        "msg.dinoworld.cryo_pod.released", "Released %s!", released.getName()), true);
+                return InteractionResultHolder.consume(stack);
+            }
+            return InteractionResultHolder.fail(stack);
+        }
+
+        @Override
         public InteractionResult useOn(UseOnContext ctx) {
             Level level = ctx.getLevel();
             ItemStack stack = ctx.getItemInHand();
@@ -676,14 +708,15 @@ public final class ExplorationGearAndHazards {
             }
             BlockPos clicked = ctx.getClickedPos();
             BlockState clickedState = level.getBlockState(clicked);
-            if (clickedState.isAir() || clickedState.getCollisionShape(level, clicked).isEmpty()) {
+            boolean water = level.getFluidState(clicked).is(FluidTags.WATER);
+            if (!water && (clickedState.isAir() || clickedState.getCollisionShape(level, clicked).isEmpty())) {
                 return InteractionResult.PASS;
             }
             if (!(level instanceof ServerLevel sl)) {
                 return InteractionResult.SUCCESS;
             }
-            BlockPos spawnPos = clicked.above();
-            if (!sl.getBlockState(spawnPos).getCollisionShape(sl, spawnPos).isEmpty()) {
+            BlockPos spawnPos = water ? clicked : clicked.above();
+            if (!water && !sl.getBlockState(spawnPos).getCollisionShape(sl, spawnPos).isEmpty()) {
                 BlockPos alt = clicked.relative(ctx.getClickedFace());
                 if (sl.getBlockState(alt).getCollisionShape(sl, alt).isEmpty()) {
                     spawnPos = alt;
@@ -711,12 +744,13 @@ public final class ExplorationGearAndHazards {
                 String name = tag.getString(TAG_POD_NAME);
                 String species = tag.getString(TAG_POD_SPECIES);
                 int growth = tag.contains(TAG_POD_GROWTH, Tag.TAG_INT) ? tag.getInt(TAG_POD_GROWTH) : 100;
+                String sex = tag.getBoolean("dw_pod_female") ? "♀" : "♂";
                 tooltip.add(Component.translatableWithFallback(
                         "tooltip.dinoworld.cryo_pod.stored",
-                        "Stored: %s (%s, %d%% growth)", name, species, growth).withStyle(ChatFormatting.AQUA));
+                        "Stored: %s %s (%s, %d%% growth)", name, sex, species, growth).withStyle(ChatFormatting.AQUA));
                 tooltip.add(Component.translatableWithFallback(
                         "tooltip.dinoworld.cryo_pod.release_hint",
-                        "Right-click a solid block to release").withStyle(ChatFormatting.GRAY));
+                        "Right-click a block or water surface to release").withStyle(ChatFormatting.GRAY));
             } else {
                 tooltip.add(Component.translatableWithFallback(
                         "tooltip.dinoworld.cryo_pod.empty",

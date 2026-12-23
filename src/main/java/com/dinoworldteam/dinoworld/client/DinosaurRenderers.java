@@ -71,6 +71,8 @@ public final class DinosaurRenderers {
     @SubscribeEvent
     public static void registerKeyMappings(RegisterKeyMappingsEvent event) {
         event.register(DinoGunClient.RELOAD_KEY);
+        event.register(DinoGunClient.MOUNT_ATTACK_KEY);
+        event.register(DinoGunClient.MOUNT_ROAR_KEY);
     }
 
     @SubscribeEvent

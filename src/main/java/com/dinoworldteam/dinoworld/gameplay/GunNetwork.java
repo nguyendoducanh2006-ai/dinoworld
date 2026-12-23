@@ -16,6 +16,8 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 public final class GunNetwork {
     public static final byte ACTION_FIRE = 0;
     public static final byte ACTION_RELOAD = 1;
+    public static final byte ACTION_MOUNT_ATTACK = 2;
+    public static final byte ACTION_MOUNT_ROAR = 3;
 
     public record GunActionPayload(byte action, boolean aiming) implements CustomPacketPayload {
         public static final Type<GunActionPayload> TYPE = new Type<>(DinoWorld.id("gun_action"));
@@ -55,6 +57,12 @@ public final class GunNetwork {
                 TranqItem.tryFire(sp, InteractionHand.MAIN_HAND, payload.aiming());
             } else if (payload.action() == ACTION_RELOAD) {
                 TranqItem.startReload(sp, InteractionHand.MAIN_HAND);
+            } else if (payload.action() == ACTION_MOUNT_ATTACK
+                    && sp.getVehicle() instanceof com.dinoworldteam.dinoworld.entity.Dinosaur mount) {
+                mount.performMountedAttack(sp);
+            } else if (payload.action() == ACTION_MOUNT_ROAR
+                    && sp.getVehicle() instanceof com.dinoworldteam.dinoworld.entity.Dinosaur mount) {
+                mount.performMountedRoar(sp);
             }
         });
     }

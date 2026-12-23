@@ -48,8 +48,8 @@
         "stunt_elixir",
         "dino_saddle"
       ],
-      "enBody": "GROWTH & SIZE CONTROL (0-100%): Hatched babies start tiny (0.35x scale) and grow continuously over 720,000 ticks (30 Minecraft days) to 1.0x adult size. Right-click with Growth Serum (+5% growth / 1.5 days, 20 doses 0%->100%, -5 Friendliness) to speed up maturity, or Stunt Elixir (-5% / 1.5 days & freezes size) to keep adorable mini pets!\n\nHUNGER, FRIENDLINESS & OVERHEAD BARS: Approach any creature to see live overhead Hunger & Friendliness bars (plus Growth % when young/mini and golden [Saddle]). Feeding restores Hunger & Friendliness (+4..+15). Below 25 Friendliness takes 1.5x damage; below 15 causes stress damage; below 20 turns hostile & bucks off riders!\n\nOWNER RIDING (85 LARGE SPECIES): Once tamed, grown (>= 80% size), and >= 25 Friendliness, right-click a large dinosaur with a Prehistoric Riding Saddle (or vanilla Saddle) so its OWNER can ride with an empty hand! Jump/fly with Space, steer 3D swimming (auto Water Breathing, extended 4m/2m lungs, never drowns while ridden) & 3D flight by camera pitch, and Shift+Shears to remove the saddle.\n\n3-TIER TAMING: Tier 1 = Basic Taming Treat; Tier 2 (large predators) = Basic Tranq Rifle + Amber/Glacial Treat; Tier 3 (18 Hybrids) = Apex Tranq Rifle + Apex Treat + keep Hunger/Thirst >= 60 for 10 s.",
-      "viBody": "NUÔI LỚN & CHỈNH KÍCH THƯỚC (0–100%): Con non vừa nở nhỏ xíu (tỉ lệ 0.35×) và lớn dần theo thời gian (720.000 tick = 30 ngày Minecraft lên 1.0× trưởng thành). Chuột phải Huyết thanh tăng trưởng (+5% phát triển / 1,5 ngày, 20 lọ từ 0%->100%, giảm 5 Thân thiện) để lớn nhanh, hoặc Tinh chất thu nhỏ (-5% / 1,5 ngày & khóa kích thước) để giữ thú cưng tí hon!\n\nĐỘ ĐÓI, ĐỘ THÂN THIỆN & THANH TRẠNG THÁI: Lại gần sinh vật để thấy thanh Đói, Thân thiện, % lớn và huy hiệu [Yên] ngay trên đầu. Cho ăn hồi no kèm +4..+15 Thân thiện. Dưới 25 Thân thiện nhận 1.5× sát thương; dưới 15 tụt máu; dưới 20 nổi điên tấn công chủ & hất ngã người cưỡi!\n\nCƠ CHẾ CHỦ NHÂN CƯỠI KHỦNG LONG LỚN (85/127 LOÀI): Sau khi thuần hóa, lớn >= 80% và Thân thiện >= 25, gắn Yên cưỡi khủng long (hoặc Yên ngựa thường) để CHỈ CHỦ SỞ HỮU chuột phải tay không cưỡi! Nhấn Space nhảy/cất cánh bay 3D, lặn 3D dưới nước có phổi trâu (4 phút biển / 2 phút lưỡng cư, cả thú lẫn chủ không bị ngạt & được Thở dưới nước), Shift+Tay không đổi lệnh Ngồi/Theo, Shift+Kéo tháo yên.\n\nTHUẦN HÓA 3 CẤP: Cấp 1 = Thức ăn kết bạn; Cấp 2 = Súng gây mê cơ bản + Mồi hổ phách/băng hà; Cấp 3 (18 Con lai) = Súng tối thượng + Mồi ổn định lai + giữ Đói/Khát >= 60 trong 10 giây.",
+      "enBody": "GROWTH & SIZE CONTROL (0-100%): Hatched babies start tiny (0.35x scale) and grow continuously over 360,000 ticks (15 Minecraft days by default, configurable 1–180) to 1.0x adult size. Right-click with Growth Serum (+5% growth / 0.75 days, 20 doses 0%->100%, -5 Friendliness) to speed up maturity, or Stunt Elixir (-5% / 0.75 days & freezes size) to keep adorable mini pets!\n\nHUNGER, FRIENDLINESS & CARE: Approach any creature to see live overhead Hunger & Friendliness bars (plus full Jade HUD support when Jade is installed!). Synthesized Rations now heal 12% max HP (min 4 HP) when fed to owned pets. Use the Dino Medkit for heavy emergency healing & ailment cure, or Dino Stimulant to wake sedated pets immediately.\n\nOWNER RIDING & MOUNTED COMBAT (85 LARGE SPECIES): Once tamed, grown (>= 80% size), and >= 25 Friendliness, attach a Riding Saddle so its OWNER can ride! Press Space to jump/fly, G for Mounted Attack (species bite/slam), and V for Mounted Roar (intimidates smaller mobs with Weakness). Use the Dino Whistle to cycle Wander / Follow / Stay / Guard modes or recall your pack.\n\n3-TIER TAMING & LIVE DNA: Tier 1 = Basic Taming Treat; Tier 2 = Basic Tranq Rifle + Amber/Glacial Treat; Tier 3 (18 Hybrids) = Apex Tranq Rifle + Apex Treat + keep Hunger/Thirst >= 60 for 10 s. Use a DNA Extraction Syringe on a sedated wild or tamed adult to sample DNA without killing it!",
+      "viBody": "NUÔI LỚN & CHỈNH KÍCH THƯỚC (0–100%): Con non vừa nở nhỏ xíu (tỉ lệ 0.35×) và lớn dần theo thời gian (360.000 tick = 15 ngày Minecraft mặc định, chỉnh được 1–180 trong config, lên 1.0× trưởng thành). Chuột phải Huyết thanh tăng trưởng (+5% phát triển / 0,75 ngày) hoặc Tinh chất thu nhỏ (-5% & khóa kích thước) để giữ thú cưng tí hon!\n\nCHĂM SÓC & HỒI MÁU: Lại gần để xem thanh trạng thái trên đầu (hỗ trợ đầy đủ HUD khi cài mod Jade!). Khẩu phần tổng hợp giờ hồi thêm 12% máu tối đa (tối thiểu 4 HP) cho thú đã thuần. Dùng Bộ sơ cứu khủng long để hồi máu lớn + giải độc, hoặc Ống kích thích để đánh thức thú đang bị gây mê ngay lập tức.\n\nCƯỠI & CHIẾN ĐẤU TRÊN LƯNG THÚ (85/127 LOÀI): Khi thuần hóa, lớn >= 80% và Thân thiện >= 25, gắn Yên cưỡi để CHỦ SỞ HỮU cưỡi! Nhấn Space nhảy/cất cánh bay 3D, nhấn G để Tấn công trên lưng thú, nhấn V để Gầm rống đe dọa quái nhỏ xung quanh. Dùng Còi chỉ huy đổi 4 chế độ (Tự do / Đi theo / Ở yên / Hộ vệ) hoặc triệu tập cả đàn.\n\nTHUẦN HÓA 3 CẤP & RÚT DNA SỐNG: Cấp 1 = Thức ăn kết bạn; Cấp 2 = Súng gây mê cơ bản + Mồi hổ phách/băng hà; Cấp 3 (18 Con lai) = Súng tối thượng + Mồi ổn định lai. Dùng Ống tiêm rút DNA lên khủng long hoang đang ngủ mê hoặc thú đã thuần để lấy mẫu DNA mà không cần giết!",
       "formulaInputs": [],
       "formulaOutput": "",
       "formulaLabelEn": "",
@@ -117,8 +117,8 @@
       "items": [
         "dna_analyzer"
       ],
-      "enBody": "Right-click empty-handed (or with any non-sample item) to open its 3-slot Cyan Lab GUI (Sample/DNA slot, Egg slot, Output slot with DNA progress bar), OR use directly in hand (15% processing risk of sample failure):\n1) Mesozoic Fossil -> random Dinosaur-era DNA (60 ticks in GUI).\n2) Ice Age Fossil / Frozen Meat -> random Ice-Age DNA.\n3) Natural DNA + Chicken Egg -> Species Embryo.",
-      "viBody": "Chuột phải tay không (hoặc vật phẩm thường) để mở giao diện phòng Lab 3 ô (ô Mẫu/DNA, ô Trứng gà, ô Kết quả kèm thanh tiến độ 60 tick), HOẶC thao tác nhanh bằng tay (có 15% tỷ lệ hỏng mẫu vật):\n1) Hóa thạch Khủng Long -> DNA Kỷ Khủng Long.\n2) Hóa thạch Băng Hà hoặc Thịt đông lạnh -> DNA Kỷ Băng Hà.\n3) DNA loài tự nhiên + Trứng gà -> Phôi sinh vật.",
+      "enBody": "Right-click empty-handed (or with any non-sample item) to open its 3-slot Cyan Lab GUI (Sample/DNA slot, Egg slot, Output slot with DNA progress bar), OR use directly in hand (8% processing risk of sample failure):\n1) Mesozoic Fossil -> random Dinosaur-era DNA (60 ticks in GUI).\n2) Ice Age Fossil / Frozen Meat -> random Ice-Age DNA.\n3) Natural DNA + Chicken Egg -> Species Embryo.",
+      "viBody": "Chuột phải tay không (hoặc vật phẩm thường) để mở giao diện phòng Lab 3 ô (ô Mẫu/DNA, ô Trứng gà, ô Kết quả kèm thanh tiến độ 60 tick), HOẶC thao tác nhanh bằng tay (có 8% tỷ lệ hỏng mẫu vật):\n1) Hóa thạch Khủng Long -> DNA Kỷ Khủng Long.\n2) Hóa thạch Băng Hà hoặc Thịt đông lạnh -> DNA Kỷ Băng Hà.\n3) DNA loài tự nhiên + Trứng gà -> Phôi sinh vật.",
       "formulaInputs": [
         "mesozoic_fossil",
         "minecraft:egg"
@@ -185,8 +185,8 @@
       "items": [
         "hybrid_splicing_chamber"
       ],
-      "enBody": "Requires 2 vertical blocks of clearance when placing. Used to create all 18 Hybrid and Superhybrid species!\n\nGUI MODE: Right-click either half (empty-handed or with 1 item) to open its shared 4-slot Bio-Violet GUI: insert DNA A + DNA B and feed Purple Mutagen DNA (holds up to 256; each splice randomly consumes 30–100 Purple Mutagen DNA with a 20% mutation failure risk).\nQUICK MODE: Hold Parent 1 DNA + Parent 2 DNA in main/offhand with 30–100 Purple Mutagen DNA in your inventory and right-click either half.",
-      "viBody": "Chiếm 2 block theo chiều cao khi đặt xuống. Dùng để lai tạo toàn bộ 18 loài Hybrid & Siêu lai!\n\nGIAO DIỆN: Chuột phải nửa trên hoặc dưới (khi không cầm đủ 2 DNA) để mở chung giao diện Lai 4 ô: đặt DNA A + DNA B và nạp DNA Đột Biến Tím (chứa tối đa 256; mỗi lần lai tiêu hao ngẫu nhiên 30–100 DNA Đột Biến Tím, tỷ lệ thất bại 20%).\nTHAO TÁC NHANH: Cầm 2 DNA ở hai tay + 30–100 DNA Đột Biến Tím trong túi rồi chuột phải.",
+      "enBody": "Requires 2 vertical blocks of clearance when placing. Used to create all 18 Hybrid and Superhybrid species!\n\nGUI MODE: Right-click either half (empty-handed or with 1 item) to open its shared 4-slot Bio-Violet GUI: insert DNA A + DNA B and feed Purple Mutagen DNA (holds up to 256; each splice randomly consumes 30–100 Purple Mutagen DNA with a 12% mutation failure risk).\nQUICK MODE: Hold Parent 1 DNA + Parent 2 DNA in main/offhand with 30–100 Purple Mutagen DNA in your inventory and right-click either half.",
+      "viBody": "Chiếm 2 block theo chiều cao khi đặt xuống. Dùng để lai tạo toàn bộ 18 loài Hybrid & Siêu lai!\n\nGIAO DIỆN: Chuột phải nửa trên hoặc dưới (khi không cầm đủ 2 DNA) để mở chung giao diện Lai 4 ô: đặt DNA A + DNA B và nạp DNA Đột Biến Tím (chứa tối đa 256; mỗi lần lai tiêu hao ngẫu nhiên 30–100 DNA Đột Biến Tím, tỷ lệ thất bại 12%).\nTHAO TÁC NHANH: Cầm 2 DNA ở hai tay + 30–100 DNA Đột Biến Tím trong túi rồi chuột phải.",
       "formulaInputs": [
         "t_rex_dna",
         "velociraptor_dna",
@@ -221,8 +221,8 @@
       "items": [
         "feeder"
       ],
-      "enBody": "Holds 6 separate stacks of Rations or compatible vanilla food items (mixed diets supported!) and feeds hungry prehistoric creatures automatically within a 12-block radius!\n\nRight-click empty-handed (or non-food item) to open its 6-slot GUI with 4 live diet-stock gauges (Meat / Plants / Fish / Insect). Right-click with food to deposit quickly, or Shift+Right-click empty-handed to withdraw Slot 1.",
-      "viBody": "Chứa tối đa 6 ngăn (tối đa 6 stack trộn nhiều loại thức ăn khác nhau!) và tự động cho sinh vật tiền sử ăn trong bán kính 12 block!\n\nChuột phải tay không (hoặc vật phẩm không phải thức ăn) để mở giao diện 6 ô kèm 4 thanh đo dự trữ theo nhóm (Thịt / Thực vật / Cá / Côn trùng). Cầm thức ăn chuột phải để nạp nhanh.",
+      "enBody": "Holds 6 separate stacks of Rations or compatible vanilla food items (mixed diets supported!) and feeds hungry prehistoric creatures automatically within a 12-block radius! All DinoWorld lab machines (Feeder, DNA Analyzer, Archaeology Analyzer, Egg Incubator, Food Synthesizer, Hybrid Splicing Chamber) now support Hoppers & modded pipes (insert from Top/Sides, extract outputs from Bottom).",
+      "viBody": "Chứa tối đa 6 ngăn (tối đa 6 stack trộn nhiều loại thức ăn khác nhau!) và tự động cho sinh vật tiền sử ăn trong bán kính 12 block! Toàn bộ máy phòng thí nghiệm DinoWorld (Máng ăn, Máy phân tích DNA, Máy khảo cổ, Máy ấp trứng, Máy sản xuất thức ăn, Buồng lai ghép) đều hỗ trợ Phễu (Hopper) và ống dẫn tự động (nạp từ Mặt trên/Các mặt bên, rút thành phẩm từ Mặt đáy).",
       "formulaInputs": [],
       "formulaOutput": "",
       "formulaLabelEn": "",
@@ -1218,8 +1218,8 @@
       "items": [
         "dino_cryo_pod"
       ],
-      "enBody": "Portable cryogenic containment capsule! Right-click your own tamed dinosaur to store it safely (preserving health, growth, saddle, and variant), then right-click any block in any dimension to release it.",
-      "viBody": "Hộp đông lạnh di động! Chuột phải lên khủng long đã thuần của bạn để thu gọn an toàn (giữ nguyên máu, kích thước, yên & biến thể), rồi chuột phải xuống đất ở bất kỳ chiều không gian nào để thả ra.",
+      "enBody": "Portable cryogenic containment capsule! Right-click your own tamed dinosaur to store it safely (preserving health, gender, growth, saddle, and variant), then right-click any ground block OR directly on the water surface for aquatic creatures to release it in any dimension.",
+      "viBody": "Hộp đông lạnh di động! Chuột phải lên khủng long đã thuần của bạn để thu gọn an toàn (giữ nguyên máu, giới tính, kích thước, yên & biến thể), rồi chuột phải xuống đất HOẶC trực tiếp lên mặt nước cho loài thủy sinh ở bất kỳ chiều không gian nào để thả ra.",
       "formulaInputs": [
         "minecraft:iron_ingot*4",
         "minecraft:blue_ice",
@@ -1248,6 +1248,85 @@
         "minecraft:diamond"
       ],
       "formulaOutput": "dino_tracker_collar",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_dna_syringe",
+      "category": "gear",
+      "enTitle": "DNA Extraction Syringe",
+      "viTitle": "Ống tiêm rút DNA",
+      "items": [
+        "dna_syringe"
+      ],
+      "enBody": "Non-lethal live DNA sampler (8 uses)! Right-click a sedated wild adult dinosaur or your own tamed adult to extract 1× matching species DNA without killing it. Each creature has a 1 Minecraft day (24,000-tick) recovery cooldown between samples.",
+      "viBody": "Ống tiêm lấy mẫu DNA sống không cần giết (8 lần dùng)! Chuột phải lên khủng long hoang trưởng thành đang ngủ mê hoặc thú trưởng thành đã thuần của bạn để rút 1× DNA đúng loài. Mỗi cá thể cần hồi 1 ngày Minecraft (24.000 tick) giữa các lần rút.",
+      "formulaInputs": [
+        "minecraft:iron_ingot*2",
+        "minecraft:glass*2",
+        "minecraft:glass_bottle",
+        "minecraft:amethyst_shard*2"
+      ],
+      "formulaOutput": "dna_syringe",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_dino_whistle",
+      "category": "gear",
+      "enTitle": "Dino Command Whistle",
+      "viTitle": "Còi chỉ huy khủng long",
+      "items": [
+        "dino_whistle"
+      ],
+      "enBody": "Tactical pack command whistle! Right-click your tamed dinosaur to cycle 4 modes: Wander -> Follow -> Stay -> Guard (actively defends you in combat!). Right-click the air to recall nearby pets (48-block radius, ignoring Stay), or Shift+Right-click the air to broadcast a group order (32-block radius) to all nearby pets.",
+      "viBody": "Còi chỉ huy đàn khủng long! Chuột phải lên thú đã thuần để đổi 4 chế độ: Tự do -> Đi theo -> Ở yên -> Hộ vệ (chủ động bảo vệ bạn khi chiến đấu!). Chuột phải lên không trung để triệu tập thú gần đó (48 block, bỏ qua con đang Ở yên), hoặc Shift+Chuột phải ra lệnh đồng loạt cho cả đàn (32 block).",
+      "formulaInputs": [
+        "minecraft:copper_ingot*4",
+        "minecraft:bone*2",
+        "minecraft:gold_ingot"
+      ],
+      "formulaOutput": "dino_whistle",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_dino_medkit",
+      "category": "gear",
+      "enTitle": "Dino Field Medkit",
+      "viTitle": "Bộ sơ cứu khủng long",
+      "items": [
+        "dino_medkit"
+      ],
+      "enBody": "Prehistoric veterinary trauma kit! Right-click an injured dinosaur to heal 35% of its max HP (minimum 12 HP), boost Friendliness by +10, and immediately cure Poison, Wither, and Slowness.",
+      "viBody": "Bộ sơ cứu thú y tiền sử! Chuột phải lên khủng long bị thương để hồi 35% máu tối đa (tối thiểu 12 HP), tăng +10 Độ thân thiện và giải ngay hiệu ứng Độc, Héo úa, Làm chậm.",
+      "formulaInputs": [
+        "minecraft:white_wool*4",
+        "minecraft:paper*2",
+        "minecraft:glistering_melon_slice*2",
+        "minecraft:honey_bottle"
+      ],
+      "formulaOutput": "dino_medkit*2",
+      "formulaLabelEn": "Crafting Table (3×3)",
+      "formulaLabelVi": "Bàn chế tạo (3×3)"
+    },
+    {
+      "id": "gear_dino_stimulant",
+      "category": "gear",
+      "enTitle": "Dino Revival Stimulant",
+      "viTitle": "Ống kích thích tỉnh táo",
+      "items": [
+        "dino_stimulant"
+      ],
+      "enBody": "Emergency tranquilizer reversal shot! Right-click a sedated or torpor-affected dinosaur to wake it up immediately, clear all Torpor, restore +15 Thirst, and grant a brief Speed I boost.",
+      "viBody": "Ống giải mê khẩn cấp! Chuột phải lên khủng long đang ngủ mê hoặc dính thuốc mê để đánh thức ngay lập tức, xóa toàn bộ chỉ số Gây mê, hồi +15 Nước và tăng Tốc độ I ngắn hạn.",
+      "formulaInputs": [
+        "minecraft:glass_bottle",
+        "minecraft:sugar*2",
+        "minecraft:blaze_powder*2",
+        "minecraft:glowstone_dust*2"
+      ],
+      "formulaOutput": "dino_stimulant*2",
       "formulaLabelEn": "Crafting Table (3×3)",
       "formulaLabelVi": "Bàn chế tạo (3×3)"
     },

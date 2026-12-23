@@ -23,9 +23,20 @@ public final class DinoWorld {
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.dinoworldteam.dinoworld.entity.EraEcology::tick);
         bus.addListener(SpeciesData::gather);
         bus.addListener(com.dinoworldteam.dinoworld.gameplay.GunNetwork::register);
+        bus.addListener(DinoWorld::registerCapabilities);
         com.dinoworldteam.dinoworld.gameplay.GunNetwork.registerGameplayHooks();
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.dinoworldteam.dinoworld.splicer.DnaSplicer::registerRecipes);
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(DinoWorld::venom);
+    }
+
+    private static void registerCapabilities(net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent event) {
+        event.registerBlockEntity(
+                net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
+                com.dinoworldteam.dinoworld.gameplay.Expansion.STORAGE.get(),
+                (be, side) -> side == null
+                        ? new net.neoforged.neoforge.items.wrapper.InvWrapper(be)
+                        : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(be, side)
+        );
     }
 
     private static void venom(net.neoforged.neoforge.event.entity.ProjectileImpactEvent event) {

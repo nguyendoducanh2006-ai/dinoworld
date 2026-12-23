@@ -90,6 +90,7 @@ public final class DinoRegistry {
         Expansion.CONFIG.blocks().forEach((id,def)->{if(buildingKinds.contains(def.kind()))add.accept(Expansion.item(id));});
         // 2. Field scanner, tranq weapons, taming treats & portal cores first, then remaining gameplay items
         for(var id:List.of("field_scanner_book","basic_tranq_rifle","apex_tranq_rifle","tranq_dart","apex_tranq_dart",
+                "dna_syringe","dino_whistle","dino_medkit","dino_stimulant","dino_cryo_pod","dino_tracker_collar",
                 "basic_taming_treat","amber_taming_treat","glacial_taming_treat","apex_taming_treat",
                 "growth_serum","stunt_elixir","dino_saddle",
                 "mesozoic_portal_key","ice_age_portal_key","ancient_explorer_map","ancient_map_fragment"))

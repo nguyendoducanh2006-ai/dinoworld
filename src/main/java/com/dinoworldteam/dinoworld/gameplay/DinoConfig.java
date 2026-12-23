@@ -8,19 +8,19 @@ public final class DinoConfig {
     private static final ModConfigSpec.Builder S = new ModConfigSpec.Builder();
     private static final ModConfigSpec.Builder C = new ModConfigSpec.Builder();
 
-    public static final ModConfigSpec.IntValue GROWTH = S.defineInRange("growthDays", 30, 1, 180);
+    public static final ModConfigSpec.IntValue GROWTH = S.defineInRange("growthDays", 15, 1, 180);
     public static final ModConfigSpec.IntValue HUNGER = S.defineInRange("hungerIntervalTicks", 200, 20, 24000);
     public static final ModConfigSpec.IntValue THIRST = S.defineInRange("thirstIntervalTicks", 400, 20, 24000);
     public static final ModConfigSpec.IntValue RADIUS = S.defineInRange("feederRadius", Expansion.CONFIG.feederRadius(), 1, 32);
     public static final ModConfigSpec.IntValue INCUBATION = S.defineInRange("incubationTicks", Expansion.CONFIG.incubationTicks(), 20, 30000);
     public static final ModConfigSpec.BooleanValue PROTECT = S.define("protectOfflinePets", true);
-    public static final ModConfigSpec.DoubleValue DNA_YIELD = chance("fossilDnaChance", .125);
-    public static final ModConfigSpec.DoubleValue DNA = chance("dnaFailure", .15);
-    public static final ModConfigSpec.DoubleValue ARCH = chance("archaeologyFailure", .15);
-    public static final ModConfigSpec.DoubleValue WARM = chance("incubationFailure", .10);
-    public static final ModConfigSpec.DoubleValue COLD = chance("coldIncubationFailure", .18);
-    public static final ModConfigSpec.DoubleValue HYBRID = chance("hybridFailure", .20);
-    public static final ModConfigSpec.DoubleValue FOOD = chance("foodFailure", .10);
+    public static final ModConfigSpec.DoubleValue DNA_YIELD = chance("fossilDnaChance", .40);
+    public static final ModConfigSpec.DoubleValue DNA = chance("dnaFailure", .08);
+    public static final ModConfigSpec.DoubleValue ARCH = chance("archaeologyFailure", .08);
+    public static final ModConfigSpec.DoubleValue WARM = chance("incubationFailure", .05);
+    public static final ModConfigSpec.DoubleValue COLD = chance("coldIncubationFailure", .10);
+    public static final ModConfigSpec.DoubleValue HYBRID = chance("hybridFailure", .12);
+    public static final ModConfigSpec.DoubleValue FOOD = chance("foodFailure", .05);
     private static ModConfigSpec.DoubleValue chance(String key, double value) {
         return S.defineInRange(key, value, 0.0, 1.0);
     }

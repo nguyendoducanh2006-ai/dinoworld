@@ -2,19 +2,33 @@
   <img src="src/main/resources/logo.png" alt="DinoWorld logo" width="150">
 </p>
 
-# DinoWorld 1.3 · Wildlife Update
+# DinoWorld 1.4 · Keeper & Visual Update
 
 **A prehistoric wildlife mod for Minecraft Java Edition 1.21.1**
 
-Your first dinosaur starts with a fossil, a chicken egg and a little luck. Build a lab to recover DNA, hatch animals in an incubator and design a reserve where they can grow. When you are ready to meet them in the wild, search an End City for a Time Machine.
+Your first dinosaur starts with a fossil, a chicken egg and a little luck. Build an automated lab to recover DNA, hatch animals in an incubator, care for your pack with Keeper tools and ride them into battle. When you are ready to meet them in the wild, search an End City for a Time Machine.
 
 **109 wild species** · **18 lab hybrids** · **3 dimensions** · **3 bosses** · **English and Vietnamese**
 
-[Install](#installation) · [Hatch your first animal](#your-first-hatchling) · [Hybrids](#hybrid-recipes) · [Time travel](#time-travel) · [Wildlife Update](#wildlife-update-13) · [Build](#build-from-source)
+[Install](#installation) · [What's new in 1.4](#whats-new-in-14) · [Hatch your first animal](#your-first-hatchling) · [Hybrids](#hybrid-recipes) · [Time travel](#time-travel) · [Build](#build-from-source)
 
 | Dinosaur Era | Ice Age | Sculk Abyss |
 | --- | --- | --- |
 | ![Dinosaur Era landscape](docs/verification/1.2/portals/0_dinosaur_era.png) | ![Ice Age landscape](docs/verification/1.2/portals/2_ice_age_era.png) | ![Sculk Abyss entrance](docs/verification/1.2/portals/4_deep_dark_realm.png) |
+
+## What's new in 1.4
+
+- **78/78 Model & Texture Overhauls**: Major geometry and 256×256 texture upgrades across 78 species (bringing all 130 models up to standard), preserving iconic markings like the alligator gar's spotted amber fins.
+- **Keeper Gear & Pack Commands**:
+  - **Live DNA Syringe (`dna_syringe`)** — sample `1× DNA` non-lethally from sedated wild adults or your own tamed adults (8 uses, 1-day cooldown per animal).
+  - **Dino Command Whistle (`dino_whistle`)** — cycle 4 modes (`Wander / Follow / Stay / Guard`, with real owner-defense combat AI), recall nearby pets (`48` blocks), or broadcast group orders (`32` blocks).
+  - **Veterinary Medkit (`dino_medkit`)** & **Awakening Stimulant (`dino_stimulant`)** — heal 35% max HP (min 12), cure Poison/Wither/Slowness, +10 Friendliness, or wake sedated pets immediately.
+  - **Upgraded Cryo-Pod** — release aquatic creatures directly onto/into water and inspect gender (`♂/♀`) and growth `%` in the tooltip.
+- **Mounted Combat (`G` / `V`)**: Press **G** for species melee attacks and **V** for an intimidating roar shockwave (Weakness II + knockback), with a compact bottom-left Mount Controls HUD.
+- **Automation & Optional Jade HUD**: Full Hopper & modded pipe support (`WorldlyContainer` + `ItemHandler`) on all lab machines, plus an optional **Jade** HUD plugin.
+- **Progression Rebalance**: Adult kill DNA drops tuned to **4%**; fossil ore bonus Mutagen tuned to **1 per ore** (was 6–14); DNA Analyzer fossil-to-DNA yield boosted from **12.5% → 40%**; machine failure rates lowered across all machines (**DNA/Arch 8%**, **Warm/Food 5%**, **Cold 10%**, **Hybrid 12%**); default **`growthDays` lowered from 30 → 15 days** (configurable 1–180). Synthesized rations now heal **12% max HP** (min 4 HP) for owned pets.
+
+> Updating an existing world? Delete `config/dinoworld-server.toml` (or `serverconfig/dinoworld-server.toml`) so DinoWorld generates the new 1.4 default rates (`growthDays = 15`, `fossilDnaChance = 0.40`, lowered failure chances).
 
 ## Wildlife Update 1.3
 
@@ -41,9 +55,11 @@ Build a [Brood Nest](#breeding-in-a-reserve) to raise a second generation in cap
 
 Explore newly generated chunks to find fossil ores and ruins in an existing world.
 
-### Optional recipe browser
+### Optional recipe browser & HUD
 
 Install **JEI 19.76.1.484** and **Mezz Config 0.7.1** for NeoForge 1.21.1. Hover over an item and press **R** for recipes or **U** for uses. JEI covers DNA analysis, archaeology, incubation, hybrid splicing and food synthesis.
+
+**Jade** (15.11.0+ for NeoForge 1.21.1) is also optionally supported to display Tier, Gender, Growth, Hunger/Thirst, Friendliness, Behavior Mode, Owner and Sedation/Torpor on hover.
 
 ### Configuration
 
@@ -52,9 +68,9 @@ Launch the game once to generate the settings. Close it before editing the files
 | File | What you can change |
 | --- | --- |
 | `dinoworld-client.toml` | Toggle the custom panorama, loading screens and creature bars independently. |
-| `dinoworld-server.toml` | Adjust growth, hunger, thirst, feeder range, incubation, wildlife behavior and machine failure rates. |
+| `dinoworld-server.toml` | Adjust growth (`15` days default), hunger, thirst, feeder range, incubation, wildlife behavior, fossil DNA yield (`0.40`) and machine failure rates. |
 
-By default, a Feeder serves animals within 12 blocks and growth takes 30 Minecraft days of active simulation. Tamed animals stop losing food and water while their owner is offline. Environmental hazards can still hurt them.
+By default, a Feeder serves animals within 12 blocks and growth takes 15 Minecraft days of active simulation. Tamed animals stop losing food and water while their owner is offline. Environmental hazards can still hurt them.
 
 ## Your first hatchling
 
@@ -156,7 +172,7 @@ At half health, the Tyrant T-Rex and Alpha Mammoth enter Phase 2. Move sideways 
 - Two automated clients joined a local dedicated server, tamed separate Dodos and damaged the same boss. Both returned from the Sculk Abyss to their own departure points.
 - Copies of 1.2 and 1.2.1 worlds kept player positions and main inventories after saving and reopening. A feeder placed after each upgrade also survived the reload.
 - A Survival world ran for 51,600 ticks with Sodium, Iris, Jade, Lithium and FerriteCore. The player stayed in a shelter for the trial. We accelerated 48,000 ticks and measured about 20 TPS during the last minute at normal speed. No shader pack was enabled.
-- The packaged 1.3 build passed all **38 GameTests** in two consecutive runs.
+- The packaged 1.4 build passed all **44 GameTests** (including 6 Keeper QoL tests covering Live DNA Syringe, Whistle/Guard AI, Medkit/Stimulant/Ration heal, Mounted Attack/Roar, Hopper/Pipe automation and aquatic Cryo-Pod release).
 
 ## Build from source
 
@@ -173,7 +189,7 @@ cd dinoworld
 | Launch the development client | `.\gradlew.bat runClient` | `./gradlew runClient` |
 | Run GameTests | `.\gradlew.bat runGameTestServer` | `./gradlew runGameTestServer` |
 
-The [Gradle build](build.gradle) produces **`build/libs/1.3.jar`**. Add `-PwithJei` to the client command to load JEI and Mezz Config. The generated resources are included, so you can build directly from a fresh clone.
+The [Gradle build](build.gradle) produces **`build/libs/1.4.jar`**. Add `-PwithJei` to the client command to load JEI and Mezz Config. The generated resources are included, so you can build directly from a fresh clone.
 
 See the [asset guide](ASSETS.md) before editing [models](models) or [generated resources](src/generated/resources).
 

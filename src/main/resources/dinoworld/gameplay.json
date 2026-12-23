@@ -198,6 +198,30 @@
       "en": "Dino Tracker Collar",
       "vi": "Vòng cổ định vị"
     },
+    "dna_syringe": {
+      "kind": "keeper",
+      "texture": "glass_bottle",
+      "en": "Live DNA Syringe",
+      "vi": "Ống tiêm lấy mẫu DNA sống"
+    },
+    "dino_whistle": {
+      "kind": "keeper",
+      "texture": "goat_horn",
+      "en": "Dino Command Whistle",
+      "vi": "Còi hiệu lệnh khủng long"
+    },
+    "dino_medkit": {
+      "kind": "keeper",
+      "texture": "glistering_melon_slice",
+      "en": "Veterinary Medkit",
+      "vi": "Bộ sơ cứu thú y"
+    },
+    "dino_stimulant": {
+      "kind": "keeper",
+      "texture": "sugar",
+      "en": "Awakening Stimulant",
+      "vi": "Thuốc giải mê"
+    },
     "archaeology_brush": {
       "kind": "exploration",
       "texture": "brush",

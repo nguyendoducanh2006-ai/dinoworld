@@ -32,6 +32,18 @@ public final class DinoGunClient {
             GLFW.GLFW_KEY_R,
             "key.categories.dinoworld"
     );
+    public static final KeyMapping MOUNT_ATTACK_KEY = new KeyMapping(
+            "key.dinoworld.mount_attack",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_G,
+            "key.categories.dinoworld"
+    );
+    public static final KeyMapping MOUNT_ROAR_KEY = new KeyMapping(
+            "key.dinoworld.mount_roar",
+            InputConstants.Type.KEYSYM,
+            GLFW.GLFW_KEY_V,
+            "key.categories.dinoworld"
+    );
 
     private static boolean aiming;
     private static float aimBlend;
@@ -108,6 +120,17 @@ public final class DinoGunClient {
                 PacketDistributor.sendToServer(new GunActionPayload(GunNetwork.ACTION_RELOAD, false));
             }
         }
+        boolean ridingDino = mc.player.getVehicle() instanceof com.dinoworldteam.dinoworld.entity.Dinosaur;
+        while (MOUNT_ATTACK_KEY.consumeClick()) {
+            if (ridingDino) {
+                PacketDistributor.sendToServer(new GunActionPayload(GunNetwork.ACTION_MOUNT_ATTACK, false));
+            }
+        }
+        while (MOUNT_ROAR_KEY.consumeClick()) {
+            if (ridingDino) {
+                PacketDistributor.sendToServer(new GunActionPayload(GunNetwork.ACTION_MOUNT_ROAR, false));
+            }
+        }
 
         float target = aiming ? 1.0f : 0.0f;
         aimBlend = Mth.clamp(aimBlend + Math.signum(target - aimBlend) * Math.min(0.28f, Math.abs(target - aimBlend)), 0.0f, 1.0f);
@@ -126,6 +149,9 @@ public final class DinoGunClient {
     public static void renderHud(GuiGraphics g, DeltaTracker deltaTracker) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.screen != null) return;
+        if (mc.player.getVehicle() instanceof com.dinoworldteam.dinoworld.entity.Dinosaur mount) {
+            renderMountHud(g, mc, mount);
+        }
         ItemStack main = mc.player.getMainHandItem();
         if (!(main.getItem() instanceof TranqItem gun)) return;
 
@@ -174,6 +200,21 @@ public final class DinoGunClient {
             g.drawString(mc.font, hint, Math.round((bx + 8) / 0.68f), Math.round((by + 21) / 0.68f), 0xFFB0C4D8, false);
             pose.popPose();
         }
+    }
+
+    private static void renderMountHud(GuiGraphics g, Minecraft mc, com.dinoworldteam.dinoworld.entity.Dinosaur mount) {
+        String atkKey = MOUNT_ATTACK_KEY.getTranslatedKeyMessage().getString();
+        String roarKey = MOUNT_ROAR_KEY.getTranslatedKeyMessage().getString();
+        String line = Component.translatable("hud.dinoworld.mount_controls", atkKey, roarKey).getString();
+        int textW = mc.font.width(line);
+        int boxW = textW + 14;
+        int boxH = 18;
+        int bx = 10;
+        int by = g.guiHeight() - boxH - 10;
+        g.fill(bx, by, bx + boxW, by + boxH, 0xB80E131B);
+        g.fill(bx, by, bx + boxW, by + 1, 0xFFE8A438);
+        g.fill(bx, by + boxH - 1, bx + boxW, by + boxH, 0xFF283445);
+        g.drawString(mc.font, line, bx + 7, by + 5, 0xFFF2E8D0, true);
     }
 
     private static void renderScopeOverlay(GuiGraphics g, Minecraft mc, int w, int h, boolean apex) {
