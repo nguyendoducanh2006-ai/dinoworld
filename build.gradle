@@ -51,6 +51,7 @@ dependencies {
 
     def jei = "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"
     modCompileOnly(jei) { transitive = false }
+    modCompileOnly('maven.modrinth:jade:UyQM9mfd') { transitive = false }
     if (project.hasProperty('withJei')) {
         modRuntimeOnly(jei) { transitive = false }
         modRuntimeOnly("net.mezzdev.config:mezz_config-${project.minecraft_version}-fabric:${project.mezz_config_version}") { transitive = false }

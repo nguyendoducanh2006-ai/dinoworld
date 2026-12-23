@@ -56,6 +56,8 @@ public final class DinosaurRenderers {
         }
         MenuScreens.register(Expansion.LAB_MENU.get(), LabScreen::new);
         KeyBindingHelper.registerKeyBinding(DinoGunClient.RELOAD_KEY);
+        KeyBindingHelper.registerKeyBinding(DinoGunClient.MOUNT_ATTACK_KEY);
+        KeyBindingHelper.registerKeyBinding(DinoGunClient.MOUNT_ROAR_KEY);
         HudRenderCallback.EVENT.register(DinoGunClient::renderHud);
         ClientLifecycleEvents.CLIENT_STARTED.register(mc -> DinoMenuBackdrop.wrapOverlayIfNeeded());
         registerBlockRenderLayers();

@@ -20,6 +20,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.Containers;
+import net.minecraft.world.WorldlyContainer;
 import net.fabricmc.fabric.api.screenhandler.v1.ExtendedScreenHandlerFactory;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,7 +36,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.phys.BlockHitResult;
 
-public final class LabStorage extends BlockEntity implements Container, ExtendedScreenHandlerFactory<LabMenuData> {
+public final class LabStorage extends BlockEntity implements WorldlyContainer, ExtendedScreenHandlerFactory<LabMenuData> {
     public static final int SLOT_COUNT = 6;
     public static final int MUTAGEN_MAX_BUFFER = 256;
     public static volatile boolean disableRandomFailuresForTest = false;
@@ -640,6 +641,69 @@ public final class LabStorage extends BlockEntity implements Container, Extended
         progress = 0;
         lastStatus = failTicks > 0 ? 5 : status;
         if (dirty) setChanged();
+    }
+
+    // --- WorldlyContainer (Hopper & Modded Pipe Automation) ---
+    private static final int[] ALL_SLOTS = {0, 1, 2, 3, 4, 5};
+    private static final int[] SLOT_0 = {0};
+    private static final int[] SLOT_1 = {1};
+    private static final int[] SLOT_2 = {2};
+    private static final int[] SLOT_3 = {3};
+    private static final int[] SLOTS_0_1 = {0, 1};
+    private static final int[] SLOTS_1_2 = {1, 2};
+    private static final int[] NO_SLOTS = {};
+
+    @Override
+    public int[] getSlotsForFace(Direction side) {
+        return switch (machineId()) {
+            case "feeder" -> side == Direction.DOWN ? NO_SLOTS : ALL_SLOTS;
+            case "dna_analyzer" -> side == Direction.DOWN ? SLOT_2 : (side == Direction.UP ? SLOT_0 : SLOT_1);
+            case "archaeology_analyzer" -> side == Direction.DOWN ? SLOTS_1_2 : SLOT_0;
+            case "egg_incubator" -> side == Direction.DOWN ? NO_SLOTS : (side == Direction.UP ? SLOT_0 : SLOT_1);
+            case "food_synthesizer" -> side == Direction.DOWN ? SLOT_2 : SLOTS_0_1;
+            case "hybrid_splicing_chamber" -> side == Direction.DOWN ? SLOT_3 : (side == Direction.UP ? SLOTS_0_1 : SLOT_2);
+            default -> NO_SLOTS;
+        };
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int index, ItemStack stack, Direction side) {
+        if (stack.isEmpty() || side == Direction.DOWN) return false;
+        return switch (machineId()) {
+            case "feeder" -> !FoodRules.kind(stack).isEmpty();
+            case "dna_analyzer" -> index == 0
+                    ? (isWarmSample(stack) || isColdSample(stack) || isNaturalDna(stack))
+                    : (index == 1 && stack.is(Items.EGG));
+            case "archaeology_analyzer" -> index == 0
+                    && (stack.is(Expansion.item("prehistoric_plant_fossil")) || stack.is(Expansion.item("ancient_inscribed_stone")));
+            case "egg_incubator" -> index == 0
+                    ? isIncubatable(stack)
+                    : (index == 1 && isHeater(stack));
+            case "food_synthesizer" -> (index == 0 || index == 1) && isRawFood(stack);
+            case "hybrid_splicing_chamber" -> index == 2
+                    ? stack.is(Expansion.item("mutagen_dna"))
+                    : ((index == 0 || index == 1) && isAnyDna(stack));
+            default -> false;
+        };
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int index, ItemStack stack, Direction side) {
+        if (side != Direction.DOWN) return false;
+        return switch (machineId()) {
+            case "dna_analyzer", "food_synthesizer" -> index == 2;
+            case "archaeology_analyzer" -> index == 1 || index == 2;
+            case "hybrid_splicing_chamber" -> index == 3;
+            default -> false;
+        };
+    }
+
+    private static boolean isIncubatable(ItemStack stack) {
+        if (stack.isEmpty()) return false;
+        for (var e : DinoRegistry.ENTRIES) {
+            if (stack.is(e.embryo().get()) || stack.is(e.naturalEgg().get())) return true;
+        }
+        return false;
     }
 
     // --- Container implementation ---

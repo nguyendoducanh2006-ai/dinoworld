@@ -97,7 +97,7 @@ def common():
         entries+= [('mesozoic_relic',6)] if era=='mesozoic' else [('glacial_relic',6),('frozen_meat',14),('minecraft:beef',3),('minecraft:porkchop',3),('minecraft:mutton',3)]
         ore=era+'_fossil_ore'
         ore_loot=loot(entries)
-        ore_loot['pools'].append({'rolls':1,'entries':[{'type':'minecraft:item','name':rid('mutagen_dna'),'functions':[{'function':'minecraft:set_count','count':{'type':'minecraft:uniform','min':6,'max':14}}]}]})
+        ore_loot['pools'].append({'rolls':1,'entries':[{'type':'minecraft:item','name':rid('mutagen_dna')}]})
         for name in [k for k in CONFIG['blocks'] if k.endswith(ore)]:write(DATA/f'loot_table/blocks/{name}.json',ore_loot)
         targets=[{'target':{'predicate_type':'minecraft:tag_match','tag':'minecraft:'+tag},'state':{'Name':rid(prefix+ore)}} for tag,prefix in [('stone_ore_replaceables',''),('deepslate_ore_replaceables','deepslate_')]]
         if era=='ice_age':targets.append({'target':{'predicate_type':'minecraft:block_match','block':'minecraft:packed_ice'},'state':{'Name':rid('permafrost_'+ore)}})

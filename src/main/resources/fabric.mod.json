@@ -20,6 +20,9 @@
     "jei_mod_plugin": [
       "com.dinoworldteam.dinoworld.compat.DinoJei"
     ],
+    "jade": [
+      "com.dinoworldteam.dinoworld.compat.DinoJadePlugin"
+    ],
     "fabric-gametest": [
       "com.dinoworldteam.dinoworld.test.SpeciesGameTests",
       "com.dinoworldteam.dinoworld.test.BoneWeaponGameTests",
@@ -30,7 +33,8 @@
       "com.dinoworldteam.dinoworld.gameplay.EraBossGameTests",
       "com.dinoworldteam.dinoworld.gameplay.HybridChamberGameTests",
       "com.dinoworldteam.dinoworld.gameplay.PortalSafetyGameTests",
-      "com.dinoworldteam.dinoworld.gameplay.SculkPlacementGameTests"
+      "com.dinoworldteam.dinoworld.gameplay.SculkPlacementGameTests",
+      "com.dinoworldteam.dinoworld.gameplay.KeeperQolGameTests"
     ]
   },
   "mixins": [

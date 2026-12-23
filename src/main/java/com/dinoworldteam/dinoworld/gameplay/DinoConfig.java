@@ -102,19 +102,19 @@ public final class DinoConfig {
         }
     }
 
-    public static final IntValue GROWTH = new IntValue(SERVER_VALUES, "growthDays", 30, 1, 180);
+    public static final IntValue GROWTH = new IntValue(SERVER_VALUES, "growthDays", 15, 1, 180);
     public static final IntValue HUNGER = new IntValue(SERVER_VALUES, "hungerIntervalTicks", 200, 20, 24000);
     public static final IntValue THIRST = new IntValue(SERVER_VALUES, "thirstIntervalTicks", 400, 20, 24000);
     public static final IntValue RADIUS = new IntValue(SERVER_VALUES, "feederRadius", Expansion.CONFIG.feederRadius(), 1, 32);
     public static final IntValue INCUBATION = new IntValue(SERVER_VALUES, "incubationTicks", Expansion.CONFIG.incubationTicks(), 20, 30000);
     public static final BooleanValue PROTECT = new BooleanValue(SERVER_VALUES, "protectOfflinePets", true);
-    public static final DoubleValue DNA_YIELD = chance("fossilDnaChance", .125);
-    public static final DoubleValue DNA = chance("dnaFailure", .15);
-    public static final DoubleValue ARCH = chance("archaeologyFailure", .15);
-    public static final DoubleValue WARM = chance("incubationFailure", .10);
-    public static final DoubleValue COLD = chance("coldIncubationFailure", .18);
-    public static final DoubleValue HYBRID = chance("hybridFailure", .20);
-    public static final DoubleValue FOOD = chance("foodFailure", .10);
+    public static final DoubleValue DNA_YIELD = chance("fossilDnaChance", .40);
+    public static final DoubleValue DNA = chance("dnaFailure", .08);
+    public static final DoubleValue ARCH = chance("archaeologyFailure", .08);
+    public static final DoubleValue WARM = chance("incubationFailure", .05);
+    public static final DoubleValue COLD = chance("coldIncubationFailure", .10);
+    public static final DoubleValue HYBRID = chance("hybridFailure", .12);
+    public static final DoubleValue FOOD = chance("foodFailure", .05);
 
     private static DoubleValue chance(String key, double value) {
         return new DoubleValue(SERVER_VALUES, key, value, 0.0, 1.0);

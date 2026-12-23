@@ -25,6 +25,10 @@ public final class DinoWorld implements ModInitializer {
         ServerTickEvents.END_SERVER_TICK.register(com.dinoworldteam.dinoworld.entity.EraEcology::tick);
         com.dinoworldteam.dinoworld.gameplay.GunNetwork.register();
         com.dinoworldteam.dinoworld.gameplay.GunNetwork.registerGameplayHooks();
+        net.fabricmc.fabric.api.transfer.v1.item.ItemStorage.SIDED.registerForBlockEntity(
+                (be, side) -> net.fabricmc.fabric.api.transfer.v1.item.InventoryStorage.of(be, side),
+                com.dinoworldteam.dinoworld.gameplay.Expansion.STORAGE.get()
+        );
         com.dinoworldteam.dinoworld.splicer.DnaSplicer.registerRecipes();
     }
 

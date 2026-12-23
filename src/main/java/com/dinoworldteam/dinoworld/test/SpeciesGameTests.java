@@ -150,7 +150,7 @@ public class SpeciesGameTests implements FabricGameTest {
             test.assertTrue(itemCount>=6 && itemCount<=9,
                     "Expected 6..9 ingredients in "+path+", got "+itemCount);
         }
-        test.assertTrue(harderRecipes==68,"Expected 68 harder crafting recipes, got "+harderRecipes);
+        test.assertTrue(harderRecipes==72,"Expected 72 harder crafting recipes, got "+harderRecipes);
         test.assertTrue(!net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("dinosaur_bone"))
                 && !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(com.dinoworldteam.dinoworld.DinoWorld.id("ice_age_bone")),
                 "dinosaur_bone and ice_age_bone must be removed");
@@ -174,7 +174,7 @@ public class SpeciesGameTests implements FabricGameTest {
         for(int i=0;i<400;i++){
             if(com.dinoworldteam.dinoworld.gameplay.LabStorage.isNaturalDna(com.dinoworldteam.dinoworld.gameplay.LabStorage.rollFossilResult(yieldRandom,false)))dnaCount++;
         }
-        test.assertTrue(dnaCount>=20&&dnaCount<=90,"Expected ~12.5% DNA yield from fossils, got "+dnaCount+"/400");
+        test.assertTrue(dnaCount>=120&&dnaCount<=200,"Expected ~40% DNA yield from fossils, got "+dnaCount+"/400");
         dnaLab.clearContent();
         dnaLab.setItem(0,new ItemStack(byId.get("dodo").dna().get()));
         dnaLab.setItem(1,new ItemStack(net.minecraft.world.item.Items.EGG));

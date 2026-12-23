@@ -49,9 +49,28 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     private static final EntityDataAccessor<Integer> HUNGER = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> FRIENDLINESS = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> SADDLED = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> MODE = SynchedEntityData.defineId(Dinosaur.class, EntityDataSerializers.INT);
+
+    public enum BehaviorMode {
+        WANDER("scan.dinoworld.free"),
+        FOLLOW("scan.dinoworld.follow"),
+        STAY("scan.dinoworld.stay"),
+        GUARD("scan.dinoworld.guard");
+
+        private final String langKey;
+        BehaviorMode(String langKey) { this.langKey = langKey; }
+        public String langKey() { return langKey; }
+        public static BehaviorMode byId(int id) {
+            BehaviorMode[] vals = values();
+            return vals[Math.floorMod(id, vals.length)];
+        }
+    }
+
     private String saddleItemId = "dinoworld:dino_saddle";
     protected int jumpPowerPending;
     private int jumpCooldownTicks;
+    private int mountAttackCooldown;
+    private int mountRoarCooldown;
     public static final int MAX_JUVENILE_DAYS = 30;
     public static final int MAX_JUVENILE_TICKS = MAX_JUVENILE_DAYS * 24_000;
     public static final int GROWTH_SERUM_STEP = 5;
@@ -101,6 +120,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
                             && !d.isBaby() && !d.museum() && !Care.asleep(d) && !d.sitting() && !d.isAlliedTo(enemy))super.alertOther(ally,enemy);
                 }
             }.setAlertOthers());
+            targetSelector.addGoal(2, new GuardOwnerTargetGoal(this));
         }
         if (!species.habitat().equals("aquatic")) goalSelector.addGoal(1,waterGoal);
         goalSelector.addGoal(1,new FollowGroupGoal(this));
@@ -115,7 +135,24 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
     public boolean hasTerritory(){return owner()==null && DinoConfig.TERRITORIES.get() && WildlifeProfiles.DATA.territories().containsKey(species.id());}
     public boolean female(){return (entityData.get(APPEARANCE)&1)!=0;}
     public boolean museum(){return (entityData.get(APPEARANCE)&8)!=0;}
-    public boolean sitting(){return sitting;}
+    public boolean sitting(){return sitting || behaviorMode() == BehaviorMode.STAY;}
+    public BehaviorMode behaviorMode() { return BehaviorMode.byId(entityData.get(MODE)); }
+    public void setBehaviorMode(BehaviorMode mode) {
+        if (mode == null) mode = BehaviorMode.WANDER;
+        entityData.set(MODE, mode.ordinal());
+        this.sitting = (mode == BehaviorMode.STAY);
+        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putBoolean("Following", mode == BehaviorMode.FOLLOW || mode == BehaviorMode.GUARD);
+        if (mode == BehaviorMode.STAY) {
+            setTarget(null);
+            getNavigation().stop();
+        }
+    }
+    public BehaviorMode cycleBehaviorMode() {
+        BehaviorMode next = BehaviorMode.byId(behaviorMode().ordinal() + 1);
+        setBehaviorMode(next);
+        return next;
+    }
+    public void tickTargetSelector() { targetSelector.tick(); }
     public void restPose(String pose){entityData.set(REST,pose);}
     public void bond(Player p){entityData.set(OWNER,Optional.of(p.getUUID())); if(friendliness()<65) setFriendliness(65); setPersistenceRequired();}
     public int growth(){return entityData.get(GROWTH);}
@@ -193,6 +230,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         builder.define(HUNGER,100);
         builder.define(FRIENDLINESS,60);
         builder.define(SADDLED,false);
+        builder.define(MODE,BehaviorMode.WANDER.ordinal());
     }
     public boolean saddled() { return entityData.get(SADDLED); }
     public String saddleItemId() { return saddleItemId; }
@@ -253,6 +291,7 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         tag.putInt("HungerSync",hunger());
         tag.putBoolean("Skeleton", (entityData.get(APPEARANCE)&8)!=0);
         tag.putBoolean("Sitting",sitting);
+        tag.putInt("BehaviorMode",behaviorMode().ordinal());
         tag.putBoolean("Saddled",saddled());
         if (saddled()) tag.putString("SaddleItem",saddleItemId);
         if (owner()!=null) tag.putUUID("TameOwner", owner());
@@ -272,6 +311,15 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         if(tag.contains("HungerSync")) setHunger(tag.getInt("HungerSync"));
         else if(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).contains("Hunger")) setHunger(com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getInt("Hunger"));
         sitting=tag.getBoolean("Sitting");
+        if (tag.contains("BehaviorMode")) {
+            setBehaviorMode(BehaviorMode.byId(tag.getInt("BehaviorMode")));
+        } else if (sitting) {
+            setBehaviorMode(BehaviorMode.STAY);
+        } else if (com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getBoolean("Following")) {
+            setBehaviorMode(BehaviorMode.FOLLOW);
+        } else {
+            setBehaviorMode(BehaviorMode.WANDER);
+        }
         entityData.set(SADDLED,tag.getBoolean("Saddled"));
         if(tag.contains("SaddleItem")) saddleItemId=tag.getString("SaddleItem");
         if(owner()!=null || museum() || saddled() || growth()<100) setPersistenceRequired();
@@ -294,10 +342,8 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         if(item.is(Expansion.item("field_scanner_book"))){
             if(p instanceof net.minecraft.server.level.ServerPlayer sp){
                 if(p.isShiftKeyDown() && p.getUUID().equals(owner())){
-                    boolean following=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getBoolean("Following");
-                    com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putBoolean("Following",!sitting && !following);
-                    sitting=following;
-                    var state=Component.translatable("scan.dinoworld."+(sitting?"stay":com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getBoolean("Following")?"follow":"free"));
+                    BehaviorMode next = cycleBehaviorMode();
+                    var state=Component.translatable(next.langKey());
                     sp.displayClientMessage(Component.translatable("scan.dinoworld.order_changed",getName(),state),true);
                     level().playSound(null,blockPosition(),net.minecraft.sounds.SoundEvents.EXPERIENCE_ORB_PICKUP,net.minecraft.sounds.SoundSource.PLAYERS,0.7f,1.2f);
                 } else Care.scan(this,sp,hand);
@@ -336,7 +382,8 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         if(food || water) {
             if(!level().isClientSide) {
                 Care.feed(this,nutrition,water);
-                heal(3); setTarget(null);
+                float healAmt = (owner() != null && nutrition >= 45) ? Math.max(4.0f, getMaxHealth() * 0.12f) : 3.0f;
+                heal(healAmt); setTarget(null);
                 String clip=species.firstClip(food?"eat":"drink",food?"eat_swallow":"drink");
                 triggerAnim("action",clip);
                 if(water) {
@@ -393,16 +440,16 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
                     } else if (Care.asleep(this)) {
                         p.displayClientMessage(net.minecraft.network.chat.Component.translatable("msg.dinoworld.ride.sleeping", getDisplayName()), true);
                     } else {
-                        sitting = false;
-                        com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putBoolean("Following", false);
+                        if (behaviorMode() == BehaviorMode.STAY) {
+                            setBehaviorMode(BehaviorMode.WANDER);
+                        }
                         p.setYRot(getYRot());
                         p.setXRot(getXRot());
                         p.startRiding(this);
                     }
                 } else {
-                    boolean following=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).getBoolean("Following");
-                    com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(this).putBoolean("Following",!sitting && !following);
-                    sitting=following;
+                    BehaviorMode next = cycleBehaviorMode();
+                    p.displayClientMessage(Component.translatable("scan.dinoworld.order_changed", getName(), Component.translatable(next.langKey())), true);
                 }
             }
             return InteractionResult.sidedSuccess(level().isClientSide);
@@ -482,6 +529,8 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         Care.tick(this);
         if(level() instanceof net.minecraft.server.level.ServerLevel world && !isNoAi()) WildlifeBreeding.tick(world,this);
         if(level().isClientSide || isNoAi()) return;
+        if (mountAttackCooldown > 0) mountAttackCooldown--;
+        if (mountRoarCooldown > 0) mountRoarCooldown--;
         if (isVehicle() && (!isRideableAdult() || !saddled() || friendliness() < 20 || Care.asleep(this) || !(getControllingPassenger() instanceof Player p && p.getUUID().equals(owner())))) {
             net.minecraft.world.entity.Entity rider = getFirstPassenger();
             boolean lowFriendliness = friendliness() < 20;
@@ -572,6 +621,115 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
             }
         }
         return hit;
+    }
+
+    public boolean performMountedAttack(net.minecraft.server.level.ServerPlayer rider) {
+        if (rider == null || !(level() instanceof net.minecraft.server.level.ServerLevel sl)) return false;
+        if (getControllingPassenger() != rider || mountAttackCooldown > 0 || Care.asleep(this) || museum()) return false;
+        if (species.id().equals("stellers_sea_cow") || species.id().equals("dodo")) return false;
+        mountAttackCooldown = 24;
+        String clip = species.attacks().isEmpty()
+                ? species.firstClip("attack_bite", "attack_gore", "attack_stomp")
+                : species.attacks().get(random.nextInt(species.attacks().size()));
+        if (clip.equals("venom_spit")) clip = species.firstClip("attack_bite");
+        triggerAnim("action", clip);
+
+        double reach = Math.max(3.6, getBbWidth() * 1.45);
+        Vec3 forward = Vec3.directionFromRotation(0, getYRot()).normalize();
+        Vec3 center = position().add(forward.scale(reach * 0.55));
+        var box = new net.minecraft.world.phys.AABB(center, center).inflate(reach * 0.55, Math.max(1.8, getBbHeight() * 0.6), reach * 0.55);
+        float dmg = (float) Math.max(4.0, species.attackDamage());
+        for (LivingEntity target : sl.getEntitiesOfClass(LivingEntity.class, box,
+                e -> e != this && e != rider && e.isAlive() && !isAlliedTo(e)
+                        && !(e instanceof Dinosaur d && (d.museum() || Objects.equals(owner(), d.owner()))))) {
+            if (target.hurt(damageSources().mobAttack(this), dmg)) {
+                target.knockback(0.65, getX() - target.getX(), getZ() - target.getZ());
+                if (species.id().equals("pulmonoscorpius")) target.addEffect(new MobEffectInstance(MobEffects.POISON, 80));
+                if (clip.equals("death_roll") || clip.equals("constrict_wrap")) target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 2));
+            }
+        }
+        sl.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.PLAYER_ATTACK_STRONG, net.minecraft.sounds.SoundSource.NEUTRAL, 0.9f, 0.85f);
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SWEEP_ATTACK, center.x, getY() + getBbHeight() * 0.55, center.z, 2, 0.4, 0.2, 0.4, 0.0);
+        return true;
+    }
+
+    public boolean performMountedRoar(net.minecraft.server.level.ServerPlayer rider) {
+        if (rider == null || !(level() instanceof net.minecraft.server.level.ServerLevel sl)) return false;
+        if (getControllingPassenger() != rider || mountRoarCooldown > 0 || Care.asleep(this) || museum()) return false;
+        mountRoarCooldown = 80;
+        perform("roar", "threat_display", "call", "idle");
+        sl.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.RAVAGER_ROAR, net.minecraft.sounds.SoundSource.NEUTRAL, 1.15f, Math.clamp(1.25f - getBbHeight() * 0.12f, 0.55f, 1.35f));
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.SONIC_BOOM, getX(), getY() + getBbHeight() * 0.65, getZ(), 1, 0, 0, 0, 0);
+        sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, getX(), getY() + getBbHeight() * 0.5, getZ(), 14, 1.2, 0.5, 1.2, 0.08);
+        var box = getBoundingBox().inflate(14.0, 5.0, 14.0);
+        for (LivingEntity other : sl.getEntitiesOfClass(LivingEntity.class, box,
+                e -> e != this && e != rider && e.isAlive() && !isAlliedTo(e)
+                        && !(e instanceof EraBoss)
+                        && !(e instanceof Player)
+                        && !(e instanceof Dinosaur d && (d.museum() || Objects.equals(owner(), d.owner()))))) {
+            if (other.getMaxHealth() <= getMaxHealth() * 1.1f) {
+                other.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1));
+                other.knockback(0.9, getX() - other.getX(), getZ() - other.getZ());
+                if (other instanceof Mob m && m.getTarget() == rider) {
+                    m.setTarget(null);
+                }
+            }
+        }
+        return true;
+    }
+
+    private static final class GuardOwnerTargetGoal extends TargetGoal {
+        private final Dinosaur dino;
+        private LivingEntity chosen;
+        private int lastOwnerHurtTimestamp = -1;
+        private int lastOwnerAttackTimestamp = -1;
+
+        GuardOwnerTargetGoal(Dinosaur dino) {
+            super(dino, false);
+            this.dino = dino;
+            this.setFlags(java.util.EnumSet.of(net.minecraft.world.entity.ai.goal.Goal.Flag.TARGET));
+        }
+
+        @Override
+        public boolean canUse() {
+            if (dino.owner() == null || dino.behaviorMode() != BehaviorMode.GUARD
+                    || dino.isBaby() || dino.museum() || Care.asleep(dino)
+                    || dino.friendliness() < 25 || dino.isVehicle()) {
+                return false;
+            }
+            Player owner = dino.level().getPlayerByUUID(dino.owner());
+            if (owner == null || !owner.isAlive() || owner.level() != dino.level() || dino.distanceToSqr(owner) > 28 * 28) {
+                return false;
+            }
+            LivingEntity attacker = owner.getLastHurtByMob();
+            int hurtTs = owner.getLastHurtByMobTimestamp();
+            if (attacker != null && hurtTs != lastOwnerHurtTimestamp && isValidGuardTarget(owner, attacker)) {
+                chosen = attacker;
+                lastOwnerHurtTimestamp = hurtTs;
+                return true;
+            }
+            LivingEntity victim = owner.getLastHurtMob();
+            int atkTs = owner.getLastHurtMobTimestamp();
+            if (victim != null && atkTs != lastOwnerAttackTimestamp && isValidGuardTarget(owner, victim)) {
+                chosen = victim;
+                lastOwnerAttackTimestamp = atkTs;
+                return true;
+            }
+            return false;
+        }
+
+        private boolean isValidGuardTarget(Player owner, LivingEntity candidate) {
+            if (candidate == null || !candidate.isAlive() || candidate == dino || candidate == owner) return false;
+            if (dino.isAlliedTo(candidate)) return false;
+            if (candidate instanceof Dinosaur d && (d.museum() || Objects.equals(dino.owner(), d.owner()))) return false;
+            return canAttack(candidate, net.minecraft.world.entity.ai.targeting.TargetingConditions.DEFAULT);
+        }
+
+        @Override
+        public void start() {
+            dino.setTarget(chosen);
+            super.start();
+        }
     }
 
     @Override public boolean hurt(net.minecraft.world.damagesource.DamageSource source,float amount) {

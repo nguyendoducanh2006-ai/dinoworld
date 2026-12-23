@@ -123,7 +123,7 @@ public final class Care{
             }
         }else if(distressed(d) && d.owner()==null && d.getTarget()==null && d.species().predator() && !d.isBaby() && !d.hasTerritory()){
             var p=d.level().getNearestPlayer(d,12);if(p!=null && !p.isCreative() && !p.isSpectator())d.setTarget(p);
-        }else if(d.owner()!=null && n.getBoolean("Following") && d.getTarget()==null){
+        }else if(d.owner()!=null && (d.behaviorMode()==Dinosaur.BehaviorMode.FOLLOW || d.behaviorMode()==Dinosaur.BehaviorMode.GUARD) && d.getTarget()==null){
             var p=d.level().getPlayerByUUID(d.owner());if(p!=null && d.distanceToSqr(p)>25)d.getNavigation().moveTo(p,1.15);
         }
     }

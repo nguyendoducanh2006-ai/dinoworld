@@ -54,6 +54,7 @@ public final class Expansion {
         if(name.equals("paleo_binoculars"))return WildVariantsAndScanner.makeScannerItem();
         if(EndgameBossGear.handlesItem(name))return EndgameBossGear.makeItem(name);
         if(ExplorationGearAndHazards.handlesItem(name))return ExplorationGearAndHazards.makeItem(name);
+        if(KeeperGear.handlesItem(name))return KeeperGear.makeItem(name);
         if(name.equals("dino_saddle"))return new Item(new Item.Properties().stacksTo(1));
         if(def.kind.equals("tranq"))return new TranqItem(name.startsWith("apex"));
         return def.kind.equals("map")?new ExpeditionMap():new Item(new Item.Properties());
