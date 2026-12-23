@@ -26,4 +26,8 @@ A lone Triceratops calf wanders into a clearing. Raise a herd, extract live DNA 
 
 Back up your world before updating. On existing worlds, remove `config/dinoworld-server.toml` (or `serverconfig/`) if you want the new 1.4 default growth and DNA yield settings to take effect.
 
-[Player guide and all 18 hybrid recipes](https://github.com/nguyendoducanh2006-ai/dinoworld/blob/master/README.md#hybrid-recipes) · [Report a bug](https://github.com/nguyendoducanh2006-ai/dinoworld/issues)
+## Support & Links
+
+If you enjoy DinoWorld and want to support future updates (like 3D museum skeletons in 1.5), you can support the project via PayPal: **`nguyendoducanh2006@gmail.com`**
+
+[Player guide & all 18 hybrid recipes](https://github.com/nguyendoducanh2006-ai/dinoworld/blob/master/README.md#hybrid-recipes) · [DinoWorld Wiki](https://nguyendoducanh2006-ai.github.io/dinoworld/) · [Report a bug](https://github.com/nguyendoducanh2006-ai/dinoworld/issues)

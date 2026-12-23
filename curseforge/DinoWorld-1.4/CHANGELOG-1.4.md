@@ -1,4 +1,4 @@
-# DinoWorld 1.4 — Changelog (Draft)
+# DinoWorld 1.4 — Changelog
 
 ## Models & Visuals
 - Rebuilt geometry and 256×256 textures for **78 species** (Batches 1–6), bringing all **130 DinoWorld models** up to standard while preserving iconic details (such as the alligator gar's spotted amber-orange fins and seamless sauropod necks).
