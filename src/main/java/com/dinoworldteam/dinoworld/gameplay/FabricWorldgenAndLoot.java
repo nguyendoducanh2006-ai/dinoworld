@@ -45,6 +45,15 @@ public final class FabricWorldgenAndLoot {
             Registries.LOOT_TABLE, DinoWorld.id("chests/ancient_city_hybrid_vault"));
     private static final ResourceKey<LootTable> TIME_MACHINE_LOOT = ResourceKey.create(
             Registries.LOOT_TABLE, DinoWorld.id("chests/time_machine"));
+    private static final ResourceKey<LootTable> VANILLA_PALEO_FINDS = ResourceKey.create(
+            Registries.LOOT_TABLE, DinoWorld.id("chests/vanilla_paleo_finds"));
+    private static final java.util.Set<ResourceKey<LootTable>> EARLY_VANILLA_CHESTS = java.util.Set.of(
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("chests/simple_dungeon")),
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("chests/abandoned_mineshaft")),
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("chests/desert_pyramid")),
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("chests/jungle_temple")),
+            ResourceKey.create(Registries.LOOT_TABLE, ResourceLocation.withDefaultNamespace("chests/igloo_chest"))
+    );
 
     private FabricWorldgenAndLoot() {}
 
@@ -158,6 +167,11 @@ public final class FabricWorldgenAndLoot {
                 tableBuilder.pool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1))
                         .add(NestedLootTable.lootTableReference(TIME_MACHINE_LOOT))
+                        .build());
+            } else if (EARLY_VANILLA_CHESTS.contains(key)) {
+                tableBuilder.pool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(NestedLootTable.lootTableReference(VANILLA_PALEO_FINDS))
                         .build());
             }
         });

@@ -22,5 +22,11 @@
         "to": "dinoworld:deep_dark_realm"
       }
     }
+  },
+  "rewards": {
+    "experience": 250,
+    "loot": [
+      "dinoworld:advancements/expedition"
+    ]
   }
 }

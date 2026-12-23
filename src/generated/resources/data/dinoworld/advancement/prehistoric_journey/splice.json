@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/build_chamber"
+  "parent": "dinoworld:prehistoric_journey/build_chamber",
+  "rewards": {
+    "experience": 200,
+    "loot": [
+      "dinoworld:advancements/hybrid_master"
+    ]
+  }
 }

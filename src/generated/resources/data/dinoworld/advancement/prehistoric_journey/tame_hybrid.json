@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/splice"
+  "parent": "dinoworld:prehistoric_journey/splice",
+  "rewards": {
+    "experience": 300,
+    "loot": [
+      "dinoworld:advancements/hybrid_master"
+    ]
+  }
 }

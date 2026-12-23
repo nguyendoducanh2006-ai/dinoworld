@@ -45,6 +45,11 @@ public final class DinoJadePlugin implements IWailaPlugin {
             if (!(accessor.getEntity() instanceof Dinosaur d)) return;
             data.putInt("dw_tier", Care.tier(d));
             data.putBoolean("dw_female", d.female());
+            data.putBoolean("dw_rare_morph", d.rareMorph());
+            String variant = com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.getVariant(d);
+            if (!com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.VARIANT_NORMAL.equals(variant)) {
+                data.putString("dw_variant", variant);
+            }
             data.putInt("dw_growth", d.growth());
             data.putBoolean("dw_stunted", d.stunted());
             data.putInt("dw_hunger", Care.stat(d, "Hunger"));
@@ -87,6 +92,16 @@ public final class DinoJadePlugin implements IWailaPlugin {
                         : Component.translatable("jade.dinoworld.growth", growth));
             tooltip.add(Component.translatable("jade.dinoworld.header", tier, sex, growthComp)
                     .withStyle(ChatFormatting.GOLD));
+            if (data.contains("dw_variant") || data.getBoolean("dw_rare_morph")) {
+                if (data.contains("dw_variant")) {
+                    tooltip.add(Component.translatable("jade.dinoworld.variant",
+                            Component.translatable("survey.dinoworld." + data.getString("dw_variant")))
+                            .withStyle(ChatFormatting.LIGHT_PURPLE));
+                } else {
+                    tooltip.add(Component.translatable("jade.dinoworld.rare_morph")
+                            .withStyle(ChatFormatting.LIGHT_PURPLE));
+                }
+            }
 
             int hunger = data.getInt("dw_hunger");
             int thirst = data.getInt("dw_thirst");

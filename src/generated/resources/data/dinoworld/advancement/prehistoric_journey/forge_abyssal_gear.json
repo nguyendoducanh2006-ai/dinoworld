@@ -26,5 +26,11 @@
         ]
       }
     }
+  },
+  "rewards": {
+    "experience": 500,
+    "loot": [
+      "dinoworld:advancements/boss_slayer"
+    ]
   }
 }

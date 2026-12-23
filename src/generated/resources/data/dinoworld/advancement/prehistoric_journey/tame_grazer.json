@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/feed"
+  "parent": "dinoworld:prehistoric_journey/feed",
+  "rewards": {
+    "experience": 100,
+    "loot": [
+      "dinoworld:advancements/tamer"
+    ]
+  }
 }

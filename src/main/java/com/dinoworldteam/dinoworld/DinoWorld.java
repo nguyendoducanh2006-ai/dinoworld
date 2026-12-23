@@ -16,6 +16,7 @@ public final class DinoWorld implements ModInitializer {
         DinoRegistry.register();
         com.dinoworldteam.dinoworld.gameplay.Expansion.register();
         com.dinoworldteam.dinoworld.gameplay.ExplorationSites.register();
+        com.dinoworldteam.dinoworld.gameplay.PaleontologistVillager.register();
         com.dinoworldteam.dinoworld.gameplay.WildVariantsAndScanner.register();
         com.dinoworldteam.dinoworld.gameplay.ExplorationGearAndHazards.register();
         com.dinoworldteam.dinoworld.gameplay.EndgameBossGear.register();

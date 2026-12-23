@@ -69,6 +69,10 @@ public final class ExplorationSites {
     private static final int TRAP_COOLDOWN_TICKS = 60;
     private static final String TRAP_COOLDOWN_TAG = "dw_trap_plate_cd";
     private static final String DESK_TRADE_COUNT_TAG = "dw_desk_trades";
+    private static final String TAG_CONTRACT_DONE_DAY = "dw_contract_done_day";
+    private static final String TAG_CONTRACT_STREAK = "dw_contract_streak";
+    private static final String TAG_CONTRACT_REROLL_DAY = "dw_contract_reroll_day";
+    private static final String TAG_CONTRACT_REROLL_OFFSET = "dw_contract_reroll_offset";
 
     private static final FabricDeferred<BlockEntityType<?>> BLOCK_ENTITIES =
             FabricDeferred.create(BuiltInRegistries.BLOCK_ENTITY_TYPE, DinoWorld.ID);
@@ -453,6 +457,120 @@ public final class ExplorationSites {
         player.displayClientMessage(Component.translatable("msg.dinoworld.desk_guide_t3"), false);
     }
 
+    // --- Daily Research Contracts at Paleontologist Desk (B1) ---
+
+    public static long currentResearchDay(ServerLevel level) {
+        return level == null ? 0L : Math.max(0L, level.getDayTime() / 24_000L);
+    }
+
+    public static boolean hasCompletedDailyContract(ServerLevel level, Player player) {
+        if (level == null || player == null) return false;
+        CompoundTag saved = DinoPersistentData.get(player).getCompound(DinoPersistentData.PERSISTED_NBT_TAG);
+        return saved.contains(TAG_CONTRACT_DONE_DAY) && saved.getLong(TAG_CONTRACT_DONE_DAY) == currentResearchDay(level);
+    }
+
+    public static DinoRegistry.Entry getDailyContractSpecies(ServerLevel level, Player player) {
+        List<DinoRegistry.Entry> natural = DinoRegistry.ENTRIES.stream()
+                .filter(e -> e.species().hybrid() == null)
+                .toList();
+        long day = currentResearchDay(level);
+        int rerollOffset = 0;
+        if (player != null) {
+            CompoundTag saved = DinoPersistentData.get(player).getCompound(DinoPersistentData.PERSISTED_NBT_TAG);
+            if (saved.contains(TAG_CONTRACT_REROLL_DAY) && saved.getLong(TAG_CONTRACT_REROLL_DAY) == day) {
+                rerollOffset = saved.getInt(TAG_CONTRACT_REROLL_OFFSET);
+            }
+        }
+        long uuidBits = player == null ? 0L : (player.getUUID().getMostSignificantBits() ^ player.getUUID().getLeastSignificantBits());
+        long seed = day * 6364136223846793005L ^ uuidBits ^ (rerollOffset * 1442695040888963407L);
+        int idx = Math.floorMod(Long.hashCode(seed), natural.size());
+        return natural.get(idx);
+    }
+
+    public static boolean rerollDailyContract(ServerLevel level, Player player) {
+        if (level == null || player == null) return false;
+        long day = currentResearchDay(level);
+        if (hasCompletedDailyContract(level, player)) {
+            player.displayClientMessage(Component.translatable("msg.dinoworld.contract.already_done"), true);
+            return false;
+        }
+        CompoundTag root = DinoPersistentData.get(player);
+        CompoundTag saved = root.getCompound(DinoPersistentData.PERSISTED_NBT_TAG);
+        if (saved.contains(TAG_CONTRACT_REROLL_DAY) && saved.getLong(TAG_CONTRACT_REROLL_DAY) == day) {
+            player.displayClientMessage(Component.translatable("msg.dinoworld.contract.reroll_used"), true);
+            return false;
+        }
+        saved.putLong(TAG_CONTRACT_REROLL_DAY, day);
+        saved.putInt(TAG_CONTRACT_REROLL_OFFSET, saved.getInt(TAG_CONTRACT_REROLL_OFFSET) + 1);
+        root.put(DinoPersistentData.PERSISTED_NBT_TAG, saved);
+        DinoRegistry.Entry next = getDailyContractSpecies(level, player);
+        player.displayClientMessage(Component.translatable("msg.dinoworld.contract.rerolled",
+                Component.translatable(next.type().get().getDescriptionId())), true);
+        return true;
+    }
+
+    public static boolean submitDailyContract(ServerLevel level, Player player, ItemStack offered) {
+        if (level == null || player == null || offered == null || offered.isEmpty()) return false;
+        if (hasCompletedDailyContract(level, player)) {
+            player.displayClientMessage(Component.translatable("msg.dinoworld.contract.already_done"), true);
+            return false;
+        }
+        DinoRegistry.Entry target = getDailyContractSpecies(level, player);
+        if (!offered.is(target.dna().get())) return false;
+
+        long day = currentResearchDay(level);
+        CompoundTag root = DinoPersistentData.get(player);
+        CompoundTag saved = root.getCompound(DinoPersistentData.PERSISTED_NBT_TAG);
+        boolean liveBonus = saved.contains("dw_live_sampled_" + target.species().id())
+                && saved.getLong("dw_live_sampled_" + target.species().id()) == day;
+
+        int streak = saved.contains(TAG_CONTRACT_DONE_DAY) && saved.getLong(TAG_CONTRACT_DONE_DAY) == day - 1
+                ? saved.getInt(TAG_CONTRACT_STREAK) + 1
+                : 1;
+        saved.putLong(TAG_CONTRACT_DONE_DAY, day);
+        saved.putInt(TAG_CONTRACT_STREAK, streak);
+        root.put(DinoPersistentData.PERSISTED_NBT_TAG, saved);
+
+        if (!player.getAbilities().instabuild) {
+            offered.shrink(1);
+        }
+
+        int mutagenCount = 3 + Math.min(3, streak / 2) + (liveBonus ? 2 : 0);
+        Item mutagen = Expansion.item("mutagen_dna");
+        if (mutagen != Items.AIR) giveItem(player, new ItemStack(mutagen, mutagenCount));
+        giveItem(player, new ItemStack(Items.EMERALD, 4 + Math.min(4, streak)));
+        if (streak % 3 == 0) {
+            Item cryo = Expansion.item("dino_cryo_pod");
+            if (cryo != Items.AIR) giveItem(player, new ItemStack(cryo, 1));
+        } else {
+            Item frag = Expansion.item("ancient_map_fragment");
+            if (frag != Items.AIR) giveItem(player, new ItemStack(frag, 1));
+        }
+        if (liveBonus) {
+            Item medkit = Expansion.item("dino_medkit");
+            if (medkit != Items.AIR) giveItem(player, new ItemStack(medkit, 1));
+        }
+        player.giveExperiencePoints(liveBonus ? 170 : 120);
+
+        player.displayClientMessage(Component.translatable(
+                liveBonus ? "msg.dinoworld.contract.completed_live" : "msg.dinoworld.contract.completed",
+                Component.translatable(target.type().get().getDescriptionId()), streak, mutagenCount), false);
+        return true;
+    }
+
+    private static void showContractStatus(ServerLevel level, Player player) {
+        if (hasCompletedDailyContract(level, player)) {
+            int streak = DinoPersistentData.get(player).getCompound(DinoPersistentData.PERSISTED_NBT_TAG).getInt(TAG_CONTRACT_STREAK);
+            player.displayClientMessage(Component.translatable("msg.dinoworld.contract.status_done", streak), false);
+            return;
+        }
+        DinoRegistry.Entry target = getDailyContractSpecies(level, player);
+        int streak = DinoPersistentData.get(player).getCompound(DinoPersistentData.PERSISTED_NBT_TAG).getInt(TAG_CONTRACT_STREAK);
+        player.displayClientMessage(Component.translatable("msg.dinoworld.contract.status_active",
+                Component.translatable(target.type().get().getDescriptionId()), streak), false);
+        player.displayClientMessage(Component.translatable("msg.dinoworld.contract.hint"), false);
+    }
+
     private static void giveItem(Player player, ItemStack stack) {
         if (stack.isEmpty()) return;
         if (!player.addItem(stack)) {
@@ -713,8 +831,15 @@ public final class ExplorationSites {
 
         @Override
         protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-            if (!level.isClientSide) {
-                showDeskGuide(player);
+            if (level instanceof ServerLevel sl) {
+                if (player.isShiftKeyDown()) {
+                    if (rerollDailyContract(sl, player)) {
+                        sl.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.9f, 1.15f);
+                    }
+                } else {
+                    showContractStatus(sl, player);
+                    showDeskGuide(player);
+                }
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -724,8 +849,24 @@ public final class ExplorationSites {
             if (held.isEmpty()) {
                 return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
             }
+            if (LabStorage.isAnyDna(held)) {
+                if (level instanceof ServerLevel sl) {
+                    if (submitDailyContract(sl, player, held)) {
+                        sl.playSound(null, pos, SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.BLOCKS, 0.9f, 1.1f);
+                        sl.sendParticles(ParticleTypes.HAPPY_VILLAGER,
+                                pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5,
+                                12, 0.35, 0.25, 0.35, 0.03);
+                    } else if (!hasCompletedDailyContract(sl, player)) {
+                        DinoRegistry.Entry target = getDailyContractSpecies(sl, player);
+                        player.displayClientMessage(Component.translatable("msg.dinoworld.contract.wrong_dna",
+                                Component.translatable(target.type().get().getDescriptionId())), true);
+                    }
+                }
+                return ItemInteractionResult.sidedSuccess(level.isClientSide);
+            }
             if (!isTradeFossil(held)) {
-                if (!level.isClientSide) {
+                if (level instanceof ServerLevel sl) {
+                    showContractStatus(sl, player);
                     showDeskGuide(player);
                 }
                 return ItemInteractionResult.sidedSuccess(level.isClientSide);

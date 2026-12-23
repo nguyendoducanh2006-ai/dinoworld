@@ -38,7 +38,13 @@ public class SpeciesGameTests implements FabricGameTest {
             var species=entry.species();
             var animal=entry.type().get().create(test.getLevel());
             test.assertTrue(animal!=null && animal.getMaxHealth()==species.maxHealth(),"Attributes for "+species.id());
-            test.assertTrue(animal.skin().equals("male"),"Adult base skin for "+species.id());
+            test.assertTrue(animal.skin().equals(animal.female()?"female":"male"),"Adult gendered skin for "+species.id());
+            animal.restPose("sleep");
+            test.assertTrue(animal.skin().equals(animal.female()?"female_sleeping":"male_sleeping"),"Sleeping skin for "+species.id());
+            animal.restPose("");
+            animal.setRareMorph(true);
+            test.assertTrue(animal.skin().equals(species.altMorphName()),"Rare morph skin for "+species.id());
+            animal.setRareMorph(false);
             animal.hatch();test.assertTrue(animal.skin().equals("juvenile"),"Juvenile "+species.id());
             CompoundTag nbt=new CompoundTag();
             animal.saveWithoutId(nbt);nbt.putBoolean("Skeleton",true);animal.load(nbt);
@@ -270,13 +276,13 @@ public class SpeciesGameTests implements FabricGameTest {
         test.assertTrue(rex.hasEffect(net.minecraft.world.effect.MobEffects.GLOWING),
                 "FieldScannerItem radar pulse must highlight nearby dinosaur with Glowing");
 
-        // 2) Shift + right-click air -> 3-page Expedition Log
+        // 2) Shift + right-click air -> 4-page Expedition Log (including 127/127 Collection Tracker)
         player.setShiftKeyDown(true);
         scannerItem.use(world, player, InteractionHand.MAIN_HAND);
         player.setShiftKeyDown(false);
         var logBook = player.getMainHandItem().get(net.minecraft.core.component.DataComponents.WRITTEN_BOOK_CONTENT);
-        test.assertTrue(logBook != null && logBook.pages().size() == 3,
-                "Expected 3-page Expedition Log on Shift-use");
+        test.assertTrue(logBook != null && logBook.pages().size() == 4,
+                "Expected 4-page Expedition Log on Shift-use");
 
         // 3) Creature dossier scan -> 4 pages including Taming & Care Guide
         com.dinoworldteam.dinoworld.gameplay.Care.scan(rex, player, InteractionHand.MAIN_HAND);

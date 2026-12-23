@@ -20,5 +20,11 @@
       "conditions": {}
     }
   },
-  "parent": "dinoworld:prehistoric_journey/tame_hybrid"
+  "parent": "dinoworld:prehistoric_journey/tame_hybrid",
+  "rewards": {
+    "experience": 350,
+    "loot": [
+      "dinoworld:advancements/hybrid_master"
+    ]
+  }
 }

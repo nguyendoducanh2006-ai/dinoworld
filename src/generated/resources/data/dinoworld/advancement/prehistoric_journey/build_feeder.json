@@ -27,5 +27,11 @@
       }
     }
   },
-  "parent": "dinoworld:prehistoric_journey/scan"
+  "parent": "dinoworld:prehistoric_journey/scan",
+  "rewards": {
+    "experience": 60,
+    "loot": [
+      "dinoworld:advancements/lab_craft"
+    ]
+  }
 }

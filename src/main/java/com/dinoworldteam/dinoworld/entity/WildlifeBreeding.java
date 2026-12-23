@@ -80,6 +80,7 @@ final class WildlifeBreeding {
             if (nest==null) continue;
             var entry=DinoRegistry.ENTRIES.stream().filter(e->e.type().get()==female.getType()).findFirst().orElseThrow();
             ItemStack product=new ItemStack(DATA.embryo(female.species()) ? entry.embryo().get() : entry.naturalEgg().get());
+            WildVariantsAndScanner.writeOffspringGenetics(product, female, male, world.random);
             if (!nest.lay(world,female,male,product)) return false;
             for (Dinosaur parent:List.of(female,male)) {
                 var n=com.dinoworldteam.dinoworld.gameplay.DinoPersistentData.get(parent);

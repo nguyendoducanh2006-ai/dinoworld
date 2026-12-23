@@ -40,5 +40,11 @@
     [
       "boss_alpha_mammoth"
     ]
-  ]
+  ],
+  "rewards": {
+    "experience": 1000,
+    "loot": [
+      "dinoworld:advancements/master_collector"
+    ]
+  }
 }
