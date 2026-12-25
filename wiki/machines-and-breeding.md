@@ -15,16 +15,26 @@ Craft a **DinoWorld Guidebook** anytime by combining **1 Book + 1 Bone**.
 | **Hybrid Splicing Chamber** | Splices 2 parent DNA samples + 30–100 **Mutagen DNA** into a hybrid embryo. | See [Hybrids (18 Lab)](hybrids.md). |
 | **Time Machine** | Opens 4×5 portals to the Dinosaur Era and Ice Age. | Found in End City treasure chests. |
 
+## Automation
+
+The six functional lab machines expose inventory access for hoppers and compatible pipes. Supply inputs from the top or sides and extract outputs from below. NeoForge uses ItemHandler capabilities and Fabric uses Transfer API. The Feeder accepts suitable food. JEI shows machine recipes when installed.
+
 ## Growth, Care & Taming
 
-- **Growth:** Hatchlings grow naturally to adult size over **30 Minecraft days** (720,000 ticks).
-- **Growth Serum / Stunt Elixir:** Adjusts growth by ±5% (1.5 days). Growth Serum slightly lowers friendliness.
+- **Growth:** Hatchlings grow naturally to adult size over **15 Minecraft days** (360,000 ticks of active simulation) by default; configurable from 1 to 180 days.
+- **Growth Serum / Stunt Elixir:** Adjusts growth by five percentage points (0.75 Minecraft days at the default growth rate). Growth Serum removes stunting and slightly lowers friendliness. Stunt Elixir pauses further natural growth until Growth Serum is used.
 - **Hunger & Thirst:** At 0 food or water, creatures lose health and may become aggressive. Provide fresh water and stocked Feeders.
 - **Taming Tiers:**
   - Small animals & herbivores accept basic taming treats.
   - Large carnivores require sedation with a Tranquilizer Rifle and an era-matched treat.
   - Hybrids require top-tier care — stay within 12 blocks and keep both food and water ≥ 60 for 10 seconds during bonding.
 - **Riding:** 85/127 species support riding with a **Dino Saddle** (or vanilla saddle). Aquatic mounts grant extended air and prevent drowning while ridden.
+
+## Keeper Tools and Combat
+
+Use a DNA Syringe to obtain live DNA samples, a Dino Command Whistle to manage Wander / Follow / Stay / Guard, and a Medkit or Stimulant for veterinary care. While mounted, press **G** to attack or **V** to roar. Synthesized rations heal owned pets by **12% max HP**, with a **4 HP minimum**.
+
+See [Keeper & Research](keeper-and-research.md) for controls, cooldowns, variants and daily contracts.
 
 ## Breeding (Brood Nest)
 

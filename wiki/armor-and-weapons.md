@@ -25,6 +25,10 @@
 | **Primordial Scarab Armor** | **44 Armor** (Chestplate 15), 1,920 durability; full set reduces extra 20% damage + fire & freeze immunity. | Scarabs + Netherite |
 | **Abyssal Scale Armor** | **58 Armor** (Chestplate 20), 4,480 durability; full set reduces extra 35% damage, immune to Darkness/Wither/Fire/Freeze + *Echo Repulse* below 30% HP. | Scarab set + Abyssal Boss Scale |
 
+## Keeper Equipment in 1.4
+
+The [Keeper & Research](keeper-and-research.md) guide covers the DNA Syringe, Command Whistle, Medkit, Stimulant and mounted combat. Cryo-Pods now display gender and growth and support releasing aquatic creatures onto water.
+
 ## Exploration Tools
 
 - **Field Scanner Book** — Inspect creature diet, health, age, friendliness, and owner.
