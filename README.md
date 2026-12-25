@@ -18,7 +18,15 @@ Your first dinosaur starts with a fossil, a chicken egg and a little luck. Build
 
 ## What's new in 1.4
 
-- **78/78 Model & Texture Overhauls**: Major geometry and 256×256 texture upgrades across 78 species (bringing all 130 models up to standard), preserving iconic markings like the alligator gar's spotted amber fins.
+- **78/78 Model Overhauls & Full 127-Species Skins**: Major geometry and 256×256 texture upgrades across 78 species (bringing all 130 models up to standard), preserving iconic markings like the alligator gar's spotted amber fins. All 127 species now actively use **all 7 textures** — distinct `female` coloration, closed-eye `male_sleeping` / `female_sleeping` textures when asleep or sedated, and a unique **Rare Morph (`altMorphName`)** variant (~6% natural/hatch chance).
+- **Variant Genetics & 127/127 Collection Tracker**:
+  - **Boosted Variant Stats** — **Alpha** (`+35% HP, +25% Atk, +10% Speed, +4 Armor, +0.22 Scale`), **Albino** (`+15% HP, +10% Atk, +12% Speed`, auto-enables rare morph) and **Melanistic** (`+20% HP, +15% Atk, +6 Armor`, auto-enables rare morph).
+  - **Brood Nest Inheritance** — variant traits inherit onto laid eggs/embryos (`75%` when both parents are variants, `40%` for one, `4%` mutation; rare morphs `80% / 45% / 6%`), shown in egg tooltips and Jade badges.
+  - **25/25 Advancement Rewards & 127/127 Progress Log** — every `prehistoric_journey` advancement now grants XP and themed supply rewards (8 loot tables). Added **Page 4** to the Field Scanner Expedition Log tracking `X / 127` discovered species, decoded lore and tamed species, with milestones expanded to **`5 / 15 / 35 / 70 / 100 / 127`**.
+- **Daily Research, Paleontologist Villager & Early Loot**:
+  - **Daily Research Contracts (`paleontologist_desk`)** — complete one natural species DNA request per Minecraft day (1 free reroll/day via `Shift + Right-click`) for Mutagen DNA, Emeralds, Map Fragments and Cryo-Pods every 3-day streak, plus a **Live Sample Bonus** (`+2 Mutagen DNA + 1 Dino Medkit`) when extracted with `dna_syringe`.
+  - **Paleontologist Villager & Wandering Trader** — unemployed villagers claim `paleontologist_desk` to become Paleontologists (custom profession texture, 5 trade tiers buying relics and selling fossils, darts, rations, keeper gear, Mutagen DNA, Cryo-Pods & DNA). Wandering Traders also offer rare DNA, map fragments and stimulants.
+  - **Early-Game Vanilla Chest Loot** — prehistoric finds (`dinoworld:chests/vanilla_paleo_finds`) now generate inside Dungeons, Mineshafts, Desert Pyramids, Jungle Temples and Igloos.
 - **Keeper Gear & Pack Commands**:
   - **Live DNA Syringe (`dna_syringe`)** — sample `1× DNA` non-lethally from sedated wild adults or your own tamed adults (8 uses, 1-day cooldown per animal).
   - **Dino Command Whistle (`dino_whistle`)** — cycle 4 modes (`Wander / Follow / Stay / Guard`, with real owner-defense combat AI), recall nearby pets (`48` blocks), or broadcast group orders (`32` blocks).
@@ -48,6 +56,8 @@ Build a [Brood Nest](#breeding-in-a-reserve) to raise a second generation in cap
 | Java | 21 |
 | NeoForge | 21.1.267 |
 | GeckoLib for NeoForge | 4.9.3 |
+
+> Looking for **Fabric 1.21.1**? Switch to the [`fabric-1.21.1`](https://github.com/nguyendoducanh2006-ai/dinoworld/tree/fabric-1.21.1) branch (`Fabric Loader 0.16.10+`, `Fabric API`, `GeckoLib for Fabric`).
 
 1. Launch Minecraft with the NeoForge profile once, then close the game.
 2. Put the DinoWorld and GeckoLib JARs in that profile's `mods/` folder. Keep only one version of each. If you downloaded the source ZIP, [build the JAR](#build-from-source) first.
@@ -172,7 +182,7 @@ At half health, the Tyrant T-Rex and Alpha Mammoth enter Phase 2. Move sideways 
 - Two automated clients joined a local dedicated server, tamed separate Dodos and damaged the same boss. Both returned from the Sculk Abyss to their own departure points.
 - Copies of 1.2 and 1.2.1 worlds kept player positions and main inventories after saving and reopening. A feeder placed after each upgrade also survived the reload.
 - A Survival world ran for 51,600 ticks with Sodium, Iris, Jade, Lithium and FerriteCore. The player stayed in a shelter for the trial. We accelerated 48,000 ticks and measured about 20 TPS during the last minute at normal speed. No shader pack was enabled.
-- The packaged 1.4 build passed all **44 GameTests** (including 6 Keeper QoL tests covering Live DNA Syringe, Whistle/Guard AI, Medkit/Stimulant/Ration heal, Mounted Attack/Roar, Hopper/Pipe automation and aquatic Cryo-Pod release).
+- The packaged 1.4 builds passed all **46 GameTests** on both NeoForge 1.21.1 and Fabric 1.21.1 (including 8 tests in `KeeperQolGameTests` covering Live DNA Syringe, Whistle/Guard AI, Medkit/Stimulant/Ration heal, Mounted Attack/Roar, Hopper/Pipe/Transfer API automation, aquatic Cryo-Pod release, variant genetics + all 25 advancement rewards, daily research contracts + Paleontologist villager trades + vanilla chest loot).
 
 ## Build from source
 
@@ -189,7 +199,7 @@ cd dinoworld
 | Launch the development client | `.\gradlew.bat runClient` | `./gradlew runClient` |
 | Run GameTests | `.\gradlew.bat runGameTestServer` | `./gradlew runGameTestServer` |
 
-The [Gradle build](build.gradle) produces **`build/libs/1.4.jar`**. Add `-PwithJei` to the client command to load JEI and Mezz Config. The generated resources are included, so you can build directly from a fresh clone.
+The [Gradle build](build.gradle) produces **`build/libs/dinoworld-1.4-neoforge-1.21.1.jar`** (the `fabric-1.21.1` branch produces **`build/libs/dinoworld-1.4-fabric-1.21.1.jar`**). Add `-PwithJei` to the client command to load JEI and Mezz Config. The generated resources are included, so you can build directly from a fresh clone.
 
 See the [asset guide](ASSETS.md) before editing [models](models) or [generated resources](src/generated/resources).
 
