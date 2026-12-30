@@ -68,10 +68,14 @@ def spawn_table(name, coldEra, assign):
         table['creature'].extend([
             dict(type='minecraft:rabbit',weight=34,minCount=2,maxCount=5),
             dict(type='minecraft:fox',weight=26,minCount=2,maxCount=4)])
+    if name in ('glacial_sea','meltwater_river','fossil_river','paleo_marsh'):
+        table['water_ambient']=[dict(type='minecraft:salmon',weight=1,minCount=3,maxCount=5)]
     return table
 
 def apply_spawn_settings(b, name, coldEra, assign):
-    b['creature_spawn_probability']=0.46
+    # Great Auk is the sole CREATURE entry here, so reducing its weight alone
+    # cannot reduce the number of flocks generated with new chunks.
+    b['creature_spawn_probability']=0.10 if name in ('glacial_sea','meltwater_river') else 0.46
     for group in b['spawners']:b['spawners'][group]=[]
     b['spawners'].update(spawn_table(name,coldEra,assign))
 
@@ -138,6 +142,8 @@ def generate():
         for i,(name,base) in enumerate(biomes.items()):
             b=vanilla('worldgen/biome/'+base)
             b['temperature']=-.85 if coldEra else .95
+            if name=='meltwater_river':
+                b['temperature_modifier']='frozen'  # Use vanilla frozen-ocean warm patches for fishing.
             b['downfall']=.9 if coldEra or name!='volcanic_highlands' else .16
             b['effects']['sky_color']=0xB3D9FB if coldEra else 0x88CFC6
             b['effects']['grass_color']=0x9FB7B2 if coldEra else 0x47854A

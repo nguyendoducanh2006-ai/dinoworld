@@ -96,7 +96,7 @@ public final class Care{
             if(!d.species().predator()){
                 var here=d.blockPosition();
                 boolean marine=d.species().habitat().equals("aquatic");
-                if (pasture(d,here,marine)) {
+                if (pasture(d,here,marine) || !marine && wildForager(d) && grazingFootprint(d)) {
                     change(d,"Hunger",6);
                     if (wildForager(d) && !marine) foodMoisture(d,6);
                     d.perform("eat",marine?"kelp_graze":"browse_high");
@@ -180,6 +180,25 @@ public final class Care{
     public static void eatPrey(Dinosaur d, int gain) {
         feed(d,gain,false);
         if (wildForager(d)) foodMoisture(d,gain);
+    }
+
+    // On slopes the centre of a wide animal may hang over air while its feet rest on turf.
+    // Only inspect columns intersecting the animal at foot height, never through a wall.
+    private static boolean grazingFootprint(Dinosaur d) {
+        if (!d.onGround()) return false;
+        var bounds=d.getBoundingBox();
+        var feet=d.blockPosition();
+        var cursor=new BlockPos.MutableBlockPos();
+        int x0=Math.max(feet.getX()-3,(int)Math.floor(bounds.minX+0.001));
+        int x1=Math.min(feet.getX()+3,(int)Math.floor(bounds.maxX-0.001));
+        int z0=Math.max(feet.getZ()-3,(int)Math.floor(bounds.minZ+0.001));
+        int z1=Math.min(feet.getZ()+3,(int)Math.floor(bounds.maxZ-0.001));
+        for (int x=x0;x<=x1;x++) for (int z=z0;z<=z1;z++) {
+            if (x==feet.getX() && z==feet.getZ()) continue;
+            cursor.set(x,feet.getY(),z);
+            if (landPasture(d.level(),cursor,true)) return true;
+        }
+        return false;
     }
 
     private static boolean pasture(Dinosaur d,BlockPos pos,boolean marine) {

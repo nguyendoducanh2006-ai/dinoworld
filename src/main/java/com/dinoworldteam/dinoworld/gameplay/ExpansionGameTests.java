@@ -223,4 +223,108 @@ public class ExpansionGameTests implements FabricGameTest {
         t.assertTrue(TranqItem.countSpareDarts(p,gun)==4,"Completed reload must consume 6 spare darts from inventory");
         t.succeed();
     }
+    private static LabStorage incubator(GameTestHelper t) {
+        var pos = t.absolutePos(new BlockPos(1, 2, 1));
+        t.getLevel().setBlockAndUpdate(pos, block("egg_incubator").defaultBlockState());
+        return (LabStorage)t.getLevel().getBlockEntity(pos);
+    }
+
+    @GameTest(template="dinoworld:empty")
+    public void hopperAndLegacyEggs(GameTestHelper t) {
+        var lab = incubator(t);
+        var eggs = new ItemStack(species("dodo").embryo().get(), 3);
+        var hopper = net.minecraft.world.level.block.entity.HopperBlockEntity.addItem(null, lab, eggs.copyWithCount(1), Direction.UP);
+        t.assertTrue(hopper.isEmpty(), "Initial insertion rejected");
+        var rest = net.minecraft.world.level.block.entity.HopperBlockEntity.addItem(null, lab, eggs.copyWithCount(1), Direction.UP);
+        t.assertTrue(rest.getCount() == 1 && lab.slot.getCount() == 1, "Second egg entered occupied incubator");
+        lab.setItem(0, eggs);
+        var regs = t.getLevel().registryAccess();
+        lab.loadWithComponents(lab.saveWithoutMetadata(regs), regs);
+        lab.skipFailureForTest = true;
+        lab.progress = DinoConfig.INCUBATION.get();
+        t.succeedWhen(() -> t.assertTrue(lab.slot.getCount() == 2, "Legacy eggs lost after hatch"));
+    }
+
+    @GameTest(template="dinoworld:empty")
+    public void removedMachineInvalidatesMenu(GameTestHelper t) {
+        var lab = incubator(t);
+        var p = GameTestPlayers.creative(t);
+        var pos = lab.getBlockPos();
+        p.setPos(pos.getX()+1.5, pos.getY(), pos.getZ()+.5);
+        var menu = lab.createMenu(1, p.getInventory(), p);
+        t.assertTrue(menu.stillValid(p), "Valid menu refused");
+        t.getLevel().removeBlock(pos, false);
+        incubator(t);
+        t.assertTrue(!menu.stillValid(p), "Detached storage still accepts input");
+        t.succeed();
+    }
+
+    @GameTest(template="dinoworld:empty")
+    public void eggSwapResetsProgress(GameTestHelper t) {
+        var lab = incubator(t);
+        var egg = new ItemStack(species("dodo").naturalEgg().get());
+        lab.setItem(0, egg.copy());
+        lab.tick(t.getLevel());
+        lab.progress = 900;
+        egg.set(net.minecraft.core.component.DataComponents.CUSTOM_NAME, net.minecraft.network.chat.Component.literal("B"));
+        lab.setItem(0, egg);
+        lab.tick(t.getLevel());
+        t.assertTrue(lab.progress <= 2, "Different egg inherited old progress");
+        t.succeed();
+    }
+
+    @GameTest(template="dinoworld:empty")
+    public void observerCannotClaimBatch(GameTestHelper t) {
+        var lab = incubator(t);
+        var a = GameTestPlayers.creative(t);
+        var b = GameTestPlayers.creative(t);
+        var pos = lab.getBlockPos();
+        a.setPos(pos.getX()+1.5, pos.getY(), pos.getZ()+.5);
+        b.setPos(pos.getX()+.5, pos.getY(), pos.getZ()+1.5);
+        var menu = lab.createMenu(1, a.getInventory(), a);
+        menu.setCarried(new ItemStack(species("dodo").embryo().get()));
+        menu.clicked(0, 0, net.minecraft.world.inventory.ClickType.PICKUP, a);
+        t.assertTrue(a.getUUID().equals(lab.operator), "Deposit not credited");
+        lab.createMenu(2, b.getInventory(), b);
+        t.assertTrue(a.getUUID().equals(lab.operator), "Viewer claimed batch");
+        lab.removeItem(0, 1);
+        t.assertTrue(lab.operator == null, "Automation inherits last user");
+        t.succeed();
+    }
+
+    @GameTest(template="dinoworld:empty")
+    public void incubatorNoFreeHeat(GameTestHelper t) {
+        var lab = incubator(t);
+        int initial = lab.temperature();
+        lab.progress = 2400;
+        t.assertTrue(initial == lab.temperature(), "Time alone changed heat");
+        t.succeed();
+    }
+    @GameTest(template="dinoworld:empty")
+    public void failedEggAndBlockedExit(GameTestHelper t) {
+        var lab = incubator(t);
+        var w = t.getLevel();
+        var exit = lab.getBlockPos().above();
+        w.setBlockAndUpdate(exit, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState());
+        lab.setItem(0, new ItemStack(species("dodo").embryo().get(), 3));
+        lab.progress = DinoConfig.INCUBATION.get();
+        lab.seedFailureRollsForTest(5184L);
+        t.runAfterDelay(23, () -> {
+            t.assertTrue(lab.slot.getCount() == 3, "Blocked hatch consumed eggs");
+            w.removeBlock(exit, false);
+        });
+        t.succeedWhen(() -> {
+            t.assertTrue(lab.slot.getCount() == 2 && lab.statusCode() == 5, "Expected one failed egg");
+        });
+    }
+
+    @GameTest(template="dinoworld:empty")
+    public void incubatorHeaterAndCache(GameTestHelper t) {
+        var lab = incubator(t);
+        int ambient = lab.temperature();
+        lab.setItem(1, new ItemStack(Items.COAL));
+        t.assertTrue(lab.temperature() == ambient + 6, "Heater missing");
+        t.assertTrue(!LabStorage.plants().isEmpty() && LabStorage.plants() == LabStorage.plants(), "Plant pool rebuilt");
+        t.succeed();
+    }
 }

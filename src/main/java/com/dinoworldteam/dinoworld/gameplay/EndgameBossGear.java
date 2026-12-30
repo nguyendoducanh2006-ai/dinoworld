@@ -78,11 +78,12 @@ public final class EndgameBossGear {
             FabricDeferred.create(BuiltInRegistries.ARMOR_MATERIAL, DinoWorld.ID);
 
     public static final FabricDeferred.Entry<EntityType<SculkSovereignBoss>> SCULK_SOVEREIGN =
+            // Fabric accepts a null vanilla DataFixer key for custom entities. The registry assigns their IDs.
             ENTITY_TYPES.register("boss_sculk_sovereign", () -> EntityType.Builder
                     .of(SculkSovereignBoss::new, MobCategory.MONSTER)
                     .sized(5.2f, 6.8f)
                     .clientTrackingRange(16)
-                    .build(DinoWorld.id("boss_sculk_sovereign").toString()));
+                    .build(null));
 
     public static final Holder<ArmorMaterial> SCARAB_ARMOR = Registry.registerForHolder(
             BuiltInRegistries.ARMOR_MATERIAL, DinoWorld.id("scarab"), new ArmorMaterial(

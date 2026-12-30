@@ -39,7 +39,8 @@ public final class TimeTravel{
     public static final FabricDeferred.Entry<EntityType<EraBoss>> TYRANT=type(false),ALPHA=type(true);
     private static FabricDeferred.Entry<EntityType<EraBoss>> type(boolean frost){
         String id=frost?"boss_alpha_mammoth":"boss_tyrant_trex";
-        return TYPES.register(id,()->EntityType.Builder.<EraBoss>of((t,l)->new EraBoss(t,l,frost),MobCategory.MONSTER).sized(4.8f,6.2f).clientTrackingRange(14).build(DinoWorld.id(id).toString()));
+        // Fabric accepts a null vanilla DataFixer key for custom entities. The registry assigns their IDs.
+        return TYPES.register(id,()->EntityType.Builder.<EraBoss>of((t,l)->new EraBoss(t,l,frost),MobCategory.MONSTER).sized(4.8f,6.2f).clientTrackingRange(14).build(null));
     }
     public static boolean isEra(Level level){
         return level.dimension().location().equals(DinoWorld.id("dinosaur_era"))||level.dimension().location().equals(DinoWorld.id("ice_age_era"));
@@ -267,7 +268,6 @@ public final class TimeTravel{
         }
         @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos pos,Player player,BlockHitResult hit){
             if(!l.isClientSide && l.getBlockEntity(pos) instanceof LabStorage lab && player instanceof ServerPlayer sp){
-                lab.setOperator(sp);
                 sp.openMenu(lab);
             }
             return InteractionResult.sidedSuccess(l.isClientSide);

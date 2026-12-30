@@ -78,11 +78,11 @@ public final class LabBlock extends Block implements EntityBlock {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof LabStorage lab && p instanceof ServerPlayer sp) {
             if (p.isShiftKeyDown() && !lab.slot.isEmpty() && (name.equals("egg_incubator") || name.equals("feeder"))) {
                 give(p, lab.slot);
-                lab.slot = ItemStack.EMPTY;
+                lab.setItem(0, ItemStack.EMPTY);
+                lab.operator = null;
                 lab.progress = 0;
                 lab.setChanged();
             } else {
-                lab.setOperator(sp);
                 sp.openMenu(lab);
             }
         }
@@ -146,14 +146,12 @@ public final class LabBlock extends Block implements EntityBlock {
             }
             case "archaeology_analyzer" -> {
                 if (held.is(Expansion.item("prehistoric_plant_fossil"))) {
-                    var plants = Expansion.CONFIG.blocks().entrySet().stream()
-                            .filter(e -> java.util.Set.of("sapling", "plant", "aquatic_plant").contains(e.getValue().kind()))
-                            .toList();
+                    var plants = LabStorage.plants();
                     if (plants.isEmpty()) return ItemInteractionResult.FAIL;
                     if (player instanceof ServerPlayer p) {
                         held.consume(1, p);
                         if (!LabStorage.rollQuickFailure((ServerLevel) level, pos, p, DinoConfig.ARCH.get())) {
-                            give(p, new ItemStack(Expansion.item(plants.get(level.random.nextInt(plants.size())).getKey())));
+                            give(p, new ItemStack(Expansion.item(plants.get(level.random.nextInt(plants.size())))));
                         }
                     }
                     return ItemInteractionResult.sidedSuccess(level.isClientSide);
@@ -190,7 +188,7 @@ public final class LabBlock extends Block implements EntityBlock {
                     if (!lab.slot.isEmpty()) {
                         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
                     }
-                    lab.slot = held.copyWithCount(1);
+                    lab.setItem(0, held.copyWithCount(1));
                     held.consume(1, p);
                     lab.operator = p.getUUID();
                     lab.progress = 0;

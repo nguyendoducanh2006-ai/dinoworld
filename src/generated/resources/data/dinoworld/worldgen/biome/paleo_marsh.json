@@ -202,7 +202,14 @@
     "misc": [],
     "monster": [],
     "underground_water_creature": [],
-    "water_ambient": [],
+    "water_ambient": [
+      {
+        "type": "minecraft:salmon",
+        "weight": 1,
+        "minCount": 3,
+        "maxCount": 5
+      }
+    ],
     "water_creature": [
       {
         "type": "dinoworld:stethacanthus",

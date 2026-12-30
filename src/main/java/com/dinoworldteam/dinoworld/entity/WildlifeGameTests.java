@@ -45,6 +45,12 @@ public class WildlifeGameTests implements FabricGameTest {
                 && EraEcology.quota(16,12,4)==0 && EraEcology.quota(16,16,0)==1
                 && EraEcology.quota(16,48,0)==0,"Recovery quota");
         var grazer=entry("protoceratops").species();
+        t.assertTrue(EraEcology.landSpawnSurface(Blocks.GRASS_BLOCK.defaultBlockState(),true)
+                && EraEcology.landSpawnSurface(Blocks.SNOW_BLOCK.defaultBlockState(),true)
+                && !EraEcology.landSpawnSurface(Blocks.GRASS_BLOCK.defaultBlockState(),false)
+                && !EraEcology.landSpawnSurface(Blocks.CHISELED_STONE_BRICKS.defaultBlockState(),true)
+                && !EraEcology.landSpawnSurface(Blocks.SMOOTH_SANDSTONE.defaultBlockState(),true),
+                "Natural land spawns must avoid flooded ground and ruin roofs");
         var hunter=entry("t_rex").species();
         t.assertTrue(EraEcology.eligible(grazer,0,0,16) && !EraEcology.eligible(hunter,0,0,16),"Empty habitat needs grazers");
         t.assertTrue(EraEcology.eligible(hunter,6,1,16) && !EraEcology.eligible(hunter,5,1,16),"Hunter share");
@@ -55,6 +61,24 @@ public class WildlifeGameTests implements FabricGameTest {
                 && EraEcology.quota(16,16,3)==0, "Overfull recovery admitted wrong diet");
         var level=t.getLevel();
         var site=t.absolutePos(new BlockPos(1,74,1));
+        var bank=site.above(10);
+        var cap=level.getBlockState(bank);
+        var upper=level.getBlockState(bank.below());
+        var lower=level.getBlockState(bank.below(2));
+        try {
+            t.assertTrue(!EraEcology.nearPool(level,bank),"Dry high ground counted as a shore");
+            level.setBlock(bank.below(),Blocks.WATER.defaultBlockState(),2);
+            t.assertTrue(!EraEcology.nearPool(level,bank),"Shallow puddle counted as a pool");
+            level.setBlock(bank.below(2),Blocks.WATER.defaultBlockState(),2);
+            t.assertTrue(EraEcology.nearPool(level,bank.east(3)),"Nearby pool missed");
+            t.assertTrue(!EraEcology.nearPool(level,bank.east(5)),"Distant water counted as a bank");
+            level.setBlock(bank,Blocks.ICE.defaultBlockState(),2);
+            t.assertTrue(!EraEcology.nearPool(level,bank.east(3)),"Ice-sealed pool counted as open water");
+        } finally {
+            level.setBlock(bank,cap,2);
+            level.setBlock(bank.below(),upper,2);
+            level.setBlock(bank.below(2),lower,2);
+        }
         var saved=level.getBlockState(site.below());
         try {
             level.setBlock(site.below(),Blocks.STONE.defaultBlockState(),2);
@@ -85,12 +109,20 @@ public class WildlifeGameTests implements FabricGameTest {
         t.succeed();
     }
 
-    @GameTest(batch="wildlife",template = "dinoworld:empty")
+    @GameTest(batch="volcanicForage",template = "dinoworld:empty")
     public void volcanicForage(GameTestHelper t) {
         var level=t.getLevel();
         // Match the generator that supplies the ground being tested, including flat worlds.
         int seaLevel=level.getChunkSource().getGenerator().getSeaLevel();
-        var low=t.absolutePos(new BlockPos(1,1,1)).atY(seaLevel+8);
+        // Keep the 3x3 hazard scan in a loaded chunk, away from concurrent test roofs.
+        var center=habitatCenter(t,1).atY(seaLevel+8);
+        // Previous batches may leave structures above the chunk centre.
+        var low=BlockPos.betweenClosedStream(center.offset(-6,0,-6),center.offset(3,0,6))
+                .filter(p -> level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                        p.getX(),p.getZ())<=p.getY() && level.isEmptyBlock(p))
+                .map(BlockPos::immutable).findFirst().orElseThrow(() -> new IllegalStateException("No open volcanic test site"));
+        t.assertTrue(level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                low.getX(),low.getZ())<=low.getY(),"Volcanic test site is obstructed");
         var high=low.offset(3,24,0);
         var grazer=entry("protoceratops").species();
         var basalt=BuiltInRegistries.BLOCK.get(DinoWorld.id("volcanic_basalt")).defaultBlockState();
@@ -196,6 +228,14 @@ public class WildlifeGameTests implements FabricGameTest {
         hunter.setHunger(35);
         hunter.wildlife.decide(t.getLevel());
         t.assertTrue(hunter.getTarget()==prey,"Hunt did not start");
+        hunter.tickCount+=240;
+        hunter.wildlife.tick(t.getLevel());
+        hunter.tickCount+=80;
+        t.assertTrue(hunter.getTarget()==null && !hunter.wildlife.edible(prey),
+                "Hunter immediately retried a failed chase");
+        hunter.tickCount+=520;
+        hunter.wildlife.decide(t.getLevel());
+        t.assertTrue(hunter.getTarget()==prey,"Temporary prey exclusion never expired");
         prey.bond(t.makeMockPlayer(GameType.SURVIVAL));
         hunter.wildlife.tick(t.getLevel());
         t.assertTrue(hunter.getTarget()==null,"Hunter pursued a newly tamed animal");
@@ -317,6 +357,10 @@ public class WildlifeGameTests implements FabricGameTest {
         mother.tickCount=father.tickCount=640;
         var ground=p.west(3).below();
         world.setBlockAndUpdate(ground,Blocks.GRASS_BLOCK.defaultBlockState());
+        world.setBlockAndUpdate(ground.above(),Blocks.SNOW.defaultBlockState()
+                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.LAYERS,2));
+        t.assertTrue(!WildlifeBreeding.pair(world,mother),"Wild nest cleared thick snow");
+        world.setBlockAndUpdate(ground.above(),Blocks.SNOW.defaultBlockState());
         t.assertTrue(WildlifeBreeding.pair(world,mother),"Wild pair did not nest");
         var nest=WildlifeBreeding.guardedNest(mother);
         t.assertTrue(ground.above().equals(nest) && nest.equals(WildlifeBreeding.guardedNest(father)),"Unprotected nest");
@@ -328,6 +372,147 @@ public class WildlifeGameTests implements FabricGameTest {
         mother.discard();father.discard();
         world.removeBlock(ground,false);
         t.succeed();
+    }
+
+    // Keep even the long folded channel inside one entity-ticking chunk.
+    private static void iceCave(GameTestHelper t, int height, int lanes, boolean sealed) {
+        var world=t.getLevel();
+        var base=habitatCenter(t,height);
+        var min=base.offset(-7,-1,-7);
+        var max=base.offset(7,5,7);
+        var start=lanes>0 ? base.offset(-6,0,-6) : base.offset(-4,3,0);
+        var exit=lanes>0 ? base.offset(lanes%2==1?6:-6,5,-6+2*(lanes-1)) : base.offset(4,5,0);
+        for (var at:BlockPos.betweenClosed(min,max)) {
+            int x=at.getX()-base.getX(), y=at.getY()-base.getY(), z=at.getZ()-base.getZ();
+            boolean open=Math.abs(x)<=6 && Math.abs(z)<=6 && y>=0 && y<5;
+            if (lanes>0) {
+                int row=z+6;
+                open &= row<=2*(lanes-1) && (row%2==0 || x==(row%4==1?6:-6));
+            } else if (!sealed && x==0 && y>=2) {
+                open=false; // The only route goes down, under the ice, then up.
+            }
+            if (!sealed && at.equals(exit)) open=true;
+            world.setBlock(at,(open?Blocks.WATER:Blocks.PACKED_ICE).defaultBlockState(),2);
+        }
+        var bird=animal(t,"great_auk",start,true);
+        bird.setPersistenceRequired();
+        t.runAfterDelay(5,()->{
+            t.assertTrue(bird.isUnderWater(),"Great Auk must start submerged");
+            bird.setAirSupply(lanes>0?1100:480);
+        });
+        if (sealed) t.runAfterDelay(180,()->{
+            t.assertTrue(bird.isAlive() && bird.isUnderWater() && bird.getAirSupply()<=310
+                    && world.getBlockState(exit).is(Blocks.PACKED_ICE),"Sealed cave supplied air or opened itself");
+            world.setBlock(exit,Blocks.WATER.defaultBlockState(),2);
+        });
+        t.runAfterDelay(lanes>0?1000:400,()->{
+            boolean surfaced=bird.isAlive() && bird.getAirSupply()>1200;
+            String result="Great Auk trapped in ice, lanes="+lanes+", sealed="+sealed+", at="+bird.blockPosition().subtract(base)+", air="+bird.getAirSupply();
+            bird.discard();
+            for (var at:BlockPos.betweenClosed(min,max)) world.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+            t.assertTrue(surfaced,result);
+            t.succeed();
+        });
+    }
+
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=450)
+    public void aukWaitsForIceOpening(GameTestHelper t) {
+        iceCave(t,170,0,true);
+    }
+
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=450)
+    public void aukDivesUnderIceWall(GameTestHelper t) {
+        iceCave(t,182,0,false);
+    }
+
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=1050)
+    public void aukFollows54BlockChannel(GameTestHelper t) {
+        iceCave(t,194,4,false);
+    }
+
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=1050)
+    public void aukFollows96BlockChannel(GameTestHelper t) {
+        iceCave(t,206,7,false);
+    }
+
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=260)
+    public void aukEscapesDeepIceChannel(GameTestHelper t) {
+        var world=t.getLevel();
+        var pos=habitatCenter(t,148);
+        var min=pos.offset(-5,-1,-3);
+        var max=pos.offset(5,12,3);
+        var hole=pos.offset(3,12,0);
+        for (var at:BlockPos.betweenClosed(min,max)) {
+            int x=at.getX()-pos.getX(), z=at.getZ()-pos.getZ();
+            boolean wall=Math.abs(x)==5 || Math.abs(z)==3 || at.getY()<pos.getY();
+            boolean roof=at.getY()==hole.getY() && !at.equals(hole);
+            boolean ridge=x==0 && z<2;
+            world.setBlock(at,(wall?Blocks.GLASS:roof||ridge?Blocks.PACKED_ICE:Blocks.WATER).defaultBlockState(),2);
+        }
+        var bird=animal(t,"great_auk",pos.west(3),true);
+        bird.setPersistenceRequired();
+        t.runAfterDelay(5,()->{
+            t.assertTrue(bird.isUnderWater() && hole.getY()-bird.getEyeY()>8,"Expected a deep dive");
+            bird.setAirSupply(400);
+        });
+        t.runAfterDelay(225,()->{
+            t.assertTrue(bird.isAlive() && bird.getAirSupply()>1000,"Auk failed to swim around ice ridge");
+            t.assertTrue(world.getBlockState(pos.above(9)).is(Blocks.PACKED_ICE),"Ice ridge changed");
+            bird.discard();
+            for (var at:BlockPos.betweenClosed(min,max)) world.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+            t.succeed();
+        });
+    }
+
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=100)
+    public void aukFindsOpeningUnderIce(GameTestHelper t) {
+        var world=t.getLevel();
+        var pos=habitatCenter(t,128);
+        var min=pos.offset(-4,-1,-2);
+        var max=pos.offset(4,4,2);
+        var hole=pos.offset(2,4,0);
+        for (var at:BlockPos.betweenClosed(min,max)) {
+            boolean wall=Math.abs(at.getX()-pos.getX())==4 || Math.abs(at.getZ()-pos.getZ())==2 || at.getY()<pos.getY();
+            boolean lid=at.getY()==hole.getY() && !at.equals(hole);
+            world.setBlock(at,(wall?Blocks.GLASS:lid?Blocks.ICE:Blocks.WATER).defaultBlockState(),2);
+        }
+        var bird=animal(t,"great_auk",pos.west(1),true);
+        bird.setPersistenceRequired();
+        t.runAfterDelay(5,()->{
+            t.assertTrue(bird.isUnderWater() && bird.getX()<hole.getX(),"Auk must start under ice");
+            bird.setAirSupply(200);
+        });
+        t.runAfterDelay(85,()->{
+            t.assertTrue(bird.isAlive() && bird.getAirSupply()>1000,"Auk missed adjacent breathing hole");
+            t.assertTrue(world.getBlockState(pos.above(4)).is(Blocks.ICE),"Ice roof changed");
+            bird.discard();
+            for (var at:BlockPos.betweenClosed(min,max)) world.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+            t.succeed();
+        });
+    }
+
+    @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=100)
+    public void lowAirAukSurfaces(GameTestHelper t) {
+        var world=t.getLevel();
+        var pos=habitatCenter(t,110);
+        var min=pos.offset(-2,-1,-2);
+        var max=pos.offset(2,4,2);
+        for (var at:BlockPos.betweenClosed(min,max)) {
+            boolean wall=Math.abs(at.getX()-pos.getX())==2 || Math.abs(at.getZ()-pos.getZ())==2 || at.getY()<pos.getY();
+            world.setBlock(at,(wall?Blocks.GLASS:Blocks.WATER).defaultBlockState(),2);
+        }
+        var bird=animal(t,"great_auk",pos,true);
+        bird.setPersistenceRequired();
+        t.runAfterDelay(5,()->{
+            t.assertTrue(bird.isUnderWater(),"Auk must begin underwater");
+            bird.setAirSupply(200);
+        });
+        t.runAfterDelay(65,()->{
+            t.assertTrue(bird.isAlive() && bird.getAirSupply()>1000,"Auk did not reach open air");
+            bird.discard();
+            for (var at:BlockPos.betweenClosed(min,max)) world.setBlock(at,Blocks.AIR.defaultBlockState(),2);
+            t.succeed();
+        });
     }
 
     @GameTest(batch="wildlife",template = "dinoworld:empty",timeoutTicks=100)

@@ -105,7 +105,6 @@ public final class HybridChamber extends DnaSplicer implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         var base = state.getValue(HALF) == DoubleBlockHalf.UPPER ? pos.below() : pos;
         if (!level.isClientSide && level.getBlockEntity(base) instanceof LabStorage lab && player instanceof ServerPlayer sp) {
-            lab.setOperator(sp);
             sp.openMenu(lab);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

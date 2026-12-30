@@ -880,6 +880,7 @@ def generate(preview_path=None):
     write(DATA / "loot_table/blocks/reinforced_glass_pane.json", loot([("reinforced_glass_pane", 1)]))
 
     # 3. 4 Modern Doors
+    from inventory_pixels import ART
     doors_preview = {}
     for dname, builder, is_slide in (
         ("auto_sliding_door", build_auto_sliding_door, True),
@@ -889,7 +890,7 @@ def generate(preview_path=None):
     ):
         atlas_img, dmodels, dicon = builder()
         save_tex(atlas_img, dname)
-        save_item_tex(dicon, dname)
+        save_item_tex(ART[dname], dname)
         for mkey, mobj in dmodels.items():
             validate_any_model(mkey, mobj)
             write(ASSET / f"models/block/{mkey}.json", mobj)

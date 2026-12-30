@@ -45,8 +45,9 @@ public final class DinoRegistry {
                     s.predator()?(t,l)->new Theropod(t,l,s):(t,l)->new LargeHerbivore(t,l,s);
         };
         var category=s.habitat().equals("aquatic")?MobCategory.WATER_CREATURE:MobCategory.CREATURE;
+        // Fabric accepts a null vanilla DataFixer key for custom entities. The registry assigns their IDs.
         var type=TYPES.register(s.id(),()->EntityType.Builder.of(factory,category).sized(s.hitbox().width(),s.hitbox().height())
-                .clientTrackingRange(12).build(DinoWorld.id(s.id()).toString()));
+                .clientTrackingRange(12).build(null));
         var egg=ITEMS.register(s.id()+"_spawn_egg",()->new SpawnEggItem(type.get(),0xFFFFFF,0xFFFFFF,new Item.Properties()));
         return new Entry(s,type,egg,ITEMS.register(s.id()+"_dna",()->new Item(new Item.Properties())),ITEMS.register(s.id()+"_embryo",()->new IncubationItem(type)),ITEMS.register(s.id()+"_egg",()->new IncubationItem(type)));
     }
@@ -66,8 +67,13 @@ public final class DinoRegistry {
                     if(water || amphibious && level.getFluidState(pos).is(FluidTags.WATER))
                         return level.getFluidState(pos).is(FluidTags.WATER) && level.getFluidState(pos.above()).is(FluidTags.WATER);
                     var ground=level.getBlockState(pos.below());
-                    if (!s.habitat().equals("flying") && EraEcology.inEra(level.getLevel())
-                            && (ground.is(net.minecraft.tags.BlockTags.LOGS) || ground.is(net.minecraft.tags.BlockTags.LEAVES))) return false;
+                    if (EraEcology.inEra(level.getLevel())) {
+                        if (amphibious && !EraEcology.nearPool(level,pos)) return false;
+                        if (s.habitat().equals("land")
+                                && !EraEcology.landSpawnSurface(ground,level.getFluidState(pos).isEmpty())) return false;
+                        if (!s.habitat().equals("flying")
+                                && (ground.is(net.minecraft.tags.BlockTags.LOGS) || ground.is(net.minecraft.tags.BlockTags.LEAVES))) return false;
+                    }
                     return ground.isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
                         && (s.id().equals("pulmonoscorpius") || s.id().equals("troodon") || level.getRawBrightness(pos,0)>7);
                 });

@@ -5,6 +5,7 @@ import net.fabricmc.api.ClientModInitializer;
 public final class DinoWorldClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        InventoryIcons.register();
         SovereignBloom.register();
         DinosaurRenderers.register();
         DinoArmorClient.register();

@@ -21,9 +21,12 @@ final class Wildlife {
     private UUID warning;
     private int warnedAt;
     private int huntUntil;
+    private static final int CHASE_TICKS = 240;
     private LivingEntity marked;
     private boolean forFood;
     private int nextHunt;
+    private int failedPreyId = -1;
+    private int retryPreyAt;
     private int nextSearch;
     private int retaliationId=-1;
     private int retaliationUntil;
@@ -71,6 +74,7 @@ final class Wildlife {
     }
 
     boolean edible(LivingEntity prey) {
+        if (prey.getId()==failedPreyId && self.tickCount<retryPreyAt) return false;
         if (prey==self || !prey.isAlive() || prey.getType()==self.getType() || prey.isPassenger()
                 || prey.isVehicle() || prey.hasCustomName() && !(prey instanceof Dinosaur)
                 || self.isAlliedTo(prey) || !withinRange(prey)) return false;
@@ -157,7 +161,7 @@ final class Wildlife {
     }
 
     private void hunt(LivingEntity prey,List<Dinosaur> neighbours) {
-        focus(prey,240);
+        focus(prey,CHASE_TICKS);
         forFood=true;
         if (!pack || !DinoConfig.SOCIAL.get()) return;
         int count=0;
@@ -166,7 +170,7 @@ final class Wildlife {
                     || !ally.wildlife.hungry() || !ally.wildlife.edible(prey)
                     || !ally.hasLineOfSight(prey) || ally.distanceToSqr(prey)>576) continue;
             var w=ally.wildlife;
-            w.focus(prey,240);
+            w.focus(prey,CHASE_TICKS);
             w.forFood=true;
             w.flank=(count%2==0 ? 1 : -1);
             Vec3 dir=prey.position().subtract(self.position()).multiply(1,0,1).normalize();
@@ -297,6 +301,13 @@ final class Wildlife {
             self.getNavigation().stop();
         }
         if (marked!=null) {
+            // Give other prey a chance after a full chase with no successful hit.
+            // Do not interrupt defence, successful pursuit or feeding.
+            if (forFood && marked.isAlive() && self.tickCount>=huntUntil
+                    && (self.getLastHurtMob()!=marked || self.getLastHurtMobTimestamp()<=huntUntil-CHASE_TICKS)) {
+                failedPreyId=marked.getId();
+                retryPreyAt=self.tickCount+600;
+            }
             if (forFood && marked.isAlive() && (!edible(marked) || self.hunger()>=DinoConfig.HUNT.get())) release();
             else if (self.getTarget()!=marked || !marked.isAlive() || marked.level()!=world || !withinRange(marked)
                     || self.tickCount>=huntUntil || self.distanceToSqr(marked)>32*32

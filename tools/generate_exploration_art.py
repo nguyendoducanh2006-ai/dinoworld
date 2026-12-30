@@ -2598,8 +2598,9 @@ def generate(preview_path: str | None = None):
 
     # 7-19. Items (icons + 3D handheld models for paleo_binoculars & dino_cryo_pod)
     item_icons = {}
+    from inventory_pixels import ART
     for iid, fn in ITEM_RENDERERS.items():
-        icon = fn()
+        icon = ART[iid] if iid in ART else fn()
         assert icon.size == (16, 16) and icon.mode == "RGBA", f"{iid} icon must be 16x16 RGBA"
         tex_path = ASSET / f"textures/item/{iid}.png"
         tex_path.parent.mkdir(parents=True, exist_ok=True)

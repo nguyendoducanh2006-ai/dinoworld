@@ -1,4 +1,8 @@
 {
+  "tag.item.dinoworld.foods.carnivore": "Carnivore Food",
+  "tag.item.dinoworld.foods.fish": "Piscivore Food",
+  "tag.item.dinoworld.foods.herbivore": "Herbivore Food",
+  "tag.item.dinoworld.foods.insect": "Insectivore Food",
   "adv.dinoworld.alpha": "End of the blizzard",
   "adv.dinoworld.alpha.desc": "Defeat the Alpha Mammoth.",
   "adv.dinoworld.analyze_dna": "A trace of life",

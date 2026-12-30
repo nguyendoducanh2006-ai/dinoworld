@@ -1,0 +1,23 @@
+{
+  "replace": false,
+  "values": [
+    "#minecraft:dirt",
+    "#minecraft:sand",
+    "#minecraft:base_stone_overworld",
+    "#minecraft:ice",
+    "minecraft:snow_block",
+    "minecraft:snow",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:moss_block",
+    "minecraft:mud",
+    "minecraft:calcite",
+    "minecraft:packed_mud",
+    "dinoworld:prehistoric_mud",
+    "dinoworld:permafrost_dirt",
+    "dinoworld:ancient_glacier_ice",
+    "dinoworld:volcanic_basalt",
+    "dinoworld:volcanic_ash",
+    "dinoworld:meteorite_rock"
+  ]
+}

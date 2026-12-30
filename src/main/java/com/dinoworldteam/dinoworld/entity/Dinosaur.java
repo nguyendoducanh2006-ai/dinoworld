@@ -108,7 +108,9 @@ public abstract class Dinosaur extends PathfinderMob implements GeoEntity, net.m
         for (String clip : species.clips()) {
             String name = "animation." + species.id() + "." + clip;
             loops.put(clip, RawAnimation.begin().thenLoop(name));
-            actions.put(clip, RawAnimation.begin().thenPlay(name));
+            // A triggered action must release the pose even if its source clip loops
+            // or holds its last frame. Continuous states use the movement controller.
+            actions.put(clip, RawAnimation.begin().then(name, Animation.LoopType.PLAY_ONCE));
         }
         if (!species.id().equals("stellers_sea_cow") && !species.id().equals("dodo")) {
             goalSelector.addGoal(2, new MeleeAttackGoal(this, 1.2, true));
