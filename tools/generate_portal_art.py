@@ -164,80 +164,58 @@ def build_frame_atlas(pal):
     return a
 
 
-def build_vortex_strip(pal, num_frames=16, size=32):
-    """Build seamless 32x(32*16) animated swirling event-horizon strip."""
+def build_vortex_strip(pal, num_frames=16, size=16):
+    """Build 100% seamlessly-tiling 16x(16*16) Vanilla Nether-Portal-style animated swirling vortex strip."""
     c_core = np.array(pal["vortex_core"], dtype=np.float32)
     c_bright = np.array(pal["vortex_bright"], dtype=np.float32)
     c_mid = np.array(pal["vortex_mid"], dtype=np.float32)
     c_outer = np.array(pal["vortex_outer"], dtype=np.float32)
     c_spark = np.array(pal["vortex_spark"], dtype=np.float32)
 
+    ramp = np.stack([
+        c_outer,
+        0.55 * c_outer + 0.45 * c_mid,
+        c_mid,
+        0.45 * c_mid + 0.55 * c_bright,
+        c_bright,
+        0.40 * c_bright + 0.60 * c_core,
+        c_core,
+    ], axis=0)
+
     strip = Image.new("RGBA", (size, size * num_frames), (0, 0, 0, 0))
     yy, xx = np.mgrid[0:size, 0:size]
-    cx = (size - 1) * 0.5
-    cy = (size - 1) * 0.5
-    dx = (xx - cx) / (size * 0.48)
-    dy = (yy - cy) / (size * 0.48)
-    r = np.sqrt(dx * dx + dy * dy)
-    theta = np.arctan2(dy, dx)
+    u = 2.0 * math.pi * (xx / float(size))
+    v = 2.0 * math.pi * (yy / float(size))
 
-    # Fixed orbital mote anchors for clean animated sparkle flecks
-    mote_specs = [
-        (0.28, 0.0, 1),
-        (0.42, 1.3, 1),
-        (0.55, 2.7, -1),
-        (0.68, 4.1, 1),
-        (0.76, 5.2, 1),
-        (0.35, 3.6, -1),
+    sparks = [
+        (3, 5, 1, -1),
+        (11, 12, -1, -1),
+        (7, 2, 0, -1),
+        (14, 9, 1, 1),
     ]
 
     for f in range(num_frames):
-        phase = 2.0 * math.pi * (f / float(num_frames))
-        # Multi-arm logarithmic swirl + concentric outward energy ripples
-        swirl_a = 0.5 + 0.5 * np.sin(3.0 * theta - 7.5 * r + phase)
-        swirl_b = 0.5 + 0.5 * np.cos(5.0 * theta - 4.0 * r - phase)
-        ripple = 0.5 + 0.5 * np.sin(12.5 * r - phase * 2.0)
-        caustic = np.clip(np.sin(4.0 * theta + 5.5 * r + phase) * 0.5 + 0.5, 0.0, 1.0) ** 2
-        energy = 0.42 * swirl_a + 0.18 * swirl_b + 0.28 * ripple + 0.12 * caustic
+        t = 2.0 * math.pi * (f / float(num_frames))
 
-        # Radial profile: white-hot center -> bright -> mid -> deeper outer contrast
-        t_rad = np.clip(r, 0.0, 1.25)
-        rgb = np.zeros((size, size, 3), dtype=np.float32)
-        for ch in range(3):
-            s_core = np.clip(1.0 - t_rad / 0.30, 0.0, 1.0)
-            s_bright = np.clip(1.0 - np.abs(t_rad - 0.34) / 0.32, 0.0, 1.0)
-            s_mid = np.clip(1.0 - np.abs(t_rad - 0.64) / 0.36, 0.0, 1.0)
-            s_outer = np.clip((t_rad - 0.48) / 0.48, 0.0, 1.0)
-            base_c = (
-                c_core[ch] * (0.50 * s_core + 0.32 * np.clip(energy - 0.52, 0.0, 1.0) * (1.0 - t_rad * 0.45))
-                + c_bright[ch] * (0.68 * s_bright + 0.46 * energy * np.clip(1.0 - t_rad * 0.65, 0.15, 1.0))
-                + c_mid[ch] * (0.76 * s_mid + 0.24 * (1.0 - s_core))
-                + c_outer[ch] * s_outer * 1.15
-            )
-            w_sum = (
-                (0.50 * s_core + 0.32 * np.clip(energy - 0.52, 0.0, 1.0) * (1.0 - t_rad * 0.45))
-                + (0.68 * s_bright + 0.46 * energy * np.clip(1.0 - t_rad * 0.65, 0.15, 1.0))
-                + (0.76 * s_mid + 0.24 * (1.0 - s_core))
-                + s_outer * 1.15
-            )
-            rgb[:, :, ch] = base_c / np.maximum(1e-3, w_sum)
+        wu = u + 0.72 * np.sin(v + t) + 0.38 * np.cos(u - v - t)
+        wv = v + 0.72 * np.cos(u - t) + 0.38 * np.sin(u + v + t)
 
-        # Boost highlight ripple crests & crisp white-hot core
-        rgb = np.clip(rgb + (energy[:, :, None] - 0.42) * 48.0 * np.clip(1.12 - t_rad[:, :, None], 0.18, 1.0), 0.0, 255.0)
-        center_glow = np.exp(-((r / 0.20) ** 2))
-        rgb = rgb * (1.0 - 0.78 * center_glow[:, :, None]) + c_core[None, None, :] * (0.78 * center_glow[:, :, None])
+        swirl1 = 0.5 + 0.5 * np.sin(wu + wv + t)
+        swirl2 = 0.5 + 0.5 * np.cos(2.0 * wu - wv - t)
+        eddy = 0.5 + 0.5 * np.sin(np.sqrt((np.sin(wu) ** 2 + np.sin(wv) ** 2)) * 5.2 - t * 2.0)
+        energy = 0.44 * swirl1 + 0.30 * swirl2 + 0.26 * eddy
 
-        # Rich translucent alpha so ripple depth & parallax shimmers smoothly
-        alpha = np.clip(112.0 + 108.0 * (1.0 - np.clip(r / 1.05, 0.0, 1.0)) + 34.0 * (energy - 0.45), 96.0, 236.0)
+        level = np.clip((energy - 0.16) / 0.72, 0.0, 1.0)
+        idx = np.clip(np.round(level * (len(ramp) - 1)).astype(np.int32), 0, len(ramp) - 1)
+        rgb = ramp[idx].copy()
 
-        # Orbiting energy sparks
-        for mr, moff, mdir in mote_specs:
-            ang = moff + mdir * phase
-            mx = int(round(cx + mr * (size * 0.42) * math.cos(ang)))
-            my = int(round(cy + mr * (size * 0.42) * math.sin(ang)))
-            if 0 <= mx < size and 0 <= my < size:
-                rgb[my, mx] = c_spark
-                alpha[my, mx] = 248.0
+        alpha = np.clip(142.0 + 90.0 * level, 136.0, 236.0)
+
+        for sx0, sy0, vx, vy in sparks:
+            sx = (sx0 + int(round(vx * f))) % size
+            sy = (sy0 + int(round(vy * f))) % size
+            rgb[sy, sx] = c_spark
+            alpha[sy, sx] = 248.0
 
         frame_rgba = np.dstack([np.clip(rgb, 0, 255), np.clip(alpha, 0, 255)]).astype(np.uint8)
         strip.paste(Image.fromarray(frame_rgba, "RGBA"), (0, f * size))
@@ -794,7 +772,8 @@ def write_portal_preview(generated, out_path):
 
         lo_m, up_m, frame_img, vortex_strip = generated[name]
         frame_arr = np.array(frame_img.convert("RGBA"), dtype=np.uint8)
-        vortex_arr = np.array(vortex_strip.crop((0, 0, 32, 32)).convert("RGBA"), dtype=np.uint8)
+        vsz = vortex_strip.width
+        vortex_arr = np.array(vortex_strip.crop((0, 0, vsz, vsz)).convert("RGBA"), dtype=np.uint8)
         tmap = {"frame": frame_arr, "vortex": vortex_arr}
 
         # Stack Time Machine (y=0..16) + Lower Portal (y=16..32) + Upper Portal (y=32..48)
@@ -825,7 +804,7 @@ def write_portal_preview(generated, out_path):
         for fi, fidx in enumerate((0, 4, 8, 12)):
             fx = x + 22 + fi * 82
             fy = ay + 24
-            fr = vortex_strip.crop((0, fidx * 32, 32, (fidx + 1) * 32)).resize((64, 64), Image.Resampling.NEAREST)
+            fr = vortex_strip.crop((0, fidx * vsz, vsz, (fidx + 1) * vsz)).resize((64, 64), Image.Resampling.NEAREST)
             d.rounded_rectangle((fx - 2, fy - 2, fx + 66, fy + 66), radius=6, fill=(12, 16, 22, 255), outline=(72, 86, 108, 255))
             sheet.alpha_composite(fr, (fx, fy))
             d.text((fx + 32, fy + 76), f"f={fidx}", font=fs, fill=(140, 156, 178, 255), anchor="mm")
@@ -846,7 +825,7 @@ def generate(preview_path=None):
     generated = {}
     for name, pal in PORTALS.items():
         atlas = build_frame_atlas(pal)
-        vortex = build_vortex_strip(pal, num_frames=16, size=32)
+        vortex = build_vortex_strip(pal, num_frames=16, size=16)
 
         save_tex(atlas.img, name)
         save_tex(vortex, f"{name}_vortex")

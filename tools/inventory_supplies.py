@@ -1,0 +1,414 @@
+"""16 px expedition supplies. Each stamp uses the inventory palette."""
+def draw(sprite):
+    sprite("abyssal_boss_scale", """
+.......KK
+......KTCsK
+.KK..KTXCtsKK
+.KtKKCTXCssKtK
+KcscKTXTCstcsK
+KtcstTXTCstsK
+.KtstTXXCtctK
+.KKtcTXTCstKK
+..KtcCTCcttK
+..KtscCcsctK
+...KtscsttK
+....KtctsK
+.....KtKK
+......K
+""")
+    sprite("ancient_inscribed_stone", """
+..KKKKKKKKKK
+.KHlllllSlSSK
+KllSSSSSSSssK
+KlSKKKCCCdsSK
+KlSKCTTdddsSK
+KlSKCTdCCSssK
+KlSsddCTcssdK
+KlSKCCTdsssdK
+KlSKTCddSssdK
+KlSKCCCCCssdK
+KSSsddddsssK
+.KSssssssdKK
+.KdddddddKK
+..KKKKKKK
+""")
+    sprite("ancient_map_fragment", """
+...KKKKK
+.KKWWFFBKK
+KWWBbBBFFFK
+KWFBBbBBbbK
+KFBbBBRRK
+.KFBbBRRpK
+.KFFRRBBBK
+..KFBbBbBBK
+..KFFbBBbbK
+.KWFFBbKKK
+.KBBbbK
+..KKKK
+""")
+    sprite("ancient_explorer_map", """
+.KKKKKKKKKKKK
+KFWFFFFBBBGGgK
+KBGKKKKKKKGBgK
+.KWWFBBFFFFbK
+.KWFTeBBRFRbK
+.KFFTTeBBRBbK
+.KBBCTeeRFRbK
+.KFBBTCbBBBbK
+.KFFbCTFFBBbK
+.KWFBbCTFBBbK
+KKKKKbbCBBBbK
+KWFFGKKKKKKKK
+KFGgBFFBBBGGgK
+.KKKKKKKKKKKK
+""")
+    sprite("boss_locator_map", """
+.KKKKKKKKKKK
+KbbBBBBBBBBbK
+KbKKKKKKKKKbK
+KBKFFbFbFFKbK
+KBKFRbRRbFKBK
+KbKFRRRRRbKBK
+KBKbRWRWRFKBK
+KBKFbRRRFFKbK
+KbKFbRFRBbKBK
+KBKFbFFFbbKbK
+KbKKKKKKKKKbK
+KbbBBBBbbbbmK
+.KKKKKKKKKKK
+""")
+    sprite("basic_taming_treat", """
+...KKKKKK
+..KWFFBGgKK
+.KFBBGGGgggK
+KFBBbKKKggagK
+KBGgKTCCKGGgK
+KGGgKCCcKgggK
+KgggRKKKRggaK
+.KagRRrRgaaK
+..KKaaaaaKK
+....KKKKK
+""")
+    sprite("amber_taming_treat", """
+..........KKK
+.........KFFGK
+.......KKWGggK
+......KGPGgaK
+.....KGPGRgK
+....KGWGRgK
+...KGWGRgK
+..KFGGRgK
+.KGggraK
+.KbbgaK
+.KWBbK
+KWWBK
+KBBK
+.KK
+""")
+    sprite("glacial_taming_treat", """
+...........KKK
+.........KKXTK
+.......KKTXCcK
+......KXTCccK
+.....KXTCctK
+....KXTCctK
+...KXTCcKK
+.KKXTCctK
+KXTTcctK
+KcttKKK
+.KHBK
+KWWBK
+KWBK
+.KK
+""")
+    sprite("apex_taming_treat", """
+......KK
+.....KFFK
+..KKKKGGKKKK
+.KFFGCXXTCGgK
+KFGcCTXQTTCgGK
+KGcCTQXXQCcgGK
+KggcCQQQTctggK
+.KGggCCCCgggK
+.KaGFGGGGGgaK
+..KaggGGggaK
+...KKaggaKK
+.....KKKK
+""")
+    sprite("frozen_meat", """
+...KKKKKKK
+..KXTTTTTCKK
+.KXTcKKKKCTCK
+KXTKRPppPRKCCK
+KTKRpRRpPRrKcK
+KCKpRRRRpPrKcK
+KCKpRRpRRrrKcK
+.KCKpRRRrrKcK
+.KXCKKKKKKCTK
+..KTCCXXCCCcK
+..KCKcKTKcKK
+...K.KKTKK
+......KCK
+.......K
+""")
+    sprite("archaeology_brush", """
+..........KKKK
+........KKWWFbK
+.......KWFFBBK
+......KFWFBBK
+.....KKFBbBK
+....KSlKbbK
+....KslSKK
+...KmKsK
+..KvmKK
+.KvmK
+KvmK
+KmK
+.K
+""")
+    sprite("fossil_pickaxe", """
+...KKKKK....KK
+..KXTTTCKKKKvmK
+.KTCccccKKKmmK
+KccKKKKGFGKKK
+KKK...KGgGKcK
+.....KvmKKKTK
+....KvmK..KTCK
+...KvmK...KTCK
+..KvmK....KTCK
+.KvmK.....KcK
+KvmK......KK
+KmK
+.K
+""")
+    sprite("mutagen_dna", """
+.KKKKKKKK
+KHHllSSssK
+KSSssssdSK
+.KKKKKKKK
+.KXnNNnSK
+.KHNnnNSK
+.KHnNNnsK
+.KXnNNnSK
+.KHNnnNSK
+.KlnNNnsK
+.KHNnnNSK
+.KlnNNnsK
+.KSSsssSK
+..KKKKKK
+""")
+    for name,liquid in (("growth_serum","FGg"),("stunt_elixir","TNn"),("dino_stimulant","FPR")):
+        bottle = """
+....KKKKK
+...KBUmmvK
+...KxmaamK
+...KKHHHKK
+....KHxlK
+...KXXHxlK
+..KXXHxxllK
+.KXXHHHlllSK
+.KXH111122SK
+.KH1W12223sK
+.KH1122233sK
+.Kx2222333sK
+..Kl33333SK
+...KKKKKKK
+"""
+        if name == "growth_serum":
+            bottle = bottle.replace("...KxmaamK","...KmmmmmK").replace("..Kl33333SK",".Kll33333SsK").replace("...KKKKKKK",".KKKKKKKKKKK")
+        elif name == "stunt_elixir":
+            bottle = bottle.replace("...KXXHxlK","..KKXXHxlKK").replace(".KXH111122SK","..KX11112SK").replace(".KH1W12223sK","..KH11223SK").replace(".KH1122233sK","..KH12223SK").replace(".Kx2222333sK","...K2223SK")
+        sprite(name,bottle.translate(str.maketrans("123",liquid)))
+    sprite("electric_fence", """
+.KK........KK
+KFPK......KFPK
+KlsK......KlsK
+KXsKKKKKKKKXsK
+KlsCTTTTTTClsK
+KssKKKKKKKKssK
+KlsK..KGK.KlsK
+KXsK.KFGKKKXsK
+KlsCTGFFGTClsK
+KssKKKGFKKKssK
+KlsK.KGK..KlsK
+KXsKKKKKKKKXsK
+KlsCTTTTTTClsK
+KssKKKKKKKKssK
+KGGK......KGGK
+KKKK......KKKK
+""")
+    sprite("reinforced_glass_pane", """
+KKKKKKKKKKKKKK
+KHllSSSHlllSsK
+KlKKKKKKKKKKsK
+KlK..TX..TXKsK
+KlK.TX..TX.KsK
+KlKTX..TX..KsK
+KHKX..TX...KHK
+KlK..TX...TKsK
+KlK.TX...TXKsK
+KlKTX...TX.KsK
+KlKX...TX..KsK
+KsKKKKKKKKKKsK
+KSlSSSsHSSSssK
+KKKKKKKKKKKKKK
+""")
+    sprite("guidebook", """
+..KKKKKKKKKKK
+.KeeeeeeeGGGeK
+KehKKKKKKKKGhK
+KhhKhhehhhKGhK
+KGhKheWWKhKGhK
+KhhKeWWWWKKGhK
+KhhKeWhWWhKGhK
+KhhKhWWhhhKGhK
+KGhKhhWhhhKGhK
+KhhKKKKKKKKGhK
+KhheeeeeeeeghK
+KKKKKKKKKKKKK
+KBBBFFFRrFFBK
+KhhhhhhRrhhhhK
+.KKKKKKRrKKKK
+.......RK
+""")
+    sprite("field_scanner_book", """
+..........KK
+.........KNnK
+.KKKKKKKKKnK
+KHllSSSSSsKKK
+KlKKKKKKKKKlK
+KsKtccTTtcKsK
+KsKtcTccTtKsK
+KsKtCTTTtcKsK
+KsKtcTctttKsK
+KsKKKKKKKKKsK
+KlssCCsCCsssK
+KKKKKKKKKKKKK
+KlllHHHHHHHK
+KsssssssssssK
+.KKKKKKKKKKK
+""")
+    for name,shell in (("tyrant_scarab","WFGga"),("mammoth_scarab","XTCct")):
+        sprite(name, """
+....K....K
+...K1K..K1K
+.K.K2KKKK2K.K
+K2KKK2332KKK2K
+.K322KKKK223K
+..K12K33K21K
+.K1234KK4321K
+K2K124KK421K2K
+K.K234KK432K.K
+..K234KK432K
+.K3K34KK43K3K
+K4K.K3443K.K4K
+KK...KKKK...KK
+""".translate(str.maketrans("12345",shell)))
+    sprite("mesozoic_relic", """
+.....KKKK
+...KKWFFGKK
+..KWFFFGGGgK
+.KWFggggGGgK
+.KFGgaaaagGgK
+KFGgaFGGgaGgK
+KGGgaGgaagGgK
+KGGgaGGggGggK
+.KGGgaaaGGgaK
+.KggGGGGggaK
+..KaggggaaK
+...KKaaaKK
+.....KKK
+""")
+    sprite("glacial_relic", """
+......KK
+.....KXTK
+....KXTCcK
+.KK.KXTCcK
+KXTKKXTCcK.KK
+KXTCKXTCcKKXTK
+.KXTKXTCcKXTCK
+.KCTCXTCcXTCcK
+.KcTCXTCcTCcK
+..KcCCTCCccK
+..KSttttttSK
+.KlHlllSSSSsK
+.KssssssssssK
+..KKKKKKKKKK
+""")
+    sprite("mesozoic_portal_key", """
+.....KKKK
+...KKFGGGKK
+..KFGeeEEggK
+.KFGeeXXEeagK
+KFGheeEEeehagK
+KGGhheeeehhggK
+.KGGhhhhhhagK
+..KKGGGGggKK
+....KKGGKK
+.....KFGK
+.....KFGKKK
+.....KFGGGK
+.....KFGKK
+.....KGGggK
+......KKKK
+""")
+    sprite("ice_age_portal_key", """
+......KK
+..KK.KXTK.KK
+.KXTKXTTCKXCK
+..KXTCXXTCcK
+KKKTCXTTXTCKKK
+KXXTCXTTXTCCcK
+.KKcTCXXTCtKK
+..KXTCCTCcCK
+.KCcKKXTKKccK
+..KK.KXCK.KK
+.....KXCKKK
+.....KXTTCK
+.....KXCKK
+.....KCCccK
+......KKKK
+""")
+    sprite("deep_dark_portal_key", """
+......KK
+.....KCTK
+.KK.KTXTCK.KK
+KGGKtTXTCtKGGK
+KGcctTXXTtccGK
+.KtcCTXXTCctK
+..KtcCTTCctK
+...KtcCCctK
+....KKCTKK
+.....KCTK
+.....KCTKKK
+.....KCTCcK
+.....KCTKK
+.....KccctK
+......KKKK
+""")
+    for name,rock,sign in (
+        ("mesozoic_fossil","Bbma",("..WWW..",".W...W.","W.WW..W","W.W.W.W","W..W..W",".W...W.","..WWW..")),
+        ("ice_age_fossil","xScd",("....TX.",".....TX",".T...TX",".XT..TX",".XXTTX.","..XXX..",".......")),
+        ("prehistoric_plant_fossil","lSsd",("....eeE","...Eee.",".E.e...","..E.EE.","e.eE...","Ee.....","e......"))):
+        rows = """
+....KKKKKK
+..KK111122KK
+.K1122222333K
+.K1222222233K
+K112222223233K
+K122222222233K
+K122222222233K
+K122222222233K
+K222222222333K
+.K3222222334K
+.K3322233344K
+..KK333344KK
+....KKKKKK
+""".translate(str.maketrans("1234",rock)).split()
+        for y,line in enumerate(sign,3):
+            row=list(rows[y])
+            for x,ch in enumerate(line,3):
+                if ch!='.':
+                    row[x]=ch
+            rows[y]=''.join(row)
+        sprite(name,' '.join(rows))

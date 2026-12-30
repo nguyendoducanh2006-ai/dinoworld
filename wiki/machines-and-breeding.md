@@ -8,16 +8,40 @@ Craft a **DinoWorld Guidebook** anytime by combining **1 Book + 1 Bone**.
 | --- | --- | --- |
 | **DNA Analyzer** | Extracts DNA from fossils/frozen meat; combines DNA + chicken egg into an embryo. | Fossil era determines recovered species. |
 | **Archaeology Analyzer** | Decodes inscribed stones & plant fossils. | Yields species profiles, Ancient Map Fragments & prehistoric flora. |
-| **Egg Incubator** | Hatches embryos and natural eggs into live juveniles. | Leave space above it. Place a magma block underneath for warmth. |
+| **Egg Incubator** | Hatches embryos and natural eggs into live juveniles. | Leave space above it. Keep the temperature at 30°C or above. |
 | **Food Synthesizer** | Processes two ingredients from the same food group into rations. | Creates Herbivore, Carnivore, Fish & Insect rations. |
 | **Feeder** | Automatically feeds nearby creatures within its radius. | Stock with matching synthesized rations. |
 | **DNA Splicer** | Base block upgraded into the Hybrid Splicing Chamber. | Upgrade before attempting hybrid splicing. |
 | **Hybrid Splicing Chamber** | Splices 2 parent DNA samples + 30–100 **Mutagen DNA** into a hybrid embryo. | See [Hybrids (18 Lab)](hybrids.md). |
 | **Time Machine** | Opens 4×5 portals to the Dinosaur Era and Ice Age. | Found in End City treasure chests. |
 
+## Incubation and heat
+
+Insert an egg or embryo and leave space above the incubator. At the default settings, a warm egg needs 2,400 ticks, about two minutes at 20 TPS. Below 30°C it progresses every other tick. The machine checks temperature when it attempts to hatch. Failure consumes one egg.
+
+| Heat source | Effect |
+| --- | --- |
+| Normal or snowy biome | Starts at 30°C or 24°C respectively |
+| Magma block underneath | +5°C |
+| Coal, charcoal, blaze powder or a magma block in the heater slot | +6°C |
+| A nearby boss trophy within 16 blocks | +6°C, faster incubation and half the failure chance |
+
+In a snowy biome, a magma block underneath reaches only 29°C. Use the heater slot to reach 30°C. The default failure chance is 5% when warm and 10% when cold. Waiting alone never heats the machine.
+
 ## Automation
 
-The six functional lab machines expose inventory access for hoppers and compatible pipes. Supply inputs from the top or sides and extract outputs from below. NeoForge uses ItemHandler capabilities and Fabric uses Transfer API. The Feeder accepts suitable food. JEI shows machine recipes when installed.
+| Machine | Top | Side | Bottom extraction |
+| --- | --- | --- | --- |
+| DNA Analyzer | Fossil sample or natural DNA | Chicken egg | Result |
+| Archaeology Analyzer | Inscribed stone or plant fossil | Same as top | Both outputs |
+| Egg Incubator | One egg or embryo | Heater item | None |
+| Hybrid Splicing Chamber | Parent DNA | Mutagen DNA | Hybrid embryo |
+| Food Synthesizer | Raw ingredients | Raw ingredients | Rations |
+| Feeder | Food | Food | None |
+
+Keep the space immediately above the incubator clear at hatch time. A hopper directly on top can block the animal. If progress is complete but nothing hatches, remove the obstruction. The incubator retries without consuming the egg while blocked.
+
+Changing the egg resets progress. Old saves with multiple eggs in one incubator keep the remaining eggs after each attempt. In shared labs, the player who loads the main input gets research credit if online at completion. Opening the menu does not transfer credit. Automated input into an empty machine has no player attached. Breaking or replacing a machine invalidates its old menu.
 
 ## Growth, Care & Taming
 

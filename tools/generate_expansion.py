@@ -41,6 +41,8 @@ def bone_weapons():
         write(path,lang)
 
 def common():
+    from inventory_pixels import ART
+    CUSTOM_ITEM_ICONS.update(ART)
     bone_weapons()
     langs={k:json.loads((ASSET/f'lang/{k}.json').read_bytes()) for k in ['en_us','vi_vn']}
     for category in ('blocks','items'):

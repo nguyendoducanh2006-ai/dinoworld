@@ -86,178 +86,254 @@ def composite_model(tex_key, tex_path, frame_elems, glass_elems=None, particle=N
 
 
 # ==============================================================================
-# 1. FULL-BLOCK / CUTOUT / TRANSLUCENT 32x32 TEXTURES
+# 1. FULL-BLOCK / CUTOUT / TRANSLUCENT 16x16 VANILLA-STYLE TEXTURES
 # ==============================================================================
 
-def draw_containment_concrete():
-    im = Image.new("RGBA", (32, 32), hex_rgba("#7a7f86"))
-    d = ImageDraw.Draw(im)
-    rng = random.Random(3701)
-    for y in range(32):
-        for x in range(32):
-            v = rng.randint(-6, 6)
-            im.putpixel((x, y), (122 + v, 127 + v, 134 + v, 255))
-    # Bevel border & brutalist horizontal form-tie seams
-    d.rectangle((0, 0, 31, 31), outline=hex_rgba("#52565c"))
-    d.line((1, 1, 30, 1), fill=hex_rgba("#969ca4"))
-    d.line((1, 1, 1, 30), fill=hex_rgba("#969ca4"))
-    for y in (10, 21):
-        d.line((0, y, 31, y), fill=hex_rgba("#54585f"))
-        d.line((0, y + 1, 31, y + 1), fill=hex_rgba("#8e949c"))
-    # Recessed dark slate tie bolts
-    for bx in (6, 25):
-        for by in (5, 16, 26):
-            d.rectangle((bx, by, bx + 1, by + 1), fill=hex_rgba("#3b3f45"))
-            im.putpixel((bx, by), hex_rgba("#272a2e"))
+def _stamp16(rows, pal):
+    assert len(rows) == 16 and all(len(r) == 16 for r in rows)
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    for y, row in enumerate(rows):
+        for x, ch in enumerate(row):
+            im.putpixel((x, y), pal[ch])
     return im
 
 
+def draw_containment_concrete():
+    return _stamp16([
+        "DDDDDDDDDDDDDDDD",
+        "DHHHHHHHHHHHHHHM",
+        "DHMLMMLMMLMMLMHD",
+        "DHMMBMMMLMMBMMMD",
+        "DHMLhMMMLMMhMMMD",
+        "DLMMLMMMMMMMLMMD",
+        "DMMMMMMMMMLMMMMD",
+        "DDDDDDDDDDDDDDDD",
+        "DHHHHHHHHHHHHHHM",
+        "DHMMLMMMMMMLMMMD",
+        "DHMMMMMLMMMMMMMD",
+        "DHMMBMMMLMMBMMMD",
+        "DHMLhMMMMMMhMLMD",
+        "DLMMLMMMLMMMMMMD",
+        "DMMMLMMMMMMLMMMD",
+        "DDDDDDDDDDDDDDDD",
+    ], {
+        "D": hex_rgba("#565b63"),
+        "H": hex_rgba("#959ba3"),
+        "L": hex_rgba("#868c94"),
+        "M": hex_rgba("#7a8088"),
+        "B": hex_rgba("#383c42"),
+        "h": hex_rgba("#8e949c"),
+    })
+
+
 def draw_hazard_warning_block():
-    im = Image.new("RGBA", (32, 32), (0, 0, 0, 255))
-    d = ImageDraw.Draw(im)
-    Y1, Y2 = hex_rgba("#eab808"), hex_rgba("#c99600")
-    B1, B2 = hex_rgba("#1e2024"), hex_rgba("#2d3036")
-    # Seamless 45-degree 8px-period diagonal hazard stripes
-    for y in range(32):
-        for x in range(32):
-            band = (x + y) % 16
-            if band < 8:
-                col = Y2 if (band in (0, 7) or (x * 7 + y * 3) % 11 == 0) else Y1
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 255))
+    Y_HI, Y_MD, Y_LO = hex_rgba("#f2c41a"), hex_rgba("#e2ae08"), hex_rgba("#c28e04")
+    B_HI, B_MD, B_LO = hex_rgba("#333740"), hex_rgba("#22252c"), hex_rgba("#17191f")
+    for y in range(16):
+        for x in range(16):
+            band = (x + y) % 8
+            if band < 4:
+                col = Y_HI if band == 0 else Y_LO if (band == 3 or (x * 5 + y * 3) % 11 == 0) else Y_MD
             else:
-                col = B2 if (band in (8, 15) or (x * 5 + y * 11) % 13 == 0) else B1
+                col = B_HI if band == 4 else B_LO if band == 7 else (B_HI if (x * 7 + y * 5) % 13 == 0 else B_MD)
             im.putpixel((x, y), col)
-    # Subtle steel scuff framing top & bottom rim
-    d.line((0, 0, 31, 0), fill=hex_rgba("#383d45"))
-    d.line((0, 31, 31, 31), fill=hex_rgba("#15171a"))
+    for x in range(16):
+        r0, g0, b0, a0 = im.getpixel((x, 0))
+        im.putpixel((x, 0), (min(255, r0 + 14), min(255, g0 + 14), min(255, b0 + 14), a0))
+        r1, g1, b1, a1 = im.getpixel((x, 15))
+        im.putpixel((x, 15), (max(0, r1 - 22), max(0, g1 - 22), max(0, b1 - 22), a1))
     return im
 
 
 def draw_reinforced_observation_glass():
-    im = Image.new("RGBA", (32, 32), (124, 198, 222, 82))
-    d = ImageDraw.Draw(im)
-    # Crisp dark gunmetal laminated frame with corner rivets
-    d.rectangle((0, 0, 31, 31), outline=hex_rgba("#20252d"))
-    d.rectangle((1, 1, 30, 30), outline=hex_rgba("#3c4452"))
-    d.rectangle((2, 2, 29, 29), outline=hex_rgba("#586375"))
-    d.rectangle((3, 3, 28, 28), outline=hex_rgba("#1d232b"))
-    for rx, ry in ((2, 2), (28, 2), (2, 28), (28, 28), (15, 1), (16, 1), (15, 29), (16, 29), (1, 15), (29, 15)):
-        d.rectangle((rx, ry, rx + 1, ry + 1), fill=hex_rgba("#8a95a6"))
-    # Subtle embedded high-security micro-mesh + diagonal specular streaks
-    for x in (10, 21):
-        d.line((x, 4, x, 27), fill=(48, 62, 74, 58))
-    for y in (10, 21):
-        d.line((4, y, 27, y), fill=(48, 62, 74, 58))
-    for k in range(3):
-        d.line((5 + k, 11 - k, 11 - k, 5 + k), fill=(230, 250, 255, 175))
-    d.line((20, 26, 26, 20), fill=(230, 250, 255, 165))
-    return im
+    return _stamp16([
+        "DDDDDDDDDDDDDDDD",
+        "DRMMMMMMMMMMMMRD",
+        "DMgggSggggggggMD",
+        "DMggSggSggggggMD",
+        "DMgSggSgggggggMD",
+        "DMggggmggmggggMD",
+        "DMggggmggmggggMD",
+        "DMmmmmXmmXmmmmMD",
+        "DMmmmmXmmXmmmmMD",
+        "DMggggmggmggggMD",
+        "DMggggmggmggggMD",
+        "DMggggggggggSgMD",
+        "DMgggggggggSggMD",
+        "DMggggggggSgggMD",
+        "DRMMMMMMMMMMMMRD",
+        "DDDDDDDDDDDDDDDD",
+    ], {
+        "D": hex_rgba("#1e242c"),
+        "M": hex_rgba("#4b5565"),
+        "R": hex_rgba("#8c98ab"),
+        "g": (130, 206, 230, 88),
+        "m": (56, 74, 90, 58),
+        "X": (72, 92, 112, 80),
+        "S": (230, 251, 255, 190),
+    })
 
 
 def draw_lab_wall_panel():
-    im = Image.new("RGBA", (32, 32), hex_rgba("#e4e8ee"))
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, 31, 31), outline=hex_rgba("#9ca5b2"))
-    d.rectangle((1, 1, 30, 30), fill=hex_rgba("#eceff4"), outline=hex_rgba("#cbd2dc"))
-    # Cleanroom vertical & horizontal groove seams + corner bolts
-    d.line((15, 2, 15, 29), fill=hex_rgba("#b8c1cd"))
-    d.line((16, 2, 16, 29), fill=hex_rgba("#f5f7fa"))
-    # Signature lab teal accent trim band along lower third
-    d.rectangle((1, 20, 30, 23), fill=hex_rgba("#14969e"))
-    d.line((1, 20, 30, 20), fill=hex_rgba("#2ad2dc"))
-    d.line((1, 23, 30, 23), fill=hex_rgba("#0d5c63"))
-    for bx in (3, 27):
-        for by in (3, 27):
-            d.rectangle((bx, by, bx + 1, by + 1), fill=hex_rgba("#647080"))
-    return im
+    return _stamp16([
+        "GGGGGGGGGGGGGGGG",
+        "GWWWWWWWgWWWWWWG",
+        "GWRLLLLLgLLLLRWG",
+        "GWLLLLLLgLLLLLLG",
+        "GWLLLLLLgLLLLLLG",
+        "GWLLLLLLgLLLLLLG",
+        "GWLLLLLLgLLLLLLG",
+        "GWLLLLLLgLLLLLLG",
+        "GWLLLLLLgLLLLLLG",
+        "GWLLLLLLgLLLLLLG",
+        "GCCCCCCCCCCCCCCG",
+        "GTTTTTTTTTTTTTTG",
+        "GDDDDDDDDDDDDDDG",
+        "GWRLLLLLgLLLLRWG",
+        "GLLLLLLLgLLLLLLG",
+        "GGGGGGGGGGGGGGGG",
+    ], {
+        "G": hex_rgba("#9ea7b4"),
+        "W": hex_rgba("#f6f8fb"),
+        "L": hex_rgba("#e6ebf1"),
+        "g": hex_rgba("#c2cbd6"),
+        "R": hex_rgba("#697586"),
+        "C": hex_rgba("#34d8e2"),
+        "T": hex_rgba("#1498a0"),
+        "D": hex_rgba("#0d626a"),
+    })
 
 
 def draw_lab_floor_tile():
-    im = Image.new("RGBA", (32, 32), hex_rgba("#a8b1be"))
-    d = ImageDraw.Draw(im)
-    tiles = [
-        ((1, 1, 14, 14), "#e2e6ec"),
-        ((17, 1, 30, 14), "#d9dfe7"),
-        ((1, 17, 14, 30), "#dadfe8"),
-        ((17, 17, 30, 30), "#e4e8ee"),
-    ]
-    for (x0, y0, x1, y1), col in tiles:
-        d.rectangle((x0, y0, x1, y1), fill=hex_rgba(col))
-        d.line((x0, y0, x1, y0), fill=hex_rgba("#f4f7fa"))
-        d.line((x0, y0, x0, y1), fill=hex_rgba("#f4f7fa"))
-        d.line((x0, y1, x1, y1), fill=hex_rgba("#bcc4d0"))
-        d.line((x1, y0, x1, y1), fill=hex_rgba("#bcc4d0"))
-    # Subtle micro cyan corner dot at center cross
-    d.rectangle((15, 15, 16, 16), fill=hex_rgba("#52c7d8"))
-    return im
+    return _stamp16([
+        "GGGGGGGGGGGGGGGG",
+        "GWWWWWWMGWWWWWWM",
+        "GWLLLLLMGWLLLLLM",
+        "GWLLLLLMGWLLLLLM",
+        "GWLLLLLMGWLLLLLM",
+        "GWLLLLLMGWLLLLLM",
+        "GWMMMMMMGWMMMMMM",
+        "GGGGGGGCCGGGGGGG",
+        "GGGGGGGCCGGGGGGG",
+        "GWWWWWWMGWWWWWWM",
+        "GWLLLLLMGWLLLLLM",
+        "GWLLLLLMGWLLLLLM",
+        "GWLLLLLMGWLLLLLM",
+        "GWLLLLLMGWLLLLLM",
+        "GWMMMMMMGWMMMMMM",
+        "GGGGGGGGGGGGGGGG",
+    ], {
+        "G": hex_rgba("#a3adb9"),
+        "W": hex_rgba("#f5f8fb"),
+        "L": hex_rgba("#e2e7ee"),
+        "M": hex_rgba("#ccd3de"),
+        "C": hex_rgba("#48cbe0"),
+    })
 
 
 def draw_lab_light_panel_atlas():
-    """32x32 clean LED ceiling/wall luminaire with titanium bezel and twin luminous LED strips."""
-    im = Image.new("RGBA", (32, 32), hex_rgba("#38404c"))
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, 31, 31), outline=hex_rgba("#1c2129"))
-    d.rectangle((1, 1, 30, 30), outline=hex_rgba("#687485"))
-    d.rectangle((3, 3, 28, 28), fill=hex_rgba("#c8efff"), outline=hex_rgba("#465060"))
-    d.rectangle((5, 5, 26, 26), fill=hex_rgba("#eefaff"))
-    # Crisp bright twin LED bars
-    d.rectangle((6, 7, 25, 13), fill=hex_rgba("#ffffff"), outline=hex_rgba("#7ee3ff"))
-    d.rectangle((6, 18, 25, 24), fill=hex_rgba("#ffffff"), outline=hex_rgba("#7ee3ff"))
-    d.rectangle((7, 15, 24, 16), fill=hex_rgba("#b5ebff"))
-    return im
+    """16x16 clean LED ceiling/wall luminaire with titanium bezel and twin luminous LED strips."""
+    return _stamp16([
+        "DDDDDDDDDDDDDDDD",
+        "DMMMMMMMMMMMMMMD",
+        "DMCCCCCCCCCCCCMD",
+        "DMCBBBBBBBBBBCMD",
+        "DMCBWWWWWWWWBCMD",
+        "DMCBWWWWWWWWBCMD",
+        "DMCBWWWWWWWWBCMD",
+        "DMCCBBBBBBBBCCMD",
+        "DMCCBBBBBBBBCCMD",
+        "DMCBWWWWWWWWBCMD",
+        "DMCBWWWWWWWWBCMD",
+        "DMCBWWWWWWWWBCMD",
+        "DMCBBBBBBBBBBCMD",
+        "DMCCCCCCCCCCCCMD",
+        "DMMMMMMMMMMMMMMD",
+        "DDDDDDDDDDDDDDDD",
+    ], {
+        "D": hex_rgba("#202630"),
+        "M": hex_rgba("#5e6a7c"),
+        "C": hex_rgba("#72dcff"),
+        "B": hex_rgba("#c8f3ff"),
+        "W": hex_rgba("#ffffff"),
+    })
 
 
 def draw_steel_catwalk_grate():
-    im = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    # Heavy outer steel deck rails
-    d.rectangle((0, 0, 31, 31), outline=hex_rgba("#1f2329"))
-    d.rectangle((1, 1, 30, 30), outline=hex_rgba("#525a66"))
-    d.rectangle((2, 2, 29, 29), outline=hex_rgba("#343a44"))
-    # Perforated diamond/slatted steel deck mesh (transparent cutouts between bars)
-    for x in range(4, 29, 4):
-        d.line((x, 3, x, 28), fill=hex_rgba("#48505c"), width=2)
-        d.line((x, 3, x, 28), fill=hex_rgba("#747e8e"), width=1)
-    for y in range(4, 29, 4):
-        d.line((3, y, 28, y), fill=hex_rgba("#373d47"), width=2)
-        d.line((3, y, 28, y), fill=hex_rgba("#636d7c"), width=1)
-    # Corner safety bolts
-    for bx, by in ((1, 1), (29, 1), (1, 29), (29, 29)):
-        d.rectangle((bx, by, bx + 1, by + 1), fill=hex_rgba("#d8a61c"))
-    return im
+    return _stamp16([
+        "DDDDDDDDDDDDDDDD",
+        "DYMMMMMMMMMMMMYD",
+        "DM..HS..HS..H.MD",
+        "DM..HS..HS..H.MD",
+        "DMHHHHHHHHHHHHMD",
+        "DMSSSSSSSSSSSSMD",
+        "DM..HS..HS..H.MD",
+        "DM..HS..HS..H.MD",
+        "DMHHHHHHHHHHHHMD",
+        "DMSSSSSSSSSSSSMD",
+        "DM..HS..HS..H.MD",
+        "DM..HS..HS..H.MD",
+        "DMHHHHHHHHHHHHMD",
+        "DM..HS..HS..H.MD",
+        "DYMMMMMMMMMMMMYD",
+        "DDDDDDDDDDDDDDDD",
+    ], {
+        ".": (0, 0, 0, 0),
+        "D": hex_rgba("#1d2128"),
+        "M": hex_rgba("#535c6a"),
+        "Y": hex_rgba("#e4b018"),
+        "H": hex_rgba("#747f90"),
+        "S": hex_rgba("#383f4a"),
+    })
 
 
 # ==============================================================================
 # 2. 3D ATLAS BUILDERS FOR FENCE, PANE & 4 MODERN DOORS (64x64)
 # ==============================================================================
 
+def _crisp_glass_tile(a: TileAtlas, tx: int, ty: int, fill_rgba=(130, 206, 230, 88), frame_rgba=(30, 36, 44, 240), inner_rgba=(75, 85, 101, 245), wire_rgba=(56, 74, 90, 58), glint_rgba=(230, 251, 255, 195)):
+    a.fill(tx, ty, fill_rgba)
+    a.rect(tx, ty, 0, 0, 15, 15, outline=frame_rgba)
+    a.rect(tx, ty, 1, 1, 14, 14, outline=inner_rgba)
+    for rx, ry in ((1, 1), (14, 1), (1, 14), (14, 14)):
+        a.point(tx, ty, rx, ry, (140, 152, 171, 255))
+    if wire_rgba is not None:
+        a.line(tx, ty, [(7, 2), (7, 13)], wire_rgba)
+        a.line(tx, ty, [(8, 2), (8, 13)], wire_rgba)
+        a.line(tx, ty, [(2, 7), (13, 7)], wire_rgba)
+        a.line(tx, ty, [(2, 8), (13, 8)], wire_rgba)
+    for gx, gy in ((5, 2), (4, 3), (3, 4), (7, 3), (6, 4), (13, 11), (12, 12), (11, 13)):
+        a.point(tx, ty, gx, gy, glint_rgba)
+
+
 def build_electric_fence_post():
     a = TileAtlas()
-    ST = hex_rgba("#2d323b")
-    ST_HI = hex_rgba("#596270")
-    ST_LO = hex_rgba("#1b1f25")
-    ED = hex_rgba("#0e1014")
-    YEL = hex_rgba("#e6b600")
-    CON = hex_rgba("#878d96")
-    CER = hex_rgba("#d6dde6")
-    RED = hex_rgba("#ff3d2e")
-    AMB = hex_rgba("#ffb31c")
+    ST = hex_rgba("#3b424e")
+    ST_HI = hex_rgba("#697486")
+    ST_LO = hex_rgba("#232831")
+    ED = hex_rgba("#15181e")
+    CON = hex_rgba("#7a8088")
+    CON_HI = hex_rgba("#959ba3")
+    CON_LO = hex_rgba("#565b63")
+    CER = hex_rgba("#e2e7ee")
 
     # (0,0) Charcoal steel H-beam column
     a.bevel_panel(0, 0, ST, ST_HI, ST_LO, ED)
-    a.rivets(0, 0, ST_HI)
-    # (1,0) Caution yellow-black collar & concrete base
-    a.bevel_panel(1, 0, CON, hex_rgba("#abb1ba"), hex_rgba("#5d626a"), ED)
-    a.rect(1, 0, 1, 1, 14, 5, fill=YEL, outline=ED)
-    for sx in range(2, 13, 4):
-        a.rect(1, 0, sx, 1, sx + 1, 5, fill=ED)
+    a.rivets(0, 0, hex_rgba("#8c98ab"))
+    # (1,0) Clean dark reinforced concrete footing (no yellow-black hazard stripe)
+    a.bevel_panel(1, 0, CON, CON_HI, CON_LO, ED)
+    a.rivets(1, 0, hex_rgba("#383c42"))
+    a.line(1, 0, [(1, 8), (14, 8)], CON_LO)
     # (2,0) Insulator bracket & glowing electric arc collar
     a.bevel_panel(2, 0, ST_LO, ST_HI, ED, ED)
     a.rect(2, 0, 3, 5, 12, 10, fill=CER, outline=ST_LO)
-    a.line(2, 0, [(3, 7), (12, 7)], hex_rgba("#38d6ff"))
-    # (3,0) Glowing top warning beacon dome
-    a.bevel_panel(3, 0, RED, AMB, hex_rgba("#8f1a12"), ED)
-    a.rect(3, 0, 4, 4, 11, 11, fill=AMB)
-    a.rect(3, 0, 6, 6, 9, 9, fill=hex_rgba("#fff3bd"))
+    a.line(2, 0, [(3, 7), (12, 7)], hex_rgba("#72dcff"))
+    # (3,0) Vivid RED top warning beacon dome
+    a.bevel_panel(3, 0, hex_rgba("#e6241c"), hex_rgba("#ff5c4d"), hex_rgba("#8f100c"), hex_rgba("#3d0806"))
+    a.rect(3, 0, 3, 3, 12, 12, fill=hex_rgba("#ff2d24"))
+    a.rect(3, 0, 5, 5, 10, 10, fill=hex_rgba("#ff6454"))
+    a.rect(3, 0, 7, 7, 8, 8, fill=hex_rgba("#ffaba0"))
 
     e = []
     # Concrete & caution footing
@@ -277,27 +353,27 @@ def build_electric_fence_post():
 
 def build_electric_fence():
     a = TileAtlas()
-    ST = hex_rgba("#2f343d")
-    ST_HI = hex_rgba("#626b78")
-    ST_LO = hex_rgba("#1c2026")
-    ED = hex_rgba("#0d0f13")
-    WIRE = hex_rgba("#52e3ff")
-    WIRE_LO = hex_rgba("#1f8cb8")
-    CER = hex_rgba("#dce3ec")
-    YEL = hex_rgba("#ebb800")
+    ST = hex_rgba("#3b424e")
+    ST_HI = hex_rgba("#697486")
+    ST_LO = hex_rgba("#232831")
+    ED = hex_rgba("#15181e")
+    WIRE = hex_rgba("#72dcff")
+    WIRE_LO = hex_rgba("#2498c4")
+    CER = hex_rgba("#e2e7ee")
+    YEL = hex_rgba("#e2ae08")
 
     # (0,0) Steel mullion pole
     a.bevel_panel(0, 0, ST, ST_HI, ST_LO, ED)
     a.line(0, 0, [(7, 1), (7, 14)], ST_HI)
-    # (1,0) High-voltage glowing electric cable
+    # (1,0) High-voltage glowing electric cable (synced to Lab Light Panel LED cyan)
     a.fill(1, 0, WIRE_LO)
-    a.line(1, 0, [(0, 7), (15, 7)], WIRE, width=2)
-    a.line(1, 0, [(0, 9), (15, 9)], hex_rgba("#d8fcff"))
+    a.line(1, 0, [(0, 6), (15, 6)], WIRE, width=2)
+    a.line(1, 0, [(0, 8), (15, 8)], hex_rgba("#e8fbff"))
     # (2,0) Top steel tension bar w/ caution tip
-    a.bevel_panel(2, 0, ST_HI, hex_rgba("#8e98a8"), ST, ED)
+    a.bevel_panel(2, 0, ST_HI, hex_rgba("#8c98ab"), ST, ED)
     a.rect(2, 0, 5, 4, 10, 11, fill=YEL)
     # (3,0) Ceramic insulator joint ring
-    a.bevel_panel(3, 0, CER, hex_rgba("#ffffff"), hex_rgba("#8f9ba8"), ED)
+    a.bevel_panel(3, 0, CER, hex_rgba("#ffffff"), hex_rgba("#9ea7b4"), ED)
 
     # Core post elements (0..16 height, 6..10 width)
     post_elems = [
@@ -345,13 +421,13 @@ def build_electric_fence():
 
 def build_reinforced_glass_pane():
     a = TileAtlas()
-    ST = hex_rgba("#2c333d")
-    ST_HI = hex_rgba("#5e6b7d")
-    ST_LO = hex_rgba("#181c22")
-    ED = hex_rgba("#0b0d10")
+    ST = hex_rgba("#4b5565")
+    ST_HI = hex_rgba("#747f90")
+    ST_LO = hex_rgba("#2b323d")
+    ED = hex_rgba("#1e242c")
     a.bevel_panel(0, 0, ST, ST_HI, ST_LO, ED)
-    a.rivets(0, 0, hex_rgba("#909db0"))
-    a.glass_tile(1, 0, (124, 206, 232, 86), (62, 74, 88, 220), (230, 250, 255, 190))
+    a.rivets(0, 0, hex_rgba("#8c98ab"))
+    _crisp_glass_tile(a, 1, 0)
 
     post_frame = [elem([7.0, 0.0, 7.0], [9.0, 16.0, 9.0], all_faces(a.uv(0, 0)))]
     side_frame = [
@@ -370,7 +446,7 @@ def build_reinforced_glass_pane():
             ap["y"] = yrot
         multipart.append({"when": {prop: "true"}, "apply": ap})
 
-    icon = draw_reinforced_observation_glass().crop((2, 0, 30, 32)).resize((32, 32), Image.Resampling.NEAREST)
+    icon = draw_reinforced_observation_glass().resize((32, 32), Image.Resampling.NEAREST)
     return a.img, post_m, side_m, {"multipart": multipart}, icon
 
 
@@ -415,30 +491,33 @@ def swinging_blockstate(name):
 def build_auto_sliding_door():
     """Proximity-sensor automatic sliding cyan glass lab door w/ overhead sensor track & status LEDs."""
     a = TileAtlas()
-    AL = hex_rgba("#d8dfe6")
-    AL_HI = hex_rgba("#f5f8fb")
-    AL_LO = hex_rgba("#8e98a6")
-    ED = hex_rgba("#242a33")
-    DARK = hex_rgba("#222831")
-    CYN_LED = hex_rgba("#22d3ee")
-    GRN_LED = hex_rgba("#10eb8a")
+    AL = hex_rgba("#dce2ea")
+    AL_HI = hex_rgba("#f6f8fb")
+    AL_LO = hex_rgba("#9ea7b4")
+    ED = hex_rgba("#4b5565")
+    DARK = hex_rgba("#202630")
+    CYN_LED = hex_rgba("#72dcff")
+    GRN_LED = hex_rgba("#22e88a")
 
-    # (0,0) Brushed aluminum slim stile / track rail
+    # (0,0) Brushed aluminum slim stile / track rail (synced to Lab Wall Panel)
     a.bevel_panel(0, 0, AL, AL_HI, AL_LO, ED)
     # (1,0) Overhead dark sensor bar w/ cyan standby LED
-    a.bevel_panel(1, 0, DARK, hex_rgba("#465062"), hex_rgba("#11151b"), ED)
-    a.rect(1, 0, 5, 6, 10, 9, fill=CYN_LED)
-    a.rect(1, 0, 7, 7, 8, 8, fill=hex_rgba("#e2fcff"))
+    a.bevel_panel(1, 0, DARK, hex_rgba("#5e6a7c"), hex_rgba("#12161c"), hex_rgba("#12161c"))
+    a.rect(1, 0, 4, 6, 11, 9, fill=CYN_LED)
+    a.rect(1, 0, 6, 7, 9, 8, fill=hex_rgba("#ffffff"))
     # (2,0) Overhead sensor bar w/ bright active GREEN motion LED
-    a.bevel_panel(2, 0, DARK, hex_rgba("#465062"), hex_rgba("#11151b"), ED)
+    a.bevel_panel(2, 0, DARK, hex_rgba("#5e6a7c"), hex_rgba("#12161c"), hex_rgba("#12161c"))
     a.rect(2, 0, 4, 5, 11, 10, fill=GRN_LED)
-    a.rect(2, 0, 6, 6, 9, 9, fill=hex_rgba("#dcffef"))
-    # (3,0) Frosted cyan translucent door glazing
-    a.glass_tile(3, 0, (132, 224, 246, 105), (96, 198, 224, 175), (235, 253, 255, 200))
-    # (0,1) Frosted white safety stripe across middle glazing
-    a.fill(0, 1, (226, 244, 250, 165))
-    a.line(0, 1, [(0, 3), (15, 3)], (255, 255, 255, 210))
-    a.line(0, 1, [(0, 12), (15, 12)], (255, 255, 255, 210))
+    a.rect(2, 0, 6, 6, 9, 9, fill=hex_rgba("#e2fff2"))
+    # (3,0) Seamless frosted cyan door glazing
+    a.fill(3, 0, (130, 206, 230, 94))
+    a.rect(3, 0, 0, 0, 15, 15, outline=(168, 224, 240, 155))
+    for gx, gy in ((4, 2), (3, 3), (2, 4), (6, 3), (5, 4), (13, 11), (12, 12), (11, 13)):
+        a.point(3, 0, gx, gy, (235, 253, 255, 195))
+    # (0,1) Frosted teal-white safety stripe across middle glazing
+    a.fill(0, 1, (226, 246, 252, 168))
+    a.line(0, 1, [(0, 2), (15, 2)], hex_rgba("#34d8e2", 215))
+    a.line(0, 1, [(0, 13), (15, 13)], hex_rgba("#1498a0", 215))
 
     name = "auto_sliding_door"
     models = {}
@@ -497,19 +576,22 @@ def build_auto_sliding_door():
 def build_modern_glass_door():
     """Sleek minimal dark anodized aluminum frame glass door w/ prominent 3D tubular steel handle."""
     a = TileAtlas()
-    FRM = hex_rgba("#22262e")
-    FRM_HI = hex_rgba("#464e5e")
-    FRM_LO = hex_rgba("#12151a")
-    ED = hex_rgba("#090a0d")
-    HDL = hex_rgba("#e2e7ee")
-    HDL_LO = hex_rgba("#768190")
+    FRM = hex_rgba("#2c333f")
+    FRM_HI = hex_rgba("#535c6a")
+    FRM_LO = hex_rgba("#1a1f27")
+    ED = hex_rgba("#12151b")
+    HDL = hex_rgba("#e6ebf1")
+    HDL_LO = hex_rgba("#8c98ab")
 
     # (0,0) Slim anodized aluminum stile
     a.bevel_panel(0, 0, FRM, FRM_HI, FRM_LO, ED)
     # (1,0) Brushed stainless tubular pull handle
     a.bevel_panel(1, 0, HDL, hex_rgba("#ffffff"), HDL_LO, FRM_LO)
-    # (2,0) Crystal-clear pale-aqua modern glass
-    a.glass_tile(2, 0, (164, 232, 248, 102), (104, 185, 208, 165), (244, 254, 255, 225))
+    # (2,0) Crystal-clear pale-aqua modern glass (seamless across door halves)
+    a.fill(2, 0, (148, 218, 240, 92))
+    a.rect(2, 0, 0, 0, 15, 15, outline=(120, 196, 220, 145))
+    for gx, gy in ((4, 2), (3, 3), (2, 4), (6, 3), (5, 4), (13, 11), (12, 12), (11, 13)):
+        a.point(2, 0, gx, gy, (240, 254, 255, 205))
 
     name = "modern_glass_door"
     models = {}
@@ -548,35 +630,37 @@ def build_modern_glass_door():
 def build_containment_blast_door():
     """Heavy armored sliding dinosaur-containment blast door w/ caution base & red/cyan status LEDs."""
     a = TileAtlas()
-    AR = hex_rgba("#303640")
-    AR_HI = hex_rgba("#596272")
-    AR_LO = hex_rgba("#1c2026")
-    ED = hex_rgba("#0c0e12")
-    YEL = hex_rgba("#ebb800")
-    RED = hex_rgba("#ff362e")
-    CYN = hex_rgba("#22e2ff")
+    AR = hex_rgba("#3b424e")
+    AR_HI = hex_rgba("#677284")
+    AR_LO = hex_rgba("#242932")
+    ED = hex_rgba("#161920")
+    Y_HI, Y_MD, Y_LO = hex_rgba("#f2c41a"), hex_rgba("#e2ae08"), hex_rgba("#c28e04")
+    B_MD = hex_rgba("#22252c")
+    YEL = Y_MD
+    RED = hex_rgba("#ff3b30")
+    CYN = hex_rgba("#72dcff")
 
-    # (0,0) Heavy armored plate + interlocking ribs
+    # (0,0) Heavy armored plate + interlocking ribs (synced to Steel Catwalk Grate)
     a.bevel_panel(0, 0, AR, AR_HI, AR_LO, ED)
-    a.rivets(0, 0, AR_HI)
+    a.rivets(0, 0, hex_rgba("#8c98ab"))
     a.vents(0, 0, 5, 3, AR_LO, AR_HI, 3, 12)
-    # (1,0) Caution striped kickplate
-    a.fill(1, 0, AR_LO)
+    # (1,0) Caution striped kickplate (synced to Hazard Warning Block 16x16)
     for y in range(16):
         for x in range(16):
-            c = YEL if ((x + y) % 8 < 4) else AR_LO
-            a.point(1, 0, x, y, c)
+            band = (x + y) % 8
+            col = (Y_HI if band == 0 else Y_LO if band == 3 else Y_MD) if band < 4 else B_MD
+            a.point(1, 0, x, y, col)
     a.rect(1, 0, 0, 0, 15, 15, outline=ED)
     # (2,0) Sealed RED lockdown status beacon & keypad
     a.bevel_panel(2, 0, AR_LO, AR_HI, ED, ED)
     a.rect(2, 0, 4, 3, 11, 12, fill=RED)
-    a.rect(2, 0, 6, 5, 9, 10, fill=hex_rgba("#ffbbbb"))
+    a.rect(2, 0, 6, 5, 9, 10, fill=hex_rgba("#ffd2cf"))
     # (3,0) Unlocked CYAN status beacon
     a.bevel_panel(3, 0, AR_LO, AR_HI, ED, ED)
     a.rect(3, 0, 4, 3, 11, 12, fill=CYN)
-    a.rect(3, 0, 6, 5, 9, 10, fill=hex_rgba("#dcfcff"))
+    a.rect(3, 0, 6, 5, 9, 10, fill=hex_rgba("#ffffff"))
     # (0,1) Thick armored center rib
-    a.bevel_panel(0, 1, AR_HI, hex_rgba("#8a95a8"), AR, ED)
+    a.bevel_panel(0, 1, hex_rgba("#535c6a"), hex_rgba("#8c98ab"), AR_LO, ED)
 
     name = "containment_blast_door"
     models = {}
@@ -626,19 +710,20 @@ def build_containment_blast_door():
 def build_quarantine_lab_door():
     """Sterile white cleanroom swinging steel lab door w/ upper glass viewport & horizontal crash bar."""
     a = TileAtlas()
-    WH = hex_rgba("#e2e7ee")
-    WH_HI = hex_rgba("#f8fafc")
-    WH_LO = hex_rgba("#9aa3b2")
-    ED = hex_rgba("#2c333f")
-    TEAL = hex_rgba("#1498a2")
-    RUB = hex_rgba("#232830")
-    CR = hex_rgba("#c8d1dc")
+    WH = hex_rgba("#e6ebf1")
+    WH_HI = hex_rgba("#f6f8fb")
+    WH_LO = hex_rgba("#c2cbd6")
+    ED = hex_rgba("#9ea7b4")
+    TEAL = hex_rgba("#1498a0")
+    RUB = hex_rgba("#1e242c")
+    CR = hex_rgba("#cfd7e2")
 
     a.bevel_panel(0, 0, WH, WH_HI, WH_LO, ED)
-    a.rivets(0, 0, WH_LO)
-    a.bevel_panel(1, 0, TEAL, hex_rgba("#38dce6"), hex_rgba("#0c5b63"), ED)
-    a.bevel_panel(2, 0, CR, hex_rgba("#f2f6fa"), hex_rgba("#7a8494"), RUB)
-    a.glass_tile(3, 0, (124, 218, 240, 108), (35, 40, 48, 235), (235, 253, 255, 200))
+    a.rivets(0, 0, hex_rgba("#697586"))
+    a.line(0, 0, [(7, 2), (7, 13)], WH_LO)
+    a.bevel_panel(1, 0, TEAL, hex_rgba("#34d8e2"), hex_rgba("#0d626a"), hex_rgba("#0a4a50"))
+    a.bevel_panel(2, 0, CR, hex_rgba("#f6f8fb"), hex_rgba("#697586"), RUB)
+    _crisp_glass_tile(a, 3, 0, wire_rgba=None)
 
     name = "quarantine_lab_door"
     models = {}
@@ -755,7 +840,7 @@ def write_modern_preview(assets, out_path):
         sheet.alpha_composite(im, (x + 28, y + 12))
         d.rounded_rectangle((x + 196, y + 40, x + 264, y + 108), radius=6, fill=(14, 18, 24, 255), outline=(74, 88, 108, 255))
         sheet.alpha_composite(tex2d, (x + 198, y + 42))
-        d.text((x + 230, y + 120), "32×32", font=fs, fill=(144, 160, 180, 255), anchor="mm")
+        d.text((x + 230, y + 120), "16×16", font=fs, fill=(144, 160, 180, 255), anchor="mm")
         d.text((x + cw2 // 2, y + 164), label, font=fs, fill=(216, 226, 238, 255), anchor="mm")
 
     # Row 3: 4 Modern Doors (Closed + Open 2-block views + 32x32 Item Icon)
@@ -880,6 +965,7 @@ def generate(preview_path=None):
     write(DATA / "loot_table/blocks/reinforced_glass_pane.json", loot([("reinforced_glass_pane", 1)]))
 
     # 3. 4 Modern Doors
+    from inventory_pixels import ART
     doors_preview = {}
     for dname, builder, is_slide in (
         ("auto_sliding_door", build_auto_sliding_door, True),
@@ -889,7 +975,7 @@ def generate(preview_path=None):
     ):
         atlas_img, dmodels, dicon = builder()
         save_tex(atlas_img, dname)
-        save_item_tex(dicon, dname)
+        save_item_tex(ART[dname], dname)
         for mkey, mobj in dmodels.items():
             validate_any_model(mkey, mobj)
             write(ASSET / f"models/block/{mkey}.json", mobj)

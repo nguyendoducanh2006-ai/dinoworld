@@ -620,12 +620,12 @@ def build_hybrid_splicing_chamber():
 
 
 def build_food_synthesizer():
-    """Stainless steel ration dispenser w/ open front chute, central green mixing vat & blades, side pipes & top hopper."""
+    """Dark industrial steel ration dispenser w/ open front chute, central green mixing vat & blades, side pipes & top hopper."""
     a = TileAtlas()
-    CHROME = hex_rgba("#8a98a2")
-    CHROME_HI = hex_rgba("#c4d0d8")
-    CHROME_LO = hex_rgba("#525e66")
-    DARK = hex_rgba("#1f262b")
+    CHROME = hex_rgba("#474f5c")
+    CHROME_HI = hex_rgba("#6c7686")
+    CHROME_LO = hex_rgba("#2e343e")
+    DARK = hex_rgba("#1c2028")
     COPPER = hex_rgba("#b86b3a")
     GREEN = hex_rgba("#76e058")
     GREEN_DK = hex_rgba("#388e2c")
@@ -688,14 +688,14 @@ def build_food_synthesizer():
 
 
 def build_feeder():
-    """Riveted stone-and-iron trough w/ 3D dual-diet meat + foliage bays and raised automated rear hopper."""
+    """Dark slate-iron riveted trough w/ 3D dual-diet meat + foliage bays and raised automated rear hopper."""
     a = TileAtlas()
-    STONE = hex_rgba("#767d82")
-    STONE_HI = hex_rgba("#9da4a8")
-    STONE_LO = hex_rgba("#4c5256")
-    IRON = hex_rgba("#383e42")
-    IRON_HI = hex_rgba("#68727a")
-    DARK = hex_rgba("#1d2024")
+    STONE = hex_rgba("#4a5260")
+    STONE_HI = hex_rgba("#687282")
+    STONE_LO = hex_rgba("#303640")
+    IRON = hex_rgba("#2c323c")
+    IRON_HI = hex_rgba("#495262")
+    DARK = hex_rgba("#181c22")
     MEAT = hex_rgba("#b83935")
     MARBLE = hex_rgba("#e8b0a8")
     LEAF = hex_rgba("#4da33b")
@@ -807,22 +807,24 @@ def build_time_machine():
     a.rect(2, 0, 2, 2, 13, 13, outline=GOLD)
     a.rect(2, 0, 5, 5, 10, 10, outline=CYAN)
     a.point(2, 0, 7, 7, GOLD_HI)
-    a.point(2, 0, 8, 8, RUBY)
+    a.point(2, 0, 8, 8, CYAN)
     # (3,0) Glowing cyan temporal portal emitter well
     a.fill(3, 0, CYAN)
     a.rect(3, 0, 0, 0, 15, 15, outline=GOLD)
     a.rect(3, 0, 4, 4, 11, 11, fill=hex_rgba("#c8fcff"))
-    # (0,1) Levitating golden chronometer face (white dial + red/cyan clock hands!)
+    # (0,1) Levitating chronometer face (color-harmonized obsidian dial + gold bezel + glowing cyan ring & gold/cyan hands)
     a.bevel_panel(0, 1, GOLD, GOLD_HI, GOLD_LO, hex_rgba("#593d08"))
-    a.rect(0, 1, 2, 2, 13, 13, fill=CLOCK, outline=GOLD_LO)
+    a.rect(0, 1, 2, 2, 13, 13, fill=OBS_LO, outline=CYAN)
+    a.rect(0, 1, 3, 3, 12, 12, fill=OBS)
     for tx, ty in ((7, 3), (8, 3), (7, 12), (8, 12), (3, 7), (3, 8), (12, 7), (12, 8)):
-        a.point(0, 1, tx, ty, OBS)
-    a.line(0, 1, [(7, 8), (7, 4)], RUBY, width=2)
-    a.line(0, 1, [(8, 8), (11, 6)], CYAN, width=1)
-    a.rect(0, 1, 7, 7, 8, 8, fill=GOLD_LO)
-    # (1,1) Ruby / glowing temporal star heart
+        a.point(0, 1, tx, ty, GOLD_HI)
+    a.line(0, 1, [(7, 8), (7, 4)], hex_rgba("#d8fcff"), width=2)
+    a.line(0, 1, [(8, 8), (11, 6)], GOLD_HI, width=1)
+    a.rect(0, 1, 7, 7, 8, 8, fill=GOLD)
+    # (1,1) Harmonized gold star backing with glowing cyan temporal crystal heart
     a.bevel_panel(1, 1, GOLD, GOLD_HI, GOLD_LO, OBS_LO)
-    a.rect(1, 1, 4, 4, 11, 11, fill=RUBY, outline=GOLD_LO)
+    a.rect(1, 1, 4, 4, 11, 11, fill=CYAN, outline=GOLD_LO)
+    a.rect(1, 1, 6, 6, 9, 9, fill=hex_rgba("#d8fcff"))
 
     e = []
     # Stepped plinth + obsidian body

@@ -10,6 +10,9 @@ import java.util.stream.Collectors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.tags.TagKey;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.GameRules;
@@ -20,6 +23,43 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Limited extra natural spawn attempts in depleted era habitats. */
 public final class EraEcology {
+    private static final TagKey<Block> LAND_SPAWNABLE = TagKey.create(
+            net.minecraft.core.registries.Registries.BLOCK, DinoWorld.id("era_land_spawnable"));
+
+    // A sturdy roof in a flooded ruin can strand an entire land herd without forage.
+    // Use the supplied view during world generation, never fetch neighbouring chunks.
+    public static boolean landSpawnSurface(BlockState ground, boolean dry) {
+        return dry && ground.is(LAND_SPAWNABLE);
+    }
+
+    // A river biome can extend up the valley wall. Check for a real pool at bank height.
+    public static boolean nearPool(net.minecraft.world.level.LevelReader level, BlockPos site) {
+        var cursor = new BlockPos.MutableBlockPos();
+        for (int dx = -4; dx <= 4; dx++) for (int dz = -4; dz <= 4; dz++) {
+            if (dx * dx + dz * dz > 16) continue;
+            cursor.setWithOffset(site, dx, 0, dz);
+            int cx=cursor.getX() >> 4, cz=cursor.getZ() >> 4;
+            if (cx!=(site.getX() >> 4) || cz!=(site.getZ() >> 4)) {
+                if (level instanceof ServerLevel server) {
+                    if (server.getChunkSource().getChunkNow(cx,cz)==null) continue;
+                } else if (!(level instanceof net.minecraft.server.level.WorldGenRegion region)
+                        || !region.hasChunk(cx,cz)) continue;
+            }
+            // Look down from open air. Water under ice, a floor or a cave roof
+            // is not a usable fishing spot for an animal standing on the bank.
+            if (!level.getBlockState(cursor.above()).isAir()) continue;
+            for (int y = 0; y >= -2; y--) {
+                cursor.setY(site.getY() + y);
+                var state=level.getBlockState(cursor);
+                if (state.isAir()) continue;
+                if (state.is(net.minecraft.world.level.block.Blocks.WATER)
+                        && level.getBlockState(cursor.below()).is(net.minecraft.world.level.block.Blocks.WATER)) return true;
+                break;
+            }
+        }
+        return false;
+    }
+
     private static final int KEEP_RADIUS=48;
     private static final int COUNT_RADIUS=64;
     private static final class Registry {

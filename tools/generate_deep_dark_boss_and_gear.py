@@ -685,53 +685,12 @@ def build_icons():
     im.save(ASSET / "textures/item/abyssal_boss_scale.png")
     write(ASSET / "models/item/abyssal_boss_scale.json", {"parent": "minecraft:item/generated", "textures": {"layer0": rid("item/abyssal_boss_scale")}})
 
-    def save_armor_icons(prefix, base_c, rim_l, rim_r, core_c):
-        # Helmet
-        h = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-        dh = ImageDraw.Draw(h)
-        dh.rectangle((6, 9, 25, 24), fill=base_c, outline=rim_l, width=1)
-        dh.rectangle((4, 6, 8, 14), fill=rim_l)
-        dh.rectangle((23, 6, 27, 14), fill=rim_r)
-        dh.rectangle((14, 4, 17, 10), fill=core_c)
-        dh.rectangle((9, 17, 22, 23), fill="#121418")
-        for fx in (10, 14, 18, 21):
-            dh.rectangle((fx, 17, fx + 1, 19), fill="#F2E6C8")
-        h.save(ASSET / f"textures/item/{prefix}_helmet.png")
-
-        # Chestplate
-        c = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-        dc = ImageDraw.Draw(c)
-        dc.rectangle((4, 6, 10, 14), fill=rim_l)
-        dc.rectangle((21, 6, 27, 14), fill=rim_r)
-        dc.rectangle((8, 7, 23, 25), fill=base_c, outline=core_c, width=1)
-        dc.rectangle((12, 12, 15, 19), fill=rim_l)
-        dc.rectangle((16, 12, 19, 19), fill=rim_r)
-        dc.rectangle((14, 14, 17, 17), fill=core_c)
-        c.save(ASSET / f"textures/item/{prefix}_chestplate.png")
-
-        # Leggings
-        l = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-        dl = ImageDraw.Draw(l)
-        dl.rectangle((7, 5, 24, 12), fill=base_c, outline=core_c, width=1)
-        dl.rectangle((7, 12, 14, 26), fill=base_c, outline=rim_l, width=1)
-        dl.rectangle((17, 12, 24, 26), fill=base_c, outline=rim_r, width=1)
-        l.save(ASSET / f"textures/item/{prefix}_leggings.png")
-
-        # Boots
-        b = Image.new("RGBA", (32, 32), (0, 0, 0, 0))
-        db = ImageDraw.Draw(b)
-        db.rectangle((5, 13, 14, 25), fill=base_c, outline=rim_l, width=1)
-        db.rectangle((17, 13, 26, 25), fill=base_c, outline=rim_r, width=1)
-        db.rectangle((4, 22, 14, 26), fill=rim_l)
-        db.rectangle((17, 22, 27, 26), fill=rim_r)
-        b.save(ASSET / f"textures/item/{prefix}_boots.png")
-
-        for slot in ("helmet", "chestplate", "leggings", "boots"):
+    from inventory_pixels import ART, SLOTS
+    for prefix in ("scarab", "abyssal_scale"):
+        for slot in SLOTS:
             tid = f"{prefix}_{slot}"
+            ART[tid].save(ASSET / f"textures/item/{tid}.png")
             write(ASSET / f"models/item/{tid}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": rid(f"item/{tid}")}})
-
-    save_armor_icons("scarab", "#282632", "#F5B838", "#5AE0FA", "#FFF0AA")
-    save_armor_icons("abyssal_scale", "#1A222B", "#E8DFCA", "#48F0FA", "#B8FFFF")
 
 
 # ---------------------------------------------------------------------------

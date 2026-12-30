@@ -1,4 +1,4 @@
-# Keeper & Research — 1.4
+# Keeper & Research
 
 ## Care and Commands
 
@@ -22,7 +22,7 @@ While riding, press **G** for a species attack and **V** for an intimidating roa
 
 Brood Nest offspring inherit variant traits with a 75% chance when both parents have variants, 40% with one variant parent, and a 4% mutation chance otherwise. Rare morph inheritance is 80% / 45% / 6%. Inspect eggs and embryos for genetic tooltips; Jade shows additional badges when installed.
 
-All 127 species use female, male, sleeping and rare morph textures. The skeleton texture included in asset sets does not enable display statues in 1.4.
+All 127 species use female, male, sleeping and rare morph textures. The skeleton texture included in asset sets does not enable display statues in 1.5.
 
 ## Daily Research Contracts
 

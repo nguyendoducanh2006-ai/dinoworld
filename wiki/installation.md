@@ -1,25 +1,18 @@
 # Installation
 
-DinoWorld **1.4 (Keeper & Visual Update)** supports **Minecraft Java Edition 1.21.1** with **Java 21** on both **NeoForge** and **Fabric**.
+DinoWorld **1.5 — Inventory Update** runs on Minecraft Java Edition **1.21.1** with **Java 21**. Choose the same loader and matching mod versions on the server and every client.
 
-=== "NeoForge 1.21.1"
+| Tested setup | NeoForge | Fabric |
+| --- | --- | --- |
+| Loader | 21.1.267 | 0.19.3 |
+| GeckoLib for that loader | 4.9.3 | 4.9.3 |
+| Fabric API | Not needed | 0.115.0+1.21.1 |
+| File | `dinoworld-1.5-neoforge-1.21.1.jar` | `dinoworld-1.5-fabric-1.21.1.jar` |
+| Source and build instructions | [master](https://github.com/nguyendoducanh2006-ai/dinoworld/tree/master#build-from-source) | [fabric-1.21.1](https://github.com/nguyendoducanh2006-ai/dinoworld/tree/fabric-1.21.1#build-from-source) |
 
-    - **Loader:** NeoForge **21.1.267**
-    - **Required:** **GeckoLib 4.9.3** (NeoForge 1.21.1)
-    - **Optional:** **JEI 19.76.1.484** & **Mezz Config 0.7.1** (machine & hybrid recipes)
-    - **Mod JAR:** `dinoworld-1.4-neoforge-1.21.1.jar`
+**Upgrading Fabric from 1.4?** Update Fabric Loader to at least 0.17.0 and GeckoLib for Fabric to at least 4.9.3. Remove the older JARs before starting. GeckoLib 4.7.5.1 can prevent a dedicated server from starting.
 
-=== "Fabric 1.21.1"
-
-    - **Loader:** Fabric Loader **0.16.10+**
-    - **Required:** **Fabric API** + **GeckoLib 4.7.5.1+** (Fabric 1.21.1)
-    - **Optional:** **JEI** for Fabric 1.21.1 (machine & hybrid recipes)
-    - **Mod JAR:** `dinoworld-1.4-fabric-1.21.1.jar`
-    - **Source Branch:** [`fabric-1.21.1`](https://github.com/nguyendoducanh2006-ai/dinoworld/tree/fabric-1.21.1)
-
-Download both loader options from the [1.4 release](https://github.com/nguyendoducanh2006-ai/dinoworld/releases/tag/v1.4). Install the one matching your profile.
-
-**Jade** is optional for creature information. On NeoForge, the tested optional version is **15.11.0+**. Use the matching Minecraft and loader build on Fabric.
+[Check published builds](https://github.com/nguyendoducanh2006-ai/dinoworld/releases) for your loader or use the source instructions above. Install only one DinoWorld JAR. JEI and Mezz Config are optional for recipes. Jade is optional for creature information.
 
 ## First Steps
 
@@ -37,9 +30,9 @@ DinoWorld creates two TOML configuration files inside your `config/` folder:
 
 ## Updating Existing Worlds
 
-Back up the world and configuration before updating. Existing configuration values can override the 1.4 defaults. With the game or server stopped, update the relevant values in `dinoworld-server.toml`, including a world's `serverconfig/` override if present. To regenerate all defaults, back up and remove the applicable file before restarting.
+Back up the world and configuration before updating. Existing configuration values can override the 1.5 defaults. With the game or server stopped, update the relevant values in `dinoworld-server.toml`, including a world's `serverconfig/` override if present. To regenerate all defaults, back up and remove the applicable file before restarting.
 
-| Setting | 1.4 default |
+| Setting | 1.5 default |
 | --- | --- |
 | Growth | 15 Minecraft days of active simulation, configurable from 1 to 180 |
 | Fossil-to-DNA chance | 40% |

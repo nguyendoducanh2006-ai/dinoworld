@@ -2,7 +2,7 @@
   <img src="src/main/resources/logo.png" alt="DinoWorld logo" width="150">
 </p>
 
-# DinoWorld 1.4 · Keeper & Visual Update
+# DinoWorld 1.5 · Inventory Update
 
 **A prehistoric wildlife mod for Minecraft Java Edition 1.21.1**
 
@@ -10,15 +10,25 @@ Your first dinosaur starts with a fossil, a chicken egg and a little luck. Build
 
 **109 wild species** · **18 lab hybrids** · **3 dimensions** · **3 bosses** · **English and Vietnamese**
 
-[Install](#installation) · [What's new in 1.4](#whats-new-in-14) · [Hatch your first animal](#your-first-hatchling) · [Hybrids](#hybrid-recipes) · [Time travel](#time-travel) · [Build](#build-from-source)
+[Wiki](https://nguyendoducanh2006-ai.github.io/dinoworld/) · [Install](#installation) · [What's new in 1.5](#whats-new-in-15) · [Hatch your first animal](#your-first-hatchling) · [Hybrids](#hybrid-recipes) · [Time travel](#time-travel) · [Build](#build-from-source)
 
 | Dinosaur Era | Ice Age | Sculk Abyss |
 | --- | --- | --- |
 | ![Dinosaur Era landscape](docs/verification/1.2/portals/0_dinosaur_era.png) | ![Ice Age landscape](docs/verification/1.2/portals/2_ice_age_era.png) | ![Sculk Abyss entrance](docs/verification/1.2/portals/4_deep_dark_realm.png) |
 
-## What's new in 1.4
+## What's new in 1.5
 
-- **78/78 Model Overhauls & Full 127-Species Skins**: Major geometry and 256×256 texture upgrades across 78 species (bringing all 130 models up to standard), preserving iconic markings like the alligator gar's spotted amber fins. All 127 species now actively use **all 7 textures** — distinct `female` coloration, closed-eye `male_sleeping` / `female_sleeping` textures when asleep or sedated, and a unique **Rare Morph (`altMorphName`)** variant (~6% natural/hatch chance).
+- **Inventory art.** Each of the 127 species has a matching DNA vial, embryo, egg and spawn egg. Another 110 dedicated 16×16 icons help distinguish gear, machines, plants and building blocks. Greatswords retain their 3D models in hand.
+- **World textures.** All 127 species use updated pixel art with their existing geometry and animations. The update also covers fossil ores, portals, prehistoric plants, lab equipment and armor.
+- **Wildlife.** Great Auks can search for breathing holes under ice. Keep open water in enclosures. A fully sealed cave can still drown them.
+- **Laboratories.** A hopper feeds one egg at a time. Replacing the egg resets incubation. Opening another player's machine no longer redirects their research credit.
+- **Multiplayer and audio.** Replacing a machine closes its old menu. The client finishes pending sound stops before releasing audio channels when leaving a world.
+
+See the [incubation and automation guide](https://nguyendoducanh2006-ai.github.io/dinoworld/machines-and-breeding/) for hopper placement, heat sources and hatch times.
+
+## Keeper features
+
+- **Creature appearances.** Male and female textures include sleeping variants. Rare morphs add alternative markings, and parents can pass traits to offspring.
 - **Variant Genetics & 127/127 Collection Tracker**:
   - **Boosted Variant Stats** — **Alpha** (`+35% HP, +25% Atk, +10% Speed, +4 Armor, +0.22 Scale`), **Albino** (`+15% HP, +10% Atk, +12% Speed`, auto-enables rare morph) and **Melanistic** (`+20% HP, +15% Atk, +6 Armor`, auto-enables rare morph).
   - **Brood Nest Inheritance** — variant traits inherit onto laid eggs/embryos (`75%` when both parents are variants, `40%` for one, `4%` mutation; rare morphs `80% / 45% / 6%`), shown in egg tooltips and Jade badges.
@@ -36,9 +46,9 @@ Your first dinosaur starts with a fossil, a chicken egg and a little luck. Build
 - **Automation & Optional Jade HUD**: Full Hopper & modded pipe support (`WorldlyContainer` + `ItemHandler`) on all lab machines, plus an optional **Jade** HUD plugin.
 - **Progression Rebalance**: Adult kill DNA drops tuned to **4%**; fossil ore bonus Mutagen tuned to **1 per ore** (was 6–14); DNA Analyzer fossil-to-DNA yield boosted from **12.5% → 40%**; machine failure rates lowered across all machines (**DNA/Arch 8%**, **Warm/Food 5%**, **Cold 10%**, **Hybrid 12%**); default **`growthDays` lowered from 30 → 15 days** (configurable 1–180). Synthesized rations now heal **12% max HP** (min 4 HP) for owned pets.
 
-> Updating an existing world? Delete `config/dinoworld-server.toml` (or `serverconfig/dinoworld-server.toml`) so DinoWorld generates the new 1.4 default rates (`growthDays = 15`, `fossilDnaChance = 0.40`, lowered failure chances).
+> Back up your world before updating. Replace the previous DinoWorld JAR and keep your custom configuration.
 
-## Wildlife Update 1.3
+## Wildlife behavior
 
 A juvenile Triceratops follows the adults in its herd. If it comes under attack, nearby adults can turn to defend it. Velociraptors and dire wolves can recruit up to three nearby packmates to flank prey and share a kill. Watch for territorial displays as you explore. A warning gives you three seconds to retreat.
 
@@ -46,9 +56,11 @@ A juvenile Triceratops follows the adults in its herd. If it comes under attack,
 | --- | --- |
 | ![Herd in the Wildlife Update](docs/verification/1.3/herd.png) | ![Territorial animal in the Wildlife Update](docs/verification/1.3/territory.png) |
 
-Build a [Brood Nest](#breeding-in-a-reserve) to raise a second generation in captivity. If you are returning from 1.2 or 1.2.1, back up your world before loading it in 1.3. Choose **Create Backup and Load** when NeoForge prompts you.
+Build a [Brood Nest](#breeding-in-a-reserve) to raise a second generation in captivity.
 
 ## Installation
+
+Use **`dinoworld-1.5-neoforge-1.21.1.jar`** on this branch. Back up your world and configuration before updating. [Check available releases](https://github.com/nguyendoducanh2006-ai/dinoworld/releases) or [build from source](#build-from-source).
 
 | Component | Tested version |
 | --- | --- |
@@ -57,7 +69,7 @@ Build a [Brood Nest](#breeding-in-a-reserve) to raise a second generation in cap
 | NeoForge | 21.1.267 |
 | GeckoLib for NeoForge | 4.9.3 |
 
-> Looking for **Fabric 1.21.1**? Switch to the [`fabric-1.21.1`](https://github.com/nguyendoducanh2006-ai/dinoworld/tree/fabric-1.21.1) branch (`Fabric Loader 0.16.10+`, `Fabric API`, `GeckoLib for Fabric`).
+> Looking for **Fabric 1.21.1**? Switch to the [`fabric-1.21.1`](https://github.com/nguyendoducanh2006-ai/dinoworld/tree/fabric-1.21.1) branch (`Fabric Loader 0.17.0+`, `Fabric API`, `GeckoLib for Fabric 4.9.3+`).
 
 1. Launch Minecraft with the NeoForge profile once, then close the game.
 2. Put the DinoWorld and GeckoLib JARs in that profile's `mods/` folder. Keep only one version of each. If you downloaded the source ZIP, [build the JAR](#build-from-source) first.
@@ -91,7 +103,7 @@ If you lose your **DinoWorld Guidebook**, combine a book and a bone anywhere in 
 | 1. Dig | Mine Mesozoic Fossil Ore with an iron pickaxe or better. Search cold biomes for Ice Age Fossil Ore. Bring several samples because extraction can fail. |
 | 2. Extract | Feed fossils or frozen meat into the **DNA Analyzer**. The era of the sample determines which species you can recover. |
 | 3. Create an embryo | Use the analyzer with DNA from a wild species in your main hand and a chicken egg in your offhand. |
-| 4. Hatch | Place the embryo in the **Egg Incubator**. Leave space above it for the animal. A magma block underneath helps keep the incubator warm. |
+| 4. Hatch | Place the embryo in the **Egg Incubator**. Leave space above it for the animal. Keep it at 30°C or higher. In snowy biomes, put coal in the heater slot for +6°C. |
 | 5. Feed | Process two ingredients from the same food group in the **Food Synthesizer**. Stock a **Feeder** with the right rations and provide water nearby. |
 
 Save inscribed stones for the **Archaeology Analyzer**. They can unlock species profiles and yield Ancient Map Fragments. Plant fossils can give you ferns, cycads and other plants for your reserve.
@@ -177,12 +189,7 @@ At half health, the Tyrant T-Rex and Alpha Mammoth enter Phase 2. Move sideways 
 
 ## Verification
 
-[Release checks](docs/verification/1.3/release-checks.md) · [Survival measurements](docs/verification/1.3/survival-13.csv)
-
-- Two automated clients joined a local dedicated server, tamed separate Dodos and damaged the same boss. Both returned from the Sculk Abyss to their own departure points.
-- Copies of 1.2 and 1.2.1 worlds kept player positions and main inventories after saving and reopening. A feeder placed after each upgrade also survived the reload.
-- A Survival world ran for 51,600 ticks with Sodium, Iris, Jade, Lithium and FerriteCore. The player stayed in a shelter for the trial. We accelerated 48,000 ticks and measured about 20 TPS during the last minute at normal speed. No shader pack was enabled.
-- The packaged 1.4 builds passed all **46 GameTests** on both NeoForge 1.21.1 and Fabric 1.21.1 (including 8 tests in `KeeperQolGameTests` covering Live DNA Syringe, Whistle/Guard AI, Medkit/Stimulant/Ration heal, Mounted Attack/Roar, Hopper/Pipe/Transfer API automation, aquatic Cryo-Pod release, variant genetics + all 25 advancement rewards, daily research contracts + Paleontologist villager trades + vanilla chest loot).
+Both 1.5 builds passed **60/60 GameTests**. Each packaged JAR was also tested with two independent clients on a local dedicated server. The checks covered joining together, spawning a Dodo, running an incubator, saving the world and keeping one player connected while the other quit during sound playback. These sessions used local offline profiles on one computer. Internet play and Microsoft account authentication were outside this test.
 
 ## Build from source
 
@@ -199,9 +206,9 @@ cd dinoworld
 | Launch the development client | `.\gradlew.bat runClient` | `./gradlew runClient` |
 | Run GameTests | `.\gradlew.bat runGameTestServer` | `./gradlew runGameTestServer` |
 
-The [Gradle build](build.gradle) produces **`build/libs/dinoworld-1.4-neoforge-1.21.1.jar`** (the `fabric-1.21.1` branch produces **`build/libs/dinoworld-1.4-fabric-1.21.1.jar`**). Add `-PwithJei` to the client command to load JEI and Mezz Config. The generated resources are included, so you can build directly from a fresh clone.
+The [Gradle build](build.gradle) produces **`build/libs/dinoworld-1.5-neoforge-1.21.1.jar`** (the `fabric-1.21.1` branch produces **`build/libs/dinoworld-1.5-fabric-1.21.1.jar`**). Add `-PwithJei` to the client command to load JEI and Mezz Config. The generated resources are included, so you can build directly from a fresh clone.
 
-See the [asset guide](ASSETS.md) before editing [models](models) or [generated resources](src/generated/resources).
+See the [asset guide](ASSETS.md) before editing [source models](models), [in-game skins and UV layouts](models16) or [generated resources](src/generated/resources).
 
 ## Reporting bugs
 

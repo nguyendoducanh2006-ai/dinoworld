@@ -237,6 +237,7 @@ public class SpeciesGameTests {
         var timeLab=(com.dinoworldteam.dinoworld.gameplay.LabStorage)world.getBlockEntity(workPos);
         test.assertTrue(timeLab!=null,"Expected LabStorage on time_machine");
         timeLab.setItem(0,new ItemStack(com.dinoworldteam.dinoworld.gameplay.Expansion.item("mesozoic_portal_key")));
+        player.setPos(workPos.getX()+.5, workPos.getY(), workPos.getZ()+1.5);
         var timeMenu=(com.dinoworldteam.dinoworld.gameplay.LabMenu)timeLab.createMenu(1,player.getInventory(),player);
         test.assertTrue(timeMenu.clickMenuButton(player,0),"Time Machine Ignite button should open 4x5 portal to right of machine");
         var gateLo=world.getBlockState(workPos.relative(tmRight,2).above(1));

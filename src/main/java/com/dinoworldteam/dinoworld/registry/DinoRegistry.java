@@ -71,8 +71,13 @@ public final class DinoRegistry {
                     if(water || amphibious && level.getFluidState(pos).is(FluidTags.WATER))
                         return level.getFluidState(pos).is(FluidTags.WATER) && level.getFluidState(pos.above()).is(FluidTags.WATER);
                     var ground=level.getBlockState(pos.below());
-                    if (!s.habitat().equals("flying") && EraEcology.inEra(level.getLevel())
-                            && (ground.is(net.minecraft.tags.BlockTags.LOGS) || ground.is(net.minecraft.tags.BlockTags.LEAVES))) return false;
+                    if (EraEcology.inEra(level.getLevel())) {
+                        if (amphibious && !EraEcology.nearPool(level,pos)) return false;
+                        if (s.habitat().equals("land")
+                                && !EraEcology.landSpawnSurface(ground,level.getFluidState(pos).isEmpty())) return false;
+                        if (!s.habitat().equals("flying")
+                                && (ground.is(net.minecraft.tags.BlockTags.LOGS) || ground.is(net.minecraft.tags.BlockTags.LEAVES))) return false;
+                    }
                     return ground.isFaceSturdy(level,pos.below(),net.minecraft.core.Direction.UP)
                         && (s.id().equals("pulmonoscorpius") || s.id().equals("troodon") || level.getRawBrightness(pos,0)>7);
                 },RegisterSpawnPlacementsEvent.Operation.REPLACE);

@@ -67,6 +67,9 @@ public final class SeekWaterGoal extends Goal {
 
     @Override public boolean canUse() {
         if (mob.tickCount<nextScan || !thirsty()) return false;
+        // A newly spawned wide animal needs a ground tick before flatApproach can run.
+        // Don't spend the entire scan cooldown on an invalid four-cell start node.
+        if (mob.getBbWidth() >= 1.5 && !mob.onGround() && !mob.isInWater()) return false;
         nextScan=mob.tickCount+100+Math.floorMod(mob.getId(),21);
         if (canDrink(mob)) return false;
         int size=(int)(mob.getBbWidth()+1);
@@ -91,7 +94,10 @@ public final class SeekWaterGoal extends Goal {
     }
 
     @Override public void start() {
-        timeout=mob.tickCount+100;
+        // A mammoth walks about 0.06 blocks/tick. Allow for turning on a clear bank.
+        int travelTicks = approach == null ? 100
+                : Math.max(100, 20 + (int)Math.ceil(mob.position().distanceTo(approach) * 20));
+        timeout=mob.tickCount+travelTicks;
         if (approach!=null) mob.getNavigation().stop();
         moving=approach!=null || mob.getNavigation().moveTo(path,1.12);
     }

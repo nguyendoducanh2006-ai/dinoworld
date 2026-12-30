@@ -1,6 +1,8 @@
 package com.dinoworldteam.dinoworld.entity;
 
 import com.dinoworldteam.dinoworld.data.Species;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.control.SmoothSwimmingMoveControl;
 import net.minecraft.world.entity.ai.goal.*;
@@ -48,6 +50,35 @@ public class PrehistoricAquaticEntity extends Dinosaur {
             if (getAirSupply() < getMaxAirSupply()) setAirSupply(getMaxAirSupply());
         }
     }
+    // Reserve half a breath for long ice channels. Only vanilla restores air.
+    private Vec3 breathingMotion;
+    private AukBreathing aukBreathing;
+
+    private boolean needsAscent() {
+        boolean auk=species().id().equals("great_auk");
+        if (!species().airBreather() || getAirSupply()>=getMaxAirSupply()/(auk?2:4) || !isUnderWater()
+                || !isEffectiveAi() || isVehicle() || isPassenger() || isNoAi()) {
+            breathingMotion=null;
+            aukBreathing=null;
+            return false;
+        }
+        var eye=BlockPos.containing(getEyePosition());
+        if (auk) {
+            if (aukBreathing==null) aukBreathing=new AukBreathing();
+            breathingMotion=aukBreathing.next(this,eye);
+            return breathingMotion!=null;
+        }
+        var cursor=eye.above().mutable();
+        for (int i=1;i<=8;i++) {
+            var state=level().getBlockState(cursor);
+            if (state.isAir()) return true;
+            if (!state.getFluidState().is(FluidTags.WATER)
+                    || !state.getCollisionShape(level(),cursor).isEmpty()) return false;
+            cursor.move(net.minecraft.core.Direction.UP);
+        }
+        return false;
+    }
+
     @Override public void travel(Vec3 input){
         if(isInWater() && (isEffectiveAi() || isControlledByLocalInstance())){
             net.minecraft.world.entity.player.Player rider = getControllingPassenger() instanceof net.minecraft.world.entity.player.Player p ? p : null;
@@ -56,6 +87,14 @@ public class PrehistoricAquaticEntity extends Dinosaur {
             if (rider != null && Math.abs(input.z) > 0.01) {
                 double dy = -Math.sin(Math.toRadians(rider.getXRot())) * input.z * spd * 1.4;
                 setDeltaMovement(getDeltaMovement().add(0, dy, 0));
+            }
+            if (needsAscent()) {
+                var motion=getDeltaMovement();
+                if (breathingMotion==null) {
+                    setDeltaMovement(motion.x*.6,Math.max(.14,motion.y),motion.z*.6);
+                } else {
+                    setDeltaMovement(breathingMotion);
+                }
             }
             move(MoverType.SELF,getDeltaMovement());
             setDeltaMovement(getDeltaMovement().scale(.9));

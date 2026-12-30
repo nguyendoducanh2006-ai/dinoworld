@@ -9,6 +9,9 @@
     "UnionPackRootsMixin"
   ],
   "client": [
+    "client.SoundShutdownMixin",
+    "client.InventoryIconMixin",
+    "client.FlatIconLightingMixin",
     "client.PanoramaRendererMixin",
     "client.ScreenBackgroundMixin",
     "client.EmissiveShaderMixin",

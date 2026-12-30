@@ -266,7 +266,6 @@ public final class TimeTravel{
         }
         @Override protected InteractionResult useWithoutItem(BlockState s,Level l,BlockPos pos,Player player,BlockHitResult hit){
             if(!l.isClientSide && l.getBlockEntity(pos) instanceof LabStorage lab && player instanceof ServerPlayer sp){
-                lab.setOperator(sp);
                 sp.openMenu(lab,buf->{buf.writeBlockPos(pos);buf.writeUtf(lab.machineId());});
             }
             return InteractionResult.sidedSuccess(l.isClientSide);

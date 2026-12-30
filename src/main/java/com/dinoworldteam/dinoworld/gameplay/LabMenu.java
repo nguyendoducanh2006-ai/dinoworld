@@ -157,6 +157,7 @@ public final class LabMenu extends AbstractContainerMenu {
 
     @Override
     public boolean clickMenuButton(Player player, int buttonId) {
+        if (!stillValid(player)) return false;
         if (buttonId == 0 && machine.equals("time_machine") && player.level() instanceof ServerLevel serverLevel) {
             return storage.ignitePortal(serverLevel);
         }
@@ -165,14 +166,23 @@ public final class LabMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        if (storage.getLevel() != null && storage.getLevel().getBlockEntity(pos) == storage) {
-            return Container.stillValidBlockEntity(storage, player);
-        }
-        return player.canInteractWithBlock(pos, 4.5);
+        if (player.level().isClientSide) return player.canInteractWithBlock(pos, 4.5);
+        return !storage.isRemoved() && storage.getLevel() == player.level()
+                && Container.stillValidBlockEntity(storage, player);
+    }
+
+    @Override
+    public void clicked(int slot, int button, net.minecraft.world.inventory.ClickType type, Player player) {
+        if (!stillValid(player)) return;
+        ItemStack before = storage.getItem(0).copy();
+        super.clicked(slot, button, type, player);
+        storage.recordDeposit(player, before);
     }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
+        if (!stillValid(player) || index < 0 || index >= slots.size()) return ItemStack.EMPTY;
+        ItemStack before = storage.getItem(0).copy();
         ItemStack copy = ItemStack.EMPTY;
         Slot clicked = this.slots.get(index);
         if (!clicked.hasItem()) return copy;
@@ -210,6 +220,7 @@ public final class LabMenu extends AbstractContainerMenu {
 
         if (stack.getCount() == copy.getCount()) return ItemStack.EMPTY;
         clicked.onTake(player, stack);
+        storage.recordDeposit(player, before);
         return copy;
     }
 }

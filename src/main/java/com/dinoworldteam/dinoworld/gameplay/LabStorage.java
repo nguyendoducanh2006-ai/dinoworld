@@ -125,9 +125,34 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
         return data;
     }
 
-    public void setOperator(ServerPlayer player) {
-        operator = player.getUUID();
-        setChanged();
+    // CONFIG is immutable for the lifetime of the registry. Defer until registration finishes.
+    private static final class PlantPool {
+        static final Set<String> KINDS = Set.of("sapling", "plant", "aquatic_plant");
+        static final List<String> IDS = Expansion.CONFIG.blocks().entrySet().stream()
+                .filter(e -> KINDS.contains(e.getValue().kind()))
+                .map(java.util.Map.Entry::getKey).toList();
+    }
+
+    static List<String> plants() {
+        return PlantPool.IDS;
+    }
+
+    private boolean processing;
+    private void inputChanged(int index) {
+        if (processing) return;
+        boolean hybrid = machineId().equals("hybrid_splicing_chamber");
+        if (index != 0 && !(index == 1 && (hybrid || machineId().equals("food_synthesizer")))) return;
+        if (index == 0) operator = null;
+        if (hybrid) pendingMutagenCost = 0;
+        resetProgress(0);
+    }
+
+    void recordDeposit(Player player, ItemStack before) {
+        if (!(player instanceof ServerPlayer) || slot.isEmpty()) return;
+        if (!ItemStack.isSameItemSameComponents(before, slot)) {
+            operator = player.getUUID();
+            setChanged();
+        }
     }
 
     public int maxProgress() {
@@ -146,8 +171,9 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
 
     private boolean boosted() {
         if (level == null) return false;
-        if (trophyTick != level.getGameTime()) {
-            trophyTick = level.getGameTime();
+        long now = level.getGameTime();
+        if (trophyTick == Long.MIN_VALUE || now < trophyTick || now - trophyTick >= 20) {
+            trophyTick = now;
             nearbyTrophy = ExplorationSites.hasTrophyAura(level, getBlockPos());
         }
         return nearbyTrophy;
@@ -155,13 +181,13 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
 
     int temperature() {
         if (level == null) return 30;
-        int ambient = level.getBiome(getBlockPos()).value().coldEnoughToSnow(getBlockPos()) ? 24 : 29;
+        int ambient = level.getBiome(getBlockPos()).value().coldEnoughToSnow(getBlockPos()) ? 24 : 30;
         if (level.getBlockState(getBlockPos().below()).is(Blocks.MAGMA_BLOCK)) ambient += 5;
         if (machineId().equals("egg_incubator")) {
             if (isHeater(getItem(1))) ambient += 6;
             if (boosted()) ambient += 6;
         }
-        return ambient + Math.min(9, progress / 80);
+        return ambient;
     }
 
     public int statusCode() {
@@ -310,6 +336,17 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
     }
 
     public void tick(ServerLevel world) {
+        // Keep credit through consumption, until the award or failure has been delivered.
+        processing = true;
+        try {
+            process(world);
+        } finally {
+            processing = false;
+            if (slot.isEmpty()) operator = null;
+        }
+    }
+
+    private void process(ServerLevel world) {
         if (failTicks > 0) {
             failTicks--;
             if (failTicks == 0) setChanged();
@@ -417,9 +454,7 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
                 resetProgress(3);
                 return;
             }
-            var plants = Expansion.CONFIG.blocks().entrySet().stream()
-                    .filter(e -> Set.of("sapling", "plant", "aquatic_plant").contains(e.getValue().kind()))
-                    .toList();
+            var plants = LabStorage.plants();
             if (plants.isEmpty()) {
                 resetProgress(0);
                 return;
@@ -428,7 +463,7 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
             progress++;
             setChanged();
             if (progress >= ARCHAEOLOGY_TICKS) {
-                var chosen = plants.get(world.random.nextInt(plants.size())).getKey();
+                var chosen = plants.get(world.random.nextInt(plants.size()));
                 removeItem(0, 1);
                 progress = 0;
                 if (rollFailure(world, DinoConfig.ARCH.get())) return;
@@ -512,19 +547,19 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
                 double failChance = (temperature() < 30 ? DinoConfig.COLD.get() : DinoConfig.WARM.get())
                         * (boosted() ? 0.5 : 1.0);
                 if (rollFailure(world, failChance)) {
-                    slot = ItemStack.EMPTY;
+                    removeItem(0, 1);
                     progress = 0;
                     operator = null;
                     setChanged();
                     return;
                 }
-                ItemStack hatchedEgg = slot.copy();
+                ItemStack hatchedEgg = slot.copyWithCount(1);
                 Dinosaur baby = e.type().get().spawn(world, Dinosaur::hatch, pos, MobSpawnType.BREEDING, false, false);
                 if (baby != null) {
                     WildVariantsAndScanner.applyHatchedGenetics(baby, hatchedEgg, world.random);
                     var sp = onlineOperator(world);
                     if (sp != null) Expansion.award(sp, "hatch");
-                    slot = ItemStack.EMPTY;
+                    removeItem(0, 1);
                     progress = 0;
                     lastStatus = 0;
                     operator = null;
@@ -670,6 +705,14 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
     }
 
     @Override
+    public boolean canPlaceItem(int index, ItemStack stack) {
+        if (index == 0 && machineId().equals("egg_incubator")) {
+            return slot.isEmpty() && isIncubatable(stack);
+        }
+        return true;
+    }
+
+    @Override
     public boolean canPlaceItemThroughFace(int index, ItemStack stack, Direction side) {
         if (stack.isEmpty() || side == Direction.DOWN) return false;
         return switch (machineId()) {
@@ -680,7 +723,7 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
             case "archaeology_analyzer" -> index == 0
                     && (stack.is(Expansion.item("prehistoric_plant_fossil")) || stack.is(Expansion.item("ancient_inscribed_stone")));
             case "egg_incubator" -> index == 0
-                    ? isIncubatable(stack)
+                    ? slot.isEmpty() && isIncubatable(stack)
                     : (index == 1 && isHeater(stack));
             case "food_synthesizer" -> (index == 0 || index == 1) && isRawFood(stack);
             case "hybrid_splicing_chamber" -> index == 2
@@ -736,6 +779,7 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
         if (current.isEmpty() || count <= 0) return ItemStack.EMPTY;
         ItemStack split = current.split(count);
         if (current.isEmpty()) {
+            inputChanged(index);
             if (index == 0) slot = ItemStack.EMPTY;
             else if (index >= 1 && index < SLOT_COUNT) extra[index - 1] = ItemStack.EMPTY;
         }
@@ -747,6 +791,7 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
     public ItemStack removeItemNoUpdate(int index) {
         ItemStack current = getItem(index);
         if (current.isEmpty()) return ItemStack.EMPTY;
+        inputChanged(index);
         if (index == 0) slot = ItemStack.EMPTY;
         else if (index >= 1 && index < SLOT_COUNT) extra[index - 1] = ItemStack.EMPTY;
         return current;
@@ -755,6 +800,9 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
     @Override
     public void setItem(int index, ItemStack stack) {
         ItemStack bounded = stack == null ? ItemStack.EMPTY : stack;
+        if (bounded.isEmpty() || !ItemStack.isSameItemSameComponents(getItem(index), bounded)) {
+            inputChanged(index);
+        }
         if (bounded.getCount() > getMaxStackSize()) {
             bounded.setCount(getMaxStackSize());
         }
@@ -777,6 +825,7 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
 
     @Override
     public void clearContent() {
+        inputChanged(0);
         slot = ItemStack.EMPTY;
         for (int i = 0; i < extra.length; i++) extra[i] = ItemStack.EMPTY;
         setChanged();
@@ -790,9 +839,6 @@ public final class LabStorage extends BlockEntity implements WorldlyContainer, M
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
-        if (player instanceof ServerPlayer sp) {
-            operator = sp.getUUID();
-        }
         return new LabMenu(id, inv, this, machineId(), data);
     }
 

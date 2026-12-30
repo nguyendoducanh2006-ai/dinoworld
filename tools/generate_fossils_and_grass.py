@@ -136,95 +136,107 @@ def draw_prehistoric_plant_fossil() -> Image.Image:
 
 
 # ==============================================================================
-# 2. FIVE SEAMLESS 32x32 FOSSIL ORE BLOCK TEXTURES
+# 2. FIVE SEAMLESS 16x16 VANILLA-STYLE FOSSIL ORE BLOCK TEXTURES
 # ==============================================================================
-def _stone_matrix(seed: str, base_rgb, dark_rgb, light_rgb, crack=False) -> Image.Image:
-    rng = random.Random(seed)
-    im = Image.new("RGBA", (32, 32))
-    for y in range(32):
-        for x in range(32):
+MESOZOIC_ORE_PATTERN = [
+    "................",
+    "..ssss..........",
+    ".sWBBWs......sA.",
+    ".sBssBBs.....sh.",
+    ".sBsWBsB........",
+    ".sBAsWsB...sB...",
+    "..sBBBs...sWBWs.",
+    "...shh...sWBsBs.",
+    "........sWBsBsh.",
+    ".......sWBsBsh..",
+    "..sA...sBsBsh...",
+    "..sh...sBsh.sB..",
+    "......sWBsh.sWs.",
+    "......sshh..ssh.",
+    "................",
+    "................",
+]
+
+ICE_AGE_ORE_PATTERN = [
+    "................",
+    "..ss............",
+    ".sWBs.......sC..",
+    ".sWBs.......Ch..",
+    "..sBsh..........",
+    "...sh......sW...",
+    "..........sWBs..",
+    ".........sWWBh..",
+    "..sC....sWWBh...",
+    "..Ch...sWWBh....",
+    "..s...sWWBh..C..",
+    ".sWBsWWBBh..Ch..",
+    "..sWWBBBhh......",
+    "...sBhhh........",
+    "................",
+    "................",
+]
+
+
+def _load_vanilla_host_16(name: str, fallback_rgb, dark_rgb, light_rgb) -> Image.Image:
+    if VANILLA_JAR.exists():
+        with zipfile.ZipFile(VANILLA_JAR) as z:
+            p = f"assets/minecraft/textures/block/{name}.png"
+            if p in z.namelist():
+                return Image.open(io.BytesIO(z.read(p))).convert("RGBA")
+    rng = random.Random("fallback_" + name)
+    im = Image.new("RGBA", (16, 16))
+    for y in range(16):
+        for x in range(16):
             v = rng.random()
-            if crack and ((x + y * 2) % 11 == 0 or (y % 8 == 0 and rng.random() < 0.55)):
-                c = dark_rgb
-            elif v < 0.25:
-                c = dark_rgb
-            elif v > 0.78:
-                c = light_rgb
-            else:
-                c = base_rgb
+            c = dark_rgb if v < 0.25 else light_rgb if v > 0.78 else fallback_rgb
             im.putpixel((x, y), c + (255,))
-    # Subtle horizontal strata bands
-    for sy in (5, 13, 21, 29):
-        for sx in range(32):
-            if rng.random() < 0.65:
-                im.putpixel((sx, sy), dark_rgb + (255,))
     return im
 
 
-def _stamp_mesozoic_inlays(im: Image.Image, accent=(234, 168, 52)):
-    d = ImageDraw.Draw(im)
-    bone = (238, 226, 196, 255)
-    bone_sh = (182, 162, 126, 255)
-    # Spiral ammonite top-left + curved ribcage bottom-right
-    for s in range(42):
-        t = s * 0.22
-        r = 0.7 + 0.52 * t
-        px(im, int(round(9 + r * math.cos(t))), int(round(9 + r * math.sin(t))), bone if s % 4 else accent + (255,))
-    # Curved dinosaur vertebrae + ribs in bottom-right
-    d.line((15, 22, 27, 15), fill=bone_sh, width=2)
-    d.line((15, 21, 27, 14), fill=bone, width=2)
-    for rx, ry in ((18, 20), (21, 18), (24, 16)):
-        d.line((rx, ry, rx + 2, ry + 5), fill=bone, width=1)
-        px(im, rx + 1, ry - 2, bone)
-    # Amber crystal specks
-    for ax, ay in ((5, 24), (6, 25), (25, 7), (26, 8), (13, 14)):
-        px(im, ax, ay, accent + (255,))
-    return im
-
-
-def _stamp_ice_age_inlays(im: Image.Image, ice_accent=(98, 224, 255)):
-    d = ImageDraw.Draw(im)
-    ivory = (246, 248, 255, 255)
-    ivory_sh = (128, 148, 174, 255)
-    # Continuous curved mammoth tusk in lower half with dark shadow groove
-    tusk = [(5, 23), (9, 26), (15, 26), (21, 23), (25, 17), (26, 13)]
-    for i in range(len(tusk) - 1):
-        d.line(((tusk[i][0], tusk[i][1] + 1), (tusk[i + 1][0], tusk[i + 1][1] + 1)), fill=ivory_sh, width=2)
-    for i in range(len(tusk) - 1):
-        d.line((tusk[i], tusk[i + 1]), fill=ivory, width=2)
-    # Frozen sabertooth jaw & rib fragment top-left
-    d.line((6, 7, 15, 12), fill=ivory_sh, width=2)
-    d.line((6, 6, 15, 11), fill=ivory, width=2)
-    d.line((9, 6, 8, 13), fill=ivory, width=2)
-    # Frost-cyan mineral fissures
-    for cx, cy in ((20, 7), (21, 8), (22, 8), (6, 17), (7, 18), (26, 25), (27, 24)):
-        px(im, cx, cy, ice_accent + (255,))
-    return im
+def _stamp_ore_16(base_im: Image.Image, pattern: list[str], palette: dict, shadow_factor: float, rim_add: int) -> Image.Image:
+    out = base_im.copy()
+    for y, row in enumerate(pattern):
+        for x, ch in enumerate(row):
+            if ch == ".":
+                continue
+            r, g, b, a = out.getpixel((x, y))
+            if ch == "s":
+                out.putpixel((x, y), (max(0, int(round(r * shadow_factor))), max(0, int(round(g * shadow_factor))), max(0, int(round(b * shadow_factor))), a))
+            elif ch == "h":
+                out.putpixel((x, y), (min(255, r + rim_add), min(255, g + rim_add), min(255, b + rim_add), a))
+            else:
+                out.putpixel((x, y), palette[ch])
+    return out
 
 
 def draw_mesozoic_fossil_ore():
-    im = _stone_matrix("mfo", (128, 122, 112), (98, 92, 84), (154, 148, 136))
-    return _stamp_mesozoic_inlays(im, (236, 168, 48))
+    base = _load_vanilla_host_16("stone", (125, 125, 125), (98, 98, 98), (150, 150, 150))
+    pal = {"W": (247, 237, 210, 255), "B": (216, 194, 148, 255), "A": (235, 160, 44, 255)}
+    return _stamp_ore_16(base, MESOZOIC_ORE_PATTERN, pal, shadow_factor=0.64, rim_add=18)
 
 
 def draw_deepslate_mesozoic_fossil_ore():
-    im = _stone_matrix("dmfo", (74, 74, 80), (48, 48, 54), (96, 96, 104), crack=True)
-    return _stamp_mesozoic_inlays(im, (246, 178, 58))
+    base = _load_vanilla_host_16("deepslate", (74, 74, 80), (48, 48, 54), (96, 96, 104))
+    pal = {"W": (250, 240, 212, 255), "B": (212, 186, 136, 255), "A": (245, 172, 54, 255)}
+    return _stamp_ore_16(base, MESOZOIC_ORE_PATTERN, pal, shadow_factor=0.58, rim_add=16)
 
 
 def draw_ice_age_fossil_ore():
-    im = _stone_matrix("iafo", (118, 128, 138), (88, 98, 110), (148, 162, 176))
-    return _stamp_ice_age_inlays(im, (88, 218, 252))
+    base = _load_vanilla_host_16("stone", (125, 125, 125), (98, 98, 98), (150, 150, 150))
+    pal = {"W": (246, 251, 255, 255), "B": (200, 222, 236, 255), "C": (92, 216, 255, 255)}
+    return _stamp_ore_16(base, ICE_AGE_ORE_PATTERN, pal, shadow_factor=0.64, rim_add=18)
 
 
 def draw_deepslate_ice_age_fossil_ore():
-    im = _stone_matrix("diafo", (68, 72, 82), (44, 48, 56), (92, 98, 112), crack=True)
-    return _stamp_ice_age_inlays(im, (112, 232, 255))
+    base = _load_vanilla_host_16("deepslate", (74, 74, 80), (48, 48, 54), (96, 96, 104))
+    pal = {"W": (246, 251, 255, 255), "B": (192, 216, 232, 255), "C": (116, 228, 255, 255)}
+    return _stamp_ore_16(base, ICE_AGE_ORE_PATTERN, pal, shadow_factor=0.58, rim_add=16)
 
 
 def draw_permafrost_ice_age_fossil_ore():
-    im = _stone_matrix("piafo", (134, 178, 228), (102, 148, 206), (176, 218, 252))
-    return _stamp_ice_age_inlays(im, (216, 250, 255))
+    base = _load_vanilla_host_16("packed_ice", (134, 178, 228), (102, 148, 206), (176, 218, 252))
+    pal = {"W": (255, 254, 246, 255), "B": (216, 214, 202, 255), "C": (226, 253, 255, 255)}
+    return _stamp_ore_16(base, ICE_AGE_ORE_PATTERN, pal, shadow_factor=0.68, rim_add=18)
 
 
 # ==============================================================================
@@ -419,7 +431,7 @@ def generate(preview_path: str | None = None):
     blocks = {}
     for bid, fn in block_fns.items():
         img = fn()
-        assert img.size == (32, 32) and img.mode == "RGBA"
+        assert img.size == (16, 16) and img.mode == "RGBA"
         p = ASSETS / f"textures/block/{bid}.png"
         p.parent.mkdir(parents=True, exist_ok=True)
         img.save(p)

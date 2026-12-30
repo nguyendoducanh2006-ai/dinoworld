@@ -141,7 +141,12 @@ final class WildlifeBreeding {
         for (var p:BlockPos.withinManhattan(origin,3,water?5:2,3)) {
             if (!world.isLoaded(p) || !world.getWorldBorder().isWithinBounds(p)) continue;
             var space=world.getBlockState(p);
-            if (water ? !(space.is(Blocks.WATER) && space.getFluidState().isSource()) : !space.isAir()) continue;
+            // Thin snow covers almost every usable nest site in mammoth steppe.
+            // Only a single replaceable layer can be cleared, after the wild griefing checks.
+            if (water) {
+                if (!space.is(Blocks.WATER) || !space.getFluidState().isSource()) continue;
+            } else if (!space.isAir() && !(space.is(Blocks.SNOW)
+                    && space.getValue(BlockStateProperties.LAYERS)==1)) continue;
             var floor=world.getBlockState(p.below());
             if (floor.hasBlockEntity() || !floor.isFaceSturdy(world,p.below(),Direction.UP)
                     || !world.isUnobstructed(state,p,net.minecraft.world.phys.shapes.CollisionContext.empty())) continue;

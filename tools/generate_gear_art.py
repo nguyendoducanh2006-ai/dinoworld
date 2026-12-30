@@ -976,8 +976,9 @@ def write_preview_sheet(icons_by_id, out_path: str):
 def generate(preview_path=None):
     generated = {}
     bb_weapons = {"basic_tranq_rifle", "apex_tranq_rifle", "tranq_dart", "apex_tranq_dart"}
+    from inventory_pixels import ART
     for gid, fn in RENDERERS.items():
-        icon = fn()
+        icon = ART[gid] if gid in ART else fn()
         assert icon.size == (16, 16) and icon.mode == "RGBA", f"{gid} must be 16x16 RGBA"
         tex_path = ASSETS / f"textures/item/{gid}.png"
         tex_path.parent.mkdir(parents=True, exist_ok=True)

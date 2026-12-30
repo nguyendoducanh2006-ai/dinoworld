@@ -653,16 +653,16 @@ def build_mammoth_tusk_trophy():
 def build_fossil_display_pedestal():
     """Ornate stepped museum pedestal with amber trim, crimson velvet cushion, glass vitrine, and 0..6 specimens."""
     a = TileAtlas()
-    SLATE = hex_rgba("#323844")
-    SLATE_HI = hex_rgba("#525c6e")
-    SLATE_LO = hex_rgba("#1e222b")
-    EDGE = hex_rgba("#11131a")
-    LIME_STONE = hex_rgba("#8a8f96")
-    LIME_HI = hex_rgba("#b8bec7")
-    LIME_LO = hex_rgba("#5f646b")
-    AMBER_TR = hex_rgba("#d98b26")
-    AMBER_HI = hex_rgba("#ffcf66")
-    AMBER_LO = hex_rgba("#7a490c")
+    SLATE = hex_rgba("#2a303a")
+    SLATE_HI = hex_rgba("#454d5b")
+    SLATE_LO = hex_rgba("#1a1e26")
+    EDGE = hex_rgba("#10131a")
+    LIME_STONE = hex_rgba("#3d4552")
+    LIME_HI = hex_rgba("#596374")
+    LIME_LO = hex_rgba("#262c36")
+    AMBER_TR = hex_rgba("#b88228")
+    AMBER_HI = hex_rgba("#dda944")
+    AMBER_LO = hex_rgba("#6e4910")
     VELVET = hex_rgba("#8c1c2b")
     VELVET_HI = hex_rgba("#bd2d40")
     VELVET_LO = hex_rgba("#520c16")
@@ -2598,8 +2598,9 @@ def generate(preview_path: str | None = None):
 
     # 7-19. Items (icons + 3D handheld models for paleo_binoculars & dino_cryo_pod)
     item_icons = {}
+    from inventory_pixels import ART
     for iid, fn in ITEM_RENDERERS.items():
-        icon = fn()
+        icon = ART[iid] if iid in ART else fn()
         assert icon.size == (16, 16) and icon.mode == "RGBA", f"{iid} icon must be 16x16 RGBA"
         tex_path = ASSET / f"textures/item/{iid}.png"
         tex_path.parent.mkdir(parents=True, exist_ok=True)

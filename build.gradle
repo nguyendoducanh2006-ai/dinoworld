@@ -7,7 +7,7 @@ plugins {
 }
 
 group = 'com.dinoworldteam.dinoworld'
-version = '1.4'
+version = '1.5'
 
 tasks.named('jar') {
     archiveFileName = "dinoworld-${project.version}-neoforge-1.21.1.jar"
@@ -71,6 +71,7 @@ def gameAssets = layout.buildDirectory.dir('generated/prehistoric')
 def importSpecies = tasks.register('importSpecies') {
     inputs.file(manifest)
     inputs.files(fileTree('models') { include '*/*.json', '*/textures/*.png' })
+    inputs.dir('models16')
     outputs.dir(gameAssets)
     doLast {
         def root = gameAssets.get().asFile
@@ -85,12 +86,13 @@ def importSpecies = tasks.register('importSpecies') {
             java.nio.file.Files.copy(file(src).toPath(), dest.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         }
         species.each { s ->
-            def geo = new JsonSlurper().parse(file(s.sources.geometry), 'UTF-8')
+            // Original exports stay in models/. Only the UV layout and atlas are replaced.
+            def geo = new JsonSlurper().parse(file("models16/${s.assets.geometry}"), 'UTF-8')
             geo['minecraft:geometry'][0].description.identifier = 'geometry.' + s.id
             write(new File(assets, s.assets.geometry), geo)
             copyAsset(s.sources.animation, s.assets.animation)
             copyAsset(s.sources.animData, s.assets.animData)
-            s.sources.textures.each { key, src -> copyAsset(src, s.assets.textures[key]) }
+            s.assets.textures.each { key, path -> copyAsset("models16/${path}", path) }
             def data = new JsonSlurper().parse(file(s.sources.animData), 'UTF-8').animations
             s.movement = data.collectEntries { name, value -> [(name.tokenize('.').last()): value.blocks_per_second] }
         }

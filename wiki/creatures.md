@@ -2,6 +2,8 @@
 
 DinoWorld includes **109 wild prehistoric species** across four habitat types. Use the search bar at the top of the wiki to quickly jump to any species, biome, or diet.
 
+**Great Auk care.** Leave openings in the ice and a continuous swimming route to the surface. Great Auks can detour around ice to breathe, but they can drown in sealed caves or if a route takes too long.
+
 Looking for the 18 lab-engineered hybrids? See [Hybrids (18 Lab)](hybrids.md).
 
 All wild species support the tiered taming system. **Tier 1** accepts a Basic Taming Treat. **Tier 2** requires sedation and an era-matched treat. Tier 2 applies to non-herbivores with at least 60 base HP. Rideability below follows the runtime size rules for adults. Base spawn-biome entries are supplemented by dimension spawn rules.
